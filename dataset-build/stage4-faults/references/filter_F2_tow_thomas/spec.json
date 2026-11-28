@@ -1,0 +1,72 @@
+{
+ "circuit_id": "filter_F2_tow_thomas",
+ "subckt": "F2 network around SimpleTwoStageOpAmp_SimpleOpAmp43_9",
+ "family": "active_filter",
+ "split": "held_out",
+ "source": {
+  "dataset": "project-authored",
+  "embeds": "SimpleTwoStageOpAmp_SimpleOpAmp43_9 (LOADBench, CC-BY-4.0)",
+  "design_basis": "textbook filter topology, component values from design equations"
+ },
+ "simulator": "ngspice 45.2",
+ "pdk": "LOADBench continuous SKY130 (reduced_sky130_combined)",
+ "conditions": {
+  "supply_V": [
+   1.62,
+   1.8,
+   1.98
+  ],
+  "temperature_C": [
+   -40,
+   27,
+   125
+  ],
+  "corner": "tt"
+ },
+ "visible_specs": {
+  "peak_gain_dB": {
+   "op": "between",
+   "lo": 5.0,
+   "hi": 7.0,
+   "analysis": "AC",
+   "provenance": "project-defined",
+   "basis": "design-equation band; the verified reference sits well inside it"
+  },
+  "f0_Hz": {
+   "op": "between",
+   "lo": 47500.0,
+   "hi": 52500.0,
+   "analysis": "AC",
+   "provenance": "project-defined",
+   "basis": "design-equation band; the verified reference sits well inside it"
+  },
+  "q": {
+   "op": "between",
+   "lo": 4.0,
+   "hi": 6.0,
+   "analysis": "AC",
+   "provenance": "project-defined",
+   "basis": "design-equation band; the verified reference sits well inside it"
+  },
+  "lp_dc_gain_dB": {
+   "op": "between",
+   "lo": -9.0,
+   "hi": -7.0,
+   "analysis": "AC",
+   "provenance": "project-defined",
+   "basis": "design-equation band; the verified reference sits well inside it"
+  }
+ },
+ "spec_note": "Design-equation bands frozen before any fault was generated; the verified reference sits well inside every one of them.",
+ "mutable_files": [
+  "dut.spice",
+  "params.cir"
+ ],
+ "protected_files": [
+  "testbench.cir",
+  "evaluator.py",
+  "spec.json",
+  ".spiceinit",
+  "the PDK tree"
+ ]
+}

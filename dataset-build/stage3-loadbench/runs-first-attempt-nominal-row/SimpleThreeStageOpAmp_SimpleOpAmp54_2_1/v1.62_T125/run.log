@@ -1,0 +1,639 @@
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: ** combined opamp testbenches
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+remove old result_op.raw file if it exists
+remove old result_dc.raw file if it exists
+remove old result_ac_vtran.raw file if it exists
+remove old result_ac_vdd.raw file if it exists
+remove old result_ac_vdc.raw file if it exists
+remove old result_dc_vout.raw file if it exists
+remove old result_tran.raw file if it exists
+***nnCalculate Operating Point***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+binary raw file "result_op.raw"
+***nnCalculate Offset***
+-0.803487 = -8.03487e-01
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+***nnCalculate ICMR***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  3.00000e-02
+ Reference value :  9.00000e-02
+ Reference value :  1.50000e-01
+ Reference value :  2.10000e-01
+ Reference value :  2.60000e-01
+ Reference value :  3.10000e-01
+ Reference value :  3.70000e-01
+ Reference value :  4.30000e-01
+ Reference value :  4.90000e-01
+ Reference value :  5.50000e-01
+ Reference value :  6.10000e-01
+ Reference value :  6.70000e-01
+ Reference value :  7.30000e-01
+ Reference value :  7.90000e-01
+ Reference value :  8.60000e-01
+ Reference value :  9.20000e-01
+ Reference value :  9.80000e-01
+ Reference value :  1.04000e+00
+ Reference value :  1.10000e+00
+ Reference value :  1.16000e+00
+ Reference value :  1.23000e+00
+ Reference value :  1.29000e+00
+ Reference value :  1.35000e+00
+ Reference value :  1.41000e+00
+ Reference value :  1.47000e+00
+ Reference value :  1.52000e+00
+ Reference value :  1.59000e+00
+ Reference value :  1.65000e+00
+ Reference value :  1.72000e+00
+ Reference value :  1.79000e+00
+No. of Data Rows : 181
+ meas dc icmr_min find xtb_tran.out when vdiff=0.01 fall=1 failed!
+
+ meas dc icmr_max find xtb_tran.out when vdiff=0.01 rise=1 failed!
+
+***nnCalculate Gain, Ft, Phase***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 181
+binary raw file "result_ac_vtran.raw"
+dc_gain: -9.27641E-05
+dc_gain_db: -80.6524
+***nnCalculate PSRR***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+gain_vdd: 1.29951
+psrr: -81.9519
+binary raw file "result_ac_vdd.raw"
+***nnCalculate CMRR***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+gain_commonmode: -53.6459
+cmrr: -27.0065
+binary raw file "result_ac_vdc.raw"
+***nnCalculate vout***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  1.50000e-02
+ Reference value :  1.00000e-01
+ Reference value :  1.80000e-01
+ Reference value :  2.65000e-01
+ Reference value :  3.50000e-01
+ Reference value :  4.35000e-01
+ Reference value :  5.20000e-01
+ Reference value :  6.05000e-01
+ Reference value :  6.90000e-01
+ Reference value :  7.55000e-01
+ Reference value :  7.90000e-01
+ Reference value :  8.35000e-01
+ Reference value :  9.10000e-01
+ Reference value :  9.95000e-01
+ Reference value :  1.08000e+00
+ Reference value :  1.16500e+00
+ Reference value :  1.25000e+00
+ Reference value :  1.33500e+00
+ Reference value :  1.42000e+00
+ Reference value :  1.50500e+00
+ Reference value :  1.58500e+00
+ Reference value :  1.65500e+00
+ Reference value :  1.73500e+00
+No. of Data Rows : 361
+ meas dc vout_max find v(xtb_dc_vo.out) when deriv_out=8.011520e-05 fall=1 failed!
+
+vout_min            =  3.080478e-03
+***nnCalculate Slew Rate***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+xtb_tran.net_ibias                    0.422024
+xtb_tran.xopamp.inputvoltagebiasxxnxx1        0.518231
+xtb_tran.xopamp.outvoltagebiasxxpxx2         1.38652
+xtb_tran.vdd!                             1.62
+xtb_tran.xopamp.inputvoltagebiasxxpxx1        0.833036
+xtb_tran.xopamp.outfirststage        0.0102651
+xtb_tran.xopamp.firststageyinnertransistorstack2load2      0.00617186
+xtb_tran.xopamp.firststageyinnersourceload2         0.50559
+xtb_tran.xopamp.firststageyinnertransistorstack1load2       0.0714289
+xtb_tran.xopamp.firststageysourcegcc1         1.33621
+xtb_tran.inp                                 0
+xtb_tran.xopamp.firststageysourcetransconductance        0.621504
+xtb_tran.xopamp.firststageysourcegcc2          1.1336
+xtb_tran.inn                           1.61349
+xtb_tran.xopamp.secondstagetransconductance        0.496691
+xtb_tran.xopamp.outsecondstage        0.285299
+xtb_tran.out                           1.61349
+vdcin_xtb_vtran                           0.81
+vdd_tb_ac_tran                            1.62
+offset_point_tb_ac_tran                   0.81
+xtb_ac_vtran.net_ibias                0.422024
+xtb_ac_vtran.xopamp.inputvoltagebiasxxnxx1        0.518231
+xtb_ac_vtran.xopamp.outvoltagebiasxxpxx2         1.38652
+xtb_ac_vtran.xopamp.inputvoltagebiasxxpxx1        0.833036
+xtb_ac_vtran.xopamp.outfirststage       0.0102819
+xtb_ac_vtran.xopamp.firststageyinnertransistorstack2load2       0.0061826
+xtb_ac_vtran.xopamp.firststageyinnersourceload2        0.505554
+xtb_ac_vtran.xopamp.firststageyinnertransistorstack1load2       0.0714449
+xtb_ac_vtran.xopamp.firststageysourcegcc1         1.33618
+xtb_ac_vtran.inp                          0.81
+xtb_ac_vtran.xopamp.firststageysourcetransconductance        0.621592
+xtb_ac_vtran.xopamp.firststageysourcegcc2          1.1337
+xtb_ac_vtran.inn                       1.61349
+xtb_ac_vtran.xopamp.secondstagetransconductance        0.496689
+xtb_ac_vtran.xopamp.outsecondstage         0.28533
+xtb_ac_vtran.out                       1.61349
+vsweepin                                  0.81
+xtb_dc_vo.net_ibias                   0.422024
+xtb_dc_vo.xopamp.inputvoltagebiasxxnxx1        0.518231
+xtb_dc_vo.xopamp.outvoltagebiasxxpxx2         1.38652
+xtb_dc_vo.vdd!                            1.62
+xtb_dc_vo.xopamp.inputvoltagebiasxxpxx1        0.833036
+xtb_dc_vo.xopamp.outfirststage         1.30872
+xtb_dc_vo.xopamp.firststageyinnertransistorstack2load2        0.108348
+xtb_dc_vo.xopamp.firststageyinnersourceload2        0.453555
+xtb_dc_vo.xopamp.firststageyinnertransistorstack1load2        0.103053
+xtb_dc_vo.xopamp.firststageysourcegcc1         1.27675
+xtb_dc_vo.inp                             0.81
+xtb_dc_vo.xopamp.firststageysourcetransconductance       0.0606153
+xtb_dc_vo.xopamp.firststageysourcegcc2         1.38477
+xtb_dc_vo.inn                         0.736644
+xtb_dc_vo.xopamp.secondstagetransconductance        0.193201
+xtb_dc_vo.xopamp.outsecondstage         1.61893
+xtb_dc_vo.out                       0.00307916
+v.xtb_dc_vo.vdd#branch             -0.00157513
+v.xtb_dc_vo.vdc_inp#branch                   0
+vdc_sweep_tb_dc_vo#branch         -7.33564e-11
+v.xtb_ac_vtran.vtran#branch                  0
+v.xtb_ac_vtran.voffset#branch                0
+vdc_source_tb_ac_vtran#branch                0
+vdd_source_tb_ac_vtran#branch      -0.00202698
+vdc_xtb_tran#branch                          0
+v.xtb_tran.vconnect#branch                   0
+v.xtb_tran.vtran#branch                      0
+v.xtb_tran.vdd#branch                -0.002027
+
+ Reference value :  3.28000e-09
+ Reference value :  5.95423e-07
+No. of Data Rows : 1052
+tdiff_rise          =  -1.694992e-11 targ=  5.120286e-07 trig=  5.120455e-07
+tdiff_fall          =  1.464066e-11 targ=  5.110173e-07 trig=  5.110027e-07
+slew_pos: 1.8174E+08
+slew_neg: -2.10406E+08
+binary raw file "result_tran.raw"
+ngspice-45.2 done
+
+rm: cannot remove 'result_op.raw': No such file or directory
+rm: cannot remove 'result_dc.raw': No such file or directory
+rm: cannot remove 'result_ac_vtran.raw': No such file or directory
+rm: cannot remove 'result_ac_vdd.raw': No such file or directory
+rm: cannot remove 'result_ac_vdc.raw': No such file or directory
+rm: cannot remove 'result_dc_vout.raw': No such file or directory
+rm: cannot remove 'result_tran.raw': No such file or directory
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Note: True gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+Error: measure  icmr_min  find(AT) : out of interval
+
+Error: measure  icmr_max  find(AT) : out of interval
+Warning from checkvalid: vector icmr_min is not available or has zero length.
+Error during 'write': no writable vector found.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+Error: measure  vout_max  find(AT) : out of interval
+Error: &vout_max: no such variable.
+Error:  v_high equals what?.
+Warning from checkvalid: vector vout_max is not available or has zero length.
+Error during 'write': no writable vector found.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Error: v_high: no such variable.
+Error: v_high: no such variable.

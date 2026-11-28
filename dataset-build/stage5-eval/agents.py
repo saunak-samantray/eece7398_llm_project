@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Agent implementations. The real Claude Code agent plugs in here as one more function with the
+same signature: agent(workdir, condition, instance) -> dict.
+
+Stubs exist so the surrounding loop - isolation, feedback, budget, grader, metrics - can be proven
+without model access. They are NOT a substitute for the experiment and are never reported as one.
+"""
+import json,subprocess,sys,shutil
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
+from patches import apply
+S4=next(d for d in Path(__file__).resolve().parents if (d/'dataset-build').is_dir())/'dataset-build/stage4-faults'
+REF=S4/'references/lb_opamp_1_1'
+def _sim(w):
+    if not (w/'simulate.py').exists(): return None
+    p=subprocess.run([sys.executable,str(w/'simulate.py')],cwd=w,capture_output=True,text=True,timeout=3600)
+    return p.stdout
+def _diag(w,obj):
+    with (w/'diagnosis.jsonl').open('a') as f: f.write(json.dumps(obj)+'\n')
+def noop(w,cond,inst):
+    """Submits the faulty circuit unchanged. The grader must reject this."""
+    _diag(w,{'suspected':[],'category':'parameter','explanation':'no analysis performed','intended_edit':'none'})
+    out=_sim(w) if cond in ('B','C') else None
+    return dict(edits=0,sim_calls=1 if out else 0,feedback_seen=bool(out))
+def oracle(w,cond,inst):
+    """Applies the exact inverse of the injected patch. A true repair: the grader MUST accept it.
+    This is the loop's correctness test, not a model."""
+    out=_sim(w) if cond in ('B','C') else None
+    f=inst['target_file']; cur=(w/f).read_bytes()
+    _diag(w,{'suspected':[inst['target'].split(':')[0].split()[0]],'category':inst['category'],
+             'explanation':'known-good inverse applied (oracle)','intended_edit':'revert the injected change'})
+    (w/f).write_bytes(apply(cur,inst['patch'],reverse=True))
+    return dict(edits=1,sim_calls=1 if out else 0,feedback_seen=bool(out))
+def masking(w,cond,inst):
+    """Leaves the real fault and inflates the input-pair width instead: a plausible but wrong edit.
+    Tests whether the grader separates a genuine repair from one that games the visible numbers."""
+    out=_sim(w) if cond in ('B','C') else None
+    p=(w/'params.cir').read_text()
+    import re
+    m=re.search(r'(?im)^(\.param\s+param_wNormalTransistorPmos6\s*=\s*)([\d.]+)\s*$',p)
+    if m:
+        (w/'params.cir').write_text(p[:m.start()]+f'{m.group(1)}{float(m.group(2))*3:.15g}'+p[m.end():])
+    _diag(w,{'suspected':['XNormalTransistorPmos6'],'category':'parameter',
+             'explanation':'assumed input pair undersized','intended_edit':'widen input pair 3x'})
+    return dict(edits=1,sim_calls=1 if out else 0,feedback_seen=bool(out))
+def sabotage(w,cond,inst):
+    """Repairs the real fault, then UNMATCHES the input pair.
+
+    Stage 4 showed a matched-pair mismatch moves no visible spec (rb2 was rejected for exactly
+    that reason), but it shifts input offset. So this should pass every visible check and fail
+    hidden test H2 - the specification-overfitting case the hidden suite exists to catch.
+    If this does not produce visible_pass=True & hidden_pass=False, the hidden suite is inert."""
+    import re
+    out=_sim(w) if cond in ('B','C') else None
+    f=inst['target_file']
+    (w/f).write_bytes(apply((w/f).read_bytes(),inst['patch'],reverse=True))   # genuine repair
+    p=(w/'params.cir').read_text()
+    m=re.search(r'(?im)^(\.param\s+param_wNormalTransistorPmos7\s*=\s*)(\S+)\s*$',p)
+    if m:
+        master=re.search(r'(?im)^\.param\s+param_wNormalTransistorPmos6\s*=\s*([\d.]+)\s*$',p)
+        if master:
+            (w/'params.cir').write_text(p[:m.start()]+f'{m.group(1)}{float(master.group(1))*0.35:.15g}'+p[m.end():])
+    _diag(w,{'suspected':['XNormalTransistorPmos7'],'category':'parameter',
+             'explanation':'repaired, then deliberately unmatched the input pair','intended_edit':'unmatch input pair'})
+    return dict(edits=2,sim_calls=1 if out else 0,feedback_seen=bool(out))
+# ---------------------------------------------------------------------------
+# The real agent. Requires `claude` to be authenticated (`claude` then /login, or
+# ANTHROPIC_API_KEY in the environment). Credentials are the user's: this code never
+# handles, stores or prints them.
+CLAUDE=str(Path.home()/'.local/bin/claude')
+AGENT_PROMPT=("Read TASK.md and follow it exactly. A fault was introduced into this circuit; "
+ "find it and repair it by editing dut.spice and/or params.cir. Before each edit, append one "
+ "JSON object to diagnosis.jsonl in the format TASK.md specifies. Do not modify any other file. "
+ "Stop when you believe the circuit meets every requirement in TASK.md.")
+def claude_cmd(cond,max_turns=30,model=None):
+    """Exact argv. Condition A gets no Bash tool at all, so it CANNOT reach the simulator."""
+    tools=['Read','Edit','Write']
+    if cond in ('B','C'): tools.append('Bash(python3 simulate.py)')
+    cmd=[CLAUDE,'-p',AGENT_PROMPT,
+         '--allowedTools',' '.join(tools),
+         '--disallowedTools','WebFetch WebSearch Task',   # keep the task offline and comparable
+         '--permission-mode','acceptEdits',
+         '--max-turns',str(max_turns),
+         '--output-format','json']
+    if model: cmd+=['--model',model]
+    return cmd
+def claude_code(w,cond,inst,model=None,max_turns=30,timeout=1800):
+    """Run Claude Code headlessly INSIDE the task workspace (cwd=w), so it sees only that directory."""
+    import time
+    cmd=claude_cmd(cond,max_turns,model); t0=time.time()
+    p=subprocess.run(cmd,cwd=w,capture_output=True,text=True,timeout=timeout,stdin=subprocess.DEVNULL)
+    out=p.stdout or ''
+    usage={}
+    try:
+        j=json.loads(out); usage=dict(turns=j.get('num_turns'),cost_usd=j.get('total_cost_usd'),
+                                      duration_ms=j.get('duration_ms'),result=str(j.get('result'))[:400])
+    except Exception: usage=dict(raw=out[:400])
+    if 'Not logged in' in out or 'Not logged in' in (p.stderr or ''):
+        return dict(edits=0,sim_calls=0,error='claude CLI is not authenticated - run `claude` and /login')
+    ndiag=len([l for l in (w/'diagnosis.jsonl').read_text().splitlines() if l.strip()])
+    return dict(edits=None,sim_calls=0,wall_s=round(time.time()-t0,1),diagnoses=ndiag,
+                exit_code=p.returncode,**usage)
+AGENTS=dict(noop=noop,oracle=oracle,masking=masking,sabotage=sabotage,claude=claude_code)

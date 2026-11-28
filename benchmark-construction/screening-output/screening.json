@@ -1,0 +1,327 @@
+{
+  "upstream_revision": "ebd7e694b79cbe8475c42bd41cf4620c5d537a0f",
+  "qualification_notice": "Simulation screen only; no electrical limits, corner tests, qualification, fault generation, or grading.",
+  "cases": [
+    {
+      "name": "filter22M",
+      "source_repo": "https://github.com/devinatkin/tt07-dual-oscillator",
+      "source_commit": "35abb6b5af9393ab9527176da1945c9087cebb9d",
+      "dut_sch": "xschem/filter22M.sch",
+      "tb_sch": "xschem/filter22M_TB.sch",
+      "sganalog_deck": "circuits/devinatkin__tt07-dual-oscillator__xschem__filter22M_TB/filter22M_TB.cir",
+      "original_sha256": "178335cab4996c11c3dbce4236fb27198b1730178ba26a45a158589a7fcc69bc",
+      "local_deck_sha256": "2bb5d533c73b274fce3cbebb5223d250466ea4e61bf3f4892be7f0d8c9be9bc8",
+      "pdk_path_replacements": 1,
+      "upstream_specs": [
+        {
+          "param": "Oscillator 1 output frequency",
+          "value": "20 MHz",
+          "note": "design target; simulated output slightly above target"
+        },
+        {
+          "param": "Oscillator 2 output frequency",
+          "value": "21 MHz",
+          "note": "design target; simulated output slightly above target"
+        },
+        {
+          "param": "Output DC level",
+          "value": "~0.9 V",
+          "note": "sinusoidal outputs centered around this, relative to chip ground"
+        },
+        {
+          "param": "Op amp unity gain frequency",
+          "value": "~50 MHz",
+          "note": "designed value"
+        },
+        {
+          "param": "Output drive load capacitance",
+          "value": "5 pF",
+          "note": "designed drive capability of the op amp / output buffers"
+        },
+        {
+          "param": "Filter cutoff frequency",
+          "value": "22 MHz",
+          "note": "second-order Butterworth output filter"
+        }
+      ],
+      "electrical_qualification": "NOT EVALUATED",
+      "simulator": "Ubuntu ngspice 42+ds-3build1",
+      "pdk_equivalence": "unverified",
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 3.47,
+      "raw_files": [
+        {
+          "name": "filter_tb.raw",
+          "bytes": 54586
+        }
+      ],
+      "data_rows": [
+        10268,
+        61
+      ],
+      "diagnostics": [],
+      "screen_status": "clean_exit"
+    },
+    {
+      "name": "opamp_1",
+      "source_repo": "https://github.com/devinatkin/tt07-dual-oscillator",
+      "source_commit": "35abb6b5af9393ab9527176da1945c9087cebb9d",
+      "dut_sch": "xschem/opamp_1.sch",
+      "tb_sch": "xschem/opamp_1_tb.sch",
+      "sganalog_deck": "circuits/devinatkin__tt07-dual-oscillator__xschem__opamp_1_tb/opamp_1_tb.cir",
+      "original_sha256": "7464cb23ea3b3bc9d72660ef6820d6a769a97b5e70bb50c2bbe51603c95f3073",
+      "local_deck_sha256": "eb1184ec0a2f41ff97d6ea55f2a80c64843d7930ed4fb57e69fca655a76eeeac",
+      "pdk_path_replacements": 1,
+      "upstream_specs": [
+        {
+          "param": "Oscillator 1 output frequency",
+          "value": "20 MHz",
+          "note": "design target; simulated output slightly above target"
+        },
+        {
+          "param": "Oscillator 2 output frequency",
+          "value": "21 MHz",
+          "note": "design target; simulated output slightly above target"
+        },
+        {
+          "param": "Output DC level",
+          "value": "~0.9 V",
+          "note": "sinusoidal outputs centered around this, relative to chip ground"
+        },
+        {
+          "param": "Op amp unity gain frequency",
+          "value": "~50 MHz",
+          "note": "designed value"
+        },
+        {
+          "param": "Output drive load capacitance",
+          "value": "5 pF",
+          "note": "designed drive capability of the op amp / output buffers"
+        },
+        {
+          "param": "Filter cutoff frequency",
+          "value": "22 MHz",
+          "note": "second-order Butterworth output filter"
+        }
+      ],
+      "electrical_qualification": "NOT EVALUATED",
+      "simulator": "Ubuntu ngspice 42+ds-3build1",
+      "pdk_equivalence": "unverified",
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 3.31,
+      "raw_files": [
+        {
+          "name": "inverter_tb.raw",
+          "bytes": 4329645
+        }
+      ],
+      "data_rows": [
+        10016
+      ],
+      "diagnostics": [],
+      "screen_status": "clean_exit"
+    },
+    {
+      "name": "diff_amp",
+      "source_repo": "https://github.com/KolosKoblasz/tt07-mixer",
+      "source_commit": "79ce878d2f4c3760930e311514db15b78f7d6d6f",
+      "dut_sch": "xschem/diff_amp.sch",
+      "tb_sch": "xschem/diff_amp_tb.sch",
+      "sganalog_deck": "circuits/KolosKoblasz__tt07-mixer__xschem__diff_amp_tb/diff_amp_tb.cir",
+      "original_sha256": "da702dc76aa8fcd13b1e45fa87ce1274c5d8f97c819b00382b5d8ddeb809ed05",
+      "local_deck_sha256": "ea466385c69d9b50fd8b5a52e004043b67d18ab01b65462bde1c0a105206ff67",
+      "pdk_path_replacements": 1,
+      "upstream_specs": [
+        {
+          "param": "input bias voltage (in_n, in_p)",
+          "value": "900-950mV",
+          "note": "required external biasing condition, not a measured result"
+        },
+        {
+          "param": "differential input signal range",
+          "value": "20mV peak-to-peak",
+          "note": "stated operating input amplitude"
+        }
+      ],
+      "electrical_qualification": "NOT EVALUATED",
+      "simulator": "Ubuntu ngspice 42+ds-3build1",
+      "pdk_equivalence": "unverified",
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 2.54,
+      "raw_files": [
+        {
+          "name": "diff_amp_tb.raw",
+          "bytes": 196259
+        }
+      ],
+      "data_rows": [
+        1,
+        350
+      ],
+      "diagnostics": [
+        "Warning: Pdibl1 = -0.228168 is negative.",
+        "Warning: Pdibl2 = -0.0006737 is negative.",
+        "Warning: Pdibl1 = -0.228168 is negative.",
+        "Warning: Pdibl2 = -0.0006737 is negative.",
+        "Warning: Pdibl1 = -0.228168 is negative.",
+        "Warning: Pdibl2 = -0.0006737 is negative.",
+        "Warning: Pdibl1 = -0.228168 is negative.",
+        "Warning: Pdibl2 = -0.0006737 is negative.",
+        "Warning: Pdibl1 = -0.228168 is negative.",
+        "Warning: Pdibl2 = -0.0006737 is negative.",
+        "Warning: Pdibl1 = -0.228168 is negative.",
+        "Warning: Pdibl2 = -0.0006737 is negative.",
+        "Warning: Pdibl1 = -0.228168 is negative.",
+        "Warning: Pdibl2 = -0.0006737 is negative.",
+        "Warning: Pdibl1 = -0.228168 is negative.",
+        "Warning: Pdibl2 = -0.0006737 is negative."
+      ],
+      "screen_status": "needs_investigation"
+    },
+    {
+      "name": "ota_n",
+      "source_repo": "https://github.com/mattvenn/ttsky25b-minimosbius",
+      "source_commit": "6c675e9e56f4051ed68f9085a7c940431976f78c",
+      "dut_sch": "xschem/ota_n.sch",
+      "tb_sch": "xschem/tb_ota_n_loopgain.sch",
+      "sganalog_deck": "circuits/mattvenn__ttsky25b-minimosbius__xschem__tb_ota_n_loopgain/tb_ota_n_loopgain.cir",
+      "original_sha256": "9a7032e85a9d02ae2808e44679278a7a4600cea642858206a877199b31cdc45b",
+      "local_deck_sha256": "f13e19c272238fbc7195a47ab5cc5f1e1f08448a5a2a4be18f3a75d971204da8",
+      "pdk_path_replacements": 1,
+      "upstream_specs": null,
+      "electrical_qualification": "NOT EVALUATED",
+      "simulator": "Ubuntu ngspice 42+ds-3build1",
+      "pdk_equivalence": "unverified",
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 3.25,
+      "raw_files": [],
+      "data_rows": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "diagnostics": [
+        "Warning: command 'plot' is not available during batch simulation, ignored!",
+        "Warning: command 'plot' is not available during batch simulation, ignored!"
+      ],
+      "screen_status": "needs_investigation"
+    },
+    {
+      "name": "nauta_ota",
+      "source_repo": "https://github.com/nurirfansyah/ttsky25a-irfansyah-nauta",
+      "source_commit": "72c2d1432f4afb57c334fc0a0ea3bec47b831068",
+      "dut_sch": "xsch/nauta_ota.sch",
+      "tb_sch": "xsch/nauta_ota_tb.sch",
+      "sganalog_deck": "circuits/nurirfansyah__ttsky25a-irfansyah-nauta__xsch__nauta_ota_tb/nauta_ota_tb.cir",
+      "original_sha256": "a7eb78f7e295758f92b67889bb015f81b94b8ad6772140c1ef67e7b0224ed7e6",
+      "local_deck_sha256": "a7bc20ae724e70cee4b3743441d2abf296f2904a01d009e60fa95f0823c16036",
+      "pdk_path_replacements": 1,
+      "upstream_specs": null,
+      "electrical_qualification": "NOT EVALUATED",
+      "simulator": "Ubuntu ngspice 42+ds-3build1",
+      "pdk_equivalence": "unverified",
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 2.45,
+      "raw_files": [],
+      "data_rows": [
+        2701
+      ],
+      "diagnostics": [
+        "Warning: command 'plot' is not available during batch simulation, ignored!",
+        "Warning: command 'plot' is not available during batch simulation, ignored!"
+      ],
+      "screen_status": "needs_investigation"
+    },
+    {
+      "name": "mirror_n",
+      "source_repo": "https://github.com/mattvenn/ttsky25b-minimosbius",
+      "source_commit": "6c675e9e56f4051ed68f9085a7c940431976f78c",
+      "dut_sch": "xschem/mirror_n.sch",
+      "tb_sch": "xschem/tb_mirror_n.sch",
+      "sganalog_deck": "circuits/mattvenn__ttsky25b-minimosbius__xschem__tb_mirror_n/tb_mirror_n.cir",
+      "original_sha256": "ae5b203ee403c91ea2b76967624b024932d68072c09a7e18be1765e507b3e5e1",
+      "local_deck_sha256": "8e84a79a1060c66a44d373d43fdaa801d5c6c565d390dccfcd00a7a420c7093c",
+      "pdk_path_replacements": 1,
+      "upstream_specs": null,
+      "electrical_qualification": "NOT EVALUATED",
+      "simulator": "Ubuntu ngspice 42+ds-3build1",
+      "pdk_equivalence": "unverified",
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 3.28,
+      "raw_files": [],
+      "data_rows": [
+        331,
+        331,
+        331,
+        331
+      ],
+      "diagnostics": [
+        "Warning: command 'plot' is not available during batch simulation, ignored!",
+        "Warning: command 'plot' is not available during batch simulation, ignored!",
+        "Warning: command 'plot' is not available during batch simulation, ignored!"
+      ],
+      "screen_status": "needs_investigation"
+    },
+    {
+      "name": "mirror_p",
+      "source_repo": "https://github.com/mattvenn/ttsky25b-minimosbius",
+      "source_commit": "6c675e9e56f4051ed68f9085a7c940431976f78c",
+      "dut_sch": "xschem/mirror_p.sch",
+      "tb_sch": "xschem/tb_mirror_p.sch",
+      "sganalog_deck": "circuits/mattvenn__ttsky25b-minimosbius__xschem__tb_mirror_p/tb_mirror_p.cir",
+      "original_sha256": "3fa26fb3e7f92e61c84a258e6829d2be20f7d9f5f44655a8259b62570c83ad6a",
+      "local_deck_sha256": "5736d8340d5a5da0f4128a13831f399fa7c4a7bc1e7b6d7266ad1c09b51ee9c4",
+      "pdk_path_replacements": 1,
+      "upstream_specs": null,
+      "electrical_qualification": "NOT EVALUATED",
+      "simulator": "Ubuntu ngspice 42+ds-3build1",
+      "pdk_equivalence": "unverified",
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 3.29,
+      "raw_files": [],
+      "data_rows": [
+        331,
+        331,
+        331,
+        331
+      ],
+      "diagnostics": [
+        "Warning: command 'plot' is not available during batch simulation, ignored!",
+        "Warning: command 'plot' is not available during batch simulation, ignored!"
+      ],
+      "screen_status": "needs_investigation"
+    },
+    {
+      "name": "ibias_10nA",
+      "source_repo": "https://github.com/jonoboderbonobo/tt10-uR-IPs",
+      "source_commit": "6bff12467ec1bfb48b3575f35e12c112d93d9e10",
+      "dut_sch": "xschem/T2/biasGen/A_tt10_10nA/ibias_10nA.sch",
+      "tb_sch": "xschem/T2/biasGen/A_tt10_10nA/ibias_10nA__tran_tb.sch",
+      "sganalog_deck": "circuits/jonoboderbonobo__tt10-uR-IPs__xschem__T2__biasGen__A_tt10_10nA__ibias_10nA__tran_tb/ibias_10nA__tran_tb.cir",
+      "original_sha256": "a306006651b94a2bb68935b1c812ed5c872ccdb21148bd1aa5744d2d02fa1329",
+      "local_deck_sha256": "75e4063cef5952eb97766ce337fee46a1034084f7242cbfe714f25d56a1e982b",
+      "pdk_path_replacements": 2,
+      "upstream_specs": null,
+      "electrical_qualification": "NOT EVALUATED",
+      "simulator": "Ubuntu ngspice 42+ds-3build1",
+      "pdk_equivalence": "unverified",
+      "exit_code": 1,
+      "timeout": false,
+      "seconds": 0.02,
+      "raw_files": [],
+      "data_rows": [],
+      "diagnostics": [
+        "Error: Could not find include file /home/saunak/Coursework/EECE7398/circuit-debugging-project/setup-2026-11-22/opensource-analog-circuits/sky130_pdk/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice"
+      ],
+      "screen_status": "needs_investigation"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+ "circuit_id": "ref_R1_bandgap",
+ "subckt": "R1 flat deck",
+ "family": "voltage_reference",
+ "split": "held_out",
+ "source": {
+  "dataset": "project-authored",
+  "design_basis": "bandgap voltage reference, corrected from the Sizing Suite sky130_bgr topology"
+ },
+ "simulator": "ngspice 45.2",
+ "pdk": "pinned SKY130 open_pdks 54435919",
+ "conditions": {
+  "supply_V": [
+   1.8,
+   1.89,
+   1.98
+  ],
+  "temperature_C": [
+   -40,
+   27,
+   125
+  ],
+  "corner": "tt"
+ },
+ "visible_specs": {
+  "vref_V": {
+   "op": "between",
+   "lo": 1.1,
+   "hi": 1.22,
+   "analysis": "DC operating point",
+   "provenance": "project-defined",
+   "basis": "stage-3 frozen band; verified 1.1513-1.1664 V"
+  },
+  "iq_A": {
+   "op": "between",
+   "lo": 2e-05,
+   "hi": 8e-05,
+   "analysis": "DC operating point",
+   "provenance": "project-defined",
+   "basis": "stage-3 verified 40.5-41.6 uA; 2x margin either side"
+  }
+ },
+ "spec_note": "Bands frozen in stage 3 before any fault was generated. Startup is deliberately not a visible metric: it belongs to the hidden suite.",
+ "mutable_files": [
+  "dut.spice"
+ ],
+ "protected_files": [
+  "testbench.cir",
+  "evaluator.py",
+  "spec.json",
+  ".spiceinit",
+  "the PDK tree"
+ ]
+}

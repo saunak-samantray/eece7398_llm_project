@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""DUT-scoped fault operators for the three proposal categories, built on the tested
+reversible patch primitive in dataset-pipeline/patches.py (reused, not reimplemented).
+
+Every operator returns a patch for ONE file, either dut.spice or params.cir. Testbenches,
+supplies, stimuli, loads, models, the .control block and the grader are never touched:
+operators refuse any line that is not a device card inside the DUT .subckt.
+"""
+import re,sys,random
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
+from patches import make_patch, apply, sha, PatchError
+
+TERMS=['drain','gate','source','bulk']
+
+def match_format(original:str,value:float)->str:
+    """Render a mutated value in the SAME numeric style as the one it replaces.
+
+    The pilot showed an agent reasoning that a value "is the only clean round number among
+    otherwise optimizer-style values, consistent with it having been scaled down" - i.e. a
+    mutation can be identifiable by its formatting rather than its electrical effect."""
+    o=original.strip()
+    if re.fullmatch(r'[-+]?\d+',o): return str(int(round(value)))          # integer stays integer
+    m=re.fullmatch(r'[-+]?(\d*)\.(\d+)',o)
+    if m: return f'{value:.{len(m.group(2))}f}'                            # keep decimal places
+    m=re.fullmatch(r'([-+]?\d*\.?\d+)[eE]([-+]?\d+)',o)
+    if m:                                                                  # keep scientific style
+        dec=len(m.group(1).split('.')[1]) if '.' in m.group(1) else 0
+        return f'{value:.{dec}e}'
+    return format(value,'.15g')
+
+def render(original:str,value:float)->str:
+    """Format in the original's style AND verify the result still means what was intended.
+
+    Integer-preserving formatting can round a scaled value to zero: M=4 scaled by 0.1 renders as
+    '0', an invalid device multiplier. Such a candidate is rejected (and recorded) rather than
+    silently emitted as a different fault than the one requested."""
+    out=match_format(original,value)
+    try: back=float(out)
+    except ValueError: raise PatchError(f'unrenderable value {value!r}')
+    if back<=0: raise PatchError(f'value {value:g} renders as {out!r} in this file\'s integer style')
+    if abs(back-value)>0.2*abs(value): raise PatchError(
+        f'formatting to this file\'s style changes {value:g} to {back:g} (>20%)')
+    return out
+def device_lines(dut:str):
+    """Device cards inside the .subckt (never .subckt/.ends/comments/continuations)."""
+    out=[]
+    for ln in dut.splitlines(keepends=True):
+        s=ln.strip()
+        if not s or s.startswith('*') or s.startswith('+'): continue
+        if s.lower().startswith('.subckt') or s.lower().startswith('.ends'): continue
+        if re.match(r'^[Xx]\w+\s',ln): out.append(ln)
+    return out
+def ports(dut:str):
+    m=re.search(r'(?im)^\.subckt\s+\S+\s+(.*)$',dut); return m.group(1).split()
+def nets(dut:str):
+    s=set()
+    for ln in device_lines(dut): s.update(ln.split()[1:5])
+    return sorted(s)
+def _tokens(line:str):
+    return line.split()
+
+def op_parameter(params:str,param_name:str,factor:float,seed:int):
+    """Parameter fault: scale one .param literal in params.cir."""
+    pat=re.compile(rf'(?im)^(\.param\s+{re.escape(param_name)}\s*=\s*)([-+]?[\d.]+(?:[eE][-+]?\d+)?)\s*$')
+    ms=[m for m in pat.finditer(params)]
+    if len(ms)!=1: raise PatchError(f'{param_name}: not a unique numeric .param')
+    m=ms[0]; old=params[m.start():m.end()]+'\n'
+    val=float(m.group(2))*factor
+    if not (0<val<float('inf')): raise PatchError('invalid scaled value')
+    new=f'{m.group(1)}{render(m.group(2),val)}\n'
+    return make_patch(params.encode(),old.encode(),new.encode(),category='parameter',seed=seed,
+                      target=f'{param_name} x{factor}')
+
+def op_pin_swap(dut:str,instance:str,i:int,j:int,seed:int):
+    """Connectivity fault: swap two terminals of one DUT device."""
+    line=_find(dut,instance); t=_tokens(line)
+    if len(t)<6: raise PatchError('not a 4-terminal device card')
+    if t[1+i]==t[1+j]: raise PatchError('terminals already identical - no electrical change')
+    n=t[:]; n[1+i],n[1+j]=n[1+j],n[1+i]
+    return make_patch(dut.encode(),line.encode(),(' '.join(n)+'\n').encode(),category='connectivity',
+                      seed=seed,target=f'{instance}:{TERMS[i]}<->{TERMS[j]}')
+
+def op_rewire(dut:str,instance:str,i:int,new_net:str,seed:int):
+    """Connectivity fault: point one terminal at a different existing DUT net."""
+    line=_find(dut,instance); t=_tokens(line)
+    if t[1+i]==new_net: raise PatchError('terminal already on that net')
+    if new_net not in nets(dut): raise PatchError('target net not in DUT')
+    n=t[:]; n[1+i]=new_net
+    return make_patch(dut.encode(),line.encode(),(' '.join(n)+'\n').encode(),category='connectivity',
+                      seed=seed,target=f'{instance}:{TERMS[i]}->{new_net}')
+
+def op_remove(dut:str,instance:str,seed:int):
+    """Structural fault: remove a device (commented out so the patch stays one-line reversible)."""
+    line=_find(dut,instance)
+    return make_patch(dut.encode(),line.encode(),f'* removed {instance}\n'.encode(),
+                      category='structural',seed=seed,target=f'{instance}:removed')
+
+def op_swap_type(dut:str,instance:str,seed:int):
+    """Structural fault: replace the device model with its complementary type."""
+    line=_find(dut,instance)
+    if 'nfet_01v8_lvt' in line: new=line.replace('nfet_01v8_lvt','pfet_01v8_lvt',1); lab='nfet->pfet'
+    elif 'pfet_01v8_lvt' in line: new=line.replace('pfet_01v8_lvt','nfet_01v8_lvt',1); lab='pfet->nfet'
+    else: raise PatchError('no complementary model on this line')
+    return make_patch(dut.encode(),line.encode(),new.encode(),category='structural',seed=seed,
+                      target=f'{instance}:{lab}')
+
+def _find(dut:str,instance:str):
+    c=[l for l in device_lines(dut) if l.split()[0].lower()==instance.lower()]
+    if len(c)!=1: raise PatchError(f'{instance}: not a unique DUT device card')
+    return c[0]
+
+# ---- matched-pair handling (LOADBench shares sizing via .param aliases) ----
+def param_map(params:str):
+    """name -> literal float, or name -> alias target."""
+    lit,ali={},{}
+    for m in re.finditer(r'(?im)^\.param\s+(\w+)\s*=\s*(\S+)\s*$',params):
+        k,v=m.group(1),m.group(2)
+        try: lit[k]=float(v)
+        except ValueError: ali[k]=v
+    return lit,ali
+def resolve(params:str,name:str,_d=0):
+    """Follow an alias chain to the literal master that actually holds the value."""
+    lit,ali=param_map(params)
+    if name in lit: return name
+    if name in ali and _d<10: return resolve(params,ali[name],_d+1)
+    raise PatchError(f'{name}: unresolved parameter')
+def affected_by(params:str,master:str):
+    """Every parameter (hence device) that resolves to this master literal."""
+    lit,ali=param_map(params)
+    return sorted([master]+[k for k in ali if _safe_resolve(params,k)==master])
+def _safe_resolve(params,k):
+    try: return resolve(params,k)
+    except PatchError: return None
+def op_break_match(params:str,alias_param:str,factor:float,seed:int):
+    """Parameter fault: break a matched pair by replacing an alias with a differing literal.
+    Models a real mismatch bug (e.g. one input device sized differently from its twin)."""
+    lit,ali=param_map(params)
+    if alias_param not in ali: raise PatchError(f'{alias_param} is not an alias')
+    master=resolve(params,alias_param); val=lit[master]*factor
+    if not (0<val<float('inf')): raise PatchError('invalid value')
+    old=f'.param {alias_param}={ali[alias_param]}\n'
+    if params.count(old)!=1: raise PatchError('alias line not unique')
+    # the replaced line is an alias, so there is no numeric original to copy: match the MASTER's
+    # literal style instead, or the new literal stands out as obviously hand-written
+    mm=re.search(rf'(?im)^\.param\s+{re.escape(master)}\s*=\s*(\S+)\s*$',params)
+    new=f'.param {alias_param}={render(mm.group(1) if mm else "0.0",val)}\n'
+    return make_patch(params.encode(),old.encode(),new.encode(),category='parameter',seed=seed,
+                      target=f'{alias_param} unmatched from {master} (x{factor})')
+
+def op_param_inline(params:str,param_name:str,factor:float,seed:int):
+    """Parameter fault for continuation-block sizing (`+ NAME=VAL NAME2=VAL2`), as fan_smc uses.
+
+    Rewrites exactly one NAME=VALUE on one continuation line, preserving the rest of the line and
+    the original numeric style."""
+    pat=re.compile(rf'(?<![\w.]){re.escape(param_name)}\s*=\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)(?![\w.])')
+    hits=[(i,ln,m) for i,ln in enumerate(params.splitlines(keepends=True))
+          for m in [pat.search(ln)] if m]
+    if len(hits)!=1: raise PatchError(f'{param_name}: not a unique numeric assignment')
+    i,ln,m=hits[0]
+    val=float(m.group(1))*factor
+    if not (0<val<float('inf')): raise PatchError('invalid scaled value')
+    new_ln=ln[:m.start(1)]+render(m.group(1),val)+ln[m.end(1):]
+    return make_patch(params.encode(),ln.encode(),new_ln.encode(),category='parameter',seed=seed,
+                      target=f'{param_name} x{factor}')
+def inline_params(params:str):
+    """Every NAME=VALUE in a continuation-block sizing file."""
+    return sorted(set(re.findall(r'(?<![\w.])([A-Za-z]\w*)\s*=\s*[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?',params)))
+
+# ---- passive elements (R/C/L), which carry a filter's whole transfer function ----
+def passive_lines(dut:str):
+    """R/C/L cards inside the DUT, e.g. `R1a in s1a 10000.0` or `C1f s1a o1 1.72e-11`."""
+    out=[]
+    for ln in dut.splitlines(keepends=True):
+        s=ln.strip()
+        if not s or s.startswith(('*','+','.')): continue
+        if re.match(r'^[RrCcLl]\w+\s+\S+\s+\S+\s+\S+',ln): out.append(ln)
+    return out
+def _find_passive(dut:str,name:str):
+    c=[l for l in passive_lines(dut) if l.split()[0].lower()==name.lower()]
+    if len(c)!=1: raise PatchError(f'{name}: not a unique passive card')
+    return c[0]
+def op_scale_passive(dut:str,name:str,factor:float,seed:int):
+    """Parameter fault on a passive: scale its value, keeping the file's numeric style."""
+    line=_find_passive(dut,name); t=line.split()
+    m=re.fullmatch(r'([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)',t[3])
+    if not m: raise PatchError(f'{name}: value is not a bare numeric literal')
+    val=float(m.group(1))*factor
+    new=line.replace(t[3],render(t[3],val),1)
+    return make_patch(dut.encode(),line.encode(),new.encode(),category='parameter',seed=seed,
+                      target=f'{name} value x{factor}')
+def op_remove_passive(dut:str,name:str,seed:int):
+    """Structural fault: remove a passive (commented out, so the patch stays one-line reversible)."""
+    line=_find_passive(dut,name)
+    return make_patch(dut.encode(),line.encode(),f'* removed {name}\n'.encode(),
+                      category='structural',seed=seed,target=f'{name}:removed')
+def op_rewire_passive(dut:str,name:str,term:int,new_net:str,seed:int):
+    """Connectivity fault: move one terminal of a passive to another existing DUT net."""
+    line=_find_passive(dut,name); t=line.split()
+    if t[1+term]==new_net: raise PatchError('terminal already on that net')
+    n=t[:]; n[1+term]=new_net
+    return make_patch(dut.encode(),line.encode(),(' '.join(n)+'\n').encode(),category='connectivity',
+                      seed=seed,target=f'{name}:terminal{term}->{new_net}')

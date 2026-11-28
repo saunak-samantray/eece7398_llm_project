@@ -1,0 +1,94 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{cite}
+
+\begin{document}
+
+\title{Simulation-Guided Circuit Debugging and Repair with Frontier LLM Agents\\
+\large\textit{EECE 7398 Final Project Proposal}}
+
+\author{\IEEEauthorblockN{Pratosh Karthikeyan, Saunak Samantray, Jingshu Yang}
+\IEEEauthorblockA{Northeastern University, Boston, MA, USA\\
+\{karthikeyan.pr, samantray.s, yang.jingshu\}@northeastern.edu\\
+Topic 3: Circuit Debugging and Repair $|$ Part 1 + Part 2 Option A}}
+
+\maketitle
+
+\begin{abstract}
+An electronic circuit can simulate successfully while violating its intended electrical specifications. We propose a reproducible debugging benchmark and evaluation of Claude agents run through Claude Code. For Part 1, we will validate practical reference circuits from named open datasets, including active filters, multi-stage amplifiers, and biasing and reference circuits, inject reversible faults through rule-based mutation and randomized fuzzing, and retain circuits that still simulate but measurably fail at least one specification. For Part 2 Option A, we will assess verified repair success with an isolated grader whose hidden tests are independent of agent-visible feedback, and evaluate whether the agent's fault diagnosis is valid. Our extension compares no simulator access, raw simulation feedback, and structured electrical feedback under an identical task set and candidate-edit budget. The project will deliver an auditable dataset, generation and verification code, a reproducible evaluation protocol, and an analysis of successful and unsuccessful repairs.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Circuit debugging, LLM agents, SPICE simulation, electrical verification, benchmark construction, fuzzing.
+\end{IEEEkeywords}
+
+\section{Objective and Scope}
+
+\subsection{Motivation and Research Question}
+Circuit repair requires more than producing a syntactically valid netlist. A changed connection or component value may preserve simulator execution but alter bias, gain, frequency response, or logic behavior. Our objective is to measure how reliably frontier LLM agents restore specified electrical behavior on practical circuits, and whether their diagnoses identify the actual cause. The extension asks whether the format of simulation feedback changes verified repair success, and how any improvement depends on fault category and resource usage.
+
+We will complete the required Part 1 benchmark and select Part 2 Option A. Claude Code will provide the agent interface, with a script coordinating isolated tasks and evaluations. The core study compares three feedback conditions using one accessible Claude model; additional Claude models will be compared under identical conditions if usage limits permit. Exact model identifiers and settings will be fixed after development-set pilots. We will not train or fine-tune models.
+
+\subsection{Background and Expected Contribution}
+VERA~\cite{vera} generates recoverable tasks from verified circuits, AnalogVerifier~\cite{analogverifier} provides background on specification-based verification, and Analog Design Bench~\cite{adb} evaluates design agents with isolated electrical tests. Because VERA's circuits are relatively simple, we target circuits closer to practical analog design, where faults interact with biasing, loading, and multi-stage behavior. Known-valid designs establish recoverability, recorded mutations make faults auditable, and protected acceptance tests distinguish electrical repair from simulation completion. Our contribution is a small, inspectable benchmark and a careful empirical comparison, not a new simulator or model.
+
+\section{Part 1: Benchmark Construction}
+
+\subsection{Reference Circuits and Acceptance Tests}
+We will begin with 8--12 reference designs from four practical families: active filters (Sallen-Key low/high-pass, multiple-feedback band-pass); multi-stage amplifiers (two-stage CS/CE, differential pair with gain stage, cascode); a two-stage transistor-level op-amp; and biasing and reference circuits (cascode and Wilson mirrors, beta-multiplier current reference, bandgap-style voltage reference). Passive and single-stage circuits serve only as pipeline smoke tests. Candidates will come from LOADBench~\cite{loadbench}, SGAnalog~\cite{sganalog}, the Analog Design Bench repository~\cite{adb}, and the Hugging Face dataset hanky2397/schematic\_images~\cite{schematic}, using SKY130 device models~\cite{sky130} where compatible and ngspice built-in models otherwise. Each candidate is checked for license, documentation, and ngspice compatibility, with HSPICE-to-ngspice conversions recorded; where a source yields no usable design for a family, the team implements a textbook version and records its provenance. Final dataset scale will follow the instructor's announced requirement.
+
+Each circuit will have measurable specifications, tolerance bands, fixed stimuli, and DC, AC, or transient analyses in ngspice~\cite{ngspice}, using \texttt{.meas} results and extraction code for operating points, gain, bandwidth, cutoff frequency, quality factor, phase margin, output swing, bias current, reference voltage, and transient response as applicable. References must pass with margin at nominal conditions and at predefined small supply and temperature variations. Ranges and tolerances are frozen on development data, and the grader applies the same policy to repaired circuits.
+
+\subsection{Controlled Fault Generation}
+A seeded Python generator will inject (i) connectivity faults, such as misrouted terminals or swapped pins; (ii) structural faults, such as removed or replaced elements; and (iii) parameter faults, such as incorrect values or bias settings. Limited combined faults follow once single faults are validated. Every mutation is stored as a reversible JSON patch.
+
+\textbf{Randomized fuzzing.} A netlist-aware fuzzer will also sample operators and targets at random: rewiring a terminal to a random existing net, scaling a parameter by a log-uniform factor, deleting, duplicating, or retyping an element, perturbing model parameters, and stacking one to three mutations. Fuzzed candidates pass the same verification filter, are tagged by generation method, and are categorized post hoc by applied operators; we report fuzzing yield at each filter stage. Fuzzing tests whether conclusions hold beyond our hand-chosen fault taxonomy.
+
+We target approximately three rule-based and two to three fuzzed verified faults per design. Every retained instance must start from a passing reference, measurably fail after mutation, recover a passing circuit when its patch is reversed, and be distinct from existing tasks. Parsing and convergence failures are recorded as rejected generations. An agent may submit any repair that satisfies the task contract.
+
+\subsection{Instance Records and Leakage Control}
+Each instance stores an identifier, provenance, circuit family, valid and faulty netlists, device models, fault category and count, generation method, the elements and nodes affected by the fault, component count, seed, reversible patch, specifications, test settings, and measured outcomes. Agent-visible inputs are separated from reference solutions, injection records, and protected verification assets. Designs and their variants, rule-based or fuzzed, are assigned to development (about one-third) or held-out testing (about two-thirds) before prompt tuning. This prevents overlap among our variants but cannot rule out that a proprietary model has seen a public source circuit.
+
+\section{Part 2 Option A: Agent Evaluation}
+
+\subsection{Task Contract and Agent Interface}
+The agent receives the faulty netlist, visible specifications with numerical limits, permitted operating ranges, model information, and edit rules, and may edit only the netlist. Ports, loads, supplies, device models, stimuli, testbenches, and grading code remain fixed; the reference, injected patch, verifier, and hidden tests are withheld. A Python runner invokes Claude Code non-interactively in a fresh task directory with controlled netlist-editing and, where permitted, simulator tools; protected files and alternative simulator execution are unavailable. The grader re-simulates a clean copy of the final netlist outside the agent workspace.
+
+\textbf{Independent hidden tests.} The hidden suite is authored separately from the visible specifications and the feedback wrapper, runs in separate testbenches and grader code outside the agent workspace, and is frozen before any agent run. It uses stimuli and analyses that no feedback condition exposes, such as supply, temperature, and load corners within the stated ranges and transient step responses when visible checks are nominal AC or DC. It checks only requirements implied by the disclosed specification, and every reference must pass it. Passing visible specifications alone does not count as success; we also report repairs that pass visible but fail hidden checks as a measure of specification overfitting.
+
+\subsection{Extension: Feedback Format and Budgets}
+We compare three conditions. A, no simulator: the agent revises its netlist without simulation feedback. B, raw feedback: unmodified permitted ngspice logs and \texttt{.meas} outputs. C, structured feedback: a wrapper reports each visible metric, target interval, pass/fail status, and deviation, without identifying faulty components, suggesting repairs, or revealing hidden checks. B and C use the same simulations and visible measurements.
+
+\textbf{Fair comparison.} All conditions use the identical held-out task set, the same trials per task, and one shared candidate-edit budget of up to five candidate netlists per task; only simulator access differs. Condition A uses exactly zero simulation calls; B and C allow at most one per candidate, up to five per task. We report candidate edits and simulation calls per condition, with A listed at zero. All conditions allow up to ten minutes and 20,000 input-plus-output tokens per task, stopping at the first limit. The latest legal candidate is submitted at termination; none counts as failure. Prompts, accounting, and limits are piloted on development tasks and frozen before test runs.
+
+We hypothesize that structured feedback helps more with parameter faults than connectivity faults, since quantified deviations may guide numerical adjustments; this is a hypothesis to test, not an assumed result. Comparing B and C isolates feedback presentation, while comparing A with B or C measures the value of simulator access.
+
+\subsection{Evaluating Diagnosis and Reasoning}
+A circuit can pass for the wrong reason, for example by retuning another component to mask the real fault. Before each candidate edit, the agent outputs a structured diagnosis: suspected elements or nodes, fault category, a brief symptom-to-cause explanation, and the intended edit. The requirement is identical across conditions and does not affect repair grading. We score (1) localization accuracy against the fault's affected-element set, also accepting documented electrically equivalent locations; (2) category accuracy; (3) diagnosis-edit consistency; and (4) explanation validity, rated correct, partial, or incorrect by two team members on a stratified sample, with Cohen's kappa reported. Cross-tabulating success with diagnosis validity separates genuine repairs from right-fix-wrong-reason outcomes.
+
+\subsection{Metrics and Repeated Trials}
+The primary metric is verified repair success: the fraction of tasks whose final circuit is legal, executes, and passes every visible and hidden check. Missing, malformed, timed-out, and failing submissions remain in the denominator. Results are reported with numerators and denominators, overall and by circuit family, fault category, generation method, and difficulty. Secondary metrics are candidate edits, simulator calls, elapsed time, tokens, visible-only pass rate, and diagnosis scores. We log model identifiers, dates, Claude Code version, prompts, tool settings, final circuits, and verification results, and target three trials per task and configuration if usage allows. Comparisons pair results by task, with uncertainty summarized at the design level. Failure analysis covers incorrect localization, ineffective parameter changes, invalid connectivity, partial recovery, visible-pass/hidden-fail repairs, masking edits, and budget exhaustion. With a small benchmark, conclusions will be descriptive.
+
+\section{Work Plan and Team Responsibilities}
+Saunak Samantray will lead circuit selection from the named datasets, visible specifications, ngspice testbenches, measurement extraction, and reference verification. Pratosh Karthikeyan will lead fault injection, the randomized fuzzer, reversible patches, instance validation, difficulty labels, partitioning, dataset analysis, and automated diagnosis scoring. Jingshu Yang will lead the Claude Code runner, task isolation, the independent hidden test suite, grader, orchestration, and resource logging. The hidden suite is written by a different member than the visible specifications and is not shared with the feedback wrapper. All members will implement the extension, run experiments, rate diagnosis explanations, analyze results, and prepare the report and presentation.
+
+Nov.~13--22: reference circuits, specifications, rule-based injection and fuzzing, verified dataset and split. Nov.~23--30: runner, hidden suite, grader, development pilots, frozen settings. Dec.~1--8: held-out and feedback-format experiments, diagnosis scoring, initial analysis. Dec.~9 or 11: presentation. Dec.~15: final IEEE-format report and GitHub repository.
+
+\section{Deliverables and Feasibility}
+Part 1 delivers a documented dataset with a design-level split, a runnable generation, fuzzing, and verification pipeline, and an analysis of coverage, fault categories, fuzzing yield, recoverability, and limitations. Part 2A delivers configurations, prompts, task contracts, budgets, held-out results, feedback-condition comparisons, diagnosis-validity results, and failure analysis, including negative findings. The GitHub README will cover structure, setup, dependencies, dataset generation, verification, evaluation commands, and result locations, and will document proprietary access requirements; credentials will not be distributed.
+
+Main risks are incompatible device models, unstable measurements, Claude usage quotas, and a small test set. More complex circuits make specifications and convergence harder, so we will bring up one design per family end-to-end before adding more. We prioritize a verified benchmark plus the three conditions for one model; additional models, families, and combined faults follow as resources permit. No experimental outcome is assumed.
+
+\begin{thebibliography}{8}
+\bibitem{vera} VERA, ``Training Beyond Reach: Recursive Self-Improvement with Verifiable Circuit Tasks,'' ICLR 2027 submission. \url{https://openreview.net/forum?id=m9BaD4FirT}
+\bibitem{analogverifier} ``AnalogVerifier: A Neuro-Symbolic Framework for Analog Circuit Verification,'' ICML 2026. \url{https://openreview.net/forum?id=jTiplBUfn9}
+\bibitem{adb} Analog Design Bench Team, ``Long-Horizon Analog Design Bench,'' arXiv:2609.33356, 2026; \url{https://github.com/Arcadia-1/analog-design-bench}
+\bibitem{ngspice} ngspice project, ``ngspice: Open-Source SPICE Simulator.'' \url{https://ngspice.sourceforge.io/}
+\bibitem{loadbench} ``LOADBench: A Large Open Analog Dataset and Benchmark for Machine Learning in IC Design,'' arXiv:2610.21591, 2026.
+\bibitem{sganalog} ``SGAnalog: An End-to-End Circuit Benchmark from Open-Source Silicon Tapeouts,'' arXiv:2610.03934, 2026.
+\bibitem{schematic} hanky2397, ``Schematic to HSPICE Netlist Dataset,'' Hugging Face. \url{https://huggingface.co/datasets/hanky2397/schematic_images}
+\bibitem{sky130} SkyWater Technology and Google, ``SKY130 Open Source PDK.'' \url{https://github.com/google/skywater-pdk}
+\end{thebibliography}
+
+\end{document}

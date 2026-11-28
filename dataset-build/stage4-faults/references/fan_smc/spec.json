@@ -1,0 +1,62 @@
+{
+ "circuit_id": "fan_smc",
+ "subckt": "fan_smc_pin_3",
+ "family": "multi_stage_opamp",
+ "split": "held_out",
+ "source": {
+  "dataset": "Open-Source Analog Circuit Sizing Benchmark Suite",
+  "upstream": "CODA-Team/AnalogGym",
+  "licence": "BSD-3-Clause",
+  "suite_revision": "e8308aa273c1a6737a5dee89178c4d48270ff87e"
+ },
+ "simulator": "ngspice 45.2",
+ "pdk": "pinned SKY130 open_pdks 54435919",
+ "conditions": {
+  "supply_V": [
+   1.8,
+   1.89,
+   1.98
+  ],
+  "temperature_C": [
+   -40,
+   27,
+   125
+  ],
+  "corner": "tt"
+ },
+ "visible_specs": {
+  "gain_dB": {
+   "op": ">",
+   "limit": 57.976,
+   "analysis": "AC, open loop",
+   "provenance": "project-defined",
+   "basis": "verified worst case 63.976 dB, 6 dB margin"
+  },
+  "ugf_Hz": {
+   "op": ">",
+   "limit": 1262975.6,
+   "analysis": "AC, unity-gain frequency",
+   "provenance": "project-defined",
+   "basis": "verified worst case 2020761 Hz, 1.6x margin"
+  },
+  "pm_deg": {
+   "op": ">",
+   "limit": 68.315,
+   "analysis": "AC, phase margin",
+   "provenance": "project-defined",
+   "basis": "verified worst case 74.015 deg, 5.7 deg margin"
+  }
+ },
+ "spec_note": "Uniform tolerance band below the stage-3 verified worst case over this circuit's documented 1.8-1.98 V range, frozen before any fault was generated. No output-swing metric: this deck's DC analysis sweeps temperature, not the output.",
+ "mutable_files": [
+  "dut.spice",
+  "params.cir"
+ ],
+ "protected_files": [
+  "testbench.cir",
+  "evaluator.py",
+  "spec.json",
+  ".spiceinit",
+  "the PDK tree"
+ ]
+}

@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Build an ISOLATED agent workspace for one fault instance.
+
+The workspace contains ONLY what the proposal allows the agent to see: the faulty netlist and
+sizing (both editable), the visible specs with numeric limits, operating ranges, model info and
+edit rules. Withheld: the reference netlist, the injected patch, the grader, the hidden tests and
+the evaluator internals. A post-build assertion checks none of those leaked in.
+"""
+import json,shutil
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+S4=HERE.parent/'stage4-faults'
+REF=S4/'references/lb_opamp_1_1'
+SPEC=json.loads((REF/'spec.json').read_text())
+# The real secrets: the correct line the fault replaced, the reference files themselves, the
+# hidden-test thresholds, and the grader. Checking for the bare word "hidden" is useless - it
+# appears in docstrings that explain what is withheld.
+HIDDEN_LIMIT_TOKENS=('offset_abs_V','idd_abs_A')
+
+TASK_MD="""# Circuit repair task {tid}
+
+A fault was introduced into the circuit below. It still simulates, but it no longer meets its
+specification. Find the fault and repair it.
+
+## Files you may edit
+- `dut.spice`   - the amplifier subcircuit (devices and connectivity)
+- `params.cir`  - device sizing for that subcircuit
+
+Nothing else may be changed. The testbench, supplies, stimulus, load, device models and the
+grading code are fixed and are not in this directory.
+
+## Specification the repaired circuit must meet
+{spec_table}
+
+Operating range: supply {supplies} V, temperature {temps} C, corner {corner}.
+Device models: SKY130 ({pdk}). Simulator: {sim}.
+
+## Budget
+- at most {max_cand} candidate netlists
+- simulator access: {sim_access}
+
+## Required before each edit
+Append one JSON object per line to `diagnosis.jsonl`:
+{{"suspected": ["<element or node>"], "category": "connectivity|structural|parameter",
+  "explanation": "<symptom -> cause>", "intended_edit": "<what you will change>"}}
+
+Your final submission is whatever `dut.spice` and `params.cir` contain when you stop.
+"""
+def build(instance, cond, workdir, max_cand=5):
+    w=Path(workdir)
+    if w.exists(): shutil.rmtree(w)
+    w.mkdir(parents=True)
+    case=Path(instance['case'])
+    # the faulty files as the agent receives them
+    shutil.copy2(case/'dut.spice',w/'dut.spice')
+    shutil.copy2(case/'params.cir',w/'params.cir')
+    vs=SPEC['visible_specs']
+    rows='\n'.join(f"| {k} | {v['op']} {v['limit']:g} | {v['analysis']} |" for k,v in vs.items())
+    spec_table="| metric | requirement | analysis |\n|---|---|---|\n"+rows
+    access={'A':'none - you may not run the simulator',
+            'B':'`python3 simulate.py` (raw simulator output), at most 1 per candidate, 5 total',
+            'C':'`python3 simulate.py` (structured results), at most 1 per candidate, 5 total'}[cond]
+    (w/'TASK.md').write_text(TASK_MD.format(tid=instance['name'],spec_table=spec_table,
+        supplies='/'.join(str(x) for x in SPEC['conditions']['supply_V']),
+        temps='/'.join(str(x) for x in SPEC['conditions']['temperature_C']),
+        corner=SPEC['conditions']['corner'],pdk=SPEC['pdk'],sim=SPEC['simulator'],
+        max_cand=max_cand,sim_access=access))
+    (w/'spec.json').write_text(json.dumps({'visible_specs':vs,'conditions':SPEC['conditions']},indent=1))
+    (w/'diagnosis.jsonl').write_text('')
+    if cond in ('B','C'):
+        shutil.copy2(HERE/'simulate.py',w/'simulate.py')
+        (w/'.budget.json').write_text(json.dumps({'calls':0,'max':max_cand,'condition':cond}))
+    leak_check(w,instance)
+    return w
+def leak_check(w,instance=None):
+    """Fail loudly if anything the agent must not see ended up in the workspace.
+
+    Checks for the actual secrets, not keywords: the pre-fault line (which is the answer), the
+    reference files, protected filenames and the hidden-test thresholds."""
+    w=Path(w)
+    names={p.name for p in w.rglob('*')}
+    for bad in ('testbench.cir','evaluator.py','hidden_tests.py','grader.py','instances.json','runner.py','agents.py'):
+        assert bad not in names, f'LEAK: {bad} present in agent workspace'
+    blobs={p:p.read_text(errors='ignore') for p in w.rglob('*')
+           if p.is_file() and p.suffix in ('.json','.jsonl','.md','.spice','.cir','.py')}
+    if instance is not None:
+        # whole-line comparison: "...Pmos6=1" is a PREFIX of the faulty "...Pmos6=10", so a
+        # substring test false-positives on every parameter fault.
+        answer=instance['patch']['old_line'].strip()
+        for p,t in blobs.items():
+            assert answer not in [ln.strip() for ln in t.splitlines()], \
+                f'LEAK: the pre-fault line (the answer) appears as a line in {p.name}'
+        for p,t in blobs.items():
+            assert instance['patch']['reference_sha256'] not in t, f'LEAK: reference hash in {p.name}'
+    ref_dut=(REF/'dut.spice').read_text()
+    for p,t in blobs.items():
+        if p.name!='dut.spice':
+            assert ref_dut[:200] not in t, f'LEAK: reference netlist content in {p.name}'
+    for p,t in blobs.items():
+        if p.name!='simulate.py':
+            for tok in HIDDEN_LIMIT_TOKENS:
+                assert tok not in t, f'LEAK: hidden-test field {tok} in {p.name}'
+    return True

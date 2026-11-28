@@ -1,0 +1,401 @@
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: ** combined opamp testbenches
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+remove old result_op.raw file if it exists
+remove old result_dc.raw file if it exists
+remove old result_ac_vtran.raw file if it exists
+remove old result_ac_vdd.raw file if it exists
+remove old result_ac_vdc.raw file if it exists
+remove old result_dc_vout.raw file if it exists
+remove old result_tran.raw file if it exists
+***nnCalculate Operating Point***
+Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+binary raw file "result_op.raw"
+***nnCalculate Offset***
+0.808489 = 8.084890e-01
+Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+***nnCalculate ICMR***
+Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  4.00000e-02
+ Reference value :  7.00000e-02
+ Reference value :  1.40000e-01
+ Reference value :  2.60000e-01
+ Reference value :  6.30000e-01
+ Reference value :  7.10000e-01
+ Reference value :  8.00000e-01
+ Reference value :  8.50000e-01
+ Reference value :  1.30000e+00
+ Reference value :  1.44000e+00
+ Reference value :  1.65000e+00
+No. of Data Rows : 181
+icmr_min            =  6.550370e-01
+icmr_max            =  6.700781e-01
+binary raw file "result_dc.raw"
+***nnCalculate Gain, Ft, Phase***
+Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 181
+binary raw file "result_ac_vtran.raw"
+dc_gain: -5.43255E-13
+dc_gain_db: -192.185
+***nnCalculate PSRR***
+Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+gain_vdd: -68.103
+psrr: -124.082
+binary raw file "result_ac_vdd.raw"
+***nnCalculate CMRR***
+Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+gain_commonmode: -245.233
+cmrr: 53.0477
+binary raw file "result_ac_vdc.raw"
+***nnCalculate vout***
+Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+ Reference value :  1.90000e-01
+ Reference value :  3.50000e-01
+ Reference value :  3.70000e-01
+ Reference value :  3.90000e-01
+ Reference value :  4.35000e-01
+ Reference value :  4.55000e-01
+ Reference value :  4.95000e-01
+ Reference value :  5.35000e-01
+ Reference value :  5.55000e-01
+ Reference value :  5.80000e-01
+ Reference value :  6.05000e-01
+ Reference value :  6.50000e-01
+ Reference value :  6.75000e-01
+ Reference value :  7.05000e-01
+ Reference value :  7.80000e-01
+ Reference value :  9.65000e-01
+ Reference value :  1.08500e+00
+ Reference value :  1.10000e+00
+ Reference value :  1.13000e+00
+ Reference value :  1.14500e+00
+ Reference value :  1.21500e+00
+ Reference value :  1.40500e+00
+ Reference value :  1.59000e+00
+ Reference value :  1.77500e+00
+No. of Data Rows : 361
+vout_max            =  1.527101e+00
+vout_min            =  6.910376e-02
+binary raw file "result_dc_vout.raw"
+***nnCalculate Slew Rate***
+Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+xtb_tran.net_ibias                    0.522852
+xtb_tran.xopamp.inputvoltagebiasxxnxx1        0.586151
+xtb_tran.xopamp.outvoltagebiasxxpxx2         1.10908
+xtb_tran.vdd!                             1.62
+xtb_tran.xopamp.inputvoltagebiasxxpxx1        0.666675
+xtb_tran.xopamp.outfirststage      9.78234e-07
+xtb_tran.xopamp.firststageyinnertransistorstack2load2     6.98466e-07
+xtb_tran.xopamp.firststageyinnersourceload2        0.549972
+xtb_tran.xopamp.firststageyinnertransistorstack1load2       0.0703891
+xtb_tran.xopamp.firststageysourcegcc1         1.37989
+xtb_tran.inp                                 0
+xtb_tran.xopamp.firststageysourcetransconductance        0.687357
+xtb_tran.xopamp.firststageysourcegcc2         0.91535
+xtb_tran.inn                              1.62
+xtb_tran.xopamp.secondstagetransconductance        0.592289
+xtb_tran.xopamp.outsecondstage       0.0777528
+xtb_tran.out                              1.62
+vdcin_xtb_vtran                           0.81
+vdd_tb_ac_tran                            1.62
+offset_point_tb_ac_tran                   0.81
+xtb_ac_vtran.net_ibias                0.522852
+xtb_ac_vtran.xopamp.inputvoltagebiasxxnxx1        0.586151
+xtb_ac_vtran.xopamp.outvoltagebiasxxpxx2         1.10908
+xtb_ac_vtran.xopamp.inputvoltagebiasxxpxx1        0.666675
+xtb_ac_vtran.xopamp.outfirststage         1.59988
+xtb_ac_vtran.xopamp.firststageyinnertransistorstack2load2        0.146337
+xtb_ac_vtran.xopamp.firststageyinnersourceload2        0.477103
+xtb_ac_vtran.xopamp.firststageyinnertransistorstack1load2        0.136758
+xtb_ac_vtran.xopamp.firststageysourcegcc1         1.27067
+xtb_ac_vtran.inp                          0.81
+xtb_ac_vtran.xopamp.firststageysourcetransconductance       0.0297873
+xtb_ac_vtran.xopamp.firststageysourcegcc2         1.60395
+xtb_ac_vtran.inn                      0.001511
+xtb_ac_vtran.xopamp.secondstagetransconductance       0.0322524
+xtb_ac_vtran.xopamp.outsecondstage            1.62
+xtb_ac_vtran.out                    0.00151093
+vsweepin                                  0.81
+xtb_dc_vo.net_ibias                   0.522852
+xtb_dc_vo.xopamp.inputvoltagebiasxxnxx1        0.586151
+xtb_dc_vo.xopamp.outvoltagebiasxxpxx2         1.10908
+xtb_dc_vo.vdd!                            1.62
+xtb_dc_vo.xopamp.inputvoltagebiasxxpxx1        0.666675
+xtb_dc_vo.xopamp.outfirststage        0.240172
+xtb_dc_vo.xopamp.firststageyinnertransistorstack2load2        0.105025
+xtb_dc_vo.xopamp.firststageyinnersourceload2        0.507703
+xtb_dc_vo.xopamp.firststageyinnertransistorstack1load2        0.107821
+xtb_dc_vo.xopamp.firststageysourcegcc1         1.31605
+xtb_dc_vo.inp                             0.81
+xtb_dc_vo.xopamp.firststageysourcetransconductance       0.0792311
+xtb_dc_vo.xopamp.firststageysourcegcc2         1.31313
+xtb_dc_vo.inn                         0.811178
+xtb_dc_vo.xopamp.secondstagetransconductance         0.56627
+xtb_dc_vo.xopamp.outsecondstage        0.568282
+xtb_dc_vo.out                         0.822963
+v.xtb_dc_vo.vdd#branch             -0.00171496
+v.xtb_dc_vo.vdc_inp#branch                   0
+vdc_sweep_tb_dc_vo#branch          1.17844e-12
+v.xtb_ac_vtran.vtran#branch                  0
+v.xtb_ac_vtran.voffset#branch                0
+vdc_source_tb_ac_vtran#branch                0
+vdd_source_tb_ac_vtran#branch      -0.00124753
+vdc_xtb_tran#branch                          0
+v.xtb_tran.vconnect#branch                   0
+v.xtb_tran.vtran#branch                      0
+v.xtb_tran.vdd#branch              -0.00186585
+
+ Reference value :  4.98031e-07
+No. of Data Rows : 1043
+ meas tran tdiff_rise trig xtb_tran.out val=2.149034e-01 rise=1 targ xtb_tran.out val=1.381300e+00 rise=1 failed!
+
+ meas tran tdiff_fall trig xtb_tran.out val=2.149034e-01 fall=1 targ xtb_tran.out val=1.381300e+00 fall=1 failed!
+
+slew_pos:
+slew_neg:
+ngspice-45.2 done
+
+rm: cannot remove 'result_op.raw': No such file or directory
+rm: cannot remove 'result_dc.raw': No such file or directory
+rm: cannot remove 'result_ac_vtran.raw': No such file or directory
+rm: cannot remove 'result_ac_vdd.raw': No such file or directory
+rm: cannot remove 'result_ac_vdc.raw': No such file or directory
+rm: cannot remove 'result_dc_vout.raw': No such file or directory
+rm: cannot remove 'result_tran.raw': No such file or directory
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+
+Error: measure  tdiff_rise  trig(TRIG) : out of interval
+
+Error: measure  tdiff_fall  trig(TRIG) : out of interval
+Warning from checkvalid: vector tdiff_rise is not available or has zero length.
+Error: RHS "v_diff_rise/tdiff_rise" invalid
+Warning from checkvalid: vector tdiff_fall is not available or has zero length.
+Error: RHS "v_diff_fall/tdiff_fall" invalid
+Error: &slew_pos: no such variable.
+Error: &slew_neg: no such variable.
+Warning from checkvalid: vector slew_pos is not available or has zero length.
+Error during 'write': no writable vector found.

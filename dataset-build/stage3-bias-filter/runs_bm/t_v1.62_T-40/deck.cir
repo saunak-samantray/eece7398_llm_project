@@ -1,0 +1,22 @@
+** B1 beta-multiplier reference
+.lib "/home/saunak/Coursework/EECE7398/circuit-debugging-project/tools/pdk-sganalog-54435919/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+Vdd vdd 0 PULSE(0 1.62 0 1u 1u 1)
+
+XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1
+XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4
+XR0 sR r1 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR1 r1 r2 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR2 r2 0 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1
+XM4 vbn vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1
+XMo1 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1
+XMo2 o2 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2
+Rkick vdd vbn 3Meg
+Vl1 o1 0 DC 0.6
+Vl2 o2 0 DC 0.6
+.options temp=-40 tnom=27
+.control
+tran 0.1u 40u
+wrdata tr.txt i(vl1)
+.endc
+.end

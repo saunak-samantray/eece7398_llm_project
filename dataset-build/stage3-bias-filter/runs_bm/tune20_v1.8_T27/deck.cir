@@ -1,0 +1,39 @@
+** B1 beta-multiplier reference
+.lib "/home/saunak/Coursework/EECE7398/circuit-debugging-project/tools/pdk-sganalog-54435919/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+Vdd vdd 0 DC 1.8
+
+XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1
+XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4
+XR0 sR r1 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR1 r1 r2 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR2 r2 r3 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR3 r3 r4 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR4 r4 r5 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR5 r5 r6 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR6 r6 r7 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR7 r7 r8 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR8 r8 r9 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR9 r9 r10 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR10 r10 r11 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR11 r11 r12 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR12 r12 r13 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR13 r13 r14 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR14 r14 r15 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR15 r15 r16 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR16 r16 r17 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR17 r17 r18 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR18 r18 r19 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XR19 r19 0 0 sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1
+XM4 vbn vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1
+XMo1 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1
+XMo2 o2 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2
+Rkick vdd vbn 3Meg
+Vl1 o1 0 DC 0.6
+Vl2 o2 0 DC 0.6
+.options temp=27 tnom=27
+.control
+op
+print i(vl1) i(vl2) i(vdd)
+.endc
+.end

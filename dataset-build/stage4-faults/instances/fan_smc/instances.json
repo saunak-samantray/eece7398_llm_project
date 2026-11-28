@@ -1,0 +1,284 @@
+{
+  "circuit_id": "fan_smc",
+  "family": "multi_stage_opamp",
+  "split": "held_out",
+  "provenance": {
+    "dataset": "Open-Source Analog Circuit Sizing Benchmark Suite",
+    "upstream": "CODA-Team/AnalogGym",
+    "licence": "BSD-3-Clause",
+    "suite_revision": "e8308aa273c1a6737a5dee89178c4d48270ff87e"
+  },
+  "simulator": "ngspice 45.2",
+  "pdk": "pinned SKY130 open_pdks 54435919",
+  "visible_specs": {
+    "gain_dB": {
+      "op": ">",
+      "limit": 57.976,
+      "analysis": "AC, open loop",
+      "provenance": "project-defined",
+      "basis": "verified worst case 63.976 dB, 6 dB margin"
+    },
+    "ugf_Hz": {
+      "op": ">",
+      "limit": 1262975.6,
+      "analysis": "AC, unity-gain frequency",
+      "provenance": "project-defined",
+      "basis": "verified worst case 2020761 Hz, 1.6x margin"
+    },
+    "pm_deg": {
+      "op": ">",
+      "limit": 68.315,
+      "analysis": "AC, phase margin",
+      "provenance": "project-defined",
+      "basis": "verified worst case 74.015 deg, 5.7 deg margin"
+    }
+  },
+  "conditions": {
+    "supply_V": [
+      1.8,
+      1.89,
+      1.98
+    ],
+    "temperature_C": [
+      -40,
+      27,
+      125
+    ],
+    "corner": "tt"
+  },
+  "component_count": 24,
+  "reference_sha256": {
+    "dut": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec",
+    "params": "7fd9ddc06c2de4aad44e62e406587ebb4778acfabe4d298624efbafac5b03247"
+  },
+  "instances": [
+    {
+      "status": "rejected",
+      "reason": "simulates and still passes every visible spec (no observable failure)",
+      "name": "rb2-param-multiplier",
+      "category": "parameter",
+      "target": "MOSFET_0_8_M_BIASCM_PMOS x6.0",
+      "metrics": {
+        "gain_dB": 79.51193349789759,
+        "ugf_Hz": 2750275.6585183907,
+        "pm_deg": 77.84632088147521
+      },
+      "generation_method": "rule_based"
+    },
+    {
+      "status": "retained",
+      "name": "rb4-struct-remove-diode-load",
+      "category": "structural",
+      "generation_method": "rule_based",
+      "target_file": "dut.spice",
+      "target": "xm5:removed",
+      "failing_specs": [
+        "gain_dB",
+        "ugf_Hz",
+        "pm_deg"
+      ],
+      "metrics_nominal": {
+        "gain_dB": -186.94242454422874,
+        "ugf_Hz": null,
+        "pm_deg": null
+      },
+      "patch": {
+        "version": 1,
+        "category": "structural",
+        "seed": 104,
+        "target": "xm5:removed",
+        "old_line": "xm5 VOUTN VOUTN VDDA VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_0_8_L_BIASCM_PMOS' w='MOSFET_0_8_W_BIASCM_PMOS*1' m='MOSFET_0_8_M_BIASCM_PMOS'\n",
+        "new_line": "* removed xm5\n",
+        "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec",
+        "faulty_sha256": "34bc0689ed3786b817fd92cde11a4be112aba917e1f9c7f3ba35baeaf5d25c2d"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-002",
+      "difficulty": "easy"
+    },
+    {
+      "status": "retained",
+      "name": "fz1-structural",
+      "category": "structural",
+      "generation_method": "fuzzed",
+      "target_file": "dut.spice",
+      "target": "xm21:removed",
+      "failing_specs": [
+        "gain_dB",
+        "ugf_Hz",
+        "pm_deg"
+      ],
+      "metrics_nominal": {
+        "gain_dB": -46.054383101116805,
+        "ugf_Hz": null,
+        "pm_deg": null
+      },
+      "patch": {
+        "version": 1,
+        "category": "structural",
+        "seed": 200,
+        "target": "xm21:removed",
+        "old_line": "xm21 net043 net043 GNDA GNDA sky130_fd_pr__nfet_01v8 l='MOSFET_21_2_L_LOAD2_NMOS' w='MOSFET_21_2_W_LOAD2_NMOS*1' m='MOSFET_21_2_M_LOAD2_NMOS'\n",
+        "new_line": "* removed xm21\n",
+        "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec",
+        "faulty_sha256": "35628cf95571e74997fefb21fc43e487215cc5aa9dd676b686125770a13ac45a"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-003",
+      "difficulty": "easy"
+    },
+    {
+      "status": "rejected",
+      "reason": "simulates and still passes every visible spec (no observable failure)",
+      "name": "fz2-connectivity",
+      "category": "connectivity",
+      "target": "xm6:bulk->net31",
+      "metrics": {
+        "gain_dB": 75.60913510794745,
+        "ugf_Hz": 2469786.629333591,
+        "pm_deg": 79.5012579520307
+      },
+      "generation_method": "fuzzed"
+    },
+    {
+      "status": "retained",
+      "name": "fz3-structural",
+      "category": "structural",
+      "generation_method": "fuzzed",
+      "target_file": "dut.spice",
+      "target": "xm1:removed",
+      "failing_specs": [
+        "gain_dB",
+        "ugf_Hz",
+        "pm_deg"
+      ],
+      "metrics_nominal": {
+        "gain_dB": -188.37360898633364,
+        "ugf_Hz": null,
+        "pm_deg": null
+      },
+      "patch": {
+        "version": 1,
+        "category": "structural",
+        "seed": 202,
+        "target": "xm1:removed",
+        "old_line": "xm1 VB4 net013 VDDA VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_0_8_L_BIASCM_PMOS' w='MOSFET_0_8_W_BIASCM_PMOS*1' m='MOSFET_0_8_M_BIASCM_PMOS'\n",
+        "new_line": "* removed xm1\n",
+        "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec",
+        "faulty_sha256": "0e6da092652000302d2f120dd9542c0ad1b1ed7a19fbca56811a11fbe2a211c0"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-005",
+      "difficulty": "easy"
+    },
+    {
+      "status": "retained",
+      "name": "fz4-connectivity",
+      "category": "connectivity",
+      "generation_method": "fuzzed",
+      "target_file": "dut.spice",
+      "target": "xm3:source->net54",
+      "failing_specs": [
+        "gain_dB",
+        "ugf_Hz",
+        "pm_deg"
+      ],
+      "metrics_nominal": {
+        "gain_dB": -20.1934261065877,
+        "ugf_Hz": null,
+        "pm_deg": null
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 203,
+        "target": "xm3:source->net54",
+        "old_line": "xm3 VB3 net013 VDDA VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_0_8_L_BIASCM_PMOS' w='MOSFET_0_8_W_BIASCM_PMOS*1' m='MOSFET_0_8_M_BIASCM_PMOS'\n",
+        "new_line": "xm3 VB3 net013 net54 VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_0_8_L_BIASCM_PMOS' w='MOSFET_0_8_W_BIASCM_PMOS*1' m='MOSFET_0_8_M_BIASCM_PMOS'\n",
+        "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec",
+        "faulty_sha256": "d95da5b1ca1bcdc220075be9a89d062d5556ef03ae9657bc61366ba74aa56936"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-006",
+      "difficulty": "easy"
+    },
+    {
+      "status": "retained",
+      "name": "fz5-parameter",
+      "category": "parameter",
+      "generation_method": "fuzzed",
+      "target_file": "params.cir",
+      "target": "MOSFET_11_1_L_gmf2_PMOS x4.0",
+      "failing_specs": [
+        "pm_deg"
+      ],
+      "metrics_nominal": {
+        "gain_dB": 87.61703491874027,
+        "ugf_Hz": 2328139.5084553086,
+        "pm_deg": 65.83047332334161
+      },
+      "patch": {
+        "version": 1,
+        "category": "parameter",
+        "seed": 204,
+        "target": "MOSFET_11_1_L_gmf2_PMOS x4.0",
+        "old_line": "+ MOSFET_10_1_W_gm2_PMOS=1 MOSFET_11_1_L_gmf2_PMOS=1 \n",
+        "new_line": "+ MOSFET_10_1_W_gm2_PMOS=1 MOSFET_11_1_L_gmf2_PMOS=4 \n",
+        "reference_sha256": "7fd9ddc06c2de4aad44e62e406587ebb4778acfabe4d298624efbafac5b03247",
+        "faulty_sha256": "d1071f96e03fac176a4be99d6c2fcae6104b193d0acd2e0bec809a4c0a4372a8"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-007",
+      "difficulty": "hard"
+    },
+    {
+      "status": "retained",
+      "name": "fz6-connectivity",
+      "category": "connectivity",
+      "generation_method": "fuzzed",
+      "target_file": "dut.spice",
+      "target": "xm5:source->net043",
+      "failing_specs": [
+        "gain_dB",
+        "ugf_Hz",
+        "pm_deg"
+      ],
+      "metrics_nominal": {
+        "gain_dB": -186.94242172764316,
+        "ugf_Hz": null,
+        "pm_deg": null
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 205,
+        "target": "xm5:source->net043",
+        "old_line": "xm5 VOUTN VOUTN VDDA VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_0_8_L_BIASCM_PMOS' w='MOSFET_0_8_W_BIASCM_PMOS*1' m='MOSFET_0_8_M_BIASCM_PMOS'\n",
+        "new_line": "xm5 VOUTN VOUTN net043 VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_0_8_L_BIASCM_PMOS' w='MOSFET_0_8_W_BIASCM_PMOS*1' m='MOSFET_0_8_M_BIASCM_PMOS'\n",
+        "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec",
+        "faulty_sha256": "8e37a554bbb3719c128b4b574916f76b623e8f91c787facd9e9c95793ccdebdd"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-008",
+      "difficulty": "easy"
+    }
+  ]
+}

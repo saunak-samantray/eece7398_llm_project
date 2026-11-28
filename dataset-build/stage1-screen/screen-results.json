@@ -1,0 +1,1229 @@
+{
+ "simulator": "/usr/bin/ngspice 42",
+ "scope": "default design points, suite parser/limits, disposable copies; not qualification",
+ "results": [
+  {
+   "name": "alfio_raffc",
+   "source_sha256": "ca043995940ad2455a7fee3aedf2506679159bb41c76b87aa927294c9062ef38",
+   "exit": 0,
+   "elapsed_s": 19.3,
+   "metrics": {
+    "gain": -15.37084
+   },
+   "checks": {
+    "gain": {
+     "value": -15.37084,
+     "op": ">",
+     "target": 60.0,
+     "pass": false
+    },
+    "ugf": {
+     "value": null,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": false
+    },
+    "pm": {
+     "value": null,
+     "op": ">",
+     "target": 60.0,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "phase_in_deg        =   failed",
+    "phase_in_deg        =   failed",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Error: measure  gain_bandwidth_product  when(WHEN) : out of interval",
+    " .meas ac gain_bandwidth_product when vdb(opout)=0 failed!",
+    "Error: measure  phase_in_rad  find(AT) : out of interval",
+    " .meas ac phase_in_rad find vp(opout) when vdb(opout)=0 failed!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Error: measure  gain_bandwidth_product  when(WHEN) : out of interval"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "amp_nmcf",
+   "source_sha256": "94531bc32d607609e0f27f773e4da8f9ed3f7b33e4d8364af13fe9d3f6a169dd",
+   "exit": 0,
+   "elapsed_s": 18.1,
+   "metrics": {
+    "gain": 141.8515,
+    "ugf": 3389391.0,
+    "pm": 43.97526
+   },
+   "checks": {
+    "gain": {
+     "value": 141.8515,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 3389391.0,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": 43.97526,
+     "op": ">",
+     "target": 60.0,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "bjt_ce_amp",
+   "source_sha256": "2a28e70aa40e5101850cb8f8334533a03f79846b92c14db5ee5fb6bbf2fdb36d",
+   "exit": 0,
+   "elapsed_s": 0.0,
+   "metrics": {
+    "vout": 11.31962
+   },
+   "checks": {
+    "vout": {
+     "value": 11.31962,
+     "op": ">",
+     "target": 5.0,
+     "pass": true
+    }
+   },
+   "diagnostics": [],
+   "specs_pass": true
+  },
+  {
+   "name": "chargepump",
+   "source_sha256": "988ede7bc99c5ff2083f921ad05b9b05bb2f0b34c2044042243c351211ad7300",
+   "exit": 0,
+   "elapsed_s": 0.2,
+   "metrics": {
+    "vout": 3.0
+   },
+   "checks": {
+    "vout": {
+     "value": 3.0,
+     "op": ">",
+     "target": 3.0,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "Warning -- Version not specified on line \"level=14 vtho=0.28 u0=0.060 toxe=1.2e-9 lint=0.015u k1=0.450 k2=0.100 dvt0=2.300 dvt1=0.570 lpe0=23.000e-9 eta0=0.080 nfactor=0.9 u0=0.060 ua=3.400e-15 wint=0.005u lpe0=23.000e-9 kt1=-0.060 ute=-1.800 voff=0.010 xj=0.150u ndep=170.000e15 pclm=1.100 cgso=100.0p cgdo=100.0p cgbo=60.0p\"",
+    "Warning -- Version not specified on line \"level=14 vtho=-0.32 u0=0.027 toxe=1.2e-9 lint=0.015u k1=0.450 k2=0.100 dvt0=2.300 dvt1=0.570 lpe0=23.000e-9 eta0=0.080 nfactor=1.9 u0=0.027 ua=2.200e-15 wint=0.005u lpe0=23.000e-9 kt1=-0.060 ute=-1.800 voff=0.010 xj=0.150u ndep=170.000e15 pclm=0.700 cgso=100.0p cgdo=100.0p cgbo=60.0p\"",
+    "Warning: singular matrix:  check node 18",
+    "Warning: singular matrix:  check node 18",
+    "Warning: Dynamic gmin stepping failed",
+    "Warning: singular matrix:  check node 18",
+    "Warning: singular matrix:  check node 18",
+    "Warning: singular matrix:  check node 18",
+    "Warning: singular matrix:  check node 18",
+    "Warning: True gmin stepping failed"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "fan_smc",
+   "source_sha256": "10004a6d857c5871bb3be170d2c87e57f5e6280be3defd41d9dfb5ba6530088e",
+   "exit": 0,
+   "elapsed_s": 19.4,
+   "metrics": {
+    "gain": 69.92846,
+    "ugf": 2079152.0,
+    "pm": 80.96045
+   },
+   "checks": {
+    "gain": {
+     "value": 69.92846,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 2079152.0,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": 80.96045,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    }
+   },
+   "diagnostics": [],
+   "specs_pass": true
+  },
+  {
+   "name": "gh_autockt_opamp",
+   "source_sha256": "5a9b1f10893b90ebbeb98725d692257c588b3216268beb604364641c9cced4c7",
+   "exit": 0,
+   "elapsed_s": 0.0,
+   "metrics": {
+    "gain": -4.00557
+   },
+   "checks": {
+    "gain": {
+     "value": -4.00557,
+     "op": ">",
+     "target": 60,
+     "pass": false
+    },
+    "ugf": {
+     "value": null,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": false
+    },
+    "pm": {
+     "value": null,
+     "op": ">",
+     "target": 60,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "Warning: toxe, toxp and dtox all given and toxe != toxp + dtox; dtox ignored.",
+    "Warning: toxe, toxp and dtox all given and toxe != toxp + dtox; dtox ignored.",
+    "warning, can't find model 'cc' from line",
+    "warning, can't find model 'cload' from line",
+    "Warning: ckappas = 0.01 is too small.",
+    "Warning: ckappad = 0.01 is too small.",
+    "Warning: can't parse 'vd': ignored",
+    "Warning: can't parse 'vp': ignored",
+    "Error: measure  ugf  when(WHEN) : out of interval",
+    " .meas ac ugf when vdb(net6)=0 failed!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "hoilee_affc",
+   "source_sha256": "5610da664b47fb6fb4b3fa05750df88f3ebf5c274171ff5785e93ae061f9a490",
+   "exit": 0,
+   "elapsed_s": 21.0,
+   "metrics": {
+    "gain": 90.07545,
+    "ugf": 838366.0,
+    "pm": 8.05217
+   },
+   "checks": {
+    "gain": {
+     "value": 90.07545,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 838366.0,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": false
+    },
+    "pm": {
+     "value": 8.05217,
+     "op": ">",
+     "target": 60.0,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "phase_in_deg        =   failed",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "ldo_1",
+   "source_sha256": "febdf46800301d53d5238ef24e0f7b3eb3bb987946c88421ddd1cd4213eacf8f",
+   "exit": 0,
+   "elapsed_s": 15.4,
+   "metrics": {
+    "vout": 0.005288,
+    "dcgain": 40.23997,
+    "ugf": 331918.5
+   },
+   "checks": {
+    "dcgain": {
+     "value": 40.23997,
+     "op": ">",
+     "target": 40.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 331918.5,
+     "op": ">",
+     "target": 100000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": null,
+     "op": ">",
+     "target": 45.0,
+     "pass": false
+    },
+    "vout": {
+     "value": 0.005288,
+     "op": ">",
+     "target": 0.5,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "ldo_2",
+   "source_sha256": "6513eccbe66f5cef32a3bc103614eb9128cb9c1ddd72abfddae18e100df84e1e",
+   "exit": 0,
+   "elapsed_s": 20.0,
+   "metrics": {
+    "vout": -4.8302,
+    "dcgain": 38.11978,
+    "ugf": 101776.3
+   },
+   "checks": {
+    "dcgain": {
+     "value": 38.11978,
+     "op": ">",
+     "target": 40.0,
+     "pass": false
+    },
+    "ugf": {
+     "value": 101776.3,
+     "op": ">",
+     "target": 100000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": null,
+     "op": ">",
+     "target": 45.0,
+     "pass": false
+    },
+    "vout": {
+     "value": -4.8302,
+     "op": ">",
+     "target": 0.5,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "ldo_folded_cascode",
+   "source_sha256": "32092db1e952b190e00b3fc6d3b729b5563a51e98c7be337425f365e6bb7a11b",
+   "exit": 0,
+   "elapsed_s": 23.4,
+   "metrics": {
+    "vout": -5.71275,
+    "dcgain": 43.28417,
+    "ugf": 25100980.0
+   },
+   "checks": {
+    "dcgain": {
+     "value": 43.28417,
+     "op": ">",
+     "target": 40.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 25100980.0,
+     "op": ">",
+     "target": 100000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": null,
+     "op": ">",
+     "target": 45.0,
+     "pass": false
+    },
+    "vout": {
+     "value": -5.71275,
+     "op": ">",
+     "target": 0.5,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "ldo_simple",
+   "source_sha256": "585a0efe3bf0aceee9d039b03d4abf8abf5adcc9a65b908be80a8710512a12da",
+   "exit": 0,
+   "elapsed_s": 20.9,
+   "metrics": {
+    "vout": -5.39711,
+    "dcgain": 35.98141,
+    "ugf": 5615895.0
+   },
+   "checks": {
+    "dcgain": {
+     "value": 35.98141,
+     "op": ">",
+     "target": 40.0,
+     "pass": false
+    },
+    "ugf": {
+     "value": 5615895.0,
+     "op": ">",
+     "target": 100000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": null,
+     "op": ">",
+     "target": 45.0,
+     "pass": false
+    },
+    "vout": {
+     "value": -5.39711,
+     "op": ">",
+     "target": 0.5,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "ldo_tb",
+   "source_sha256": "9014edf0359e110c3c9bd8af38a2d6834260712d8133fa17b83b5325e51d4aa5",
+   "exit": 0,
+   "elapsed_s": 17.5,
+   "metrics": {
+    "vout": 1.582033,
+    "dcgain": 66.43109,
+    "ugf": 1094753.0,
+    "pm": 53.42801
+   },
+   "checks": {
+    "dcgain": {
+     "value": 66.43109,
+     "op": ">",
+     "target": 40.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 1094753.0,
+     "op": ">",
+     "target": 100000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": 53.42801,
+     "op": ">",
+     "target": 45.0,
+     "pass": true
+    },
+    "vout": {
+     "value": 1.582033,
+     "op": ">",
+     "target": 0.5,
+     "pass": true
+    }
+   },
+   "diagnostics": [
+    " meas ac gain_bandwidth_product1 when vdb(vout1)=0 failed!",
+    " meas ac phase_margin1 find vp(vout1) when vdb(vout1)=0 failed!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Error: measure  gain_bandwidth_product1  when(WHEN) : out of interval",
+    "Error: measure  phase_margin1  find(AT) : out of interval",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": true
+  },
+  {
+   "name": "leung_dfcfc1",
+   "source_sha256": "c7467a9bb4a517d12362e4df8ea2aaa537bc92be648049c849523f90a5b03fc4",
+   "exit": 0,
+   "elapsed_s": 20.2,
+   "metrics": {
+    "gain": 122.8072,
+    "ugf": 2208670.0,
+    "pm": -38.175
+   },
+   "checks": {
+    "gain": {
+     "value": 122.8072,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 2208670.0,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": -38.175,
+     "op": ">",
+     "target": 60.0,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "phase_in_deg        =   failed",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "leung_dfcfc2",
+   "source_sha256": "8467bcb89ec277dc43c8b08919af58239e0c118aa7c592eb1feaec6a2236dfda",
+   "exit": 0,
+   "elapsed_s": 20.1,
+   "metrics": {
+    "gain": 108.4195,
+    "ugf": 1103100.0,
+    "pm": 57.7447
+   },
+   "checks": {
+    "gain": {
+     "value": 108.4195,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 1103100.0,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": 57.7447,
+     "op": ">",
+     "target": 60.0,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "phase_in_deg        =   failed",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "leung_nmcf",
+   "source_sha256": "473b64993c3bf1fd3bd859ea6a8cf0bcb385434e99589554729c48483307b5cb",
+   "exit": 0,
+   "elapsed_s": 19.4,
+   "metrics": {
+    "gain": 96.63039,
+    "ugf": 929546.0,
+    "pm": -67.6501
+   },
+   "checks": {
+    "gain": {
+     "value": 96.63039,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 929546.0,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": false
+    },
+    "pm": {
+     "value": -67.6501,
+     "op": ">",
+     "target": 60.0,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "phase_in_deg        =   failed",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "leung_nmcnr",
+   "source_sha256": "74b750027a512c574cf280cbb6757a3a759865661eef1b5a1179e282c1ecdcc2",
+   "exit": 0,
+   "elapsed_s": 19.6,
+   "metrics": {
+    "gain": 122.3965,
+    "ugf": 718480.0,
+    "pm": -57.5334
+   },
+   "checks": {
+    "gain": {
+     "value": 122.3965,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 718480.0,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": false
+    },
+    "pm": {
+     "value": -57.5334,
+     "op": ">",
+     "target": 60.0,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "phase_in_deg        =   failed",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "ota_iitb",
+   "source_sha256": "03a46b72d163db35d7a0c4d3295bcda3f331c1ac5738ebb4454fe88923578829",
+   "exit": 0,
+   "elapsed_s": 0.0,
+   "metrics": {
+    "gain": -45.8666
+   },
+   "checks": {
+    "gain": {
+     "value": -45.8666,
+     "op": ">",
+     "target": 40,
+     "pass": false
+    },
+    "ugf": {
+     "value": null,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": false
+    },
+    "pm": {
+     "value": null,
+     "op": ">",
+     "target": 45,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "Warning: Pd = 0 is less than W.",
+    "Warning: Ps = 0 is less than W.",
+    "Warning: Pd = 0 is less than W.",
+    "Warning: Ps = 0 is less than W.",
+    "Warning: Pd = 0 is less than W.",
+    "Warning: Ps = 0 is less than W.",
+    "Warning: Pd = 0 is less than W.",
+    "Warning: Ps = 0 is less than W.",
+    "Warning: can't parse 'vd': ignored",
+    "Warning: can't parse 'vp': ignored"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "peng_acbc",
+   "source_sha256": "d707167df7aa91da5c059925b8447c56d058d14f861765207f6e8b914b24f0f0",
+   "exit": 0,
+   "elapsed_s": 20.0,
+   "metrics": {
+    "gain": 94.16164,
+    "ugf": 688006.0,
+    "pm": 62.0208
+   },
+   "checks": {
+    "gain": {
+     "value": 94.16164,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 688006.0,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": false
+    },
+    "pm": {
+     "value": 62.0208,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    }
+   },
+   "diagnostics": [
+    "phase_in_deg        =   failed",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "peng_iac",
+   "source_sha256": "1796de68a803d79250ab858e6a3d3457adcb5c3951d1281785ea7b2f6ae7144d",
+   "exit": 0,
+   "elapsed_s": 21.2,
+   "metrics": {
+    "gain": 113.9545,
+    "ugf": 1076140.0,
+    "pm": 1.91066
+   },
+   "checks": {
+    "gain": {
+     "value": 113.9545,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 1076140.0,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": 1.91066,
+     "op": ">",
+     "target": 60.0,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "phase_in_deg        =   failed",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "peng_tcfc",
+   "source_sha256": "788de168fa1a6c8aaf989563ed8834c3766c39e01f4f17e969e30f4b3bf9516c",
+   "exit": 0,
+   "elapsed_s": 21.1,
+   "metrics": {
+    "gain": 117.6412,
+    "ugf": 2466360.0,
+    "pm": -19.176
+   },
+   "checks": {
+    "gain": {
+     "value": 117.6412,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 2466360.0,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": -19.176,
+     "op": ">",
+     "target": 60.0,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "phase_in_deg        =   failed",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "ptm180nm_opamp",
+   "source_sha256": "e206f14fa1bbee6c3af132efe88e29b57436f445768a5cbcb028865fcac3d279",
+   "exit": 0,
+   "elapsed_s": 0.0,
+   "metrics": {
+    "gain": 51.27259,
+    "ugf": 29657341.04153038,
+    "pm": 180.75884438555795
+   },
+   "checks": {
+    "gain": {
+     "value": 51.27259,
+     "op": ">",
+     "target": 60,
+     "pass": false
+    },
+    "ugf": {
+     "value": 29657341.04153038,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": 180.75884438555795,
+     "op": ">",
+     "target": 60,
+     "pass": true
+    }
+   },
+   "diagnostics": [
+    "Warning: nsub is ignored because k1 or k2 is given.",
+    "Warning: nsub is ignored because k1 or k2 is given.",
+    "Warning: nsub is ignored because k1 or k2 is given.",
+    "Warning: nsub is ignored because k1 or k2 is given.",
+    "Warning: nsub is ignored because k1 or k2 is given.",
+    "Warning: nsub is ignored because k1 or k2 is given.",
+    "warning, can't find model 'cc' from line",
+    "warning, can't find model 'cl' from line",
+    "Warning: Model issue on line 4 :",
+    "Warning: Model issue on line 5 :"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "ptm180nm_opamp_multi_tb",
+   "source_sha256": "ef630db75bd34b236048187aa2ddd9a6e2ea6737c17c06be332049ac0bebc91e",
+   "exit": 0,
+   "elapsed_s": 0.0,
+   "metrics": {
+    "gain_db": 51.27259,
+    "gbw_hz": 29657340.0,
+    "pm_deg": 43.47858,
+    "psrr_db": 24.84275,
+    "cmrr_db": 72.56621,
+    "power_w": 0.0002336544,
+    "vos_mv": 2.1651015077618037
+   },
+   "checks": {
+    "gain_db": {
+     "value": 51.27259,
+     "op": ">",
+     "target": 35.0,
+     "pass": true
+    },
+    "gbw_hz": {
+     "value": 29657340.0,
+     "op": ">",
+     "target": 30000000.0,
+     "pass": false
+    },
+    "pm_deg": {
+     "value": 43.47858,
+     "op": ">",
+     "target": 35.0,
+     "pass": true
+    },
+    "psrr_db": {
+     "value": 24.84275,
+     "op": ">",
+     "target": 20.0,
+     "pass": true
+    },
+    "cmrr_db": {
+     "value": 72.56621,
+     "op": ">",
+     "target": 40.0,
+     "pass": true
+    },
+    "power_w": {
+     "value": 0.0002336544,
+     "op": "<",
+     "target": 0.00015,
+     "pass": false
+    },
+    "vos_mv": {
+     "value": 2.1651015077618037,
+     "op": "<",
+     "target": 10.0,
+     "pass": true
+    }
+   },
+   "diagnostics": [
+    "Warning: nsub is ignored because k1 or k2 is given.",
+    "Warning: nsub is ignored because k1 or k2 is given.",
+    "Warning: nsub is ignored because k1 or k2 is given.",
+    "Warning: nsub is ignored because k1 or k2 is given.",
+    "Warning: nsub is ignored because k1 or k2 is given.",
+    "Warning: nsub is ignored because k1 or k2 is given.",
+    "Warning: nsub is ignored because k1 or k2 is given.",
+    "Warning: nsub is ignored because k1 or k2 is given.",
+    "Warning: nsub is ignored because k1 or k2 is given.",
+    "Warning: nsub is ignored because k1 or k2 is given."
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "qu2017_azc",
+   "source_sha256": "f06e5bb73cf7e4c98b0c4a898ff9ec189675df7e9860e076d94534fcdc972d2a",
+   "exit": 0,
+   "elapsed_s": 20.3,
+   "metrics": {
+    "gain": 97.93844,
+    "ugf": 2024770.0,
+    "pm": 61.9407
+   },
+   "checks": {
+    "gain": {
+     "value": 97.93844,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 2024770.0,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": 61.9407,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    }
+   },
+   "diagnostics": [
+    "phase_in_deg        =   failed",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": true
+  },
+  {
+   "name": "ramos_pfc",
+   "source_sha256": "c7083298bee3d265afc13228b0b754fc25b94a6129b5f374130507db900ea37b",
+   "exit": 0,
+   "elapsed_s": 19.8,
+   "metrics": {
+    "gain": 135.2971,
+    "ugf": 1808660.0,
+    "pm": -24.0777
+   },
+   "checks": {
+    "gain": {
+     "value": 135.2971,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 1808660.0,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": -24.0777,
+     "op": ">",
+     "target": 60.0,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "phase_in_deg        =   failed",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "sau_cfcc",
+   "source_sha256": "48625cbd7d192ec18821c981a61e54c20e747df3805f6e982f14aaec563671b6",
+   "exit": 0,
+   "elapsed_s": 19.4,
+   "metrics": {
+    "gain": 99.64227,
+    "ugf": 5845760.0,
+    "pm": 12.6839
+   },
+   "checks": {
+    "gain": {
+     "value": 99.64227,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 5845760.0,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": 12.6839,
+     "op": ">",
+     "target": 60.0,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "phase_in_deg        =   failed",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  },
+  {
+   "name": "sky130_bgr",
+   "source_sha256": "2ecaf1da0620636428312ecf22549a1c24a6700f7735965de9b7763cb53a4555",
+   "exit": 0,
+   "elapsed_s": 14.0,
+   "metrics": {
+    "vref": 0.7383172
+   },
+   "checks": {
+    "vref": {
+     "value": 0.7383172,
+     "op": ">",
+     "target": 0.7,
+     "pass": true
+    }
+   },
+   "diagnostics": [],
+   "specs_pass": true
+  },
+  {
+   "name": "sky130_ldo",
+   "source_sha256": "d9b0bef9fa592372adba731719a68a619789c4b539b8f6dacc159b86bafd4a69",
+   "exit": 0,
+   "elapsed_s": 13.9,
+   "metrics": {
+    "vout": 2.0
+   },
+   "checks": {
+    "vout": {
+     "value": 2.0,
+     "op": ">",
+     "target": 3.0,
+     "pass": false
+    }
+   },
+   "diagnostics": [],
+   "specs_pass": false
+  },
+  {
+   "name": "sky130_lp_opamp",
+   "source_sha256": "442048baadafdb2419b9d850e8239b6e3d09b904f9e2d1efdd3419f5d9cd79fd",
+   "exit": 0,
+   "elapsed_s": 13.9,
+   "metrics": {
+    "gain": 72.76753,
+    "ugf": 843977807.1855339,
+    "pm": 179.85514974070907
+   },
+   "checks": {
+    "gain": {
+     "value": 72.76753,
+     "op": ">",
+     "target": 40,
+     "pass": true
+    },
+    "ugf": {
+     "value": 843977807.1855339,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": 179.85514974070907,
+     "op": ">",
+     "target": 45,
+     "pass": true
+    }
+   },
+   "diagnostics": [
+    "Warning: can't parse 'vd': ignored",
+    "Warning: can't parse 'vp': ignored"
+   ],
+   "specs_pass": true
+  },
+  {
+   "name": "sky130_por",
+   "source_sha256": "d709476593f8c7a5086d987b21f885c8a4f8dc65730f6e8105a04e8e1cd539e6",
+   "exit": 0,
+   "elapsed_s": 13.9,
+   "metrics": {
+    "trip_point": 1.0
+   },
+   "checks": {
+    "trip_point": {
+     "value": 1.0,
+     "op": "<",
+     "target": 1.5,
+     "pass": true
+    }
+   },
+   "diagnostics": [
+    "Warning: redefinition of .subckt sky130_fd_pr__pnp_05v5_w3p40l3p40, ignored",
+    "Warning: redefinition of .subckt sky130_fd_pr__model__parasitic__res_po, ignored",
+    "Warning: redefinition of .subckt sky130_fd_pr__res_xhigh_po, ignored",
+    "Warning: redefinition of .subckt sky130_fd_pr__res_high_po, ignored",
+    "Warning: redefinition of .subckt sky130_fd_pr__res_xhigh_po_0p35, ignored",
+    "Warning: redefinition of .subckt sky130_fd_pr__res_xhigh_po_0p69, ignored",
+    "Warning: redefinition of .subckt sky130_fd_pr__res_xhigh_po_1p41, ignored",
+    "Warning: redefinition of .subckt sky130_fd_pr__res_xhigh_po_2p85, ignored",
+    "Warning: redefinition of .subckt sky130_fd_pr__res_xhigh_po_5p73, ignored",
+    "Warning: redefinition of .subckt sky130_fd_pr__res_xhigh_po__base, ignored"
+   ],
+   "specs_pass": true
+  },
+  {
+   "name": "sky130_vco",
+   "source_sha256": "943d282155105303ee546b02a6c6eb51f3e7972383a590e8b71cf70f336ae94b",
+   "exit": 0,
+   "elapsed_s": 13.8,
+   "metrics": {
+    "ymax": 1.893425,
+    "ymin": 0.02789856
+   },
+   "checks": {
+    "ymax": {
+     "value": 1.893425,
+     "op": ">",
+     "target": 1.5,
+     "pass": true
+    },
+    "ymin": {
+     "value": 0.02789856,
+     "op": "<",
+     "target": 0.5,
+     "pass": true
+    }
+   },
+   "diagnostics": [],
+   "specs_pass": true
+  },
+  {
+   "name": "song_dacfc",
+   "source_sha256": "e53260aefe300a3d8600abcc4ef9357434cc4fca8e5077d06b3bbad5bae178e6",
+   "exit": 0,
+   "elapsed_s": 22.0,
+   "metrics": {
+    "gain": 90.26387,
+    "ugf": 1160510.0,
+    "pm": 89.0149
+   },
+   "checks": {
+    "gain": {
+     "value": 90.26387,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 1160510.0,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": 89.0149,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    }
+   },
+   "diagnostics": [
+    "phase_in_deg        =   failed",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": true
+  },
+  {
+   "name": "yan_az",
+   "source_sha256": "e53eb622d8b73b4dcbaee385232f1ad3f5cfc6f79ce5f6ebb2f185a927c8dcb8",
+   "exit": 0,
+   "elapsed_s": 18.9,
+   "metrics": {
+    "gain": 149.6349,
+    "ugf": 2797650.0,
+    "pm": -96.3583
+   },
+   "checks": {
+    "gain": {
+     "value": 149.6349,
+     "op": ">",
+     "target": 60.0,
+     "pass": true
+    },
+    "ugf": {
+     "value": 2797650.0,
+     "op": ">",
+     "target": 1000000.0,
+     "pass": true
+    },
+    "pm": {
+     "value": -96.3583,
+     "op": ">",
+     "target": 60.0,
+     "pass": false
+    }
+   },
+   "diagnostics": [
+    "phase_in_deg        =   failed",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!",
+    "Warning: command 'plot' is not available during batch simulation, ignored!"
+   ],
+   "specs_pass": false
+  }
+ ]
+}

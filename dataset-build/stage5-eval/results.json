@@ -1,0 +1,93 @@
+{
+ "note": "Stub agents prove the loop (isolation, feedback, budget, grader, metrics). They are NOT the experiment.",
+ "instances": 1,
+ "rows": [
+  {
+   "instance": "fz2-parameter",
+   "fault_category": "parameter",
+   "condition": "C",
+   "agent": "claude",
+   "agent_error": "Command '['/home/saunak/.local/bin/claude', '-p', 'Read TASK.md and follow it exactly. A fault was introduced into this circuit; find it and repair it by editing dut.spice and/or params.cir. Before each edit, append one JSON object to diagnosis.jsonl in the format TASK.md specifies. Do not modify any other file. Stop when you believe the circuit meets every requirement in TASK.md.', '--allowedTools', 'Read Edit Write Bash(python3 simulate.py)', '--disallowedTools', 'WebFetch WebSearch Task', '--permission-mode', 'acceptEdits', '--max-turns', '30', '--output-format', 'json']' timed out after 900 seconds",
+   "agent_meta": {},
+   "edits": 0,
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "pm_deg"
+    ],
+    "1.62_27": [
+     "pm_deg"
+    ],
+    "1.62_125": [
+     "pm_deg"
+    ],
+    "1.8_-40": [
+     "pm_deg"
+    ],
+    "1.8_27": [
+     "pm_deg"
+    ],
+    "1.8_125": [
+     "pm_deg"
+    ],
+    "1.98_-40": [
+     "pm_deg"
+    ],
+    "1.98_27": [
+     "pm_deg"
+    ],
+    "1.98_125": [
+     "pm_deg"
+    ]
+   },
+   "hidden_detail": {
+    "H1_corners": {
+     "passed": false,
+     "detail": {
+      "1.62_-40": [
+       "pm_deg"
+      ],
+      "1.62_27": [
+       "pm_deg"
+      ],
+      "1.62_125": [
+       "pm_deg"
+      ],
+      "1.8_-40": [
+       "pm_deg"
+      ],
+      "1.8_125": [
+       "pm_deg"
+      ],
+      "1.98_-40": [
+       "pm_deg"
+      ],
+      "1.98_27": [
+       "pm_deg"
+      ],
+      "1.98_125": [
+       "pm_deg"
+      ]
+     }
+    },
+    "H2_offset": {
+     "value": 0.00433167,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "value": 0.00205491,
+     "limit": 0.005,
+     "passed": true
+    },
+    "all_passed": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+[bias_B1_beta_multiplier] reference simulates=True passes_all_points=True
+  RETAINED rb1-param-device-width          parameter    XM1.w                               fails=['iout1_A']
+  RETAINED rb2-param-device-length         parameter    XM2.l                               fails=['iout1_A']
+  RETAINED rb4-struct-remove-diode-load    structural   XM1:removed                         fails=['iout1_A']
+  RETAINED fz1-parameter                   parameter    XM3.w                               fails=['iout1_A']
+  rejected fz2-structural                  structural   simulates and still passes every visible spec (no observable failu
+  rejected fz3-parameter                   parameter    simulates and still passes every visible spec (no observable failu
+  RETAINED fz4-structural                  structural   XMo1:removed                        fails=['iout1_A', 'mirror_ratio']
+  rejected fz5-connectivity                connectivity does not simulate: exit 1     Simulation interrupted due to error!
+  RETAINED fz6-structural                  structural   XM2:removed                         fails=['iout1_A']
+  rejected fz7-connectivity                connectivity simulates and still passes every visible spec (no observable failu
+  yield: 6/10
+
+[ref_R1_bandgap] reference simulates=True passes_all_points=True
+  RETAINED rb1-param-device-width          parameter    xmp1.w                              fails=['vref_V', 'iq_A']
+  RETAINED rb2-param-device-length         parameter    xmp2.l                              fails=['vref_V', 'iq_A']
+  RETAINED rb4-struct-remove-diode-load    structural   xmp2:removed                        fails=['vref_V', 'iq_A']
+  rejected fz1-parameter                   parameter    simulates and still passes every visible spec (no observable failu
+  RETAINED fz2-structural                  structural   Xrb6:removed                        fails=['vref_V']
+  rejected fz3-parameter                   parameter    does not simulate: exit 1 could not find a valid modelname;     Si
+  rejected fz4-connectivity                connectivity does not simulate: exit 1     Simulation interrupted due to error!
+  RETAINED fz5-connectivity                connectivity Xrb2:drain<->source                 fails=['vref_V']
+  rejected fz6-connectivity                connectivity simulates and still passes every visible spec (no observable failu
+  rejected fz7-connectivity                connectivity does not simulate: exit 1     Simulation interrupted due to error!
+  yield: 5/10
+

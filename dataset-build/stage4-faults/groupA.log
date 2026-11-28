@@ -1,0 +1,48 @@
+[lb_opamp_33_7] reference simulates=True passes_all_points=True
+  RETAINED rb1-param-input-width           parameter    param_wNormalTransistorNmos10 x0.0  fails=['gain_dB', 'pm_deg']
+  RETAINED rb3-conn-output-gate-drain-swa  connectivity XNormalTransistorNmos7:drain<->gat  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  rejected rb4-struct-remove-diode-load    structural   does not simulate: Warning: singular matrix:  check node xtb_ac_vt
+  rejected fz1-parameter                   parameter    does not simulate: no AC data: /home/saunak/Coursework/EECE7398/ci
+  rejected fz2-parameter                   parameter    simulates and still passes every visible spec (no observable failu
+  RETAINED fz3-structural                  structural   XNormalTransistorPmos15:removed     fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  rejected fz4-parameter                   parameter    simulates and still passes every visible spec (no observable failu
+  rejected fz5-parameter                   parameter    does not simulate: no AC data: /home/saunak/Coursework/EECE7398/ci
+  RETAINED fz6-structural                  structural   XNormalTransistorNmos11:removed     fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  yield: 4/9
+
+[lb_opamp_47_9] reference simulates=True passes_all_points=True
+  RETAINED rb1-param-input-width           parameter    param_wNormalTransistorPmos21 x0.0  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  RETAINED rb3-conn-output-gate-drain-swa  connectivity XNormalTransistorNmos8:drain<->gat  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  RETAINED rb4-struct-remove-diode-load    structural   XDiodeTransistorNmos1:removed       fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  rejected fz1-parameter                   parameter    simulates and still passes every visible spec (no observable failu
+  rejected fz2-structural                  structural   simulates and still passes every visible spec (no observable failu
+  RETAINED fz3-structural                  structural   XNormalTransistorPmos15:removed     fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  RETAINED fz4-parameter                   parameter    param_wNormalTransistorPmos20 x0.1  fails=['pm_deg']
+  RETAINED fz5-connectivity                connectivity XDiodeTransistorNmos4:bulk->outSou  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  RETAINED fz6-structural                  structural   XNormalTransistorNmos11:removed     fails=['gain_dB', 'ugf_Hz', 'swing_V']
+  yield: 7/9
+
+[lb_opamp_8_7] reference simulates=True passes_all_points=True
+  RETAINED rb1-param-input-width           parameter    param_wNormalTransistorNmos5 x0.05  fails=['gain_dB', 'ugf_Hz']
+  RETAINED rb3-conn-output-gate-drain-swa  connectivity XNormalTransistorNmos3:drain<->gat  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  rejected rb4-struct-remove-diode-load    structural   does not simulate: Warning: singular matrix:  check node xtb_dc_vo
+  RETAINED fz1-parameter                   parameter    param_wNormalTransistorNmos6 x0.1   fails=['ugf_Hz']
+  RETAINED fz2-structural                  structural   XNormalTransistorPmos7:pfet->nfet   fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  RETAINED fz3-structural                  structural   XNormalTransistorPmos8:removed      fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  RETAINED fz4-parameter                   parameter    param_lDiodeTransistorPmos2 x0.1    fails=['ugf_Hz']
+  RETAINED fz5-connectivity                connectivity XNormalTransistorNmos6:gate<->bulk  fails=['ugf_Hz']
+  rejected fz6-connectivity                connectivity simulates and still passes every visible spec (no observable failu
+  yield: 7/9
+
+[lb_opamp_43_9] reference simulates=True passes_all_points=True
+  RETAINED rb1-param-input-width           parameter    param_wNormalTransistorPmos17 x0.0  fails=['gain_dB', 'ugf_Hz']
+  RETAINED rb3-conn-output-gate-drain-swa  connectivity XNormalTransistorNmos7:drain<->gat  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  RETAINED rb4-struct-remove-diode-load    structural   XDiodeTransistorNmos1:removed       fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  RETAINED fz1-parameter                   parameter    param_wNormalTransistorNmos11 x0.1  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  RETAINED fz2-structural                  structural   XNormalTransistorPmos18:pfet->nfet  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  RETAINED fz3-structural                  structural   XNormalTransistorPmos15:removed     fails=['gain_dB', 'ugf_Hz']
+  RETAINED fz4-connectivity                connectivity XNormalTransistorNmos11:gate<->bul  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  rejected fz5-connectivity                connectivity simulates and still passes every visible spec (no observable failu
+  RETAINED fz6-connectivity                connectivity XNormalTransistorPmos15:gate->out   fails=['gain_dB', 'ugf_Hz', 'pm_deg']
+  yield: 8/9
+

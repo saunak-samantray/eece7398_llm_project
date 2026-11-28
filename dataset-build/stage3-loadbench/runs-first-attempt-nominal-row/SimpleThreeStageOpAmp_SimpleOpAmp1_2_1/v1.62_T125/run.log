@@ -1,0 +1,243 @@
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: ** combined opamp testbenches
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+remove old result_op.raw file if it exists
+remove old result_dc.raw file if it exists
+remove old result_ac_vtran.raw file if it exists
+remove old result_ac_vdd.raw file if it exists
+remove old result_ac_vdc.raw file if it exists
+remove old result_dc_vout.raw file if it exists
+remove old result_tran.raw file if it exists
+***nnCalculate Operating Point***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+binary raw file "result_op.raw"
+***nnCalculate Offset***
+-0.809995 = -8.09995e-01
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+***nnCalculate ICMR***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  1.80000e-01
+ Reference value :  1.51000e+00
+No. of Data Rows : 181
+icmr_min            =  1.178875e+00
+icmr_max            =  1.219224e+00
+binary raw file "result_dc.raw"
+***nnCalculate Gain, Ft, Phase***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 181
+binary raw file "result_ac_vtran.raw"
+dc_gain: -8.47238E-12
+dc_gain_db: -221.44
+***nnCalculate PSRR***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+gain_vdd: 2.10171E-05
+psrr: -221.44
+binary raw file "result_ac_vdd.raw"
+***nnCalculate CMRR***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+gain_commonmode: -224.414
+cmrr: 2.97412
+binary raw file "result_ac_vdc.raw"
+***nnCalculate vout***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  3.20000e-01
+ Reference value :  8.75000e-01
+ Reference value :  1.52000e+00
+No. of Data Rows : 361
+vout_max            =  3.067367e-02
+ meas dc vout_min find v(xtb_dc_vo.out) when deriv_out=7.317050e-12 rise=1 failed!
+
+***nnCalculate Slew Rate***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+xtb_tran.xopamp.firststageyout1        0.781138
+xtb_tran.net_ibias                      1.2646
+xtb_tran.vdd!                             1.62
+xtb_tran.xopamp.outfirststage      2.23504e-05
+xtb_tran.inn                           1.61999
+xtb_tran.xopamp.firststageysourcetransconductance        0.788667
+xtb_tran.inp                                 0
+xtb_tran.xopamp.secondstagetransconductance        0.643018
+xtb_tran.xopamp.outsecondstage       0.0366725
+xtb_tran.out                           1.61999
+vdcin_xtb_vtran                           0.81
+vdd_tb_ac_tran                            1.62
+offset_point_tb_ac_tran                   0.81
+xtb_ac_vtran.xopamp.firststageyout1         0.76912
+xtb_ac_vtran.net_ibias                  1.2646
+xtb_ac_vtran.xopamp.outfirststage     2.31363e-05
+xtb_ac_vtran.inn                       1.61999
+xtb_ac_vtran.xopamp.firststageysourcetransconductance         1.14434
+xtb_ac_vtran.inp                          0.81
+xtb_ac_vtran.xopamp.secondstagetransconductance        0.643017
+xtb_ac_vtran.xopamp.outsecondstage       0.0366725
+xtb_ac_vtran.out                       1.61999
+vsweepin                                  0.81
+xtb_dc_vo.xopamp.firststageyout1        0.714263
+xtb_dc_vo.net_ibias                     1.2646
+xtb_dc_vo.vdd!                            1.62
+xtb_dc_vo.xopamp.outfirststage        0.062798
+xtb_dc_vo.inn                         0.883636
+xtb_dc_vo.xopamp.firststageysourcetransconductance         1.12229
+xtb_dc_vo.inp                             0.81
+xtb_dc_vo.xopamp.secondstagetransconductance        0.633822
+xtb_dc_vo.xopamp.outsecondstage       0.0385902
+xtb_dc_vo.out                          1.61999
+v.xtb_dc_vo.vdd#branch              -0.0025134
+v.xtb_dc_vo.vdc_inp#branch                   0
+vdc_sweep_tb_dc_vo#branch          7.36359e-11
+v.xtb_ac_vtran.vtran#branch                  0
+v.xtb_ac_vtran.voffset#branch                0
+vdc_source_tb_ac_vtran#branch                0
+vdd_source_tb_ac_vtran#branch      -0.00269334
+vdc_xtb_tran#branch                          0
+v.xtb_tran.vconnect#branch                   0
+v.xtb_tran.vtran#branch                      0
+v.xtb_tran.vdd#branch              -0.00269344
+
+ Reference value :  6.81712e-07
+No. of Data Rows : 1042
+ meas tran tdiff_rise trig xtb_tran.out val=v_intercept_10_percent_rise rise=1 targ xtb_tran.out val=v_intercept_90_percent_rise rise=1 failed!
+
+ meas tran tdiff_fall trig xtb_tran.out val=v_intercept_10_percent_fall fall=1 targ xtb_tran.out val=v_intercept_90_percent_fall fall=1 failed!
+
+slew_pos:
+slew_neg:
+ngspice-45.2 done
+
+rm: cannot remove 'result_op.raw': No such file or directory
+rm: cannot remove 'result_dc.raw': No such file or directory
+rm: cannot remove 'result_ac_vtran.raw': No such file or directory
+rm: cannot remove 'result_ac_vdd.raw': No such file or directory
+rm: cannot remove 'result_ac_vdc.raw': No such file or directory
+rm: cannot remove 'result_dc_vout.raw': No such file or directory
+rm: cannot remove 'result_tran.raw': No such file or directory
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+Error: measure  vout_min  find(AT) : out of interval
+Error: &vout_min: no such variable.
+Error:  v_low_rise equals what?.
+Error: &vout_min: no such variable.
+Error:  v_low_fall equals what?.
+Warning from checkvalid: vector vout_min is not available or has zero length.
+Error during 'write': no writable vector found.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Error: v_low_rise: no such variable.
+PPerror: syntax error in line segment
+   0.0306737 -
+near
+   0.0306737 -
+Error: RHS "0.0306737 -" invalid
+Error: v_low_fall: no such variable.
+PPerror: syntax error in line segment
+   0.0306737 -
+near
+   0.0306737 -
+Error: RHS "0.0306737 -" invalid
+Error: v_low_rise: no such variable.
+PPerror: syntax error in line segment
+    + 0.1*v_diff_rise
+near
+      0.1*v_diff_rise
+Error: RHS " + 0.1*v_diff_rise" invalid
+Error: v_low_rise: no such variable.
+PPerror: syntax error in line segment
+    + 0.9*v_diff_rise
+near
+      0.9*v_diff_rise
+Error: RHS " + 0.9*v_diff_rise" invalid
+Error: v_low_fall: no such variable.
+PPerror: syntax error in line segment
+    + 0.1*v_diff_fall
+near
+      0.1*v_diff_fall
+Error: RHS " + 0.1*v_diff_fall" invalid
+Error: v_low_fall: no such variable.
+PPerror: syntax error in line segment
+    + 0.9*v_diff_fall
+near
+      0.9*v_diff_fall
+Error: RHS " + 0.9*v_diff_fall" invalid
+
+Error: measure  tdiff_rise  trig(TRIG) : bad syntax, cannot evaluate right hand side of val=v_intercept_10_percent_rise
+
+Error: measure  tdiff_fall  trig(TRIG) : bad syntax, cannot evaluate right hand side of val=v_intercept_10_percent_fall
+Warning from checkvalid: vector v_diff_rise is not available or has zero length.
+Error: RHS "v_diff_rise/tdiff_rise" invalid
+Warning from checkvalid: vector v_diff_fall is not available or has zero length.
+Error: RHS "v_diff_fall/tdiff_fall" invalid
+Error: &slew_pos: no such variable.
+Error: &slew_neg: no such variable.
+Warning from checkvalid: vector slew_pos is not available or has zero length.
+Error during 'write': no writable vector found.

@@ -1,0 +1,9 @@
+RC low-pass setup smoke test, not a benchmark circuit
+V1 in 0 DC 0 AC 1
+R1 in out 1k
+C1 out 0 1u
+.save v(out)
+.ac dec 100 1 100k
+.meas ac gain_10hz FIND vm(out) AT=10
+.meas ac gain_1khz FIND vm(out) AT=1k
+.end

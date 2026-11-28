@@ -1,0 +1,195 @@
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: ** combined opamp testbenches
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+remove old result_op.raw file if it exists
+remove old result_dc.raw file if it exists
+remove old result_ac_vtran.raw file if it exists
+remove old result_ac_vdd.raw file if it exists
+remove old result_ac_vdc.raw file if it exists
+remove old result_dc_vout.raw file if it exists
+remove old result_tran.raw file if it exists
+***nnCalculate Operating Point***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+binary raw file "result_op.raw"
+***nnCalculate Offset***
+-0.989976 = -9.89976e-01
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+***nnCalculate ICMR***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  5.90000e-01
+ Reference value :  1.24000e+00
+No. of Data Rows : 181
+ meas dc icmr_min find xtb_tran.out when vdiff=0.01 fall=1 failed!
+
+ meas dc icmr_max find xtb_tran.out when vdiff=0.01 rise=1 failed!
+
+***nnCalculate Gain, Ft, Phase***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 181
+binary raw file "result_ac_vtran.raw"
+dc_gain: -5.05837E-13
+dc_gain_db: -245.585
+***nnCalculate PSRR***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+gain_vdd: 1.3035E-05
+psrr: -245.585
+binary raw file "result_ac_vdd.raw"
+***nnCalculate CMRR***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+gain_commonmode: -265.547
+cmrr: 19.9624
+binary raw file "result_ac_vdc.raw"
+***nnCalculate vout***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  5.00000e-03
+ Reference value :  3.30000e-01
+ Reference value :  6.60000e-01
+ Reference value :  9.60000e-01
+ Reference value :  1.29000e+00
+ Reference value :  1.60500e+00
+No. of Data Rows : 361
+vout_max            =  1.979976e+00
+vout_min            =  2.101104e-01
+binary raw file "result_dc_vout.raw"
+***nnCalculate Slew Rate***
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+xtb_tran.xopamp.outfirststage        5.526e-07
+xtb_tran.out                           1.97998
+xtb_tran.xopamp.outsecondstage     0.000106832
+xtb_tran.xopamp.outvoltagebiasxxpxx1        0.709143
+xtb_tran.xopamp.outvoltagebiasxxnxx2        0.493594
+xtb_tran.xopamp.outvoltagebiasxxnxx1        0.454827
+xtb_tran.net_ibias                     1.63539
+xtb_tran.vdd!                             1.98
+xtb_tran.xopamp.firststageyout1        0.899657
+xtb_tran.xopamp.firststageysourcetransconductance          1.0529
+xtb_tran.inp                                 0
+xtb_tran.inn                           1.97998
+xtb_tran.xopamp.secondstageyintransimpedance         1.97433
+xtb_tran.xopamp.thirdstageyinnertransconductance        0.465309
+xtb_tran.xopamp.thirdstageyinnerstagebias         1.97998
+vdcin_xtb_vtran                           0.99
+vdd_tb_ac_tran                            1.98
+offset_point_tb_ac_tran                   0.99
+xtb_ac_vtran.xopamp.outfirststage     9.20588e-07
+xtb_ac_vtran.out                       1.97998
+xtb_ac_vtran.xopamp.outsecondstage     0.000106832
+xtb_ac_vtran.xopamp.outvoltagebiasxxpxx1        0.709143
+xtb_ac_vtran.xopamp.outvoltagebiasxxnxx2        0.493594
+xtb_ac_vtran.xopamp.outvoltagebiasxxnxx1        0.454827
+xtb_ac_vtran.net_ibias                 1.63539
+xtb_ac_vtran.xopamp.firststageyout1        0.829931
+xtb_ac_vtran.xopamp.firststageysourcetransconductance         1.74167
+xtb_ac_vtran.inp                          0.99
+xtb_ac_vtran.inn                       1.97998
+xtb_ac_vtran.xopamp.secondstageyintransimpedance         1.97433
+xtb_ac_vtran.xopamp.thirdstageyinnertransconductance        0.465309
+xtb_ac_vtran.xopamp.thirdstageyinnerstagebias         1.97998
+vsweepin                                  0.99
+xtb_dc_vo.xopamp.outfirststage        0.129752
+xtb_dc_vo.out                          1.97998
+xtb_dc_vo.xopamp.outsecondstage     0.000275349
+xtb_dc_vo.xopamp.outvoltagebiasxxpxx1        0.709143
+xtb_dc_vo.xopamp.outvoltagebiasxxnxx2        0.493594
+xtb_dc_vo.xopamp.outvoltagebiasxxnxx1        0.454827
+xtb_dc_vo.net_ibias                    1.63539
+xtb_dc_vo.vdd!                            1.98
+xtb_dc_vo.xopamp.firststageyout1        0.738436
+xtb_dc_vo.xopamp.firststageysourcetransconductance         1.65896
+xtb_dc_vo.inp                             0.99
+xtb_dc_vo.inn                             1.08
+xtb_dc_vo.xopamp.secondstageyintransimpedance         1.92366
+xtb_dc_vo.xopamp.thirdstageyinnertransconductance        0.465146
+xtb_dc_vo.xopamp.thirdstageyinnerstagebias         1.97998
+v.xtb_dc_vo.vdd#branch             -0.00137384
+v.xtb_dc_vo.vdc_inp#branch                   0
+vdc_sweep_tb_dc_vo#branch          8.99978e-11
+v.xtb_ac_vtran.vtran#branch                  0
+v.xtb_ac_vtran.voffset#branch                0
+vdc_source_tb_ac_vtran#branch                0
+vdd_source_tb_ac_vtran#branch      -0.00136641
+vdc_xtb_tran#branch                          0
+v.xtb_tran.vconnect#branch        -7.21645e-16
+v.xtb_tran.vtran#branch                      0
+v.xtb_tran.vdd#branch              -0.00140223
+
+ Reference value :  2.70365e-07
+ Reference value :  9.90097e-07
+No. of Data Rows : 1053
+ meas tran tdiff_rise trig xtb_tran.out val=3.870970e-01 rise=1 targ xtb_tran.out val=1.802993e+00 rise=1 failed!
+
+ meas tran tdiff_fall trig xtb_tran.out val=3.870970e-01 fall=1 targ xtb_tran.out val=1.802993e+00 fall=1 failed!
+
+slew_pos:
+slew_neg:
+ngspice-45.2 done
+
+rm: cannot remove 'result_op.raw': No such file or directory
+rm: cannot remove 'result_dc.raw': No such file or directory
+rm: cannot remove 'result_ac_vtran.raw': No such file or directory
+rm: cannot remove 'result_ac_vdd.raw': No such file or directory
+rm: cannot remove 'result_ac_vdc.raw': No such file or directory
+rm: cannot remove 'result_dc_vout.raw': No such file or directory
+rm: cannot remove 'result_tran.raw': No such file or directory
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+
+Error: measure  icmr_min  find(AT) : out of interval
+
+Error: measure  icmr_max  find(AT) : out of interval
+Warning from checkvalid: vector icmr_min is not available or has zero length.
+Error during 'write': no writable vector found.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+Note: v.xtb_tran.vtran: dc value used for op instead of transient time=0 value.
+
+Error: measure  tdiff_rise  trig(TRIG) : out of interval
+
+Error: measure  tdiff_fall  trig(TRIG) : out of interval
+Warning from checkvalid: vector tdiff_rise is not available or has zero length.
+Error: RHS "v_diff_rise/tdiff_rise" invalid
+Warning from checkvalid: vector tdiff_fall is not available or has zero length.
+Error: RHS "v_diff_fall/tdiff_fall" invalid
+Error: &slew_pos: no such variable.
+Error: &slew_neg: no such variable.
+Warning from checkvalid: vector slew_pos is not available or has zero length.
+Error during 'write': no writable vector found.
