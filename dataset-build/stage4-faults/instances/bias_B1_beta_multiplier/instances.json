@@ -74,7 +74,8 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/cand-001",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "n_faults": 1
     },
     {
       "status": "retained",
@@ -105,7 +106,8 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/cand-002",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "n_faults": 1
     },
     {
       "status": "retained",
@@ -136,7 +138,8 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/cand-003",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "n_faults": 1
     },
     {
       "status": "retained",
@@ -167,10 +170,12 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/cand-004",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "n_faults": 1
     },
     {
       "status": "rejected",
+      "generation_method": "fuzzed",
       "reason": "simulates and still passes every visible spec (no observable failure)",
       "name": "fz2-structural",
       "category": "structural",
@@ -178,11 +183,11 @@
       "metrics": {
         "iout1_A": 9.509861e-06,
         "mirror_ratio": 1.999999789691984
-      },
-      "generation_method": "fuzzed"
+      }
     },
     {
       "status": "rejected",
+      "generation_method": "fuzzed",
       "reason": "simulates and still passes every visible spec (no observable failure)",
       "name": "fz3-parameter",
       "category": "parameter",
@@ -190,8 +195,7 @@
       "metrics": {
         "iout1_A": 9.86817e-06,
         "mirror_ratio": 2.0
-      },
-      "generation_method": "fuzzed"
+      }
     },
     {
       "status": "retained",
@@ -223,15 +227,16 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/cand-007",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "n_faults": 1
     },
     {
       "status": "rejected",
+      "generation_method": "fuzzed",
       "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
       "name": "fz5-connectivity",
       "category": "connectivity",
-      "target": "Rkick:terminal2->vbp",
-      "generation_method": "fuzzed"
+      "target": "Rkick:terminal2->vbp"
     },
     {
       "status": "retained",
@@ -262,10 +267,12 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/cand-009",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "n_faults": 1
     },
     {
       "status": "rejected",
+      "generation_method": "fuzzed",
       "reason": "simulates and still passes every visible spec (no observable failure)",
       "name": "fz7-connectivity",
       "category": "connectivity",
@@ -273,8 +280,124 @@
       "metrics": {
         "iout1_A": 9.509861e-06,
         "mirror_ratio": 1.999999789691984
+      }
+    },
+    {
+      "status": "retained",
+      "name": "cb1-combined",
+      "category": "combined",
+      "generation_method": "combined",
+      "target_file": "dut.spice",
+      "target": "XMo1:removed + XM2:removed",
+      "failing_specs": [
+        "iout1_A",
+        "mirror_ratio"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 0.0,
+        "mirror_ratio": null
       },
-      "generation_method": "fuzzed"
+      "patch": {
+        "version": 1,
+        "category": "combined",
+        "kind": "chain",
+        "seed": 203,
+        "target": "XMo1:removed + XM2:removed",
+        "parts": [
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 203,
+            "target": "XMo1:removed",
+            "old_line": "XMo1 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
+            "new_line": "* removed XMo1\n",
+            "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+            "faulty_sha256": "c247086f4c21eeefb8cc0ef4f8efb36470b4f11b9c1a354ceb0554924de11c79"
+          },
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 205,
+            "target": "XM2:removed",
+            "old_line": "XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
+            "new_line": "* removed XM2\n",
+            "reference_sha256": "c247086f4c21eeefb8cc0ef4f8efb36470b4f11b9c1a354ceb0554924de11c79",
+            "faulty_sha256": "e3795944efb5ebc9bc37bd02396dc75996b62cd10d45b87ed361e02006020b07"
+          }
+        ],
+        "n_faults": 2,
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "e3795944efb5ebc9bc37bd02396dc75996b62cd10d45b87ed361e02006020b07"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/cand-011",
+      "difficulty": "medium",
+      "n_faults": 2
+    },
+    {
+      "status": "rejected",
+      "generation_method": "combined",
+      "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
+      "name": "cb2-combined",
+      "category": "combined",
+      "target": "XMo1:removed + Rkick:terminal2->vbp"
+    },
+    {
+      "status": "retained",
+      "name": "cb3-combined",
+      "category": "combined",
+      "generation_method": "combined",
+      "target_file": "dut.spice",
+      "target": "Rkick:terminal1->sky130_fd_pr__res_high_po_1p41 + XM3.w",
+      "failing_specs": [
+        "iout1_A"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 0.0002132903,
+        "mirror_ratio": 2.0
+      },
+      "patch": {
+        "version": 1,
+        "category": "combined",
+        "kind": "chain",
+        "seed": 206,
+        "target": "Rkick:terminal1->sky130_fd_pr__res_high_po_1p41 + XM3.w",
+        "parts": [
+          {
+            "version": 1,
+            "category": "connectivity",
+            "seed": 206,
+            "target": "Rkick:terminal1->sky130_fd_pr__res_high_po_1p41",
+            "old_line": "Rkick vdd vbn 3Meg\n",
+            "new_line": "Rkick vdd sky130_fd_pr__res_high_po_1p41 3Meg\n",
+            "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+            "faulty_sha256": "1e2bde32c5fe9fdf249130ba38a1b5d2092a44f87dcc41a40d43b07232643b3f"
+          },
+          {
+            "version": 1,
+            "category": "parameter",
+            "seed": 200,
+            "target": "XM3.w",
+            "old_line": "XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
+            "new_line": "XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=1.6 l=1 m=1\n",
+            "reference_sha256": "1e2bde32c5fe9fdf249130ba38a1b5d2092a44f87dcc41a40d43b07232643b3f",
+            "faulty_sha256": "caf5534cceab8f8d80922a5c2516904ee3d777cdd83ec8575cd9c04579fe5d94"
+          }
+        ],
+        "n_faults": 2,
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "caf5534cceab8f8d80922a5c2516904ee3d777cdd83ec8575cd9c04579fe5d94"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/cand-013",
+      "difficulty": "hard",
+      "n_faults": 2
     }
   ]
 }

@@ -1,0 +1,55 @@
+=============== filter_F2_tow_thomas (fuzz=7, combined=3) ===============
+  rejected cb1-combined                    combined     does not simulate: no AC data: /home/saunak/Coursework/EECE7398/ci
+  rejected cb2-combined                    combined     does not simulate: no AC data: /home/saunak/Coursework/EECE7398/ci
+  RETAINED cb3-combined                    combined     XDiodeTransistorNmos1:removed + XN  fails=['peak_gain_dB', 'f0_Hz', 'q', 'lp_dc_gain_dB']
+  yield: 10/16
+   exit=0
+=============== lb_opamp_8_7 (fuzz=6, combined=3) ===============
+  RETAINED cb1-combined                    combined     XNormalTransistorPmos7:pfet->nfet   fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  RETAINED cb2-combined                    combined     param_lDiodeTransistorPmos2 x0.1 +  fails=['gain_dB', 'ugf_Hz']
+  rejected cb3-combined                    combined     duplicate of a retained instance
+  yield: 9/12
+   exit=0
+=============== lb_opamp_1_1 (fuzz=6, combined=3) ===============
+  RETAINED cb1-combined                    combined     XNormalTransistorPmos7:pfet->nfet   fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  rejected cb2-combined                    combined     duplicate of a retained instance
+  RETAINED cb3-combined                    combined     XNormalTransistorNmos3:drain<->gat  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  yield: 9/13
+   exit=0
+=============== lb_opamp_33_7 (fuzz=6, combined=3) ===============
+  RETAINED cb1-combined                    combined     XNormalTransistorPmos14:pfet->nfet  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  rejected cb2-combined                    combined     does not simulate: no AC data: /home/saunak/Coursework/EECE7398/ci
+  rejected cb3-combined                    combined     does not simulate: no AC data: /home/saunak/Coursework/EECE7398/ci
+  yield: 7/12
+   exit=0
+=============== lb_opamp_43_9 (fuzz=6, combined=3) ===============
+  RETAINED cb1-combined                    combined     param_wNormalTransistorNmos11 x0.1  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  RETAINED cb2-combined                    combined     XNormalTransistorPmos15:removed +   fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  RETAINED cb3-combined                    combined     XNormalTransistorNmos11:gate<->bul  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  yield: 11/12
+   exit=0
+=============== lb_opamp_47_9 (fuzz=6, combined=3) ===============
+  RETAINED cb1-combined                    combined     XDiodeTransistorNmos1:removed + XN  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  RETAINED cb2-combined                    combined     XNormalTransistorPmos20:pfet->nfet  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  RETAINED cb3-combined                    combined     XDiodeTransistorNmos4:bulk->outSou  fails=['gain_dB', 'ugf_Hz', 'pm_deg', 'swing_V']
+  yield: 11/12
+   exit=0
+=============== bias_B1_beta_multiplier (fuzz=7, combined=3) ===============
+  RETAINED cb1-combined                    combined     XMo1:removed + XM2:removed          fails=['iout1_A', 'mirror_ratio']
+  rejected cb2-combined                    combined     does not simulate: exit 1     Simulation interrupted due to error!
+  RETAINED cb3-combined                    combined     Rkick:terminal1->sky130_fd_pr__res  fails=['iout1_A']
+  yield: 8/13
+   exit=0
+=============== ref_R1_bandgap (fuzz=7, combined=3) ===============
+  rejected cb1-combined                    combined     does not simulate: exit 1     Simulation interrupted due to error!
+  rejected cb2-combined                    combined     does not simulate: exit 1     Simulation interrupted due to error!
+  rejected cb3-combined                    combined     does not simulate: exit 1     Simulation interrupted due to error!
+  yield: 5/13
+   exit=0
+=============== fan_smc (fuzz=6, combined=3) ===============
+  rejected cb1-combined                    combined     does not simulate: no AC data: /home/saunak/Coursework/EECE7398/ci
+  RETAINED cb2-combined                    combined     xm15:bulk->VOUT + xm10:removed      fails=['gain_dB', 'ugf_Hz', 'pm_deg']
+  rejected cb3-combined                    combined     does not simulate: no AC data: /home/saunak/Coursework/EECE7398/ci
+  yield: 7/11
+   exit=0
+=============== ALL DONE ===============

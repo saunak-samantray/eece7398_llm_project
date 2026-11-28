@@ -4,11 +4,11 @@
   "bias_B1_beta_multiplier": {
    "split": "development",
    "family": "bias_reference",
-   "retained": 6,
-   "candidates": 10,
+   "retained": 8,
+   "candidates": 13,
    "difficulty": {
-    "hard": 5,
-    "medium": 1
+    "hard": 6,
+    "medium": 2
    },
    "reference_sha256": {
     "dut.spice": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
@@ -21,10 +21,10 @@
   "fan_smc": {
    "split": "held_out",
    "family": "multi_stage_opamp",
-   "retained": 6,
-   "candidates": 8,
+   "retained": 7,
+   "candidates": 11,
    "difficulty": {
-    "easy": 5,
+    "easy": 6,
     "hard": 1
    },
    "reference_sha256": {
@@ -38,10 +38,10 @@
   "filter_F1_sallen_key_lp4": {
    "split": "development",
    "family": "active_filter",
-   "retained": 6,
-   "candidates": 14,
+   "retained": 7,
+   "candidates": 17,
    "difficulty": {
-    "medium": 4,
+    "medium": 5,
     "hard": 2
    },
    "reference_sha256": {
@@ -55,10 +55,10 @@
   "filter_F2_tow_thomas": {
    "split": "held_out",
    "family": "active_filter",
-   "retained": 9,
-   "candidates": 13,
+   "retained": 10,
+   "candidates": 16,
    "difficulty": {
-    "easy": 5,
+    "easy": 6,
     "medium": 4
    },
    "reference_sha256": {
@@ -72,11 +72,12 @@
   "lb_opamp_1_1": {
    "split": "development",
    "family": "two_stage_opamp",
-   "retained": 7,
-   "candidates": 10,
+   "retained": 9,
+   "candidates": 13,
    "difficulty": {
-    "hard": 3,
-    "easy": 4
+    "hard": 2,
+    "easy": 6,
+    "medium": 1
    },
    "reference_sha256": {
     "dut.spice": "133b4d9775f3a7d196dc674f8a68a187e4d7dbcf2a667330ebdb1de77c62115e",
@@ -89,11 +90,12 @@
   "lb_opamp_33_7": {
    "split": "development",
    "family": "two_stage_opamp",
-   "retained": 4,
-   "candidates": 9,
+   "retained": 7,
+   "candidates": 12,
    "difficulty": {
-    "medium": 1,
-    "easy": 3
+    "medium": 2,
+    "easy": 3,
+    "hard": 2
    },
    "reference_sha256": {
     "dut.spice": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9",
@@ -106,11 +108,11 @@
   "lb_opamp_43_9": {
    "split": "held_out",
    "family": "two_stage_opamp",
-   "retained": 8,
-   "candidates": 9,
+   "retained": 11,
+   "candidates": 12,
    "difficulty": {
     "medium": 2,
-    "easy": 6
+    "easy": 9
    },
    "reference_sha256": {
     "dut.spice": "c6dea04695a6262978cda8f26d55f013b6b9cfd4b46870387b2a7f71cc90926d",
@@ -123,12 +125,12 @@
   "lb_opamp_47_9": {
    "split": "development",
    "family": "two_stage_opamp",
-   "retained": 7,
-   "candidates": 9,
+   "retained": 11,
+   "candidates": 12,
    "difficulty": {
-    "easy": 5,
-    "hard": 1,
-    "medium": 1
+    "easy": 8,
+    "medium": 2,
+    "hard": 1
    },
    "reference_sha256": {
     "dut.spice": "81e12966315ef3f49a589d5573e68636feea45f5cf6ec9f95d473d517ab1afd8",
@@ -141,11 +143,11 @@
   "lb_opamp_8_7": {
    "split": "development",
    "family": "two_stage_opamp",
-   "retained": 7,
-   "candidates": 9,
+   "retained": 9,
+   "candidates": 12,
    "difficulty": {
-    "medium": 1,
-    "easy": 3,
+    "medium": 2,
+    "easy": 4,
     "hard": 3
    },
    "reference_sha256": {
@@ -160,7 +162,7 @@
    "split": "held_out",
    "family": "voltage_reference",
    "retained": 5,
-   "candidates": 10,
+   "candidates": 13,
    "difficulty": {
     "medium": 3,
     "hard": 2
@@ -176,35 +178,46 @@
  },
  "totals": {
   "circuits": 10,
-  "instances": 65,
+  "instances": 84,
   "by_split": {
-   "development": 37,
-   "held_out": 28
+   "development": 51,
+   "held_out": 33
   },
   "by_category": {
-   "parameter": 22,
-   "structural": 29,
-   "connectivity": 14
+   "parameter": 23,
+   "structural": 30,
+   "combined": 16,
+   "connectivity": 15
   },
   "by_method": {
    "rule_based": 30,
-   "fuzzed": 35
+   "fuzzed": 38,
+   "combined": 16
   },
   "by_difficulty": {
-   "hard": 17,
-   "medium": 17,
-   "easy": 31
+   "hard": 19,
+   "medium": 23,
+   "easy": 42
+  },
+  "by_fault_count": {
+   "1": 68,
+   "2": 16
   },
   "rejections": {
-   "still passes every spec": 19,
-   "does not simulate": 16,
-   "duplicate": 1
+   "still passes every spec": 17,
+   "does not simulate": 26,
+   "duplicate": 4
   },
   "acceptance_by_method": {
+   "combined": {
+    "candidates": 30,
+    "retained": 16,
+    "acceptance_rate": 0.533
+   },
    "fuzzed": {
     "candidates": 64,
-    "retained": 35,
-    "acceptance_rate": 0.547
+    "retained": 38,
+    "acceptance_rate": 0.594
    },
    "rule_based": {
     "candidates": 37,
@@ -213,9 +226,11 @@
    }
   },
   "rejections_by_method": {
-   "fuzzed/does not simulate": 14,
+   "combined/does not simulate": 11,
+   "combined/duplicate": 3,
+   "fuzzed/does not simulate": 13,
    "fuzzed/duplicate": 1,
-   "fuzzed/still passes every spec": 14,
+   "fuzzed/still passes every spec": 12,
    "rule_based/does not simulate": 2,
    "rule_based/still passes every spec": 5
   },

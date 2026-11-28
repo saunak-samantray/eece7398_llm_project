@@ -1,7 +1,9 @@
 # Dataset analysis — Part 1 deliverable 3
 
 Frozen 28 November 2026. Machine-readable: `DATASET-MANIFEST.json` (per-circuit checksums).
-**10 circuits, 65 verified fault instances.** Proposal target was 8–12 circuits and ~60–72 instances.
+**10 circuits, 84 verified fault instances.** Proposal target was 8–12 circuits and ~60–72
+instances; the per-design rate was exceeded, mostly because combined faults were added after the
+proposal was written (see *Combined faults* below).
 
 ## Coverage
 
@@ -19,10 +21,23 @@ more important than family-complete piloting. Stated as a limitation, not resolv
 
 | | count |
 |---|---|
-| instances | 65 (37 development / 28 held-out) |
-| by category | structural 29, parameter 22, connectivity 14 |
-| by method | fuzzed 35, rule-based 30 |
-| by difficulty | easy 31, medium 17, hard 17 |
+| instances | 84 (51 development / 33 held-out) |
+| by category | structural 30, parameter 23, combined 16, connectivity 15 |
+| by method | fuzzed 38, rule-based 30, combined 16 |
+| by difficulty | easy 42, medium 23, hard 19 |
+| by fault count | single 68, double 16 |
+
+## Combined faults
+
+16 instances carry **two** faults instead of one. They are stored as an ordered, hash-chained pair
+of patches: part 1's output hash must equal part 2's input hash, and reversal replays the chain
+backwards, so a combined instance is exactly as reversible as a single one. Part 2 is generated
+against the *intermediate* netlist, not the reference, so the two edits genuinely compose.
+
+Difficulty is measured by how loud the failure is, not by how many faults there are — a two-fault
+instance usually breaks every spec at once and lands in **easy**, which is why the easy tier grew.
+A combined fault is harder to *diagnose completely* (the agent must find both) while being easier
+to *notice*. Those are different axes and the dataset keeps them separate.
 
 ## Difficulty
 
@@ -35,10 +50,11 @@ nominal, or one that fails at only 6 of 9 conditions so nominal-only checking wo
 ## Solvability
 
 Every retained instance is solvable **by construction**: its reference passes every visible spec at
-all nine conditions, and reversing the recorded patch restores that reference byte-for-byte. All 65
-were independently re-verified (SHA-256 recomputed outside the pipeline): **65/65 reversible, zero
-failures**. An agent may also submit any other repair satisfying the contract — the 28 Nov pilot
-produced exactly that, an alternative fix that passed both visible and hidden checks.
+all nine conditions, and reversing the recorded patch (or patch chain) restores that reference
+byte-for-byte. All 84 were independently re-verified by `audit/verify_dataset.py`, which recomputes
+SHA-256 outside the pipeline and re-derives each instance's failing specs from raw metrics:
+**84/84 reversible, 0 problems.** An agent may also submit any other repair satisfying the
+contract.
 
 ## Verification method
 
@@ -51,28 +67,46 @@ errors — an early version got this backwards and discarded the three best faul
 
 ## Yield and rejections
 
-101 candidates generated, **65 retained (64%)**. Rejections: 19 simulated but still met every spec,
-16 did not simulate (invalid geometry, empty netlist), 1 duplicate. Rejections are recorded with
-reasons rather than discarded.
+131 candidates generated, **84 retained (64%)**. Rejections: 26 did not simulate, 17 simulated but
+still met every spec, 4 duplicates. Rejections are recorded with reasons rather than discarded.
 
 Acceptance rate separates sharply by generation method:
 
 | Method | Candidates | Retained | Acceptance |
 |---|---|---|---|
 | Rule-based | 37 | 30 | **81%** |
-| Fuzzed | 64 | 35 | **55%** |
+| Fuzzed | 64 | 38 | **59%** |
+| Combined | 30 | 16 | **53%** |
 
-Fuzzing pays for its coverage with roughly half its candidates: 14 mutations still met every visible
-spec, 14 did not simulate, 1 duplicated a retained instance. Rule-based injection, aimed by hand at
-elements known to matter, wastes about one try in five (5 still passed, 2 did not simulate). The gap
-is the cost of randomized search, and it is the robustness measure the fuzzer exists to provide — not
-a defect to tune away. Both figures are recorded in `DATASET-MANIFEST.json` under
-`acceptance_by_method` and `rejections_by_method`.
+Rule-based injection, aimed by hand at elements known to matter, wastes about one try in five
+(5 still passed, 2 did not simulate). Fuzzing pays for its coverage with roughly two candidates in
+five (12 still met every visible spec, 13 did not simulate, 1 duplicate). Combined faults are the
+least efficient (11 did not simulate, 3 duplicates) because stacking two edits roughly doubles the
+chance of producing a netlist ngspice refuses — and none were rejected for *still passing*, which
+is the expected shape. The gap between methods is the cost of randomized search, and it is the
+robustness measure the fuzzer exists to provide, not a defect to tune away. All figures are in
+`DATASET-MANIFEST.json` under `acceptance_by_method` and `rejections_by_method`.
 
-Per-circuit yield varies a lot (4/9 to 9/13) and is **not** tuned for uniformity. `F1` is lowest at
-6/14 because its design-equation bands (±5% cutoff, attenuation < −45 dB against an actual −56 dB)
-are looser than the tolerance bands derived for amplifiers, so more perturbations survive in spec.
-Tightening filter specs before any held-out run would raise its yield and difficulty.
+Per-circuit yield varies a lot and is **not** tuned for uniformity:
+
+| Circuit | Retained / candidates |
+|---|---|
+| `lb_opamp_43_9` | 11/12 |
+| `lb_opamp_47_9` | 11/12 |
+| `filter_F2_tow_thomas` | 10/16 |
+| `lb_opamp_1_1` | 9/13 |
+| `lb_opamp_8_7` | 9/12 |
+| `bias_B1_beta_multiplier` | 8/13 |
+| `filter_F1_sallen_key_lp4` | 7/17 |
+| `lb_opamp_33_7` | 7/12 |
+| `fan_smc` | 7/11 |
+| `ref_R1_bandgap` | 5/13 |
+
+`ref_R1_bandgap` is lowest at 5/13: a bandgap is a tightly balanced loop, so most stacked edits stop
+it converging altogether rather than shifting it off spec. `filter_F1` is next at 7/17 because its
+design-equation bands (±5% cutoff, attenuation < −45 dB against an actual −56 dB) are looser than the
+tolerance bands derived for amplifiers, so more perturbations survive in spec. Tightening filter
+specs before any held-out run would raise its yield and difficulty.
 
 ## How the split avoids overlap
 
@@ -90,9 +124,11 @@ held-out. **No group straddles the split.**
 
 ## Limitations
 
-- **No combined (multi-) faults.** Single faults are now validated, so they are unlocked but unbuilt.
-- **Instance split is 57/43, not two-thirds/one-third.** The *design-level* split is 6/4 (60/40);
-  instance counts drifted because held-out circuits happened to yield more.
+- **Instance split is 61/39, not two-thirds/one-third.** The *design-level* split is 6/4 (60/40);
+  instance counts drift because yield varies per circuit.
+- **Combined faults are pairs only.** Three-or-more chains are supported by the patch format but
+  were not generated: at two faults the simulate-rate is already 63%, and longer chains would mostly
+  be rejected.
 - **Development has no multi-stage amplifier** (see Coverage).
 - **Role-based rule operators are LOADBench-shaped.** They identify the input pair and output device
   by net name, so on `fan_smc` and the flat references most faults came from fuzzing instead.

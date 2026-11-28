@@ -54,6 +54,7 @@
   "instances": [
     {
       "status": "rejected",
+      "generation_method": "rule_based",
       "reason": "simulates and still passes every visible spec (no observable failure)",
       "name": "rb2-param-multiplier",
       "category": "parameter",
@@ -62,8 +63,7 @@
         "gain_dB": 79.51193349789759,
         "ugf_Hz": 2750275.6585183907,
         "pm_deg": 77.84632088147521
-      },
-      "generation_method": "rule_based"
+      }
     },
     {
       "status": "retained",
@@ -97,7 +97,8 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-002",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "n_faults": 1
     },
     {
       "status": "retained",
@@ -105,114 +106,110 @@
       "category": "structural",
       "generation_method": "fuzzed",
       "target_file": "dut.spice",
-      "target": "xm21:removed",
+      "target": "C0:removed",
       "failing_specs": [
-        "gain_dB",
-        "ugf_Hz",
         "pm_deg"
       ],
       "metrics_nominal": {
-        "gain_dB": -46.054383101116805,
-        "ugf_Hz": null,
-        "pm_deg": null
+        "gain_dB": 78.96036530316258,
+        "ugf_Hz": 18110804.155169155,
+        "pm_deg": -52.42244532237197
       },
       "patch": {
         "version": 1,
         "category": "structural",
         "seed": 200,
-        "target": "xm21:removed",
-        "old_line": "xm21 net043 net043 GNDA GNDA sky130_fd_pr__nfet_01v8 l='MOSFET_21_2_L_LOAD2_NMOS' w='MOSFET_21_2_W_LOAD2_NMOS*1' m='MOSFET_21_2_M_LOAD2_NMOS'\n",
-        "new_line": "* removed xm21\n",
+        "target": "C0:removed",
+        "old_line": "C0 net050 VOUT 'CAPACITOR_0'\n",
+        "new_line": "* removed C0\n",
         "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec",
-        "faulty_sha256": "35628cf95571e74997fefb21fc43e487215cc5aa9dd676b686125770a13ac45a"
+        "faulty_sha256": "60b54a6aab46f26dbb3c3596b2eef2039aa816d59b8a9275957bcaaeea6660d0"
       },
       "reversal": {
         "sha256_identical": true,
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-003",
-      "difficulty": "easy"
-    },
-    {
-      "status": "rejected",
-      "reason": "simulates and still passes every visible spec (no observable failure)",
-      "name": "fz2-connectivity",
-      "category": "connectivity",
-      "target": "xm6:bulk->net31",
-      "metrics": {
-        "gain_dB": 75.60913510794745,
-        "ugf_Hz": 2469786.629333591,
-        "pm_deg": 79.5012579520307
-      },
-      "generation_method": "fuzzed"
+      "difficulty": "hard",
+      "n_faults": 1
     },
     {
       "status": "retained",
-      "name": "fz3-structural",
+      "name": "fz2-structural",
       "category": "structural",
       "generation_method": "fuzzed",
       "target_file": "dut.spice",
-      "target": "xm1:removed",
+      "target": "xm19:removed",
       "failing_specs": [
         "gain_dB",
         "ugf_Hz",
         "pm_deg"
       ],
       "metrics_nominal": {
-        "gain_dB": -188.37360898633364,
+        "gain_dB": -181.9679773757813,
         "ugf_Hz": null,
         "pm_deg": null
       },
       "patch": {
         "version": 1,
         "category": "structural",
-        "seed": 202,
-        "target": "xm1:removed",
-        "old_line": "xm1 VB4 net013 VDDA VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_0_8_L_BIASCM_PMOS' w='MOSFET_0_8_W_BIASCM_PMOS*1' m='MOSFET_0_8_M_BIASCM_PMOS'\n",
-        "new_line": "* removed xm1\n",
+        "seed": 201,
+        "target": "xm19:removed",
+        "old_line": "xm19 DM_2 VB4 GNDA GNDA sky130_fd_pr__nfet_01v8 l='MOSFET_17_7_L_BIASCM_NMOS' w='MOSFET_17_7_W_BIASCM_NMOS*1' m='MOSFET_17_7_M_BIASCM_NMOS*8'\n",
+        "new_line": "* removed xm19\n",
         "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec",
-        "faulty_sha256": "0e6da092652000302d2f120dd9542c0ad1b1ed7a19fbca56811a11fbe2a211c0"
+        "faulty_sha256": "f471e917d256f0064cb4245092c0938d932dd46ec8b126ba4575b0768f8c2def"
       },
       "reversal": {
         "sha256_identical": true,
         "reversed_passes": true
       },
-      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-005",
-      "difficulty": "easy"
+      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-004",
+      "difficulty": "easy",
+      "n_faults": 1
+    },
+    {
+      "status": "rejected",
+      "generation_method": "fuzzed",
+      "reason": "does not simulate: no AC data: /home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-005/faulty/v1.89_T27/ac_out.txt not found.",
+      "name": "fz3-connectivity",
+      "category": "connectivity",
+      "target": "C0:terminal2->net54"
     },
     {
       "status": "retained",
-      "name": "fz4-connectivity",
-      "category": "connectivity",
+      "name": "fz4-structural",
+      "category": "structural",
       "generation_method": "fuzzed",
       "target_file": "dut.spice",
-      "target": "xm3:source->net54",
+      "target": "xm10:removed",
       "failing_specs": [
         "gain_dB",
         "ugf_Hz",
         "pm_deg"
       ],
       "metrics_nominal": {
-        "gain_dB": -20.1934261065877,
+        "gain_dB": -15.22801028156583,
         "ugf_Hz": null,
         "pm_deg": null
       },
       "patch": {
         "version": 1,
-        "category": "connectivity",
+        "category": "structural",
         "seed": 203,
-        "target": "xm3:source->net54",
-        "old_line": "xm3 VB3 net013 VDDA VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_0_8_L_BIASCM_PMOS' w='MOSFET_0_8_W_BIASCM_PMOS*1' m='MOSFET_0_8_M_BIASCM_PMOS'\n",
-        "new_line": "xm3 VB3 net013 net54 VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_0_8_L_BIASCM_PMOS' w='MOSFET_0_8_W_BIASCM_PMOS*1' m='MOSFET_0_8_M_BIASCM_PMOS'\n",
+        "target": "xm10:removed",
+        "old_line": "xm10 net043 net050 VDDA VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_10_1_L_gm2_PMOS' w='MOSFET_10_1_W_gm2_PMOS*1' m='MOSFET_10_1_M_gm2_PMOS'\n",
+        "new_line": "* removed xm10\n",
         "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec",
-        "faulty_sha256": "d95da5b1ca1bcdc220075be9a89d062d5556ef03ae9657bc61366ba74aa56936"
+        "faulty_sha256": "e4e367ff33ef5c77311c013b529071e80cb6a6be34193825f88a1f6fb525e211"
       },
       "reversal": {
         "sha256_identical": true,
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-006",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "n_faults": 1
     },
     {
       "status": "retained",
@@ -220,31 +217,34 @@
       "category": "parameter",
       "generation_method": "fuzzed",
       "target_file": "params.cir",
-      "target": "MOSFET_11_1_L_gmf2_PMOS x4.0",
+      "target": "MOSFET_0_8_L_BIASCM_PMOS x10.0",
       "failing_specs": [
+        "gain_dB",
+        "ugf_Hz",
         "pm_deg"
       ],
       "metrics_nominal": {
-        "gain_dB": 87.61703491874027,
-        "ugf_Hz": 2328139.5084553086,
-        "pm_deg": 65.83047332334161
+        "gain_dB": -181.3380296294349,
+        "ugf_Hz": null,
+        "pm_deg": null
       },
       "patch": {
         "version": 1,
         "category": "parameter",
         "seed": 204,
-        "target": "MOSFET_11_1_L_gmf2_PMOS x4.0",
-        "old_line": "+ MOSFET_10_1_W_gm2_PMOS=1 MOSFET_11_1_L_gmf2_PMOS=1 \n",
-        "new_line": "+ MOSFET_10_1_W_gm2_PMOS=1 MOSFET_11_1_L_gmf2_PMOS=4 \n",
+        "target": "MOSFET_0_8_L_BIASCM_PMOS x10.0",
+        "old_line": "+ MOSFET_0_8_L_BIASCM_PMOS=1 MOSFET_0_8_M_BIASCM_PMOS=16 \n",
+        "new_line": "+ MOSFET_0_8_L_BIASCM_PMOS=10 MOSFET_0_8_M_BIASCM_PMOS=16 \n",
         "reference_sha256": "7fd9ddc06c2de4aad44e62e406587ebb4778acfabe4d298624efbafac5b03247",
-        "faulty_sha256": "d1071f96e03fac176a4be99d6c2fcae6104b193d0acd2e0bec809a4c0a4372a8"
+        "faulty_sha256": "cd62c73f6ad40953794223c94b641e5f37854bb9c70cecf21beac8f41574ea2e"
       },
       "reversal": {
         "sha256_identical": true,
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-007",
-      "difficulty": "hard"
+      "difficulty": "easy",
+      "n_faults": 1
     },
     {
       "status": "retained",
@@ -252,14 +252,14 @@
       "category": "connectivity",
       "generation_method": "fuzzed",
       "target_file": "dut.spice",
-      "target": "xm5:source->net043",
+      "target": "xm15:bulk->VOUT",
       "failing_specs": [
         "gain_dB",
         "ugf_Hz",
         "pm_deg"
       ],
       "metrics_nominal": {
-        "gain_dB": -186.94242172764316,
+        "gain_dB": -53.46039715766763,
         "ugf_Hz": null,
         "pm_deg": null
       },
@@ -267,18 +267,92 @@
         "version": 1,
         "category": "connectivity",
         "seed": 205,
-        "target": "xm5:source->net043",
-        "old_line": "xm5 VOUTN VOUTN VDDA VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_0_8_L_BIASCM_PMOS' w='MOSFET_0_8_W_BIASCM_PMOS*1' m='MOSFET_0_8_M_BIASCM_PMOS'\n",
-        "new_line": "xm5 VOUTN VOUTN net043 VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_0_8_L_BIASCM_PMOS' w='MOSFET_0_8_W_BIASCM_PMOS*1' m='MOSFET_0_8_M_BIASCM_PMOS'\n",
+        "target": "xm15:bulk->VOUT",
+        "old_line": "xm15 VOUTN VB3 DM_2 GNDA sky130_fd_pr__nfet_01v8 l='MOSFET_17_7_L_BIASCM_NMOS' w='MOSFET_17_7_W_BIASCM_NMOS*1' m='MOSFET_17_7_M_BIASCM_NMOS*4'\n",
+        "new_line": "xm15 VOUTN VB3 DM_2 VOUT sky130_fd_pr__nfet_01v8 l='MOSFET_17_7_L_BIASCM_NMOS' w='MOSFET_17_7_W_BIASCM_NMOS*1' m='MOSFET_17_7_M_BIASCM_NMOS*4'\n",
         "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec",
-        "faulty_sha256": "8e37a554bbb3719c128b4b574916f76b623e8f91c787facd9e9c95793ccdebdd"
+        "faulty_sha256": "8b9fce37247403aac7e35439d18eac863709d9a6c53d0d1fc07c82e234470aa6"
       },
       "reversal": {
         "sha256_identical": true,
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-008",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "n_faults": 1
+    },
+    {
+      "status": "rejected",
+      "generation_method": "combined",
+      "reason": "does not simulate: no AC data: /home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-009/faulty/v1.89_T27/ac_out.txt not found.",
+      "name": "cb1-combined",
+      "category": "combined",
+      "target": "xm10:removed + C0:terminal2->net54"
+    },
+    {
+      "status": "retained",
+      "name": "cb2-combined",
+      "category": "combined",
+      "generation_method": "combined",
+      "target_file": "dut.spice",
+      "target": "xm15:bulk->VOUT + xm10:removed",
+      "failing_specs": [
+        "gain_dB",
+        "ugf_Hz",
+        "pm_deg"
+      ],
+      "metrics_nominal": {
+        "gain_dB": -13.821545263065323,
+        "ugf_Hz": null,
+        "pm_deg": null
+      },
+      "patch": {
+        "version": 1,
+        "category": "combined",
+        "kind": "chain",
+        "seed": 205,
+        "target": "xm15:bulk->VOUT + xm10:removed",
+        "parts": [
+          {
+            "version": 1,
+            "category": "connectivity",
+            "seed": 205,
+            "target": "xm15:bulk->VOUT",
+            "old_line": "xm15 VOUTN VB3 DM_2 GNDA sky130_fd_pr__nfet_01v8 l='MOSFET_17_7_L_BIASCM_NMOS' w='MOSFET_17_7_W_BIASCM_NMOS*1' m='MOSFET_17_7_M_BIASCM_NMOS*4'\n",
+            "new_line": "xm15 VOUTN VB3 DM_2 VOUT sky130_fd_pr__nfet_01v8 l='MOSFET_17_7_L_BIASCM_NMOS' w='MOSFET_17_7_W_BIASCM_NMOS*1' m='MOSFET_17_7_M_BIASCM_NMOS*4'\n",
+            "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec",
+            "faulty_sha256": "8b9fce37247403aac7e35439d18eac863709d9a6c53d0d1fc07c82e234470aa6"
+          },
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 203,
+            "target": "xm10:removed",
+            "old_line": "xm10 net043 net050 VDDA VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_10_1_L_gm2_PMOS' w='MOSFET_10_1_W_gm2_PMOS*1' m='MOSFET_10_1_M_gm2_PMOS'\n",
+            "new_line": "* removed xm10\n",
+            "reference_sha256": "8b9fce37247403aac7e35439d18eac863709d9a6c53d0d1fc07c82e234470aa6",
+            "faulty_sha256": "b09b4efd583e1aab6b28e6c558522f72084f8d3622b5e0c1b1856e603dafa15b"
+          }
+        ],
+        "n_faults": 2,
+        "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec",
+        "faulty_sha256": "b09b4efd583e1aab6b28e6c558522f72084f8d3622b5e0c1b1856e603dafa15b"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-010",
+      "difficulty": "easy",
+      "n_faults": 2
+    },
+    {
+      "status": "rejected",
+      "generation_method": "combined",
+      "reason": "does not simulate: no AC data: /home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/cand-011/faulty/v1.89_T27/ac_out.txt not found.",
+      "name": "cb3-combined",
+      "category": "combined",
+      "target": "xm10:removed + C0:terminal2->net54"
     }
   ]
 }

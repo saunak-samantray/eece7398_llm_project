@@ -23,19 +23,22 @@ that merely parses and runs?
 
 ## The dataset
 
-10 circuits, 65 verified fault instances.
+10 circuits, 84 verified fault instances.
 
 | | |
 |---|---|
 | Families | two-stage op-amp, multi-stage amplifier, active filter, bias/voltage reference |
-| Split | 6 designs development / 4 held-out; 37 / 28 instances |
-| Categories | 29 structural, 22 parameter, 14 connectivity |
-| Methods | 30 rule-based (81% accepted), 35 fuzzed (55% accepted) |
-| Difficulty | 31 easy, 17 medium, 17 hard |
+| Split | 6 designs development / 4 held-out; 51 / 33 instances |
+| Categories | 30 structural, 23 parameter, 16 combined, 15 connectivity |
+| Methods | 30 rule-based (81% accepted), 38 fuzzed (59% accepted), 16 combined (53% accepted) |
+| Difficulty | 42 easy, 23 medium, 19 hard |
+| Fault count | 68 single-fault, 16 double-fault |
 
 Every retained instance: starts from a reference that passes all nine supply/temperature
 points, measurably fails at least one visible spec after mutation, and reverses to a
-byte-identical copy of the reference. Rejected candidates are kept with their reasons.
+byte-identical copy of the reference. Combined faults are hash-chained patch pairs and
+reverse the same way. Rejected candidates are kept with their reasons. Independently
+re-verified by `audit/verify_dataset.py`: 84/84 reversible, 0 problems.
 
 ## Prerequisites
 
@@ -99,19 +102,27 @@ legal + every visible spec + every hidden test.
 **Part 1 is complete and frozen.** Part 2 is not run. What is missing is recorded in
 `audit/` rather than left for a reader to discover:
 
-- Diagnosis scoring (proposal III.C) is not implemented.
-- Results are not aggregated by family, category, method or difficulty.
-- Runs do not log model id, version, prompts, tokens, cost or elapsed time.
-- The harness is bound to one circuit; held-out instances cannot be run yet.
-- Four of ten circuits do not regenerate byte-identically under the current generator,
-  because the generator was fixed after they were built.
-- No combined (multi-) faults.
-- No process-corner or Monte Carlo verification.
+- **No real agent evaluation has been run.** The three-condition experiment is the
+  remaining work; the harness is proven end-to-end only with stub agents.
+- Time and token budgets are deliberately unset (`None`). `stage5-eval/budget.py`
+  measures them from a development pilot; writing a cap before that measurement would be
+  the guess the proposal exists to avoid.
+- Diagnosis explanation validity needs two human raters; only the automatic scores
+  (localization, category, diagnosis-edit consistency) and the Cohen's kappa calculation
+  are in code.
+- Hidden tests H2/H3 (offset, supply current) only apply to the five LOADBench op-amps;
+  the other five circuits are covered by nine-point corner compliance alone, and report
+  `not_applicable` rather than a silent pass.
+- "Hidden suite frozen before any agent run" cannot be evidenced for the period before
+  version control existed. It is provable from the first commit onward.
+- No process-corner (ss/ff/sf/fs) or Monte Carlo verification.
+- No IEEE-format report yet.
 
 ## Reproducibility caveats
 
-The dataset is reproducible only for the six circuits noted above. Two different SKY130
-PDKs are used across the dataset. Claude Code is a proprietary, versioned dependency; its
+All ten circuits were regenerated with the current generator, so the dataset matches the
+shipped code. Two different SKY130 PDKs are used across the dataset, and neither they nor
+ngspice are in this repository — both must be built or fetched first. Claude Code is a proprietary, versioned dependency; its
 behaviour is not guaranteed stable across releases, and no credentials are distributed with
 this repository.
 

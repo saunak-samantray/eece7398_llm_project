@@ -75,7 +75,8 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/ref_R1_bandgap/cand-001",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "n_faults": 1
     },
     {
       "status": "retained",
@@ -107,7 +108,8 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/ref_R1_bandgap/cand-002",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "n_faults": 1
     },
     {
       "status": "retained",
@@ -139,10 +141,12 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/ref_R1_bandgap/cand-003",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "n_faults": 1
     },
     {
       "status": "rejected",
+      "generation_method": "fuzzed",
       "reason": "simulates and still passes every visible spec (no observable failure)",
       "name": "fz1-parameter",
       "category": "parameter",
@@ -150,8 +154,7 @@
       "metrics": {
         "vref_V": 1.161773,
         "iq_A": 4.10852e-05
-      },
-      "generation_method": "fuzzed"
+      }
     },
     {
       "status": "retained",
@@ -182,23 +185,24 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/ref_R1_bandgap/cand-005",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "n_faults": 1
     },
     {
       "status": "rejected",
+      "generation_method": "fuzzed",
       "reason": "does not simulate: exit 1 could not find a valid modelname;     Simulation interrupted due to error!; Error: incomplete or empty netlist",
       "name": "fz3-parameter",
       "category": "parameter",
-      "target": "xmp4.l",
-      "generation_method": "fuzzed"
+      "target": "xmp4.l"
     },
     {
       "status": "rejected",
+      "generation_method": "fuzzed",
       "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
       "name": "fz4-connectivity",
       "category": "connectivity",
-      "target": "Xra0:gate<->bulk",
-      "generation_method": "fuzzed"
+      "target": "Xra0:gate<->bulk"
     },
     {
       "status": "retained",
@@ -229,10 +233,12 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/ref_R1_bandgap/cand-008",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "n_faults": 1
     },
     {
       "status": "rejected",
+      "generation_method": "fuzzed",
       "reason": "simulates and still passes every visible spec (no observable failure)",
       "name": "fz6-connectivity",
       "category": "connectivity",
@@ -240,16 +246,39 @@
       "metrics": {
         "vref_V": 1.161055,
         "iq_A": 3.93537e-05
-      },
-      "generation_method": "fuzzed"
+      }
     },
     {
       "status": "rejected",
+      "generation_method": "fuzzed",
       "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
       "name": "fz7-connectivity",
       "category": "connectivity",
-      "target": "Xrb7:bulk<->drain",
-      "generation_method": "fuzzed"
+      "target": "Xrb7:bulk<->drain"
+    },
+    {
+      "status": "rejected",
+      "generation_method": "combined",
+      "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
+      "name": "cb1-combined",
+      "category": "combined",
+      "target": "xmp2.l + Xra0:gate<->bulk"
+    },
+    {
+      "status": "rejected",
+      "generation_method": "combined",
+      "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
+      "name": "cb2-combined",
+      "category": "combined",
+      "target": "Xra0:gate<->bulk + xmn4:source->q2x"
+    },
+    {
+      "status": "rejected",
+      "generation_method": "combined",
+      "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
+      "name": "cb3-combined",
+      "category": "combined",
+      "target": "Xra0:gate<->bulk + Xrb2:drain<->source"
     }
   ]
 }

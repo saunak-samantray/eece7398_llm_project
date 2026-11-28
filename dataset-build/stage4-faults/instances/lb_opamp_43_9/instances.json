@@ -91,7 +91,8 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_43_9/cand-001",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "n_faults": 1
     },
     {
       "status": "retained",
@@ -127,7 +128,8 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_43_9/cand-002",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "n_faults": 1
     },
     {
       "status": "retained",
@@ -163,7 +165,8 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_43_9/cand-003",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "n_faults": 1
     },
     {
       "status": "retained",
@@ -199,7 +202,8 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_43_9/cand-004",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "n_faults": 1
     },
     {
       "status": "retained",
@@ -235,7 +239,8 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_43_9/cand-005",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "n_faults": 1
     },
     {
       "status": "retained",
@@ -269,7 +274,8 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_43_9/cand-006",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "n_faults": 1
     },
     {
       "status": "retained",
@@ -305,10 +311,12 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_43_9/cand-007",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "n_faults": 1
     },
     {
       "status": "rejected",
+      "generation_method": "fuzzed",
       "reason": "simulates and still passes every visible spec (no observable failure)",
       "name": "fz5-connectivity",
       "category": "connectivity",
@@ -318,8 +326,7 @@
         "ugf_Hz": 32400659.998973668,
         "pm_deg": 56.35788253087741,
         "swing_V": 1.1941667999999999
-      },
-      "generation_method": "fuzzed"
+      }
     },
     {
       "status": "retained",
@@ -354,7 +361,185 @@
         "reversed_passes": true
       },
       "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_43_9/cand-009",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "n_faults": 1
+    },
+    {
+      "status": "retained",
+      "name": "cb1-combined",
+      "category": "combined",
+      "generation_method": "combined",
+      "target_file": "params.cir",
+      "target": "param_wNormalTransistorNmos11 x0.1 + param_wNormalTransistorPmos17 x0.05",
+      "failing_specs": [
+        "gain_dB",
+        "ugf_Hz",
+        "pm_deg",
+        "swing_V"
+      ],
+      "metrics_nominal": {
+        "gain_dB": -67.29480422333503,
+        "ugf_Hz": null,
+        "pm_deg": null,
+        "swing_V": 0.0003084599999999965
+      },
+      "patch": {
+        "version": 1,
+        "category": "combined",
+        "kind": "chain",
+        "seed": 200,
+        "target": "param_wNormalTransistorNmos11 x0.1 + param_wNormalTransistorPmos17 x0.05",
+        "parts": [
+          {
+            "version": 1,
+            "category": "parameter",
+            "seed": 200,
+            "target": "param_wNormalTransistorNmos11 x0.1",
+            "old_line": ".param param_wNormalTransistorNmos11=203.46\n",
+            "new_line": ".param param_wNormalTransistorNmos11=20.35\n",
+            "reference_sha256": "1e95320eb897f246f83aa76cd961193e7041fb4dc16c73a43caa44d5505f186f",
+            "faulty_sha256": "ae39cad5f0445dfd682f3fd0220fec1ed66a2de151f892b945e4fa057eac957e"
+          },
+          {
+            "version": 1,
+            "category": "parameter",
+            "seed": 101,
+            "target": "param_wNormalTransistorPmos17 x0.05",
+            "old_line": ".param param_wNormalTransistorPmos17=194.96\n",
+            "new_line": ".param param_wNormalTransistorPmos17=9.75\n",
+            "reference_sha256": "ae39cad5f0445dfd682f3fd0220fec1ed66a2de151f892b945e4fa057eac957e",
+            "faulty_sha256": "31dbe365edaa2ae608f237bd93d0c493312115f7353017bb78ec6cef8f36fe04"
+          }
+        ],
+        "n_faults": 2,
+        "reference_sha256": "1e95320eb897f246f83aa76cd961193e7041fb4dc16c73a43caa44d5505f186f",
+        "faulty_sha256": "31dbe365edaa2ae608f237bd93d0c493312115f7353017bb78ec6cef8f36fe04"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_43_9/cand-010",
+      "difficulty": "easy",
+      "n_faults": 2
+    },
+    {
+      "status": "retained",
+      "name": "cb2-combined",
+      "category": "combined",
+      "generation_method": "combined",
+      "target_file": "dut.spice",
+      "target": "XNormalTransistorPmos15:removed + XNormalTransistorNmos7:drain<->gate",
+      "failing_specs": [
+        "gain_dB",
+        "ugf_Hz",
+        "pm_deg",
+        "swing_V"
+      ],
+      "metrics_nominal": {
+        "gain_dB": -168.010787026162,
+        "ugf_Hz": null,
+        "pm_deg": null,
+        "swing_V": 0.0
+      },
+      "patch": {
+        "version": 1,
+        "category": "combined",
+        "kind": "chain",
+        "seed": 202,
+        "target": "XNormalTransistorPmos15:removed + XNormalTransistorNmos7:drain<->gate",
+        "parts": [
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 202,
+            "target": "XNormalTransistorPmos15:removed",
+            "old_line": "XNormalTransistorPmos15 outFirstStage FirstStageYout1 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "new_line": "* removed XNormalTransistorPmos15\n",
+            "reference_sha256": "c6dea04695a6262978cda8f26d55f013b6b9cfd4b46870387b2a7f71cc90926d",
+            "faulty_sha256": "f5f5fab827d52fec2bcdf67da44ef912e718b79db1a81293e04ea8bea7d0ddf4"
+          },
+          {
+            "version": 1,
+            "category": "connectivity",
+            "seed": 103,
+            "target": "XNormalTransistorNmos7:drain<->gate",
+            "old_line": "XNormalTransistorNmos7 out outInputVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "new_line": "XNormalTransistorNmos7 outInputVoltageBiasXXnXX1 out outSourceVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "reference_sha256": "f5f5fab827d52fec2bcdf67da44ef912e718b79db1a81293e04ea8bea7d0ddf4",
+            "faulty_sha256": "474ea3db751b3f991442771dd68d60b0c9aa7bd624bf36c759350ac80602df0a"
+          }
+        ],
+        "n_faults": 2,
+        "reference_sha256": "c6dea04695a6262978cda8f26d55f013b6b9cfd4b46870387b2a7f71cc90926d",
+        "faulty_sha256": "474ea3db751b3f991442771dd68d60b0c9aa7bd624bf36c759350ac80602df0a"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_43_9/cand-011",
+      "difficulty": "easy",
+      "n_faults": 2
+    },
+    {
+      "status": "retained",
+      "name": "cb3-combined",
+      "category": "combined",
+      "generation_method": "combined",
+      "target_file": "dut.spice",
+      "target": "XNormalTransistorNmos11:gate<->bulk + XNormalTransistorPmos15:gate->out",
+      "failing_specs": [
+        "gain_dB",
+        "ugf_Hz",
+        "pm_deg",
+        "swing_V"
+      ],
+      "metrics_nominal": {
+        "gain_dB": -269.86056949385886,
+        "ugf_Hz": null,
+        "pm_deg": null,
+        "swing_V": null
+      },
+      "patch": {
+        "version": 1,
+        "category": "combined",
+        "kind": "chain",
+        "seed": 203,
+        "target": "XNormalTransistorNmos11:gate<->bulk + XNormalTransistorPmos15:gate->out",
+        "parts": [
+          {
+            "version": 1,
+            "category": "connectivity",
+            "seed": 203,
+            "target": "XNormalTransistorNmos11:gate<->bulk",
+            "old_line": "XNormalTransistorNmos11 FirstStageYsourceGCC2 outSourceVoltageBiasXXnXX2 sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos11} l={param_lNormalTransistorNmos11} m={param_mNormalTransistorNmos11} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "new_line": "XNormalTransistorNmos11 FirstStageYsourceGCC2 sourceNmos sourceNmos outSourceVoltageBiasXXnXX2 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos11} l={param_lNormalTransistorNmos11} m={param_mNormalTransistorNmos11} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "reference_sha256": "c6dea04695a6262978cda8f26d55f013b6b9cfd4b46870387b2a7f71cc90926d",
+            "faulty_sha256": "2766907a26ad5326790753f56a34ab3863fab2d7cbe49d0ce20ddc842597b022"
+          },
+          {
+            "version": 1,
+            "category": "connectivity",
+            "seed": 205,
+            "target": "XNormalTransistorPmos15:gate->out",
+            "old_line": "XNormalTransistorPmos15 outFirstStage FirstStageYout1 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "new_line": "XNormalTransistorPmos15 outFirstStage out sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "reference_sha256": "2766907a26ad5326790753f56a34ab3863fab2d7cbe49d0ce20ddc842597b022",
+            "faulty_sha256": "1eeb0384a8659ef8d9a654fb16bf70c9aa8c48b9f405c586673b8b4eb48153a1"
+          }
+        ],
+        "n_faults": 2,
+        "reference_sha256": "c6dea04695a6262978cda8f26d55f013b6b9cfd4b46870387b2a7f71cc90926d",
+        "faulty_sha256": "1eeb0384a8659ef8d9a654fb16bf70c9aa8c48b9f405c586673b8b4eb48153a1"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_43_9/cand-012",
+      "difficulty": "easy",
+      "n_faults": 2
     }
   ]
 }
