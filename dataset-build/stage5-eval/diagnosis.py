@@ -31,8 +31,12 @@ def affected(inst):
     # a params.cir fault names a parameter; map param_wFoo / wFoo back to element Foo
     m=re.match(r'(?:param_)?[wlm](.+)$',head)
     if m: out.add(m.group(1)); out.add('X'+m.group(1))
-    # devices and nodes on the changed line
-    for line in (inst['patch'].get('old_line',''),inst['patch'].get('new_line','')):
+    # devices and nodes on the changed line(s); a combined fault contributes every part
+    pat=inst['patch']
+    parts=pat['parts'] if pat.get('kind')=='chain' else [pat]
+    for q in parts: out.add(re.split(r'[.:\s]',q.get('target',''))[0])
+    lines=[x for q in parts for x in (q.get('old_line',''),q.get('new_line',''))]
+    for line in lines:
         toks=line.split()
         if not toks: continue
         out.add(toks[0])                       # the device

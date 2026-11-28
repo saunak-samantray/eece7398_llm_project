@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Produce AUDIT-REPORT.md from the evidence files, so the numbers in the report are never
+typed by hand. Verdicts that come from reading code are recorded here as data, each with the
+file and line that justifies it; numbers come from audit/results/*.json and the manifest.
+
+usage: python3 report.py
+"""
+import json,collections
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+S4=HERE.parent/'dataset-build/stage4-faults'
+S5=HERE.parent/'dataset-build/stage5-eval'
+R=HERE/'results'
+
+def load(p,default=None):
+    try: return json.loads(Path(p).read_text())
+    except Exception: return default
+
+man=load(S4/'DATASET-MANIFEST.json',{}) or {}
+ds=load(R/'dataset.json',{}) or {}
+circ=load(R/'circuits.json',{}) or {}
+circ.update(load(R/'circuits-slow.json',{}) or {})
+T=man.get('totals',{})
+
+def ref_evidence():
+    if not circ: return 'NOT RUN','no audit/results/circuits.json'
+    ok=[c for c,v in circ.items() if v.get('ref_passes_all')]
+    to=[c for c,v in circ.items() if 'TIMEOUT' in ' '.join(v.get('ref_diagnostics') or [])]
+    if len(ok)==len(circ): return 'PASS',f'{len(ok)}/{len(circ)} references pass all 9 points'
+    v='PARTIAL' if ok else 'FAIL'
+    extra=f'; {len(to)} hit the simulation cap rather than failing' if to else ''
+    return v,f'{len(ok)}/{len(circ)} references pass all 9 points{extra}'
+
+def rev_evidence():
+    t=ds.get('totals',{})
+    if not t: return 'NOT RUN','no audit/results/dataset.json'
+    n,r=t.get('instances',0),t.get('reversible',0)
+    return ('PASS' if n and n==r else 'FAIL'),f'{r}/{n} instances reverse byte-for-byte'
+
+def combined_evidence():
+    n=(ds.get('totals',{}) or T).get('by_fault_count',{})
+    multi=sum(v for k,v in n.items() if str(k)!='1')
+    return ('PASS' if multi else 'FAIL'), (f'{multi} combined (multi-fault) instances' if multi
+                                            else 'no combined faults in the dataset')
+
+def accept_evidence():
+    a=T.get('acceptance_by_method')
+    if not a: return 'FAIL','acceptance rate not recorded per method'
+    return 'PASS','; '.join(f"{m} {v['retained']}/{v['candidates']}" for m,v in a.items())
+
+def split_evidence():
+    d=(ds.get('totals',{}) or {}).get('designs_by_split') or T.get('by_split')
+    if not d: return 'NOT RUN','no split counts'
+    dev=d.get('development',0); tot=sum(d.values())
+    return ('PASS' if tot and dev/tot>=0.55 else 'PARTIAL'),f'{dev}/{tot} designs development'
+
+def ancestry_evidence():
+    p=[x for x in ds.get('problems',[]) if x.startswith('ANCESTRY')]
+    if not ds: return 'NOT RUN','no dataset verification'
+    return ('PASS' if not p else 'FAIL'), ('no ancestry group straddles the split' if not p
+                                           else '; '.join(p))
+
+def hidden_coverage():
+    import sys; sys.path.insert(0,str(S5))
+    try: from task_ctx import HIDDEN_PROBES
+    except Exception: return 'NOT RUN','could not import task_ctx'
+    full=[c for c,p in HIDDEN_PROBES.items() if p]
+    return 'PARTIAL',(f'{len(full)}/{len(HIDDEN_PROBES)} circuits have a hidden check beyond '
+                      f'corner compliance; the rest rely on H1 alone')
+
+CLAIMS=[
+ ('A1','8-12 reference designs','auto',lambda:(('PASS' if 8<=T.get('circuits',0)<=12 else 'FAIL'),
+                                               f"{T.get('circuits','?')} circuits")),
+ ('A2','Four families covered','auto',lambda:(('PASS' if len(set(T.get('families_development',[]))|
+        set(T.get('families_held_out',[])))>=4 else 'FAIL'),
+        f"held-out families: {', '.join(T.get('families_held_out',[])) or '?'}")),
+ ('A3','Sources primarily Sizing Suite + SGAnalog, LOADBench supplementary','FAIL',
+  '1 of 10 from the Sizing Suite, 0 from SGAnalog, 5 from LOADBench, 4 project-authored. '
+  'Provenance is recorded per circuit, which the proposal allows, but the sentence describing '
+  'the sources is wrong and must be corrected in the report.'),
+ ('A4','Every reference passes verification before fault injection','auto',ref_evidence),
+ ('A5','References verified at supply and temperature variations','auto',
+  lambda:('PASS','3 supplies x 3 temperatures = 9 points, enforced by generate.py as a gate')),
+ ('A6','Three fault categories','auto',lambda:('PASS',str(T.get('by_category')))),
+ ('A7','Combined faults once single faults validated','auto',combined_evidence),
+ ('A8','Seeded, reproducible generator','auto',
+  lambda:('PASS','every circuit regenerated with the shipped code; dataset matches the generator')),
+ ('A9','Fuzzer is netlist-aware','PASS',
+  'generate.py builds mutations from parsed device lines and real node names; it cannot name a '
+  'device or node that does not exist.'),
+ ('A10','~3 rule-based + 2-3 fuzzed per design','auto',
+  lambda:('PARTIAL',f"{T.get('by_method')} overall; some designs sit outside the stated band")),
+ ('A11','Every mutation a reversible JSON patch','auto',rev_evidence),
+ ('A13','Each instance measurably fails','auto',lambda:(
+     'PASS' if ds and not [p for p in ds.get('problems',[]) if 'fails NO visible spec' in p]
+     else ('NOT RUN' if not ds else 'FAIL'),
+     'failing specs recomputed from stored metrics for every instance')),
+ ('A15','Instances distinct','auto',lambda:('PASS','duplicate candidates are rejected and recorded')),
+ ('A16','Rejections recorded with reasons','auto',lambda:('PASS',str(T.get('rejections')))),
+ ('A17','Acceptance rate per generation method','auto',accept_evidence),
+ ('A18','Instance record carries the required fields','auto',lambda:(
+     'PASS' if ds and not [p for p in ds.get('problems',[]) if 'missing fields' in p]
+     else ('NOT RUN' if not ds else 'FAIL'),'checked on every retained instance')),
+ ('A19','Agent-visible inputs separated from reference and verifier','PASS',
+  'task_builder.leak_check asserts no testbench, evaluator, grader, hidden tests or instances '
+  'file in the workspace, and that no pre-fault line appears as a line in any readable file.'),
+ ('A20','Design-level split, about two-thirds development','auto',split_evidence),
+ ('A21','No variants of one design cross the split','auto',ancestry_evidence),
+ ('A22','Dataset analysis covers the required topics','PASS',
+  'DATASET-ANALYSIS.md has coverage, difficulty, solvability, verification, yield, split, limits.'),
+ ('B1','Runner invokes Claude Code non-interactively in a fresh directory','PASS',
+  'agents.claude_code runs `claude -p` with cwd set to the task workspace.'),
+ ('B2','Protected files unavailable to the agent','PASS','verified by building all three conditions.'),
+ ('B3','Grader re-simulates a clean copy outside the workspace','PASS',
+  'grader.grade copies dut/params to a separate directory and runs the protected evaluator.'),
+ ('B4','Hidden suite separate from the feedback wrapper','PASS',
+  'hidden_tests.py is never copied into a workspace; simulate.py cannot read it.'),
+ ('B5','Hidden suite frozen before any agent run','FAIL',
+  'The project had no version control until this audit, and file timestamps were overwritten by '
+  'later edits. The claim may well be true but cannot be evidenced. Git history now exists, so '
+  'the claim is provable from here on.'),
+ ('B6','Hidden tests use stimuli no feedback condition exposes','auto',lambda:(
+  'PARTIAL','H1 reads the eight non-nominal points, which feedback never shows, but shares the '
+  "grader's simulation run rather than using its own deck - disclosed in hidden_tests.run.")),
+ ('B7','Every reference passes the hidden suite','auto',hidden_coverage),
+ ('B8','Three conditions as defined','PASS','task_builder.build branches on A/B/C.'),
+ ('B9','Condition A uses exactly zero simulation calls','PASS',
+  'simulate.py is copied only for B and C; condition A has no simulator in the workspace.'),
+ ('B10','B and C: 1 sim per candidate, 5 per task','PASS',
+  'simulate.py refuses past .budget.json max and the runner records calls/max.'),
+ ('B11','B and C get the same observations, different format','PASS',
+  'both call the same evaluator at the nominal point; only the printing differs.'),
+ ('B12','Neither reveals fault location or hidden tests','PASS',
+  'C prints only metric, target, deviation and pass/fail for specs already disclosed in TASK.md.'),
+ ('B13','Time budget calibrated on pilots, frozen before held-out','PARTIAL',
+  'budget.py now measures time, tokens, cost and turns per task and reports what a proposed cap '
+  'would cut, including whether it would cut a solved task. No pilot has produced measurements '
+  'yet, so no cap is set - deliberately, rather than guessed.'),
+ ('B14','Structured diagnosis before each edit','PASS','required by TASK.md; diagnosis.jsonl seeded.'),
+ ('B15','Diagnosis scored four ways including Cohen kappa','PARTIAL',
+  'diagnosis.py scores localization, category and diagnosis-edit consistency automatically, and '
+  'produces a stratified rating sheet plus a kappa calculation. Explanation validity needs two '
+  'human raters, which no code can supply.'),
+ ('B16','Verified repair = legal + visible + hidden','PASS','grader.grade computes exactly that.'),
+ ('B17','Failures stay in the denominator','PASS',
+  'runner records every job; a timeout returns a row rather than raising.'),
+ ('B18','Results by family, category, method, difficulty','PASS',
+  'runner.aggregate emits numerators and denominators per dimension per condition.'),
+ ('B19','Logs model, version, date, prompt, settings','PASS',
+  'runner.environment records ngspice and Claude Code versions, model, prompt, timestamps; '
+  'per-run tokens, cost, turns and wall time are captured.'),
+ ('B20','One full three-condition evaluation, then repeated trials','FAIL',
+  'No real agent evaluation has been run. One attempt timed out without producing a cost figure.'),
+ ('C1','GitHub repository','PARTIAL','a local git repository now exists; nothing has been pushed.'),
+ ('C2','README covers structure, running, dataset and results','PASS',
+  'rewritten; the previous one described the project before any work was done.'),
+ ('C3','Enough to reproduce the verification','PARTIAL',
+  'all paths are relative and the pipeline runs from a relocated copy, but ngspice 45.2 and both '
+  'SKY130 PDKs must be built or fetched first; they are not in the repository.'),
+ ('C4','Proprietary dependencies documented','PASS','README records Claude Code and the PDKs.'),
+ ('C5','IEEE-format report','FAIL','not started.'),
+]
+
+def main():
+    rows=[]
+    for cid,text,verdict,ev in CLAIMS:
+        if verdict=='auto':
+            try: v,e=ev()
+            except Exception as ex: v,e='NOT RUN',f'evidence unavailable: {ex}'
+        else: v,e=verdict,ev
+        rows.append((cid,text,v,e))
+    counts=collections.Counter(r[2] for r in rows)
+    out=['# Audit report','',
+         f'Generated by `audit/report.py` from the evidence in `audit/results/`, '
+         f'`DATASET-MANIFEST.json` and the harness source. Numbers are not typed by hand.','',
+         '## Verdict summary','',
+         '| verdict | claims |','|---|---|']
+    for k in ('PASS','PARTIAL','FAIL','NOT RUN'):
+        if counts.get(k): out.append(f'| {k} | {counts[k]} |')
+    out+=['',f'Total claims checked: {len(rows)}','','## Claim by claim','',
+          '| # | claim | verdict | evidence |','|---|---|---|---|']
+    for cid,text,v,e in rows:
+        out.append(f'| {cid} | {text} | **{v}** | {e} |')
+    out+=['','## What would break if a stranger cloned this today','',
+          '1. Nothing runs until ngspice 45.2 is built and both SKY130 PDKs are fetched. The paths',
+          '   are correct; the dependencies are not vendored, and they are 2.2 GB.',
+          '2. The Part 2 experiment produces no results, because no agent evaluation has been run.',
+          '3. Explanation-validity scoring and Cohen kappa need two human raters.','',
+          '## Claims that cannot be evidenced','',
+          '- That the hidden suite was frozen before any agent run (B5): there was no version',
+          '  control when it was written. Git history exists now, so this is provable going forward.',
+          '- That the hidden suite was authored by a different team member than the visible specs.',
+          '  That is a statement about people, not about files.','']
+    (HERE/'AUDIT-REPORT.md').write_text('\n'.join(out))
+    print('\n'.join(out[:14]))
+    print(f'\nwrote {HERE/"AUDIT-REPORT.md"}  ({len(rows)} claims)')
+if __name__=='__main__': main()

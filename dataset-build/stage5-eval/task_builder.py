@@ -90,12 +90,19 @@ def leak_check(w,instance=None,circuit=None):
     if instance is not None:
         # whole-line comparison: "...Pmos6=1" is a PREFIX of the faulty "...Pmos6=10", so a
         # substring test false-positives on every parameter fault.
-        answer=instance['patch']['old_line'].strip()
+        pat=instance['patch']
+        answers=[q['old_line'].strip() for q in pat['parts']] if pat.get('kind')=='chain' \
+                else [pat['old_line'].strip()]
         for p,t in blobs.items():
-            assert answer not in [ln.strip() for ln in t.splitlines()], \
-                f'LEAK: the pre-fault line (the answer) appears as a line in {p.name}'
+            lines=[ln.strip() for ln in t.splitlines()]
+            for answer in answers:
+                assert answer not in lines, \
+                    f'LEAK: a pre-fault line (the answer) appears as a line in {p.name}'
         for p,t in blobs.items():
-            assert instance['patch']['reference_sha256'] not in t, f'LEAK: reference hash in {p.name}'
+            hashes=[q['reference_sha256'] for q in pat['parts']] if pat.get('kind')=='chain' \
+                   else [pat['reference_sha256']]
+            for h in hashes:
+                assert h not in t, f'LEAK: reference hash in {p.name}'
     circ=circuit if isinstance(circuit,Circuit) else Circuit(circuit or instance['circuit_id'])
     ref_dut=(circ.ref/'dut.spice').read_text()
     for p,t in blobs.items():

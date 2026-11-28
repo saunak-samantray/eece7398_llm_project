@@ -23,7 +23,9 @@ def environment(agent_names):
     never guessed."""
     env=dict(utc=datetime.now(timezone.utc).isoformat(timespec='seconds'),
              python=platform.python_version(),platform=platform.platform(),
-             ngspice=None,claude_code=None,model=None,prompt=None)
+             ngspice=None,claude_code=None,model=None,prompt=None,
+             time_budget_s=getattr(agents,'TIME_BUDGET_S',None),
+             token_budget=getattr(agents,'TOKEN_BUDGET',None))
     try:
         ng=next(d for d in HERE.resolve().parents if (d/'tools/ngspice-45.2/bin/ngspice').exists())
         out=subprocess.run([str(ng/'tools/ngspice-45.2/bin/ngspice'),'--version'],
@@ -58,7 +60,9 @@ def one(job):
                 generation_method=inst['generation_method'],difficulty=inst.get('difficulty'),
                 condition=cond,agent=agent_name,agent_error=res.get('error'),
                 agent_meta={k:v for k,v in res.items()
-                    if k in ('turns','cost_usd','duration_ms','wall_s','exit_code','result','applied','note')},
+                    if k in ('turns','cost_usd','duration_ms','wall_s','exit_code','result','applied','note',
+                             'tokens_in','tokens_out','tokens_total','tokens_cache_read',
+                             'timed_out','timeout_s','diagnoses')},
                 wall_seconds=wall,edits=res.get('edits'),sim_calls=b.get('calls',0),
                 budget_max=b.get('max',0),diagnoses=len(diag),diagnosis_records=diag,
                 **{k:g[k] for k in ('legal','visible_pass','hidden_pass','verified_repair')},
@@ -86,7 +90,13 @@ def main():
     ap.add_argument('--instances',default='')
     ap.add_argument('--workers',type=int,default=4)
     ap.add_argument('--out',default='results.json')
+    ap.add_argument('--time-budget',type=float,default=None,
+                    help='hard per-task wall cap in seconds (enforced)')
+    ap.add_argument('--token-budget',type=int,default=None,
+                    help='per-task token threshold (monitored and reported, NOT enforced)')
     a=ap.parse_args()
+    if a.time_budget: agents.TIME_BUDGET_S=a.time_budget
+    if a.token_budget: agents.TOKEN_BUDGET=a.token_budget
     cids=(a.circuit.split(',') if a.circuit else
           task_ctx.all_circuits() if a.split=='all' else task_ctx.circuits_for(a.split))
     sel=[i for c in cids for i in Circuit(c).instances()]
@@ -100,7 +110,11 @@ def main():
     note=('Contains STUB agents, which prove the loop (isolation, feedback, budget, grader, '
           'metrics) and are NOT the experiment.') if stub else 'Agent evaluation run.'
     (HERE/a.out).write_text(json.dumps(dict(
-        note=note,environment=environment(agl),circuits=cids,instances=len(sel),
+        note=note,environment=environment(agl),
+        budgets=dict(candidate_edits=5,time_budget_s=a.time_budget,token_budget=a.token_budget,
+                     token_budget_enforced=False,
+                     note='time is a hard cap; tokens are monitored and reported, not enforced'),
+        circuits=cids,instances=len(sel),
         conditions=cnd,agents=agl,aggregate=aggregate(rows),rows=rows),indent=1))
     print(f"{'agent':9s} {'cond':5s} {'circuit':20s} {'instance':24s} "
           f"{'legal':6s} {'vis':6s} {'hid':6s} {'VERIFIED':9s} calls")

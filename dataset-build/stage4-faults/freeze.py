@@ -7,6 +7,10 @@ the failure is catastrophic), so no further simulation is needed:
   easy   - all specs fail, or the circuit is grossly dead (gain below 0 dB)
   medium - more than one spec fails
   hard   - exactly one spec fails, i.e. the other metrics still look healthy
+
+Difficulty measures how LOUD the failure is, not how many faults were injected. The number of
+injected faults is recorded separately as n_faults, because the two are independent: a combined
+fault can be deafeningly obvious and still require two edits to repair.
 """
 import json,os,hashlib,collections
 from pathlib import Path
@@ -23,6 +27,7 @@ man={'generated':'2026-11-28','circuits':{},'totals':{}}
 cat=collections.Counter(); meth=collections.Counter(); spl=collections.Counter()
 diff=collections.Counter(); fam=collections.defaultdict(set); tot=0; rej=collections.Counter()
 cand=collections.Counter()   # candidates generated, by method
+nf=collections.Counter()     # retained, by number of faults in the instance
 rej_m=collections.Counter()  # rejections, by (method, reason)
 for d in sorted(os.listdir(HERE/'instances')):
     f=HERE/'instances'/d/'instances.json'
@@ -33,6 +38,8 @@ for d in sorted(os.listdir(HERE/'instances')):
         cand[i['generation_method']]+=1
         if i['status']=='retained':
             i['difficulty']=difficulty(i); diff[i['difficulty']]+=1
+            i['n_faults']=i['patch'].get('n_faults',1)
+            nf[i['n_faults']]+=1
             cat[i['category']]+=1; meth[i['generation_method']]+=1; changed=True
         else:
             r=i.get('reason','')
@@ -50,6 +57,7 @@ for d in sorted(os.listdir(HERE/'instances')):
                           if (ref/n).exists()})
 man['totals']=dict(circuits=len(man['circuits']),instances=tot,
     by_split=dict(spl),by_category=dict(cat),by_method=dict(meth),by_difficulty=dict(diff),
+    by_fault_count={str(k):v for k,v in sorted(nf.items())},
     rejections=dict(rej),
     acceptance_by_method={m:dict(candidates=cand[m],retained=meth[m],
                                  acceptance_rate=round(meth[m]/cand[m],3)) for m in sorted(cand)},
@@ -63,6 +71,7 @@ print('by split          :',t['by_split'])
 print('by category       :',t['by_category'])
 print('by method         :',t['by_method'])
 print('by difficulty     :',t['by_difficulty'])
+print('by fault count    :',t['by_fault_count'])
 print('rejection reasons :',t['rejections'])
 for m,v in t['acceptance_by_method'].items():
     print(f"acceptance {m:11s}: {v['retained']}/{v['candidates']} = {100*v['acceptance_rate']:.0f}%")

@@ -4,7 +4,7 @@
 Circuits run in parallel with a hard per-circuit cap, so one non-converging corner cannot
 stall the audit. A circuit that hits the cap is reported as TIMEOUT, which is itself a result.
 """
-import sys,json,shutil,time,subprocess
+import sys,json,shutil,time,subprocess,argparse
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 HERE=Path(__file__).resolve().parent
@@ -12,9 +12,15 @@ S4=HERE.parent/'dataset-build/stage4-faults'
 sys.path.insert(0,str(S4)); sys.path.insert(0,str(S4.parent))
 import generate as G
 from patches import apply,sha
-CAP=900
+_ap=argparse.ArgumentParser()
+_ap.add_argument('--circuits',default='')
+_ap.add_argument('--workers',type=int,default=5)
+_ap.add_argument('--cap',type=int,default=900,help='per-simulation cap in seconds')
+_ap.add_argument('--out',default='circuits.json')
+_A=_ap.parse_args()
+CAP=_A.cap
 OUT=HERE/'results'; OUT.mkdir(exist_ok=True)
-WORK=OUT/'work'; shutil.rmtree(WORK,ignore_errors=True); WORK.mkdir()
+WORK=OUT/('work-'+Path(_A.out).stem); shutil.rmtree(WORK,ignore_errors=True); WORK.mkdir(parents=True)
 
 def run_eval(ctx,dut,params,case,quick,cap=CAP):
     """Call the protected evaluator directly so we control the timeout."""
@@ -66,7 +72,9 @@ def audit(cid):
           f"({r['seconds']}s)",flush=True)
     return r
 
-cids=sorted(p.name for p in (S4/'references').iterdir() if p.is_dir())
-with ThreadPoolExecutor(5) as ex: rows=list(ex.map(audit,cids))
-(OUT/'circuits.json').write_text(json.dumps({r['circuit']:r for r in rows},indent=1))
-print('\nWROTE',OUT/'circuits.json')
+cids=(_A.circuits.split(',') if _A.circuits
+      else sorted(p.name for p in (S4/'references').iterdir() if p.is_dir()))
+print(f'{len(cids)} circuits, {_A.workers} at a time, {CAP}s cap per simulation\n',flush=True)
+with ThreadPoolExecutor(_A.workers) as ex: rows=list(ex.map(audit,cids))
+(OUT/_A.out).write_text(json.dumps({r['circuit']:r for r in rows},indent=1))
+print('\nWROTE',OUT/_A.out)

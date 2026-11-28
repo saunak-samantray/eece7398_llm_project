@@ -88,20 +88,52 @@ def claude_cmd(cond,max_turns=30,model=None):
          '--output-format','json']
     if model: cmd+=['--model',model]
     return cmd
-def claude_code(w,cond,inst,model=None,max_turns=30,timeout=1800):
+# Budgets. TIME is a hard cap: the runner kills the process. TOKENS are monitored and
+# reported, not enforced - the CLI offers no token ceiling, and the proposal says
+# "non-enforceable thresholds will be monitored and reported rather than claimed as hard caps".
+# Both are None until a development pilot measures them (see budget.py); writing a number here
+# before that measurement would be the guess the proposal exists to avoid.
+TIME_BUDGET_S=None
+TOKEN_BUDGET=None
+
+def claude_code(w,cond,inst,model=None,max_turns=30,timeout=None,token_budget=None):
     """Run Claude Code headlessly INSIDE the task workspace (cwd=w), so it sees only that directory."""
     import time
+    timeout=timeout or TIME_BUDGET_S or 1800
+    token_budget=token_budget or TOKEN_BUDGET
     cmd=claude_cmd(cond,max_turns,model); t0=time.time()
-    p=subprocess.run(cmd,cwd=w,capture_output=True,text=True,timeout=timeout,stdin=subprocess.DEVNULL)
+    try:
+        p=subprocess.run(cmd,cwd=w,capture_output=True,text=True,timeout=timeout,stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired as e:
+        # the proposal submits the latest legal candidate at termination; a timeout is a
+        # measurement, not a lost trial, so it is recorded with whatever the agent left behind
+        nd=len([l for l in (w/'diagnosis.jsonl').read_text().splitlines() if l.strip()])
+        return dict(edits=None,sim_calls=0,wall_s=round(time.time()-t0,1),diagnoses=nd,
+                    exit_code=None,timed_out=True,timeout_s=timeout,turns=None,cost_usd=None,
+                    tokens_total=None,time_budget_s=timeout,token_budget=token_budget,
+                    over_token_budget=None,result=f'TIMEOUT after {timeout}s')
     out=p.stdout or ''
     usage={}
     try:
-        j=json.loads(out); usage=dict(turns=j.get('num_turns'),cost_usd=j.get('total_cost_usd'),
-                                      duration_ms=j.get('duration_ms'),result=str(j.get('result'))[:400])
+        j=json.loads(out)
+        u=j.get('usage') or {}
+        # input+output is what the budget counts; cache reads are reported separately because
+        # they are billed differently and would inflate a token cap that is meant to bound work
+        tin=(u.get('input_tokens') or 0)+(u.get('cache_creation_input_tokens') or 0)
+        tout=u.get('output_tokens') or 0
+        usage=dict(turns=j.get('num_turns'),cost_usd=j.get('total_cost_usd'),
+                   duration_ms=j.get('duration_ms'),
+                   tokens_in=tin,tokens_out=tout,tokens_total=tin+tout,
+                   tokens_cache_read=u.get('cache_read_input_tokens') or 0,
+                   result=str(j.get('result'))[:400])
     except Exception: usage=dict(raw=out[:400])
     if 'Not logged in' in out or 'Not logged in' in (p.stderr or ''):
         return dict(edits=0,sim_calls=0,error='claude CLI is not authenticated - run `claude` and /login')
     ndiag=len([l for l in (w/'diagnosis.jsonl').read_text().splitlines() if l.strip()])
     return dict(edits=None,sim_calls=0,wall_s=round(time.time()-t0,1),diagnoses=ndiag,
-                exit_code=p.returncode,**usage)
+                exit_code=p.returncode,timed_out=False,time_budget_s=timeout,
+                token_budget=token_budget,
+                over_token_budget=(bool(token_budget) and usage.get('tokens_total') is not None
+                                   and usage['tokens_total']>token_budget),
+                **usage)
 AGENTS=dict(noop=noop,oracle=oracle,masking=masking,sabotage=sabotage,claude=claude_code)
