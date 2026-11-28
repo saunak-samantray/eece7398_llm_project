@@ -201,3 +201,14 @@ def op_rewire_passive(dut:str,name:str,term:int,new_net:str,seed:int):
     n=t[:]; n[1+term]=new_net
     return make_patch(dut.encode(),line.encode(),(' '.join(n)+'\n').encode(),category='connectivity',
                       seed=seed,target=f'{name}:terminal{term}->{new_net}')
+
+def remake(text:str,patch:dict)->dict:
+    """Rebuild an existing single patch against a DIFFERENT base text.
+
+    Used to chain combined faults: part 2 was originally generated against the pristine
+    reference, but in a chain it must apply to the netlist part 1 already changed. The edit
+    itself is unchanged; only the hashes are recomputed. Raises PatchError if the line part 2
+    targets no longer exists uniquely, which is exactly when the two faults overlap."""
+    if patch.get('kind')=='chain': raise PatchError('cannot rechain a chain')
+    return make_patch(text.encode(),patch['old_line'].encode(),patch['new_line'].encode(),
+                      category=patch['category'],seed=patch.get('seed',0),target=patch['target'])

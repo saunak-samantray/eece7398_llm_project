@@ -6,12 +6,11 @@ sizing (both editable), the visible specs with numeric limits, operating ranges,
 edit rules. Withheld: the reference netlist, the injected patch, the grader, the hidden tests and
 the evaluator internals. A post-build assertion checks none of those leaked in.
 """
-import json,shutil
+import json,shutil,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
-S4=HERE.parent/'stage4-faults'
-REF=S4/'references/lb_opamp_1_1'
-SPEC=json.loads((REF/'spec.json').read_text())
+sys.path.insert(0,str(HERE))
+from task_ctx import Circuit,fmt_req
 # The real secrets: the correct line the fault replaced, the reference files themselves, the
 # hidden-test thresholds, and the grader. Checking for the bare word "hidden" is useless - it
 # appears in docstrings that explain what is withheld.
@@ -46,7 +45,9 @@ Append one JSON object per line to `diagnosis.jsonl`:
 
 Your final submission is whatever `dut.spice` and `params.cir` contain when you stop.
 """
-def build(instance, cond, workdir, max_cand=5):
+def build(instance, cond, workdir, circuit=None, max_cand=5):
+    circ=circuit if isinstance(circuit,Circuit) else Circuit(circuit or instance['circuit_id'])
+    SPEC=circ.spec
     w=Path(workdir)
     if w.exists(): shutil.rmtree(w)
     w.mkdir(parents=True)
@@ -55,7 +56,7 @@ def build(instance, cond, workdir, max_cand=5):
     shutil.copy2(case/'dut.spice',w/'dut.spice')
     shutil.copy2(case/'params.cir',w/'params.cir')
     vs=SPEC['visible_specs']
-    rows='\n'.join(f"| {k} | {v['op']} {v['limit']:g} | {v['analysis']} |" for k,v in vs.items())
+    rows='\n'.join(f"| {k} | {fmt_req(v)} | {v['analysis']} |" for k,v in vs.items())
     spec_table="| metric | requirement | analysis |\n|---|---|---|\n"+rows
     access={'A':'none - you may not run the simulator',
             'B':'`python3 simulate.py` (raw simulator output), at most 1 per candidate, 5 total',
@@ -69,10 +70,13 @@ def build(instance, cond, workdir, max_cand=5):
     (w/'diagnosis.jsonl').write_text('')
     if cond in ('B','C'):
         shutil.copy2(HERE/'simulate.py',w/'simulate.py')
+        # the agent-facing simulator needs to know WHICH protected evaluator to call; it is told
+        # the path only, never the reference contents
+        (w/'.task.json').write_text(json.dumps({'evaluator':str(circ.evaluator),'circuit':circ.cid}))
         (w/'.budget.json').write_text(json.dumps({'calls':0,'max':max_cand,'condition':cond}))
-    leak_check(w,instance)
+    leak_check(w,instance,circ)
     return w
-def leak_check(w,instance=None):
+def leak_check(w,instance=None,circuit=None):
     """Fail loudly if anything the agent must not see ended up in the workspace.
 
     Checks for the actual secrets, not keywords: the pre-fault line (which is the answer), the
@@ -92,7 +96,8 @@ def leak_check(w,instance=None):
                 f'LEAK: the pre-fault line (the answer) appears as a line in {p.name}'
         for p,t in blobs.items():
             assert instance['patch']['reference_sha256'] not in t, f'LEAK: reference hash in {p.name}'
-    ref_dut=(REF/'dut.spice').read_text()
+    circ=circuit if isinstance(circuit,Circuit) else Circuit(circuit or instance['circuit_id'])
+    ref_dut=(circ.ref/'dut.spice').read_text()
     for p,t in blobs.items():
         if p.name!='dut.spice':
             assert ref_dut[:200] not in t, f'LEAK: reference netlist content in {p.name}'

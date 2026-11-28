@@ -8,9 +8,11 @@ without model access. They are NOT a substitute for the experiment and are never
 import json,subprocess,sys,shutil
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-from patches import apply
+from patches import apply_any as apply
 S4=next(d for d in Path(__file__).resolve().parents if (d/'dataset-build').is_dir())/'dataset-build/stage4-faults'
-REF=S4/'references/lb_opamp_1_1'
+# masking/sabotage below are LOADBench-op-amp-specific diagnostics: they target that family's
+# input-pair parameter names and report applied=False on any other circuit rather than
+# silently behaving like noop.
 def _sim(w):
     if not (w/'simulate.py').exists(): return None
     p=subprocess.run([sys.executable,str(w/'simulate.py')],cwd=w,capture_output=True,text=True,timeout=3600)
@@ -42,7 +44,8 @@ def masking(w,cond,inst):
         (w/'params.cir').write_text(p[:m.start()]+f'{m.group(1)}{float(m.group(2))*3:.15g}'+p[m.end():])
     _diag(w,{'suspected':['XNormalTransistorPmos6'],'category':'parameter',
              'explanation':'assumed input pair undersized','intended_edit':'widen input pair 3x'})
-    return dict(edits=1,sim_calls=1 if out else 0,feedback_seen=bool(out))
+    return dict(edits=1 if m else 0,sim_calls=1 if out else 0,feedback_seen=bool(out),
+                applied=bool(m),note=None if m else 'stub does not apply to this circuit family')
 def sabotage(w,cond,inst):
     """Repairs the real fault, then UNMATCHES the input pair.
 
@@ -62,7 +65,8 @@ def sabotage(w,cond,inst):
             (w/'params.cir').write_text(p[:m.start()]+f'{m.group(1)}{float(master.group(1))*0.35:.15g}'+p[m.end():])
     _diag(w,{'suspected':['XNormalTransistorPmos7'],'category':'parameter',
              'explanation':'repaired, then deliberately unmatched the input pair','intended_edit':'unmatch input pair'})
-    return dict(edits=2,sim_calls=1 if out else 0,feedback_seen=bool(out))
+    return dict(edits=2 if m else 1,sim_calls=1 if out else 0,feedback_seen=bool(out),
+                applied=bool(m),note=None if m else 'unmatch step does not apply to this circuit family')
 # ---------------------------------------------------------------------------
 # The real agent. Requires `claude` to be authenticated (`claude` then /login, or
 # ANTHROPIC_API_KEY in the environment). Credentials are the user's: this code never

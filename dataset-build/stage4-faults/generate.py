@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate and verify fault instances for one reference circuit.
 
-usage: generate.py <circuit_id> [--fuzz N]
+usage: generate.py <circuit_id> [--fuzz N] [--combined N]
 
 Retention rule (proposal II-B), enforced per candidate:
   1. the reference passes every visible spec at ALL nine conditions (else generation aborts),
@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE)); sys.path.insert(0,str(HERE.parent))
 import fault_ops as F
-from patches import apply, sha, PatchError
+from patches import apply, apply_any, make_chain, sha, PatchError
 from circuits import CIRCUITS
 
 class Ctx:
@@ -50,7 +50,7 @@ def verify(ctx,cand,idx):
     if case.exists(): shutil.rmtree(case)
     case.mkdir(parents=True)
     base=(ctx.dut if fname=='dut.spice' else ctx.params)
-    try: faulty=apply(base.encode(),patch)
+    try: faulty=apply_any(base.encode(),patch)
     except PatchError as e: return dict(status='rejected',generation_method=method,reason=f'patch failed: {e}',name=name,category=cat)
     dp,pp=case/'dut.spice',case/'params.cir'
     dp.write_text(faulty.decode() if fname=='dut.spice' else ctx.dut)
@@ -63,7 +63,7 @@ def verify(ctx,cand,idx):
     if not failing:
         return dict(status='rejected',generation_method=method,reason='simulates and still passes every visible spec (no observable failure)',
                     name=name,category=cat,target=patch['target'],metrics=n.get('metrics'))
-    rev=apply(faulty,patch,reverse=True); sha_ok=(sha(rev)==sha(base.encode()))
+    rev=apply_any(faulty,patch,reverse=True); sha_ok=(sha(rev)==sha(base.encode()))
     rp=case/'reversed'; rp.mkdir(exist_ok=True)
     rd,rpar=rp/'dut.spice',rp/'params.cir'
     rd.write_text(rev.decode() if fname=='dut.spice' else ctx.dut)
@@ -86,7 +86,7 @@ def param_style(params):
     if re.search(r'(?m)^\+.*\w+\s*=',params): return 'inline'
     return 'device'
 
-def candidates(ctx,n_fuzz=6):
+def candidates(ctx,n_fuzz=6,n_comb=0):
     style=param_style(ctx.params)
     lines={l.split()[0]:l.split() for l in F.device_lines(ctx.dut)}
     in1=[k for k,t in lines.items() if t[2]=='in1']
@@ -201,10 +201,39 @@ def candidates(ctx,n_fuzz=6):
                 pt=(F.op_remove if op=='remove' else F.op_swap_type)(ctx.dut,d,seed=200+fz); fl='dut.spice'
         except PatchError: continue
         c.append((f'fz{fz+1}-{cat}',cat,'fuzzed',fl,pt)); fz+=1
+    c+=combined(ctx,c,rng,n_comb)
     return c
+
+def combined(ctx,singles,rng,n=3):
+    """Combined faults (proposal II.B), built only from parts that already passed the single-fault
+    operators. Part 2 is generated against the INTERMEDIATE netlist, so the chain is a real
+    sequence rather than two independent edits, and stays reversible link by link."""
+    out=[]
+    if n<=0: return out
+    pool=[x for x in singles if x[4].get('kind')!='chain']
+    by_file={}
+    for x in pool: by_file.setdefault(x[3],[]).append(x)
+    made=0; guard=0
+    while made<n and guard<120:
+        guard+=1
+        fname=rng.choice(list(by_file)) if by_file else None
+        if not fname or len(by_file[fname])<2: break
+        a,b=rng.sample(by_file[fname],2)
+        if a[4]['target'].split(':')[0].split('.')[0]==b[4]['target'].split(':')[0].split('.')[0]:
+            continue                      # two edits to the same element is still one fault site
+        base=(ctx.dut if fname=='dut.spice' else ctx.params).encode()
+        try:
+            mid=apply(base,a[4])
+            p2=F.remake(mid.decode(),b[4])     # rebuild part 2 against the intermediate
+            ch=make_chain([a[4],p2],target=f"{a[4]['target']} + {p2['target']}")
+        except (PatchError,ValueError,KeyError): continue
+        made+=1
+        out.append((f'cb{made}-combined','combined','combined',fname,ch))
+    return out
 
 def main():
     cid=sys.argv[1]; n_fuzz=int(sys.argv[sys.argv.index('--fuzz')+1]) if '--fuzz' in sys.argv else 6
+    n_comb=int(sys.argv[sys.argv.index('--combined')+1]) if '--combined' in sys.argv else 0
     ctx=Ctx(cid); ctx.out.mkdir(parents=True,exist_ok=True)
     g=ctx.out/'reference-check'
     if g.exists(): shutil.rmtree(g)
@@ -214,7 +243,7 @@ def main():
     print(f'[{cid}] reference simulates={r0["simulation_ok"]} passes_all_points={ok}')
     if not ok:
         print('  ABORT: reference does not pass; no faults may be generated.',{k:v for k,v in per.items() if v}); return 1
-    cands=candidates(ctx,n_fuzz)
+    cands=candidates(ctx,n_fuzz,n_comb)
     with ThreadPoolExecutor(4) as ex: recs=list(ex.map(lambda a:verify(ctx,a[1],a[0]),enumerate(cands,1)))
     seen=set(); final=[]
     for r in recs:

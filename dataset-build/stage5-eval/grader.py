@@ -7,11 +7,12 @@ Also records visible-only passes, which measure specification overfitting.
 """
 import json,sys,shutil,subprocess
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 import hidden_tests
-S4=next(d for d in Path(__file__).resolve().parents if (d/'dataset-build').is_dir())/'dataset-build/stage4-faults'
-REF=S4/'references/lb_opamp_1_1'
-VIS=json.loads((REF/'spec.json').read_text())['visible_specs']
-def grade(workdir,outdir):
+from task_ctx import Circuit
+def grade(workdir,outdir,circuit):
+    circ=circuit if isinstance(circuit,Circuit) else Circuit(circuit)
+    REF,VIS=circ.ref,circ.vis
     w,o=Path(workdir),Path(outdir)
     if o.exists(): shutil.rmtree(o)
     o.mkdir(parents=True)
@@ -27,13 +28,12 @@ def grade(workdir,outdir):
     for cond,v in d['conditions'].items():
         if not v['ok']: per[cond]=['<did not simulate>']; continue
         m=v.get('metrics',{})
-        per[cond]=[k for k,s in VIS.items()
-                   if m.get(k) is None or not (m[k]>s['limit'] if s['op']=='>' else m[k]<s['limit'])]
+        per[cond]=[k for k,s in VIS.items() if hidden_tests._fails(m.get(k),s)]
     legal=d['simulation_ok']
     visible_pass=legal and not any(per.values())
     # share the single 9-point run already performed above; checks remain separate
-    hid=hidden_tests.run(o/'dut.spice',o/'params.cir',o/'hidden',precomputed=d,case_dir=o/'vis') if legal else dict(all_passed=False)
+    hid=hidden_tests.run(o/'dut.spice',o/'params.cir',o/'hidden',circ,precomputed=d,case_dir=o/'vis') if legal else dict(all_passed=False)
     return dict(legal=legal,visible_pass=visible_pass,hidden_pass=bool(hid.get('all_passed')),
                 verified_repair=bool(legal and visible_pass and hid.get('all_passed')),
                 visible_detail=per,hidden_detail=hid,
-                nominal_metrics=d['conditions'].get('1.8_27',{}).get('metrics'))
+                circuit=circ.cid,nominal_metrics=d['conditions'].get(circ.nominal,{}).get('metrics'))

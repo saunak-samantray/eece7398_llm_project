@@ -4,58 +4,122 @@
 For each (instance, condition): build an isolated workspace, run the agent, grade a clean copy of
 its final netlist outside that workspace, and record the outcome. Conditions differ ONLY in
 simulator access; the task set, budget and grader are identical.
+
+Selection:  --circuit a,b   explicit circuits
+            --split held_out | development
+            (default: development, so held-out is never touched by accident)
 """
-import json,sys,argparse
+import json,sys,argparse,platform,subprocess,time,collections
+from datetime import datetime,timezone
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-import task_builder,grader,agents
-INST=json.loads((HERE.parent/'stage4-faults/instances/lb_opamp_1_1/instances.json').read_text())
-RET=[i for i in INST['instances'] if i['status']=='retained']
+import task_builder,grader,agents,task_ctx
+from task_ctx import Circuit
+
+def environment(agent_names):
+    """B19: record what produced these numbers. Anything unavailable is recorded as null,
+    never guessed."""
+    env=dict(utc=datetime.now(timezone.utc).isoformat(timespec='seconds'),
+             python=platform.python_version(),platform=platform.platform(),
+             ngspice=None,claude_code=None,model=None,prompt=None)
+    try:
+        ng=next(d for d in HERE.resolve().parents if (d/'tools/ngspice-45.2/bin/ngspice').exists())
+        out=subprocess.run([str(ng/'tools/ngspice-45.2/bin/ngspice'),'--version'],
+                           capture_output=True,text=True,timeout=30).stdout
+        env['ngspice']=next((l.strip() for l in out.splitlines() if 'ngspice-' in l),None)
+    except Exception: pass
+    if 'claude_code' in agent_names:
+        try:
+            env['claude_code']=subprocess.run([agents.CLAUDE,'--version'],capture_output=True,
+                                              text=True,timeout=60).stdout.strip() or None
+        except Exception: pass
+        env['model']=getattr(agents,'MODEL',None)
+        env['prompt']=getattr(agents,'PROMPT',None)
+    return env
+
 def one(job):
     inst,cond,agent_name=job
-    tag=f"{inst['name']}__{cond}__{agent_name}"
+    circ=Circuit(inst['circuit_id'])
+    tag=f"{inst['circuit_id']}__{inst['name']}__{cond}__{agent_name}"
     w=HERE/'runs'/tag/'workspace'
-    task_builder.build(inst,cond,w)
-    task_builder.leak_check(w,inst)                  # re-check after build
+    task_builder.build(inst,cond,w,circ)
+    task_builder.leak_check(w,inst,circ)              # re-check after build
+    t0=time.time()
     try: res=agents.AGENTS[agent_name](w,cond,inst)
     except Exception as e: res=dict(edits=0,sim_calls=0,error=str(e))
-    g=grader.grade(w,HERE/'runs'/tag/'graded')
+    wall=round(time.time()-t0,2)
+    g=grader.grade(w,HERE/'runs'/tag/'graded',circ)
     b=json.loads((w/'.budget.json').read_text()) if (w/'.budget.json').exists() else {'calls':0}
     diag=[json.loads(l) for l in (w/'diagnosis.jsonl').read_text().splitlines() if l.strip()]
-    return dict(instance=inst['name'],fault_category=inst['category'],condition=cond,agent=agent_name,
-                agent_error=res.get('error'),agent_meta={k:v for k,v in res.items()
-                    if k in ('turns','cost_usd','duration_ms','wall_s','exit_code','result')},
-                edits=res.get('edits'),sim_calls=b.get('calls',0),budget_max=b.get('max',0),
-                diagnoses=len(diag),**{k:g[k] for k in ('legal','visible_pass','hidden_pass','verified_repair')},
+    return dict(circuit=inst['circuit_id'],family=inst['family'],split=inst['split'],
+                instance=inst['name'],fault_category=inst['category'],
+                generation_method=inst['generation_method'],difficulty=inst.get('difficulty'),
+                condition=cond,agent=agent_name,agent_error=res.get('error'),
+                agent_meta={k:v for k,v in res.items()
+                    if k in ('turns','cost_usd','duration_ms','wall_s','exit_code','result','applied','note')},
+                wall_seconds=wall,edits=res.get('edits'),sim_calls=b.get('calls',0),
+                budget_max=b.get('max',0),diagnoses=len(diag),diagnosis_records=diag,
+                **{k:g[k] for k in ('legal','visible_pass','hidden_pass','verified_repair')},
                 visible_detail=g.get('visible_detail'),hidden_detail=g.get('hidden_detail'))
+
+def aggregate(rows,keys=('family','fault_category','generation_method','difficulty')):
+    """B18: verified repair rate broken out by each dimension, with numerators and denominators."""
+    out={}
+    for k in keys:
+        d=collections.defaultdict(lambda:collections.defaultdict(lambda:[0,0]))
+        for r in rows:
+            cell=d[r.get(k)][r['condition']]
+            cell[0]+=bool(r['verified_repair']); cell[1]+=1
+        out[k]={str(kk):{c:{'verified':v[0],'tasks':v[1],
+                            'rate':round(v[0]/v[1],3) if v[1] else None}
+                         for c,v in sorted(vv.items())} for kk,vv in sorted(d.items(),key=lambda x:str(x[0]))}
+    return out
+
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('--agents',default='oracle,noop,masking')
-    ap.add_argument('--conditions',default='A,B,C'); ap.add_argument('--instances',default='')
-    ap.add_argument('--workers',type=int,default=4); a=ap.parse_args()
-    sel=[i for i in RET if not a.instances or i['name'] in a.instances.split(',')]
-    jobs=[(i,c,g) for g in a.agents.split(',') for c in a.conditions.split(',') for i in sel]
-    print(f'{len(jobs)} runs: {len(sel)} instances x {len(a.conditions.split(","))} conditions x {len(a.agents.split(","))} agents\n')
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--agents',default='oracle,noop,masking')
+    ap.add_argument('--conditions',default='A,B,C')
+    ap.add_argument('--circuit',default='')
+    ap.add_argument('--split',default='development',choices=['development','held_out','all'])
+    ap.add_argument('--instances',default='')
+    ap.add_argument('--workers',type=int,default=4)
+    ap.add_argument('--out',default='results.json')
+    a=ap.parse_args()
+    cids=(a.circuit.split(',') if a.circuit else
+          task_ctx.all_circuits() if a.split=='all' else task_ctx.circuits_for(a.split))
+    sel=[i for c in cids for i in Circuit(c).instances()]
+    if a.instances: sel=[i for i in sel if i['name'] in a.instances.split(',')]
+    agl=a.agents.split(','); cnd=a.conditions.split(',')
+    jobs=[(i,c,g) for g in agl for c in cnd for i in sel]
+    stub=[g for g in agl if g!='claude_code']
+    print(f'circuits: {len(cids)}  instances: {len(sel)}  conditions: {len(cnd)}  agents: {len(agl)}')
+    print(f'{len(jobs)} runs\n')
     with ThreadPoolExecutor(a.workers) as ex: rows=list(ex.map(one,jobs))
-    (HERE/'results.json').write_text(json.dumps(dict(
-        note='Stub agents prove the loop (isolation, feedback, budget, grader, metrics). They are NOT the experiment.',
-        instances=len(sel),rows=rows),indent=1))
-    print(f"{'agent':9s} {'cond':5s} {'instance':31s} {'legal':6s} {'vis':4s} {'hid':4s} {'VERIFIED':9s} calls")
-    for r in sorted(rows,key=lambda x:(x['agent'],x['condition'],x['instance'])):
-        print(f"{r['agent']:9s} {r['condition']:5s} {r['instance'][:30]:31s} "
-              f"{str(r['legal']):6s} {str(r['visible_pass']):4s} {str(r['hidden_pass']):4s} "
+    note=('Contains STUB agents, which prove the loop (isolation, feedback, budget, grader, '
+          'metrics) and are NOT the experiment.') if stub else 'Agent evaluation run.'
+    (HERE/a.out).write_text(json.dumps(dict(
+        note=note,environment=environment(agl),circuits=cids,instances=len(sel),
+        conditions=cnd,agents=agl,aggregate=aggregate(rows),rows=rows),indent=1))
+    print(f"{'agent':9s} {'cond':5s} {'circuit':20s} {'instance':24s} "
+          f"{'legal':6s} {'vis':6s} {'hid':6s} {'VERIFIED':9s} calls")
+    for r in sorted(rows,key=lambda x:(x['agent'],x['condition'],x['circuit'],x['instance'])):
+        print(f"{r['agent']:9s} {r['condition']:5s} {r['circuit'][:19]:20s} {r['instance'][:23]:24s} "
+              f"{str(r['legal']):6s} {str(r['visible_pass']):6s} {str(r['hidden_pass']):6s} "
               f"{str(r['verified_repair']):9s} {r['sim_calls']}/{r['budget_max']}")
     print()
-    for g in a.agents.split(','):
-        sub=[r for r in rows if r['agent']==g]
-        for c in a.conditions.split(','):
-            s=[r for r in sub if r['condition']==c]
+    for g in agl:
+        for c in cnd:
+            s=[r for r in rows if r['agent']==g and r['condition']==c]
             if not s: continue
-            v=sum(r['verified_repair'] for r in s); vo=sum(r['visible_pass'] and not r['hidden_pass'] for r in s)
+            v=sum(r['verified_repair'] for r in s)
+            vo=sum(r['visible_pass'] and not r['hidden_pass'] for r in s)
             err=sum(1 for r in s if r.get('agent_error'))
-            line=(f"  {g:9s} cond {c}: verified repair {v}/{len(s)}   visible-pass-but-hidden-fail {vo}/{len(s)}"
-                  f"   sim calls {sum(r['sim_calls'] for r in s)}")
+            line=(f"  {g:11s} cond {c}: verified {v}/{len(s)}   visible-pass/hidden-fail {vo}/{len(s)}"
+                  f"   sim calls {sum(r['sim_calls'] for r in s)}"
+                  f"   median wall {sorted(r['wall_seconds'] for r in s)[len(s)//2]}s")
             if err: line+=f"   [{err}/{len(s)} AGENT DID NOT RUN: {s[0]['agent_error']}]"
             print(line)
+    print(f"\nwrote {HERE/a.out}  (per-dimension breakdown under 'aggregate')")
 if __name__=='__main__': main()

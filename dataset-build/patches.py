@@ -46,3 +46,29 @@ def scale_device_parameter(reference:bytes,instance:str,parameter:str,factor:flo
     if not (0 < value < float('inf')):raise PatchError('invalid changed value')
     new=old[:m.start(2)]+format(value,'.15g').encode()+old[m.end(2):]
     return make_patch(reference,old,new,category='parameter',seed=seed,target=instance+'.'+parameter)
+
+# --- combined (multi-) faults -------------------------------------------------------------
+# A combined fault is an ORDERED chain of single patches on the same file. It stays reversible
+# because each link is hash-checked: forward applies in order, reverse applies the inverses in
+# the opposite order, and the final hash must equal the original.
+def make_chain(parts:list, *, category:str='combined', target:str='')->dict:
+    if len(parts)<2: raise PatchError('a combined fault needs at least two parts')
+    for a,b in zip(parts,parts[1:]):
+        if a['faulty_sha256']!=b['reference_sha256']:
+            raise PatchError('chain parts do not line up: part N output must be part N+1 input')
+    return {'version':VERSION,'category':category,'kind':'chain',
+            'seed':parts[0].get('seed'),'target':target or ' + '.join(p['target'] for p in parts),
+            'parts':parts,'n_faults':len(parts),
+            'reference_sha256':parts[0]['reference_sha256'],
+            'faulty_sha256':parts[-1]['faulty_sha256']}
+
+def apply_any(data:bytes, patch:dict, *, reverse:bool=False)->bytes:
+    """Apply a single patch or a chain. Use this instead of apply() wherever an instance's
+    stored patch may be either kind."""
+    if patch.get('kind')!='chain': return apply(data,patch,reverse=reverse)
+    parts=patch['parts'][::-1] if reverse else patch['parts']
+    out=data
+    for p in parts: out=apply(out,p,reverse=reverse)
+    want=patch['reference_sha256'] if reverse else patch['faulty_sha256']
+    if sha(out)!=want: raise PatchError('chain output hash mismatch')
+    return out
