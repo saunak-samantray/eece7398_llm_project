@@ -1,380 +1,912 @@
 {
- "circuit_id": "lb_opamp_33_7",
- "family": "two_stage_opamp",
- "split": "development",
- "provenance": {
-  "dataset": "LOADBench",
-  "doi": "10.5281/zenodo.21759759",
-  "licence": "CC-BY-4.0",
-  "design": "SimpleTwoStageOpAmp_SimpleOpAmp33_7"
- },
- "simulator": "ngspice 45.2",
- "pdk": "LOADBench continuous SKY130 (reduced_sky130_combined)",
- "visible_specs": {
-  "gain_dB": {
-   "op": ">",
-   "limit": 38.232,
-   "analysis": "AC, open loop",
-   "provenance": "project-defined",
-   "basis": "verified worst case 44.232 dB, 6 dB margin"
+  "circuit_id": "lb_opamp_33_7",
+  "family": "two_stage_opamp",
+  "split": "development",
+  "provenance": {
+    "dataset": "LOADBench",
+    "doi": "10.5281/zenodo.21759759",
+    "licence": "CC-BY-4.0",
+    "design": "SimpleTwoStageOpAmp_SimpleOpAmp33_7"
   },
-  "ugf_Hz": {
-   "op": ">",
-   "limit": 21122265.3,
-   "analysis": "AC, unity-gain frequency",
-   "provenance": "project-defined",
-   "basis": "verified worst case 33795624 Hz, 1.6x margin"
+  "simulator": "ngspice 45.2",
+  "pdk": "LOADBench continuous SKY130 (reduced_sky130_combined)",
+  "visible_specs": {
+    "gain_dB": {
+      "op": ">",
+      "limit": 38.232,
+      "analysis": "AC, open loop",
+      "provenance": "project-defined",
+      "basis": "verified worst case 44.232 dB, 6 dB margin"
+    },
+    "ugf_Hz": {
+      "op": ">",
+      "limit": 21122265.3,
+      "analysis": "AC, unity-gain frequency",
+      "provenance": "project-defined",
+      "basis": "verified worst case 33795624 Hz, 1.6x margin"
+    },
+    "pm_deg": {
+      "op": ">",
+      "limit": 54.007,
+      "analysis": "AC, phase margin",
+      "provenance": "project-defined",
+      "basis": "verified worst case 59.707 deg, 5.7 deg margin"
+    },
+    "swing_V": {
+      "op": ">",
+      "limit": 0.723,
+      "analysis": "DC sweep, output range",
+      "provenance": "project-defined",
+      "basis": "verified worst case 0.953 V, 0.23 V margin"
+    }
   },
-  "pm_deg": {
-   "op": ">",
-   "limit": 54.007,
-   "analysis": "AC, phase margin",
-   "provenance": "project-defined",
-   "basis": "verified worst case 59.707 deg, 5.7 deg margin"
-  },
-  "swing_V": {
-   "op": ">",
-   "limit": 0.723,
-   "analysis": "DC sweep, output range",
-   "provenance": "project-defined",
-   "basis": "verified worst case 0.953 V, 0.23 V margin"
-  }
- },
- "conditions": {
-  "supply_V": [
-   1.8,
-   1.89,
-   1.98
-  ],
-  "temperature_C": [
-   -40,
-   27,
-   125
-  ],
-  "corner": "tt"
- },
- "component_count": 16,
- "reference_sha256": {
-  "dut": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9",
-  "params": "339188714a959a5319d5ca318f4384e2bba8e2fd03d2219a9f9c2862ab151da1"
- },
- "instances": [
-  {
-   "status": "retained",
-   "name": "rb1-param-input-width",
-   "category": "parameter",
-   "generation_method": "rule_based",
-   "target_file": "params.cir",
-   "target": "param_wNormalTransistorNmos10 x0.05",
-   "failing_specs": [
-    "gain_dB",
-    "pm_deg"
-   ],
-   "metrics_nominal": {
-    "gain_dB": 33.14063356105115,
-    "ugf_Hz": 21913973.68610003,
-    "pm_deg": 44.39758891211739,
-    "swing_V": 1.1185527
-   },
-   "patch": {
-    "version": 1,
-    "category": "parameter",
-    "seed": 101,
-    "target": "param_wNormalTransistorNmos10 x0.05",
-    "old_line": ".param param_wNormalTransistorNmos10=738.24\n",
-    "new_line": ".param param_wNormalTransistorNmos10=36.91\n",
-    "reference_sha256": "339188714a959a5319d5ca318f4384e2bba8e2fd03d2219a9f9c2862ab151da1",
-    "faulty_sha256": "4f0bb6bcae73a3e64a9ceff19bca2a10bc08bddb349c63662a65ace47bd20420"
-   },
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": true
-   },
-   "case": "dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-001",
-   "difficulty": "medium",
-   "n_faults": 1
-  },
-  {
-   "status": "retained",
-   "name": "rb3-conn-output-gate-drain-swap",
-   "category": "connectivity",
-   "generation_method": "rule_based",
-   "target_file": "dut.spice",
-   "target": "XNormalTransistorNmos7:drain<->gate",
-   "failing_specs": [
-    "gain_dB",
-    "ugf_Hz",
-    "pm_deg",
-    "swing_V"
-   ],
-   "metrics_nominal": {
-    "gain_dB": -136.7253609712566,
-    "ugf_Hz": null,
-    "pm_deg": null,
-    "swing_V": 2.199999999996649e-05
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 103,
-    "target": "XNormalTransistorNmos7:drain<->gate",
-    "old_line": "XNormalTransistorNmos7 out ibias sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-    "new_line": "XNormalTransistorNmos7 ibias out sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-    "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9",
-    "faulty_sha256": "b36a93e0c8e02ceda7f33e11d6e9eaae5c22730fb1eb48f385fde3b0e9ae069a"
-   },
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": true
-   },
-   "case": "dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-002",
-   "difficulty": "easy",
-   "n_faults": 1
-  },
-  {
-   "status": "rejected",
-   "generation_method": "rule_based",
-   "reason": "does not simulate: Warning: singular matrix:  check node xtb_ac_vtran.net_ibias; Warning: singular matrix:  check node xtb_ac_vtran.net_ibi",
-   "name": "rb4-struct-remove-diode-load",
-   "category": "structural",
-   "target": "XDiodeTransistorNmos1:removed"
-  },
-  {
-   "status": "retained",
-   "name": "fz1-parameter",
-   "category": "parameter",
-   "generation_method": "fuzzed",
-   "target_file": "params.cir",
-   "target": "param_wNormalTransistorNmos11 x0.1",
-   "failing_specs": [
-    "ugf_Hz",
-    "pm_deg"
-   ],
-   "metrics_nominal": {
-    "gain_dB": 42.7148384474409,
-    "ugf_Hz": 8054078.716947083,
-    "pm_deg": 48.582435082717254,
-    "swing_V": 0.9173988999999999
-   },
-   "patch": {
-    "version": 1,
-    "category": "parameter",
-    "seed": 200,
-    "target": "param_wNormalTransistorNmos11 x0.1",
-    "old_line": ".param param_wNormalTransistorNmos11=107.22\n",
-    "new_line": ".param param_wNormalTransistorNmos11=10.72\n",
-    "reference_sha256": "339188714a959a5319d5ca318f4384e2bba8e2fd03d2219a9f9c2862ab151da1",
-    "faulty_sha256": "75f58ef018746ed47a98476d09f3c9774a1631a1ce52f3752c1e74cc1345a79b"
-   },
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": true
-   },
-   "case": "dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-004",
-   "difficulty": "medium",
-   "n_faults": 1
-  },
-  {
-   "status": "retained",
-   "name": "fz2-structural",
-   "category": "structural",
-   "generation_method": "fuzzed",
-   "target_file": "dut.spice",
-   "target": "XNormalTransistorPmos14:pfet->nfet",
-   "failing_specs": [
-    "swing_V"
-   ],
-   "metrics_nominal": {
-    "gain_dB": 38.4488964489173,
-    "ugf_Hz": 39716183.04897269,
-    "pm_deg": 58.121302340404014,
-    "swing_V": 0.36731020000000003
-   },
-   "patch": {
-    "version": 1,
-    "category": "structural",
-    "seed": 201,
-    "target": "XNormalTransistorPmos14:pfet->nfet",
-    "old_line": "XNormalTransistorPmos14 outFirstStage inputVoltageBiasXXpXX1 FirstStageYinnerTransistorStack2Load1 FirstStageYinnerTransistorStack2Load1 sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos14} l={param_lNormalTransistorPmos14} m={param_mNormalTransistorPmos14} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-    "new_line": "XNormalTransistorPmos14 outFirstStage inputVoltageBiasXXpXX1 FirstStageYinnerTransistorStack2Load1 FirstStageYinnerTransistorStack2Load1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorPmos14} l={param_lNormalTransistorPmos14} m={param_mNormalTransistorPmos14} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-    "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9",
-    "faulty_sha256": "ccac1b97ed4471f7274c0dc92895d4dab1bf5e7a12fcbf201946d6bd537d4a72"
-   },
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": true
-   },
-   "case": "dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-005",
-   "difficulty": "hard",
-   "n_faults": 1
-  },
-  {
-   "status": "retained",
-   "name": "fz3-structural",
-   "category": "structural",
-   "generation_method": "fuzzed",
-   "target_file": "dut.spice",
-   "target": "XNormalTransistorPmos15:removed",
-   "failing_specs": [
-    "gain_dB",
-    "ugf_Hz",
-    "pm_deg",
-    "swing_V"
-   ],
-   "metrics_nominal": {
-    "gain_dB": -25.384459708455815,
-    "ugf_Hz": null,
-    "pm_deg": null,
-    "swing_V": null
-   },
-   "patch": {
-    "version": 1,
-    "category": "structural",
-    "seed": 202,
-    "target": "XNormalTransistorPmos15:removed",
-    "old_line": "XNormalTransistorPmos15 outVoltageBiasXXnXX1 outVoltageBiasXXpXX0 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-    "new_line": "* removed XNormalTransistorPmos15\n",
-    "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9",
-    "faulty_sha256": "fad58cb47a9f305448717a16571e0c1e4dc0f157e7291c501e7b5d9417be9000"
-   },
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": true
-   },
-   "case": "dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-006",
-   "difficulty": "easy",
-   "n_faults": 1
-  },
-  {
-   "status": "rejected",
-   "generation_method": "fuzzed",
-   "reason": "does not simulate: no AC data: /home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-007/faulty/v1.8_T27/ac_out.txt not found.",
-   "name": "fz4-parameter",
-   "category": "parameter",
-   "target": "param_lDiodeTransistorPmos3 x0.1"
-  },
-  {
-   "status": "retained",
-   "name": "fz5-connectivity",
-   "category": "connectivity",
-   "generation_method": "fuzzed",
-   "target_file": "dut.spice",
-   "target": "XNormalTransistorNmos11:gate<->bulk",
-   "failing_specs": [
-    "ugf_Hz"
-   ],
-   "metrics_nominal": {
-    "gain_dB": 41.68496691325167,
-    "ugf_Hz": 11092.233148954174,
-    "pm_deg": 70.30310534505935,
-    "swing_V": 0.9110229200000001
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 204,
-    "target": "XNormalTransistorNmos11:gate<->bulk",
-    "old_line": "XNormalTransistorNmos11 FirstStageYinnerStageBias ibias sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos11} l={param_lNormalTransistorNmos11} m={param_mNormalTransistorNmos11} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-    "new_line": "XNormalTransistorNmos11 FirstStageYinnerStageBias sourceNmos sourceNmos ibias sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos11} l={param_lNormalTransistorNmos11} m={param_mNormalTransistorNmos11} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-    "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9",
-    "faulty_sha256": "e841aa25441c4ff3f85599f404ad1044b4f3bfddd1adc1cb986fb913354d06c0"
-   },
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": true
-   },
-   "case": "dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-008",
-   "difficulty": "hard",
-   "n_faults": 1
-  },
-  {
-   "status": "rejected",
-   "generation_method": "fuzzed",
-   "reason": "simulates and still passes every visible spec (no observable failure)",
-   "name": "fz6-connectivity",
-   "category": "connectivity",
-   "target": "XNormalTransistorPmos13:drain<->source",
-   "metrics": {
-    "gain_dB": 45.72662126293395,
-    "ugf_Hz": 39798168.0469932,
-    "pm_deg": 61.379608042818845,
-    "swing_V": 0.9933405999999999
-   }
-  },
-  {
-   "status": "retained",
-   "name": "cb1-combined",
-   "category": "combined",
-   "generation_method": "combined",
-   "target_file": "dut.spice",
-   "target": "XNormalTransistorPmos14:pfet->nfet + XNormalTransistorPmos15:removed",
-   "failing_specs": [
-    "gain_dB",
-    "ugf_Hz",
-    "pm_deg",
-    "swing_V"
-   ],
-   "metrics_nominal": {
-    "gain_dB": -25.57169673845694,
-    "ugf_Hz": null,
-    "pm_deg": null,
-    "swing_V": null
-   },
-   "patch": {
-    "version": 1,
-    "category": "combined",
-    "kind": "chain",
-    "seed": 201,
-    "target": "XNormalTransistorPmos14:pfet->nfet + XNormalTransistorPmos15:removed",
-    "parts": [
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 201,
-      "target": "XNormalTransistorPmos14:pfet->nfet",
-      "old_line": "XNormalTransistorPmos14 outFirstStage inputVoltageBiasXXpXX1 FirstStageYinnerTransistorStack2Load1 FirstStageYinnerTransistorStack2Load1 sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos14} l={param_lNormalTransistorPmos14} m={param_mNormalTransistorPmos14} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-      "new_line": "XNormalTransistorPmos14 outFirstStage inputVoltageBiasXXpXX1 FirstStageYinnerTransistorStack2Load1 FirstStageYinnerTransistorStack2Load1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorPmos14} l={param_lNormalTransistorPmos14} m={param_mNormalTransistorPmos14} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-      "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9",
-      "faulty_sha256": "ccac1b97ed4471f7274c0dc92895d4dab1bf5e7a12fcbf201946d6bd537d4a72"
-     },
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 202,
-      "target": "XNormalTransistorPmos15:removed",
-      "old_line": "XNormalTransistorPmos15 outVoltageBiasXXnXX1 outVoltageBiasXXpXX0 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-      "new_line": "* removed XNormalTransistorPmos15\n",
-      "reference_sha256": "ccac1b97ed4471f7274c0dc92895d4dab1bf5e7a12fcbf201946d6bd537d4a72",
-      "faulty_sha256": "62b737ca7a1447c468a417ba91b70c7b68342d85809b7229f37696199521ea6b"
-     }
+  "conditions": {
+    "supply_V": [
+      1.8,
+      1.89,
+      1.98
     ],
-    "n_faults": 2,
-    "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9",
-    "faulty_sha256": "62b737ca7a1447c468a417ba91b70c7b68342d85809b7229f37696199521ea6b"
-   },
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": true
-   },
-   "case": "dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-010",
-   "difficulty": "easy",
-   "n_faults": 2
+    "temperature_C": [
+      -40,
+      27,
+      125
+    ],
+    "corner": "tt"
   },
-  {
-   "status": "rejected",
-   "generation_method": "combined",
-   "reason": "does not simulate: no AC data: /home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-011/faulty/v1.8_T27/ac_out.txt not found.",
-   "name": "cb2-combined",
-   "category": "combined",
-   "target": "param_lDiodeTransistorPmos3 x0.1 + param_wNormalTransistorNmos11 x0.1"
+  "component_count": 16,
+  "reference_sha256": {
+    "dut": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9",
+    "params": "339188714a959a5319d5ca318f4384e2bba8e2fd03d2219a9f9c2862ab151da1"
   },
-  {
-   "status": "rejected",
-   "generation_method": "combined",
-   "reason": "does not simulate: no AC data: /home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-012/faulty/v1.8_T27/ac_out.txt not found.",
-   "name": "cb3-combined",
-   "category": "combined",
-   "target": "param_lDiodeTransistorPmos3 x0.1 + param_wNormalTransistorNmos11 x0.1"
-  }
- ]
+  "instances": [
+    {
+      "status": "retained",
+      "name": "rb1-param-input-width",
+      "category": "parameter",
+      "generation_method": "rule_based",
+      "target_file": "params.cir",
+      "target": "param_wNormalTransistorNmos10 x0.05",
+      "failing_specs": [
+        "gain_dB",
+        "pm_deg"
+      ],
+      "metrics_nominal": {
+        "gain_dB": 33.14063356105115,
+        "ugf_Hz": 21913973.68610003,
+        "pm_deg": 44.39758891211739,
+        "swing_V": 1.1185527
+      },
+      "patch": {
+        "version": 1,
+        "category": "parameter",
+        "seed": 101,
+        "target": "param_wNormalTransistorNmos10 x0.05",
+        "old_line": ".param param_wNormalTransistorNmos10=738.24\n",
+        "new_line": ".param param_wNormalTransistorNmos10=36.91\n",
+        "reference_sha256": "339188714a959a5319d5ca318f4384e2bba8e2fd03d2219a9f9c2862ab151da1",
+        "faulty_sha256": "4f0bb6bcae73a3e64a9ceff19bca2a10bc08bddb349c63662a65ace47bd20420"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-001",
+      "difficulty": "medium",
+      "n_faults": 1,
+      "grid": {
+        "conditions": {
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "pm_deg"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "pm_deg"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.89_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "pm_deg"
+            ]
+          },
+          "1.89_27": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.89_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          }
+        },
+        "conditions_failing": 9,
+        "conditions_total": 9,
+        "fails_everywhere": true
+      }
+    },
+    {
+      "status": "retained",
+      "name": "rb3-conn-output-gate-drain-swap",
+      "category": "connectivity",
+      "generation_method": "rule_based",
+      "target_file": "dut.spice",
+      "target": "XNormalTransistorNmos7:drain<->gate",
+      "failing_specs": [
+        "gain_dB",
+        "ugf_Hz",
+        "pm_deg",
+        "swing_V"
+      ],
+      "metrics_nominal": {
+        "gain_dB": -136.7253609712566,
+        "ugf_Hz": null,
+        "pm_deg": null,
+        "swing_V": 2.199999999996649e-05
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 103,
+        "target": "XNormalTransistorNmos7:drain<->gate",
+        "old_line": "XNormalTransistorNmos7 out ibias sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+        "new_line": "XNormalTransistorNmos7 ibias out sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+        "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9",
+        "faulty_sha256": "b36a93e0c8e02ceda7f33e11d6e9eaae5c22730fb1eb48f385fde3b0e9ae069a"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-002",
+      "difficulty": "easy",
+      "n_faults": 1,
+      "grid": {
+        "conditions": {
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.89_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.89_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.89_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          }
+        },
+        "conditions_failing": 9,
+        "conditions_total": 9,
+        "fails_everywhere": true
+      }
+    },
+    {
+      "status": "rejected",
+      "generation_method": "rule_based",
+      "reason": "does not simulate: Warning: singular matrix:  check node xtb_ac_vtran.net_ibias; Warning: singular matrix:  check node xtb_ac_vtran.net_ibi",
+      "name": "rb4-struct-remove-diode-load",
+      "category": "structural",
+      "target": "XDiodeTransistorNmos1:removed"
+    },
+    {
+      "status": "retained",
+      "name": "fz1-parameter",
+      "category": "parameter",
+      "generation_method": "fuzzed",
+      "target_file": "params.cir",
+      "target": "param_wNormalTransistorNmos11 x0.1",
+      "failing_specs": [
+        "ugf_Hz",
+        "pm_deg"
+      ],
+      "metrics_nominal": {
+        "gain_dB": 42.7148384474409,
+        "ugf_Hz": 8054078.716947083,
+        "pm_deg": 48.582435082717254,
+        "swing_V": 0.9173988999999999
+      },
+      "patch": {
+        "version": 1,
+        "category": "parameter",
+        "seed": 200,
+        "target": "param_wNormalTransistorNmos11 x0.1",
+        "old_line": ".param param_wNormalTransistorNmos11=107.22\n",
+        "new_line": ".param param_wNormalTransistorNmos11=10.72\n",
+        "reference_sha256": "339188714a959a5319d5ca318f4384e2bba8e2fd03d2219a9f9c2862ab151da1",
+        "faulty_sha256": "75f58ef018746ed47a98476d09f3c9774a1631a1ce52f3752c1e74cc1345a79b"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-004",
+      "difficulty": "medium",
+      "n_faults": 1,
+      "grid": {
+        "conditions": {
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.89_-40": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.89_27": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.89_125": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          }
+        },
+        "conditions_failing": 9,
+        "conditions_total": 9,
+        "fails_everywhere": true
+      }
+    },
+    {
+      "status": "retained",
+      "name": "fz2-structural",
+      "category": "structural",
+      "generation_method": "fuzzed",
+      "target_file": "dut.spice",
+      "target": "XNormalTransistorPmos14:pfet->nfet",
+      "failing_specs": [
+        "swing_V"
+      ],
+      "metrics_nominal": {
+        "gain_dB": 38.4488964489173,
+        "ugf_Hz": 39716183.04897269,
+        "pm_deg": 58.121302340404014,
+        "swing_V": 0.36731020000000003
+      },
+      "patch": {
+        "version": 1,
+        "category": "structural",
+        "seed": 201,
+        "target": "XNormalTransistorPmos14:pfet->nfet",
+        "old_line": "XNormalTransistorPmos14 outFirstStage inputVoltageBiasXXpXX1 FirstStageYinnerTransistorStack2Load1 FirstStageYinnerTransistorStack2Load1 sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos14} l={param_lNormalTransistorPmos14} m={param_mNormalTransistorPmos14} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+        "new_line": "XNormalTransistorPmos14 outFirstStage inputVoltageBiasXXpXX1 FirstStageYinnerTransistorStack2Load1 FirstStageYinnerTransistorStack2Load1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorPmos14} l={param_lNormalTransistorPmos14} m={param_mNormalTransistorPmos14} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+        "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9",
+        "faulty_sha256": "ccac1b97ed4471f7274c0dc92895d4dab1bf5e7a12fcbf201946d6bd537d4a72"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-005",
+      "difficulty": "hard",
+      "n_faults": 1,
+      "grid": {
+        "conditions": {
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "swing_V"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "swing_V"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "swing_V"
+            ]
+          },
+          "1.89_-40": {
+            "simulates": true,
+            "failing": [
+              "swing_V"
+            ]
+          },
+          "1.89_27": {
+            "simulates": true,
+            "failing": [
+              "swing_V"
+            ]
+          },
+          "1.89_125": {
+            "simulates": true,
+            "failing": [
+              "swing_V"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "swing_V"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "swing_V"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "swing_V"
+            ]
+          }
+        },
+        "conditions_failing": 9,
+        "conditions_total": 9,
+        "fails_everywhere": true
+      }
+    },
+    {
+      "status": "retained",
+      "name": "fz3-structural",
+      "category": "structural",
+      "generation_method": "fuzzed",
+      "target_file": "dut.spice",
+      "target": "XNormalTransistorPmos15:removed",
+      "failing_specs": [
+        "gain_dB",
+        "ugf_Hz",
+        "pm_deg",
+        "swing_V"
+      ],
+      "metrics_nominal": {
+        "gain_dB": -25.384459708455815,
+        "ugf_Hz": null,
+        "pm_deg": null,
+        "swing_V": null
+      },
+      "patch": {
+        "version": 1,
+        "category": "structural",
+        "seed": 202,
+        "target": "XNormalTransistorPmos15:removed",
+        "old_line": "XNormalTransistorPmos15 outVoltageBiasXXnXX1 outVoltageBiasXXpXX0 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+        "new_line": "* removed XNormalTransistorPmos15\n",
+        "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9",
+        "faulty_sha256": "fad58cb47a9f305448717a16571e0c1e4dc0f157e7291c501e7b5d9417be9000"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-006",
+      "difficulty": "easy",
+      "n_faults": 1,
+      "grid": {
+        "conditions": {
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.89_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.89_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.89_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          }
+        },
+        "conditions_failing": 9,
+        "conditions_total": 9,
+        "fails_everywhere": true
+      }
+    },
+    {
+      "status": "rejected",
+      "generation_method": "fuzzed",
+      "reason": "does not simulate: no AC data: /home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-007/faulty/v1.8_T27/ac_out.txt not found.",
+      "name": "fz4-parameter",
+      "category": "parameter",
+      "target": "param_lDiodeTransistorPmos3 x0.1"
+    },
+    {
+      "status": "retained",
+      "name": "fz5-connectivity",
+      "category": "connectivity",
+      "generation_method": "fuzzed",
+      "target_file": "dut.spice",
+      "target": "XNormalTransistorNmos11:gate<->bulk",
+      "failing_specs": [
+        "ugf_Hz"
+      ],
+      "metrics_nominal": {
+        "gain_dB": 41.68496691325167,
+        "ugf_Hz": 11092.233148954174,
+        "pm_deg": 70.30310534505935,
+        "swing_V": 0.9110229200000001
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 204,
+        "target": "XNormalTransistorNmos11:gate<->bulk",
+        "old_line": "XNormalTransistorNmos11 FirstStageYinnerStageBias ibias sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos11} l={param_lNormalTransistorNmos11} m={param_mNormalTransistorNmos11} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+        "new_line": "XNormalTransistorNmos11 FirstStageYinnerStageBias sourceNmos sourceNmos ibias sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos11} l={param_lNormalTransistorNmos11} m={param_mNormalTransistorNmos11} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+        "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9",
+        "faulty_sha256": "e841aa25441c4ff3f85599f404ad1044b4f3bfddd1adc1cb986fb913354d06c0"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-008",
+      "difficulty": "hard",
+      "n_faults": 1,
+      "grid": {
+        "conditions": {
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz"
+            ]
+          },
+          "1.89_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.89_27": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz"
+            ]
+          },
+          "1.89_125": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "ugf_Hz"
+            ]
+          }
+        },
+        "conditions_failing": 9,
+        "conditions_total": 9,
+        "fails_everywhere": true
+      }
+    },
+    {
+      "status": "rejected",
+      "generation_method": "fuzzed",
+      "reason": "simulates and still passes every visible spec (no observable failure)",
+      "name": "fz6-connectivity",
+      "category": "connectivity",
+      "target": "XNormalTransistorPmos13:drain<->source",
+      "metrics": {
+        "gain_dB": 45.72662126293395,
+        "ugf_Hz": 39798168.0469932,
+        "pm_deg": 61.379608042818845,
+        "swing_V": 0.9933405999999999
+      }
+    },
+    {
+      "status": "retained",
+      "name": "cb1-combined",
+      "category": "combined",
+      "generation_method": "combined",
+      "target_file": "dut.spice",
+      "target": "XNormalTransistorPmos14:pfet->nfet + XNormalTransistorPmos15:removed",
+      "failing_specs": [
+        "gain_dB",
+        "ugf_Hz",
+        "pm_deg",
+        "swing_V"
+      ],
+      "metrics_nominal": {
+        "gain_dB": -25.57169673845694,
+        "ugf_Hz": null,
+        "pm_deg": null,
+        "swing_V": null
+      },
+      "patch": {
+        "version": 1,
+        "category": "combined",
+        "kind": "chain",
+        "seed": 201,
+        "target": "XNormalTransistorPmos14:pfet->nfet + XNormalTransistorPmos15:removed",
+        "parts": [
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 201,
+            "target": "XNormalTransistorPmos14:pfet->nfet",
+            "old_line": "XNormalTransistorPmos14 outFirstStage inputVoltageBiasXXpXX1 FirstStageYinnerTransistorStack2Load1 FirstStageYinnerTransistorStack2Load1 sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos14} l={param_lNormalTransistorPmos14} m={param_mNormalTransistorPmos14} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "new_line": "XNormalTransistorPmos14 outFirstStage inputVoltageBiasXXpXX1 FirstStageYinnerTransistorStack2Load1 FirstStageYinnerTransistorStack2Load1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorPmos14} l={param_lNormalTransistorPmos14} m={param_mNormalTransistorPmos14} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9",
+            "faulty_sha256": "ccac1b97ed4471f7274c0dc92895d4dab1bf5e7a12fcbf201946d6bd537d4a72"
+          },
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 202,
+            "target": "XNormalTransistorPmos15:removed",
+            "old_line": "XNormalTransistorPmos15 outVoltageBiasXXnXX1 outVoltageBiasXXpXX0 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "new_line": "* removed XNormalTransistorPmos15\n",
+            "reference_sha256": "ccac1b97ed4471f7274c0dc92895d4dab1bf5e7a12fcbf201946d6bd537d4a72",
+            "faulty_sha256": "62b737ca7a1447c468a417ba91b70c7b68342d85809b7229f37696199521ea6b"
+          }
+        ],
+        "n_faults": 2,
+        "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9",
+        "faulty_sha256": "62b737ca7a1447c468a417ba91b70c7b68342d85809b7229f37696199521ea6b"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-010",
+      "difficulty": "easy",
+      "n_faults": 2,
+      "grid": {
+        "conditions": {
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.89_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.89_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.89_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg",
+              "swing_V"
+            ]
+          }
+        },
+        "conditions_failing": 9,
+        "conditions_total": 9,
+        "fails_everywhere": true
+      }
+    },
+    {
+      "status": "rejected",
+      "generation_method": "combined",
+      "reason": "does not simulate: no AC data: /home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-011/faulty/v1.8_T27/ac_out.txt not found.",
+      "name": "cb2-combined",
+      "category": "combined",
+      "target": "param_lDiodeTransistorPmos3 x0.1 + param_wNormalTransistorNmos11 x0.1"
+    },
+    {
+      "status": "rejected",
+      "generation_method": "combined",
+      "reason": "does not simulate: no AC data: /home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/lb_opamp_33_7/cand-012/faulty/v1.8_T27/ac_out.txt not found.",
+      "name": "cb3-combined",
+      "category": "combined",
+      "target": "param_lDiodeTransistorPmos3 x0.1 + param_wNormalTransistorNmos11 x0.1"
+    }
+  ]
 }

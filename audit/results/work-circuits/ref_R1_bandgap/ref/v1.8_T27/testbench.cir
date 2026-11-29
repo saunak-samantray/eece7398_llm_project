@@ -1,0 +1,14 @@
+** R1 bandgap reference (corrected sky130_bgr topology), nB=12
+.lib "/home/saunak/Coursework/EECE7398/circuit-debugging-project/tools/pdk-sganalog-54435919/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.global vdd gnd
+.include ./dut.spice
+* dVBE monitor (no load: 1T resistor)
+Edveb dveb gnd vol='v(qp1)-v(qp2)'
+Rdveb dveb gnd 1T
+vsup vdd gnd DC 1.8
+.options temp=27 tnom=27
+.control
+op
+print v(vref) i(vsup)
+.endc
+.end

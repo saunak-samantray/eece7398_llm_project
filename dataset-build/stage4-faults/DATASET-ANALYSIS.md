@@ -44,8 +44,30 @@ to *notice*. Those are different axes and the dataset keeps them separate.
 Assigned from data already recorded per instance, with no extra simulation: **easy** = every spec
 fails or the amplifier is grossly dead (gain below 0 dB); **medium** = several specs fail;
 **hard** = exactly one spec fails while the others still look healthy. The hard tier is the
-interesting one — e.g. a fault leaving UGF 4.4% under limit with gain, phase margin and swing all
-nominal, or one that fails at only 6 of 9 conditions so nominal-only checking would miss it.
+interesting one — e.g. `lb_opamp_1_1 fz1-parameter` leaves UGF 6.8% under limit with gain, phase
+margin and swing all nominal, and fails at only 7 of 9 conditions; `lb_opamp_8_7
+rb1-param-input-width` fails at 6 of 9, so nominal-only checking would miss it at three.
+
+## Where faults show up
+
+Every retained instance was re-run over the full 9-point grid (`characterize.py`), so the record
+says *where* it fails, not just that it fails at nominal:
+
+| conditions failing | instances |
+|---|---|
+| 9 of 9 | 78 |
+| 8 of 9 | 3 |
+| 7 of 9 | 2 |
+| 6 of 9 | 1 |
+
+**Six instances are corner-dependent, and all six are parameter faults** — `lb_opamp_1_1 fz1`,
+`lb_opamp_8_7 rb1` and `fz4`, `lb_opamp_43_9 rb1`, `lb_opamp_47_9 fz1` and `fz5`. A nominal-only
+check would declare these circuits healthy while they sit out of spec at the edges of the supply
+and temperature range. That is the concrete argument for grading at nine points rather than one,
+and it is why hidden test H1 reads the eight non-nominal points the agent never sees.
+
+Structural, connectivity and combined faults all fail everywhere. Breaking a connection or removing
+a device is not a marginal effect; mis-sizing a transistor is.
 
 ## Solvability
 
