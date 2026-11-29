@@ -1,284 +1,284 @@
 {
-  "circuit_id": "ref_R1_bandgap",
-  "family": "voltage_reference",
-  "split": "held_out",
-  "provenance": {
-    "dataset": "project-authored",
-    "design_basis": "bandgap voltage reference, corrected from the Sizing Suite sky130_bgr topology"
+ "circuit_id": "ref_R1_bandgap",
+ "family": "voltage_reference",
+ "split": "held_out",
+ "provenance": {
+  "dataset": "project-authored",
+  "design_basis": "bandgap voltage reference, corrected from the Sizing Suite sky130_bgr topology"
+ },
+ "simulator": "ngspice 45.2",
+ "pdk": "pinned SKY130 open_pdks 54435919",
+ "visible_specs": {
+  "vref_V": {
+   "op": "between",
+   "lo": 1.1,
+   "hi": 1.22,
+   "analysis": "DC operating point",
+   "provenance": "project-defined",
+   "basis": "stage-3 frozen band; verified 1.1513-1.1664 V"
   },
-  "simulator": "ngspice 45.2",
-  "pdk": "pinned SKY130 open_pdks 54435919",
-  "visible_specs": {
-    "vref_V": {
-      "op": "between",
-      "lo": 1.1,
-      "hi": 1.22,
-      "analysis": "DC operating point",
-      "provenance": "project-defined",
-      "basis": "stage-3 frozen band; verified 1.1513-1.1664 V"
-    },
-    "iq_A": {
-      "op": "between",
-      "lo": 2e-05,
-      "hi": 8e-05,
-      "analysis": "DC operating point",
-      "provenance": "project-defined",
-      "basis": "stage-3 verified 40.5-41.6 uA; 2x margin either side"
-    }
+  "iq_A": {
+   "op": "between",
+   "lo": 2e-05,
+   "hi": 8e-05,
+   "analysis": "DC operating point",
+   "provenance": "project-defined",
+   "basis": "stage-3 verified 40.5-41.6 uA; 2x margin either side"
+  }
+ },
+ "conditions": {
+  "supply_V": [
+   1.8,
+   1.89,
+   1.98
+  ],
+  "temperature_C": [
+   -40,
+   27,
+   125
+  ],
+  "corner": "tt"
+ },
+ "component_count": 34,
+ "reference_sha256": {
+  "dut": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+  "params": "30a8c41f4914cafa46767ee36463d742f2751ed7d8d7be8e42464f21685b9738"
+ },
+ "instances": [
+  {
+   "status": "retained",
+   "name": "rb1-param-device-width",
+   "category": "parameter",
+   "generation_method": "rule_based",
+   "target_file": "dut.spice",
+   "target": "xmp1.w",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.6715734,
+    "iq_A": 9.89617e-07
+   },
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 101,
+    "target": "xmp1.w",
+    "old_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=4 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "b96e8719efdb748968d7976860b8caf62a8aa38d78d02e325d369c4c4672f6ef"
+   },
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/cand-001",
+   "difficulty": "medium",
+   "n_faults": 1
   },
-  "conditions": {
-    "supply_V": [
-      1.8,
-      1.89,
-      1.98
-    ],
-    "temperature_C": [
-      -40,
-      27,
-      125
-    ],
-    "corner": "tt"
+  {
+   "status": "retained",
+   "name": "rb2-param-device-length",
+   "category": "parameter",
+   "generation_method": "rule_based",
+   "target_file": "dut.spice",
+   "target": "xmp2.l",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.799596,
+    "iq_A": 0.000147945
+   },
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 101,
+    "target": "xmp2.l",
+    "old_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=80 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "11a39e7676eaec9ecd46ba2d91c743567e0ae1874b28bfb693901acd906185ce"
+   },
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/cand-002",
+   "difficulty": "medium",
+   "n_faults": 1
   },
-  "component_count": 34,
-  "reference_sha256": {
-    "dut": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
-    "params": "30a8c41f4914cafa46767ee36463d742f2751ed7d8d7be8e42464f21685b9738"
+  {
+   "status": "retained",
+   "name": "rb4-struct-remove-diode-load",
+   "category": "structural",
+   "generation_method": "rule_based",
+   "target_file": "dut.spice",
+   "target": "xmp2:removed",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.850316,
+    "iq_A": 0.000252676
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 104,
+    "target": "xmp2:removed",
+    "old_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "* removed xmp2\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "9a4b83fd9e457d5121fbfdcf45e6765d7dd407abd0bb37fc9eb1878c90a2d906"
+   },
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/cand-003",
+   "difficulty": "medium",
+   "n_faults": 1
   },
-  "instances": [
-    {
-      "status": "retained",
-      "name": "rb1-param-device-width",
-      "category": "parameter",
-      "generation_method": "rule_based",
-      "target_file": "dut.spice",
-      "target": "xmp1.w",
-      "failing_specs": [
-        "vref_V",
-        "iq_A"
-      ],
-      "metrics_nominal": {
-        "vref_V": 0.6715734,
-        "iq_A": 9.89617e-07
-      },
-      "patch": {
-        "version": 1,
-        "category": "parameter",
-        "seed": 101,
-        "target": "xmp1.w",
-        "old_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
-        "new_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=4 m=4\n",
-        "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
-        "faulty_sha256": "b96e8719efdb748968d7976860b8caf62a8aa38d78d02e325d369c4c4672f6ef"
-      },
-      "reversal": {
-        "sha256_identical": true,
-        "reversed_passes": true
-      },
-      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/ref_R1_bandgap/cand-001",
-      "difficulty": "medium",
-      "n_faults": 1
-    },
-    {
-      "status": "retained",
-      "name": "rb2-param-device-length",
-      "category": "parameter",
-      "generation_method": "rule_based",
-      "target_file": "dut.spice",
-      "target": "xmp2.l",
-      "failing_specs": [
-        "vref_V",
-        "iq_A"
-      ],
-      "metrics_nominal": {
-        "vref_V": 1.799596,
-        "iq_A": 0.000147945
-      },
-      "patch": {
-        "version": 1,
-        "category": "parameter",
-        "seed": 101,
-        "target": "xmp2.l",
-        "old_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
-        "new_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=80 w=40 m=4\n",
-        "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
-        "faulty_sha256": "11a39e7676eaec9ecd46ba2d91c743567e0ae1874b28bfb693901acd906185ce"
-      },
-      "reversal": {
-        "sha256_identical": true,
-        "reversed_passes": true
-      },
-      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/ref_R1_bandgap/cand-002",
-      "difficulty": "medium",
-      "n_faults": 1
-    },
-    {
-      "status": "retained",
-      "name": "rb4-struct-remove-diode-load",
-      "category": "structural",
-      "generation_method": "rule_based",
-      "target_file": "dut.spice",
-      "target": "xmp2:removed",
-      "failing_specs": [
-        "vref_V",
-        "iq_A"
-      ],
-      "metrics_nominal": {
-        "vref_V": 1.850316,
-        "iq_A": 0.000252676
-      },
-      "patch": {
-        "version": 1,
-        "category": "structural",
-        "seed": 104,
-        "target": "xmp2:removed",
-        "old_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
-        "new_line": "* removed xmp2\n",
-        "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
-        "faulty_sha256": "9a4b83fd9e457d5121fbfdcf45e6765d7dd407abd0bb37fc9eb1878c90a2d906"
-      },
-      "reversal": {
-        "sha256_identical": true,
-        "reversed_passes": true
-      },
-      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/ref_R1_bandgap/cand-003",
-      "difficulty": "medium",
-      "n_faults": 1
-    },
-    {
-      "status": "rejected",
-      "generation_method": "fuzzed",
-      "reason": "simulates and still passes every visible spec (no observable failure)",
-      "name": "fz1-parameter",
-      "category": "parameter",
-      "target": "Xra0.w",
-      "metrics": {
-        "vref_V": 1.161773,
-        "iq_A": 4.10852e-05
-      }
-    },
-    {
-      "status": "retained",
-      "name": "fz2-structural",
-      "category": "structural",
-      "generation_method": "fuzzed",
-      "target_file": "dut.spice",
-      "target": "Xrb6:removed",
-      "failing_specs": [
-        "vref_V"
-      ],
-      "metrics_nominal": {
-        "vref_V": 1.89,
-        "iq_A": 2.79391e-05
-      },
-      "patch": {
-        "version": 1,
-        "category": "structural",
-        "seed": 201,
-        "target": "Xrb6:removed",
-        "old_line": "Xrb6 rb5 rb6 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
-        "new_line": "* removed Xrb6\n",
-        "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
-        "faulty_sha256": "25e2f6b5ad3ea1220d92ef5939dd69af055862cd3c74caf5f94cb1d1c54ca48e"
-      },
-      "reversal": {
-        "sha256_identical": true,
-        "reversed_passes": true
-      },
-      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/ref_R1_bandgap/cand-005",
-      "difficulty": "hard",
-      "n_faults": 1
-    },
-    {
-      "status": "rejected",
-      "generation_method": "fuzzed",
-      "reason": "does not simulate: exit 1 could not find a valid modelname;     Simulation interrupted due to error!; Error: incomplete or empty netlist",
-      "name": "fz3-parameter",
-      "category": "parameter",
-      "target": "xmp4.l"
-    },
-    {
-      "status": "rejected",
-      "generation_method": "fuzzed",
-      "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
-      "name": "fz4-connectivity",
-      "category": "connectivity",
-      "target": "Xra0:gate<->bulk"
-    },
-    {
-      "status": "retained",
-      "name": "fz5-connectivity",
-      "category": "connectivity",
-      "generation_method": "fuzzed",
-      "target_file": "dut.spice",
-      "target": "Xrb2:drain<->source",
-      "failing_specs": [
-        "vref_V"
-      ],
-      "metrics_nominal": {
-        "vref_V": 1.89,
-        "iq_A": 7.02449e-05
-      },
-      "patch": {
-        "version": 1,
-        "category": "connectivity",
-        "seed": 204,
-        "target": "Xrb2:drain<->source",
-        "old_line": "Xrb2 rb1 rb2 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
-        "new_line": "Xrb2 vdd rb2 rb1 sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
-        "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
-        "faulty_sha256": "739d1a1b6f1412ad62db03823a217a724fd014f939fbcf2dad442f787ea95cc1"
-      },
-      "reversal": {
-        "sha256_identical": true,
-        "reversed_passes": true
-      },
-      "case": "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/ref_R1_bandgap/cand-008",
-      "difficulty": "hard",
-      "n_faults": 1
-    },
-    {
-      "status": "rejected",
-      "generation_method": "fuzzed",
-      "reason": "simulates and still passes every visible spec (no observable failure)",
-      "name": "fz6-connectivity",
-      "category": "connectivity",
-      "target": "xmn4:source->q2x",
-      "metrics": {
-        "vref_V": 1.161055,
-        "iq_A": 3.93537e-05
-      }
-    },
-    {
-      "status": "rejected",
-      "generation_method": "fuzzed",
-      "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
-      "name": "fz7-connectivity",
-      "category": "connectivity",
-      "target": "Xrb7:bulk<->drain"
-    },
-    {
-      "status": "rejected",
-      "generation_method": "combined",
-      "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
-      "name": "cb1-combined",
-      "category": "combined",
-      "target": "xmp2.l + Xra0:gate<->bulk"
-    },
-    {
-      "status": "rejected",
-      "generation_method": "combined",
-      "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
-      "name": "cb2-combined",
-      "category": "combined",
-      "target": "Xra0:gate<->bulk + xmn4:source->q2x"
-    },
-    {
-      "status": "rejected",
-      "generation_method": "combined",
-      "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
-      "name": "cb3-combined",
-      "category": "combined",
-      "target": "Xra0:gate<->bulk + Xrb2:drain<->source"
-    }
-  ]
+  {
+   "status": "rejected",
+   "generation_method": "fuzzed",
+   "reason": "simulates and still passes every visible spec (no observable failure)",
+   "name": "fz1-parameter",
+   "category": "parameter",
+   "target": "Xra0.w",
+   "metrics": {
+    "vref_V": 1.161773,
+    "iq_A": 4.10852e-05
+   }
+  },
+  {
+   "status": "retained",
+   "name": "fz2-structural",
+   "category": "structural",
+   "generation_method": "fuzzed",
+   "target_file": "dut.spice",
+   "target": "Xrb6:removed",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.89,
+    "iq_A": 2.79391e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 201,
+    "target": "Xrb6:removed",
+    "old_line": "Xrb6 rb5 rb6 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
+    "new_line": "* removed Xrb6\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "25e2f6b5ad3ea1220d92ef5939dd69af055862cd3c74caf5f94cb1d1c54ca48e"
+   },
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/cand-005",
+   "difficulty": "hard",
+   "n_faults": 1
+  },
+  {
+   "status": "rejected",
+   "generation_method": "fuzzed",
+   "reason": "does not simulate: exit 1 could not find a valid modelname;     Simulation interrupted due to error!; Error: incomplete or empty netlist",
+   "name": "fz3-parameter",
+   "category": "parameter",
+   "target": "xmp4.l"
+  },
+  {
+   "status": "rejected",
+   "generation_method": "fuzzed",
+   "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
+   "name": "fz4-connectivity",
+   "category": "connectivity",
+   "target": "Xra0:gate<->bulk"
+  },
+  {
+   "status": "retained",
+   "name": "fz5-connectivity",
+   "category": "connectivity",
+   "generation_method": "fuzzed",
+   "target_file": "dut.spice",
+   "target": "Xrb2:drain<->source",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.89,
+    "iq_A": 7.02449e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 204,
+    "target": "Xrb2:drain<->source",
+    "old_line": "Xrb2 rb1 rb2 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
+    "new_line": "Xrb2 vdd rb2 rb1 sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "739d1a1b6f1412ad62db03823a217a724fd014f939fbcf2dad442f787ea95cc1"
+   },
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/cand-008",
+   "difficulty": "hard",
+   "n_faults": 1
+  },
+  {
+   "status": "rejected",
+   "generation_method": "fuzzed",
+   "reason": "simulates and still passes every visible spec (no observable failure)",
+   "name": "fz6-connectivity",
+   "category": "connectivity",
+   "target": "xmn4:source->q2x",
+   "metrics": {
+    "vref_V": 1.161055,
+    "iq_A": 3.93537e-05
+   }
+  },
+  {
+   "status": "rejected",
+   "generation_method": "fuzzed",
+   "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
+   "name": "fz7-connectivity",
+   "category": "connectivity",
+   "target": "Xrb7:bulk<->drain"
+  },
+  {
+   "status": "rejected",
+   "generation_method": "combined",
+   "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
+   "name": "cb1-combined",
+   "category": "combined",
+   "target": "xmp2.l + Xra0:gate<->bulk"
+  },
+  {
+   "status": "rejected",
+   "generation_method": "combined",
+   "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
+   "name": "cb2-combined",
+   "category": "combined",
+   "target": "Xra0:gate<->bulk + xmn4:source->q2x"
+  },
+  {
+   "status": "rejected",
+   "generation_method": "combined",
+   "reason": "does not simulate: exit 1     Simulation interrupted due to error!; Error: incomplete or empty netlist",
+   "name": "cb3-combined",
+   "category": "combined",
+   "target": "Xra0:gate<->bulk + Xrb2:drain<->source"
+  }
+ ]
 }

@@ -14,6 +14,7 @@ import sys,json,re,shutil,subprocess,random
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 HERE=Path(__file__).resolve().parent
+ROOT=next(d for d in HERE.parents if (d/'dataset-build').is_dir())  # case paths are stored relative to this
 sys.path.insert(0,str(HERE)); sys.path.insert(0,str(HERE.parent))
 import fault_ops as F
 from patches import apply, apply_any, make_chain, sha, PatchError
@@ -75,7 +76,7 @@ def verify(ctx,cand,idx):
                     name=name,category=cat,target=patch['target'])
     return dict(status='retained',name=name,category=cat,generation_method=method,target_file=fname,
                 target=patch['target'],failing_specs=failing,metrics_nominal=n.get('metrics'),
-                patch=patch,reversal=dict(sha256_identical=sha_ok,reversed_passes=rev_ok),case=str(case))
+                patch=patch,reversal=dict(sha256_identical=sha_ok,reversed_passes=rev_ok),case=str(case.relative_to(ROOT)))   # relative: an absolute path breaks a relocated copy
 
 def param_style(params):
     """Three sizing conventions in this dataset:

@@ -1,0 +1,79 @@
+.title fan_smc
+* Test OpAmp ACDC (Fan_SMC_Pin_3)
+
+.include ./dut.spice
+
+.include ./params.cir
+
+
+.param mc_mm_switch=0
+.param mc_pr_switch=0
+
+.lib "/home/saunak/Coursework/EECE7398/circuit-debugging-project/tools/pdk-sganalog-54435919/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.temp 125
+.PARAM supply_voltage = 1.8
+.PARAM VCM_ratio = 0.25
+.PARAM PARAM_CLOAD =500.00p 
+
+V1 vdd 0 'supply_voltage'
+V2 vss 0 0 
+
+Vindc opin 0 'supply_voltage*VCM_ratio'
+Vin signal_in 0 dc 'supply_voltage*VCM_ratio' ac 1 sin('supply_voltage*VCM_ratio' 100m 500)
+
+Lfb opout opout_dc 1T
+Cin opout_dc signal_in 1T
+
+*    ADM TB   
+Xop1 vss vdd opout_dc opin opout  Fan_SMC_Pin_3
+Cload1 opout 0 'PARAM_CLOAD'
+
+*   ACM TB    
+xop2 vss vdd cm2 cm1 cm3  Fan_SMC_Pin_3
+Cload2 cm3 0 'PARAM_CLOAD'
+vcmdc cm0 0 'supply_voltage*VCM_ratio'
+vcmac1 cm1 cm0 0 ac=1
+vcmac2 cm2 cm3 0 ac=1
+
+* PSRR   TB   
+VGNDApsrr gndpsrr 0 0 AC=1
+VVDDApsrr vddpsrr 0 'supply_voltage'  AC=1
+xop3 vss vddpsrr ppsr1 opin ppsr1  Fan_SMC_Pin_3
+Cload3 ppsr1 0 'PARAM_CLOAD'
+xop4 gndpsrr vdd npsr1 opin npsr1  Fan_SMC_Pin_3
+Cload4 npsr1 0 'PARAM_CLOAD'
+
+* DC ALL  TB  
+VVDDdc VDDdc 0 'supply_voltage' 
+xop5 vss vdddc vout6 opin vout6  Fan_SMC_Pin_3
+Cload5 vout6 0 'PARAM_CLOAD'
+
+.control
+save all
+set filetype=ascii
+set units=degrees
+
+DC temp -40 125 0.1
+meas dc maxval MAX V(vout6) from=-40 to=125
+meas dc minval MIN V(vout6) from=-40 to=125
+meas dc avgval AVG V(vout6) from=-40 to=125
+meas dc ppavl  PP V(vout6) from=-40 to=125
+meas dc Ivdd25 FIND I(VVDDDC) AT=25
+meas dc vout25 FIND V(vout6) AT=25
+wrdata AMP_TB_ACDC_DC_raw ppavl avgval Ivdd25 vout25
+
+ac dec 10 0.1 1G
+wrdata ac_out.txt v(opout)
+meas ac cmrrdc find vdb(cm3) at = 0.1 
+meas ac dcgain find vdb(opout) at = 0.1
+meas ac gain_bandwidth_product when vdb(opout)=0
+meas ac phase_margin find vp(opout) when vdb(opout)=0
+meas ac DCPSRp find vdb(ppsr1) at = 0.1
+meas ac DCPSRn find vdb(npsr1) at = 0.1
+wrdata AMP_TB_ACDC_CMRR_dcgain cmrrdc dcgain
+wrdata AMP_TB_ACDC_GBW_PM gain_bandwidth_product phase_margin
+wrdata AMP_TB_ACDC_PSRR DCPSRp DCPSRn
+
+.endc
+
+.end

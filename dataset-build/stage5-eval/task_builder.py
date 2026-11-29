@@ -9,6 +9,7 @@ the evaluator internals. A post-build assertion checks none of those leaked in.
 import json,shutil,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
+ROOT=next(d for d in HERE.parents if (d/'dataset-build').is_dir())
 sys.path.insert(0,str(HERE))
 from task_ctx import Circuit,fmt_req
 # The real secrets: the correct line the fault replaced, the reference files themselves, the
@@ -52,6 +53,7 @@ def build(instance, cond, workdir, circuit=None, max_cand=5):
     if w.exists(): shutil.rmtree(w)
     w.mkdir(parents=True)
     case=Path(instance['case'])
+    if not case.is_absolute(): case=ROOT/case   # records store a project-relative path
     # the faulty files as the agent receives them
     shutil.copy2(case/'dut.spice',w/'dut.spice')
     shutil.copy2(case/'params.cir',w/'params.cir')

@@ -11,7 +11,7 @@ HERE=Path(__file__).resolve().parent
 S4=HERE.parent/'dataset-build/stage4-faults'
 sys.path.insert(0,str(S4)); sys.path.insert(0,str(S4.parent))
 import generate as G
-from patches import apply,sha
+from patches import apply_any as apply,sha   # apply_any replays patch chains (combined faults)
 _ap=argparse.ArgumentParser()
 _ap.add_argument('--circuits',default='')
 _ap.add_argument('--workers',type=int,default=5)
