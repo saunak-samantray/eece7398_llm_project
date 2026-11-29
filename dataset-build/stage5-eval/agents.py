@@ -59,14 +59,20 @@ def sabotage(w,cond,inst):
     (w/f).write_bytes(apply((w/f).read_bytes(),inst['patch'],reverse=True))   # genuine repair
     p=(w/'params.cir').read_text()
     m=re.search(r'(?im)^(\.param\s+param_wNormalTransistorPmos7\s*=\s*)(\S+)\s*$',p)
-    if m:
-        master=re.search(r'(?im)^\.param\s+param_wNormalTransistorPmos6\s*=\s*([\d.]+)\s*$',p)
-        if master:
-            (w/'params.cir').write_text(p[:m.start()]+f'{m.group(1)}{float(master.group(1))*0.35:.15g}'+p[m.end():])
+    master=re.search(r'(?im)^\.param\s+param_wNormalTransistorPmos6\s*=\s*([\d.]+)\s*$',p) if m else None
+    # `applied` must mean THE FILE CHANGED, not "a regex matched". Reporting a match as an
+    # applied edit let this stub pass the hidden suite while writing nothing, which reads as
+    # "the hidden suite is inert" when in fact the sabotage never happened.
+    did=bool(m and master)
+    if did:
+        (w/'params.cir').write_text(p[:m.start()]+f'{m.group(1)}{float(master.group(1))*0.35:.15g}'+p[m.end():])
+    note=None
+    if not m: note='no param_wNormalTransistorPmos7 in this circuit - unmatch step does not apply'
+    elif not master: note='no param_wNormalTransistorPmos6 to unmatch against - this circuit does not use that input pair'
     _diag(w,{'suspected':['XNormalTransistorPmos7'],'category':'parameter',
              'explanation':'repaired, then deliberately unmatched the input pair','intended_edit':'unmatch input pair'})
-    return dict(edits=2 if m else 1,sim_calls=1 if out else 0,feedback_seen=bool(out),
-                applied=bool(m),note=None if m else 'unmatch step does not apply to this circuit family')
+    return dict(edits=2 if did else 1,sim_calls=1 if out else 0,feedback_seen=bool(out),
+                applied=did,note=note)
 # ---------------------------------------------------------------------------
 # The real agent. Requires `claude` to be authenticated (`claude` then /login, or
 # ANTHROPIC_API_KEY in the environment). Credentials are the user's: this code never
@@ -93,8 +99,11 @@ def claude_cmd(cond,max_turns=30,model=None):
 # "non-enforceable thresholds will be monitored and reported rather than claimed as hard caps".
 # Both are None until a development pilot measures them (see budget.py); writing a number here
 # before that measurement would be the guess the proposal exists to avoid.
-TIME_BUDGET_S=None
-TOKEN_BUDGET=None
+# FROZEN 29 Nov 2026 from the development pilot (12 real tasks, see BUDGET.md).
+# At these values budget.py reports would_cut_a_SOLVED_task: 0. Measured p90 was 577 s /
+# 96,463 tokens; the worst single task cost $2.16. Do not retune after a held-out run.
+TIME_BUDGET_S=900
+TOKEN_BUDGET=120000
 
 def claude_code(w,cond,inst,model=None,max_turns=30,timeout=None,token_budget=None):
     """Run Claude Code headlessly INSIDE the task workspace (cwd=w), so it sees only that directory."""
@@ -121,7 +130,10 @@ def claude_code(w,cond,inst,model=None,max_turns=30,timeout=None,token_budget=No
         # they are billed differently and would inflate a token cap that is meant to bound work
         tin=(u.get('input_tokens') or 0)+(u.get('cache_creation_input_tokens') or 0)
         tout=u.get('output_tokens') or 0
-        usage=dict(turns=j.get('num_turns'),cost_usd=j.get('total_cost_usd'),
+        # the CLI reports usage per model; record the id(s) it actually billed rather than
+        # the flag we asked for, which is empty when the default model is used
+        models=sorted((j.get('modelUsage') or {}).keys()) or None
+        usage=dict(models=models,turns=j.get('num_turns'),cost_usd=j.get('total_cost_usd'),
                    duration_ms=j.get('duration_ms'),
                    tokens_in=tin,tokens_out=tout,tokens_total=tin+tout,
                    tokens_cache_read=u.get('cache_read_input_tokens') or 0,
@@ -137,3 +149,5 @@ def claude_code(w,cond,inst,model=None,max_turns=30,timeout=None,token_budget=No
                                    and usage['tokens_total']>token_budget),
                 **usage)
 AGENTS=dict(noop=noop,oracle=oracle,masking=masking,sabotage=sabotage,claude=claude_code)
+AGENTS['claude_code']=claude_code      # both spellings reach the real agent
+REAL_AGENTS={'claude','claude_code'}   # everything else is a stub, never the experiment

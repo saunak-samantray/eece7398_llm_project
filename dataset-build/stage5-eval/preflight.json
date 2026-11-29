@@ -1,0 +1,244 @@
+{
+ "note": "Contains STUB agents, which prove the loop (isolation, feedback, budget, grader, metrics) and are NOT the experiment.",
+ "environment": {
+  "utc": "2026-11-29T04:51:10+00:00",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "ngspice": "** ngspice-45.2 : Circuit level simulation program",
+  "claude_code": null,
+  "model": null,
+  "prompt": null,
+  "time_budget_s": null,
+  "token_budget": null
+ },
+ "budgets": {
+  "candidate_edits": 5,
+  "time_budget_s": null,
+  "token_budget": null,
+  "token_budget_enforced": false,
+  "note": "time is a hard cap; tokens are monitored and reported, not enforced"
+ },
+ "circuits": [
+  "filter_F1_sallen_key_lp4"
+ ],
+ "instances": 1,
+ "conditions": [
+  "C"
+ ],
+ "agents": [
+  "oracle",
+  "noop"
+ ],
+ "aggregate": {
+  "family": {
+   "active_filter": {
+    "C": {
+     "verified": 1,
+     "tasks": 2,
+     "rate": 0.5
+    }
+   }
+  },
+  "fault_category": {
+   "parameter": {
+    "C": {
+     "verified": 1,
+     "tasks": 2,
+     "rate": 0.5
+    }
+   }
+  },
+  "generation_method": {
+   "rule_based": {
+    "C": {
+     "verified": 1,
+     "tasks": 2,
+     "rate": 0.5
+    }
+   }
+  },
+  "difficulty": {
+   "hard": {
+    "C": {
+     "verified": 1,
+     "tasks": 2,
+     "rate": 0.5
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "family": "active_filter",
+   "split": "development",
+   "instance": "rb5-param-passive-cap",
+   "fault_category": "parameter",
+   "generation_method": "rule_based",
+   "difficulty": "hard",
+   "condition": "C",
+   "agent": "oracle",
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.54,
+   "edits": 1,
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "C1f"
+     ],
+     "category": "parameter",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "filter_F1_sallen_key_lp4",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "all_passed": true,
+    "checks_applied": 1
+   }
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "family": "active_filter",
+   "split": "development",
+   "instance": "rb5-param-passive-cap",
+   "fault_category": "parameter",
+   "generation_method": "rule_based",
+   "difficulty": "hard",
+   "condition": "C",
+   "agent": "noop",
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.52,
+   "edits": 0,
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "f3dB_Hz"
+    ],
+    "1.62_27": [
+     "f3dB_Hz"
+    ],
+    "1.62_125": [
+     "f3dB_Hz"
+    ],
+    "1.8_-40": [
+     "f3dB_Hz"
+    ],
+    "1.8_27": [
+     "f3dB_Hz"
+    ],
+    "1.8_125": [
+     "f3dB_Hz"
+    ],
+    "1.98_-40": [
+     "f3dB_Hz"
+    ],
+    "1.98_27": [
+     "f3dB_Hz"
+    ],
+    "1.98_125": [
+     "f3dB_Hz"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "filter_F1_sallen_key_lp4",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "f3dB_Hz"
+      ],
+      "1.62_27": [
+       "f3dB_Hz"
+      ],
+      "1.62_125": [
+       "f3dB_Hz"
+      ],
+      "1.8_-40": [
+       "f3dB_Hz"
+      ],
+      "1.8_125": [
+       "f3dB_Hz"
+      ],
+      "1.98_-40": [
+       "f3dB_Hz"
+      ],
+      "1.98_27": [
+       "f3dB_Hz"
+      ],
+      "1.98_125": [
+       "f3dB_Hz"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "all_passed": false,
+    "checks_applied": 1
+   }
+  }
+ ]
+}

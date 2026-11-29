@@ -1,0 +1,1370 @@
+{
+ "note": "Agent evaluation run.",
+ "environment": {
+  "utc": "2026-11-29T05:20:44+00:00",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "ngspice": "** ngspice-45.2 : Circuit level simulation program",
+  "claude_code": "2.1.326 (Claude Code)",
+  "model": null,
+  "prompt": "Read TASK.md and follow it exactly. A fault was introduced into this circuit; find it and repair it by editing dut.spice and/or params.cir. Before each edit, append one JSON object to diagnosis.jsonl in the format TASK.md specifies. Do not modify any other file. Stop when you believe the circuit meets every requirement in TASK.md.",
+  "time_budget_s": 900.0,
+  "token_budget": null
+ },
+ "budgets": {
+  "candidate_edits": 5,
+  "time_budget_s": 900.0,
+  "token_budget": null,
+  "token_budget_enforced": false,
+  "note": "time is a hard cap; tokens are monitored and reported, not enforced"
+ },
+ "circuits": [
+  "lb_opamp_1_1"
+ ],
+ "instances": 4,
+ "conditions": [
+  "A",
+  "B",
+  "C"
+ ],
+ "agents": [
+  "claude"
+ ],
+ "aggregate": {
+  "family": {
+   "two_stage_opamp": {
+    "A": {
+     "verified": 4,
+     "tasks": 4,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 4,
+     "tasks": 4,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 4,
+     "tasks": 4,
+     "rate": 1.0
+    }
+   }
+  },
+  "fault_category": {
+   "combined": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   },
+   "connectivity": {
+    "A": {
+     "verified": 2,
+     "tasks": 2,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 2,
+     "tasks": 2,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 2,
+     "tasks": 2,
+     "rate": 1.0
+    }
+   },
+   "parameter": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  },
+  "generation_method": {
+   "combined": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   },
+   "fuzzed": {
+    "A": {
+     "verified": 2,
+     "tasks": 2,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 2,
+     "tasks": 2,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 2,
+     "tasks": 2,
+     "rate": 1.0
+    }
+   },
+   "rule_based": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  },
+  "difficulty": {
+   "easy": {
+    "A": {
+     "verified": 2,
+     "tasks": 2,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 2,
+     "tasks": 2,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 2,
+     "tasks": 2,
+     "rate": 1.0
+    }
+   },
+   "hard": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   },
+   "medium": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "circuit": "lb_opamp_1_1",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "rb3-conn-output-gate-drain-swap",
+   "fault_category": "connectivity",
+   "generation_method": "rule_based",
+   "difficulty": "easy",
+   "condition": "A",
+   "agent": "claude",
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 77.4,
+    "diagnoses": 1,
+    "exit_code": 0,
+    "timed_out": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 11,
+    "cost_usd": 0.4915204999999999,
+    "duration_ms": 76235,
+    "tokens_in": 19925,
+    "tokens_out": 5773,
+    "tokens_total": 25698,
+    "tokens_cache_read": 296051,
+    "result": "Done. One edit, one candidate netlist used.\n\n**Fault:** `XNormalTransistorNmos3` had its gate and drain interchanged \u2014 `D=outFirstStage, G=out` instead of `D=out, G=outFirstStage`.\n\n**Repair** (`dut.spice:4`):\n```\n- XNormalTransistorNmos3 outFirstStage out sourceNmos sourceNmos ...\n+ XNormalTransistorNmos3 out outFirstStage sourceNmos sourceNmos ...\n```\n\n**Why this is the fault, and why no sizing "
+   },
+   "wall_seconds": 77.4,
+   "edits": null,
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos3",
+      "out",
+      "outFirstStage"
+     ],
+     "category": "connectivity",
+     "explanation": "Two-stage Miller opamp: stage 1 is the PMOS pair M6/M7 (tail M8) with NMOS mirror M1 (diode, FirstStageYout1) / M4 at outFirstStage; stage 2 must be an NMOS common-source driven by outFirstStage into out, loaded by the PMOS current source M5 (drain=out), with Capacitor2 as the Miller cap from outFirstStage to out. XNormalTransistorNmos3 is instead wired drain=outFirstStage, gate=out, i.e. its gate and drain are interchanged. Symptoms -> cause: out has no NMOS pull-down, so M5's current cannot be balanced and the DC sweep output range collapses (swing_V fails); the output node is left with only the PMOS source impedance and no second-stage transconductance, so the second-stage gain vanishes (gain_dB fails); M3 instead shunts the first-stage output with a path gated from out, and with no gm driving out the compensation cap no longer splits the poles, so ugf_Hz and pm_deg also fail. The netlist still simulates because every node retains a DC path.",
+     "intended_edit": "In dut.spice, swap the first two node fields of XNormalTransistorNmos3 so the line reads 'XNormalTransistorNmos3 out outFirstStage sourceNmos sourceNmos ...' (drain=out, gate=outFirstStage), leaving source/bulk at sourceNmos, the model, and all sizing parameters unchanged."
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_1_1",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00423073,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00206458,
+     "limit": 0.005,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 3
+   }
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "fz1-parameter",
+   "fault_category": "parameter",
+   "generation_method": "fuzzed",
+   "difficulty": "hard",
+   "condition": "A",
+   "agent": "claude",
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 524.7,
+    "diagnoses": 1,
+    "exit_code": 0,
+    "timed_out": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 10,
+    "cost_usd": 1.6229734999999998,
+    "duration_ms": 523482,
+    "tokens_in": 51181,
+    "tokens_out": 37452,
+    "tokens_total": 88633,
+    "tokens_cache_read": 349867,
+    "result": "**Repair made** \u2014 one edit, one candidate netlist used of the 5 allowed:\n\n`params.cir:22` \u2014 `param_wNormalTransistorPmos6`: `12.57` \u2192 `125.7`\n\n`param_wNormalTransistorPmos7` is defined by reference to it, so M6 and M7 stay matched; `dut.spice` was not touched. `diagnosis.jsonl` holds the one required JSON object, appended before the edit.\n\n**Why this and nothing else:**\n\n| candidate | verdict |\n|-"
+   },
+   "wall_seconds": 524.69,
+   "edits": null,
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "param_wNormalTransistorPmos6",
+      "XNormalTransistorPmos6",
+      "XNormalTransistorPmos7"
+     ],
+     "category": "parameter",
+     "explanation": "Symptom: open-loop gain and UGF too low while the DC operating point (and hence swing) looks intact. Second-stage DC balance is self-consistent: (W/L)3/(W/L)4 = 1705/185.6 = 9.21 against the 9.46 demanded by the M5/M8 mirror ratio, so w/l of M1, M3, M4, M5, M8 are original. Cc = 400 fF is consistent with Cgs3 ~ 0.75 pF at the first-stage node (a much smaller Cc could not produce the golden 60.7 deg phase margin with that parasitic), so Cc is original too. The outlier is the input pair: W = 12.57 um, L = 0.66 gives W/L = 19, the smallest device in the signal path, while its own tail is 206.58 um and its mirror load 603.07 um wide. Each input device carries half the tail current at ~9x the tail's current density, i.e. strong inversion (IC ~ 11, gm/ID ~ 7.7) surrounded by moderate/weak-inversion devices, which no sizing optimizer would choose since wider W buys gm, gain and UGF at the same current. Cause: the input-pair width was reduced about 10x (decimal shift 125.7 -> 12.57). Because ID is fixed by the tail, this leaves the DC bias and output swing untouched but cuts gm1 by 2.33x, dropping gain by 7.3 dB (6 dB margin) and UGF by 2.33x (1.6x margin) - exactly the two failing metrics - while over-compensating the loop (PM rises to ~80 deg).",
+     "intended_edit": "In params.cir set param_wNormalTransistorPmos6 = 125.7 (was 12.57); param_wNormalTransistorPmos7 tracks it by reference, so the differential pair stays matched."
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_1_1",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.0042307,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00206458,
+     "limit": 0.005,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 3
+   }
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "fz5-connectivity",
+   "fault_category": "connectivity",
+   "generation_method": "fuzzed",
+   "difficulty": "medium",
+   "condition": "A",
+   "agent": "claude",
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 65.3,
+    "diagnoses": 1,
+    "exit_code": 0,
+    "timed_out": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 9,
+    "cost_usd": 0.4095085,
+    "duration_ms": 64042,
+    "tokens_in": 18240,
+    "tokens_out": 4876,
+    "tokens_total": 23116,
+    "tokens_cache_read": 210537,
+    "result": "Done. One fault, one edit.\n\n**Fault:** `dut.spice:7` \u2014 `XNormalTransistorPmos6`, the `in2`-side device of the PMOS input pair, had its **gate and bulk nodes swapped**:\n\n```\n- XNormalTransistorPmos6 outFirstStage FirstStageYsourceTransconductance FirstStageYsourceTransconductance in2 ...\n+ XNormalTransistorPmos6 outFirstStage in2 FirstStageYsourceTransconductance FirstStageYsourceTransconductance ."
+   },
+   "wall_seconds": 65.27,
+   "edits": null,
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorPmos6",
+      "in2",
+      "FirstStageYsourceTransconductance"
+     ],
+     "category": "connectivity",
+     "explanation": "XNormalTransistorPmos6 is the in2-side device of the PMOS input pair, but its terminals read 'outFirstStage FirstStageYsourceTransconductance FirstStageYsourceTransconductance in2', i.e. gate=tail and bulk=in2. Its partner XNormalTransistorPmos7 reads 'FirstStageYout1 in1 FirstStageYsourceTransconductance FirstStageYsourceTransconductance' (gate=in1, source=bulk=tail), so on Pmos6 the gate and bulk nodes are swapped. With gate shorted to source, Vgs=0 and the in2 half of the differential pair is off: the tail current from XNormalTransistorPmos8 runs entirely through Pmos7, the Nmos1/Nmos4 mirror is unbalanced, and the in2 input reaches outFirstStage only through the body terminal's weak back-gate transconductance. That collapses first-stage differential gain (gain_dB and ugf_Hz fail) and skews the first-stage operating point, degrading phase margin and output swing.",
+     "intended_edit": "In dut.spice, restore XNormalTransistorPmos6's terminal order to 'outFirstStage in2 FirstStageYsourceTransconductance FirstStageYsourceTransconductance' so that gate=in2 and source=bulk=FirstStageYsourceTransconductance, matching the symmetric device XNormalTransistorPmos7."
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_1_1",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00423073,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00206458,
+     "limit": 0.005,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 3
+   }
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "cb1-combined",
+   "fault_category": "combined",
+   "generation_method": "combined",
+   "difficulty": "easy",
+   "condition": "A",
+   "agent": "claude",
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 183.0,
+    "diagnoses": 2,
+    "exit_code": 0,
+    "timed_out": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 23,
+    "cost_usd": 1.1274454999999999,
+    "duration_ms": 182050,
+    "tokens_in": 32696,
+    "tokens_out": 14646,
+    "tokens_total": 47342,
+    "tokens_cache_read": 869051,
+    "result": "Done. The fault was a combined one \u2014 two injected defects, both in `dut.spice`. I repaired both; `params.cir` needed no change and is untouched.\n\n## Fault 1 \u2014 missing tail current source (structural)\n\nLine 9 was literally `* removed XNormalTransistorPmos8`. The PMOS input pair (`Pmos6`/`Pmos7`) is source-coupled at `FirstStageYsourceTransconductance`, and with the tail device gone that node had **"
+   },
+   "wall_seconds": 182.98,
+   "edits": null,
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 2,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorPmos8",
+      "FirstStageYsourceTransconductance"
+     ],
+     "category": "structural",
+     "explanation": "The PMOS input pair XNormalTransistorPmos6/7 is source-coupled at node FirstStageYsourceTransconductance, but that node has no other connection in the netlist: the tail current source is gone, replaced by the comment '* removed XNormalTransistorPmos8', while params.cir still carries its now-orphaned sizing (param_wNormalTransistorPmos8=206.58, l=param_lDiodeTransistorPmos2, m=1). With no path from the pair's common source to sourcePmos the first stage carries no bias current, so its transconductance and output resistance are not set by design -> gain_dB and ugf_Hz collapse and the DC output range degrades. The leftover sizing (W/L=176.6 against the 5.32 of the diode-connected XDiodeTransistorPmos2, i.e. a 33x mirror) is exactly what a tail device mirroring the ibias branch should be.",
+     "intended_edit": "Restore XNormalTransistorPmos8 in dut.spice as an sky130_fd_pr__pfet_01v8_lvt with drain=FirstStageYsourceTransconductance, gate=ibias, source=bulk=sourcePmos, sized by the existing param_wNormalTransistorPmos8 / param_lNormalTransistorPmos8 / param_mNormalTransistorPmos8 and the same nf/ad/as/pd/ps/nrd/nrs geometry expressions used by every other device."
+    },
+    {
+     "suspected": [
+      "XNormalTransistorPmos7"
+     ],
+     "category": "structural",
+     "explanation": "XNormalTransistorPmos7 is instantiated with model sky130_fd_pr__nfet_01v8_lvt while its mate XNormalTransistorPmos6 uses sky130_fd_pr__pfet_01v8_lvt. The two are the halves of one source-coupled input pair (both have source=bulk=FirstStageYsourceTransconductance, gates in1/in2, drains into the NMOS mirror FirstStageYout1/outFirstStage) and params.cir sizes Pmos7 by direct reference to Pmos6, so they are meant to be identical devices. An n-channel device in the in1 leg cannot conduct from the PMOS-tail common-source node to the NMOS diode at FirstStageYout1 with the right polarity: the in1 half of the pair does not operate as a matched transconductor, the mirror load is driven by only one unbalanced leg, and differential gm is lost and asymmetric -> gain_dB and ugf_Hz fall far short, phase margin and output swing are also wrong. This is also the only device in the file whose Nmos/Pmos name prefix disagrees with its model.",
+     "intended_edit": "Change the model on the XNormalTransistorPmos7 line in dut.spice from sky130_fd_pr__nfet_01v8_lvt to sky130_fd_pr__pfet_01v8_lvt, leaving its nodes and sizing untouched so it matches XNormalTransistorPmos6."
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_1_1",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00423073,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00206458,
+     "limit": 0.005,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 3
+   }
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "rb3-conn-output-gate-drain-swap",
+   "fault_category": "connectivity",
+   "generation_method": "rule_based",
+   "difficulty": "easy",
+   "condition": "B",
+   "agent": "claude",
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 85.3,
+    "diagnoses": 1,
+    "exit_code": 0,
+    "timed_out": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 15,
+    "cost_usd": 0.6061154999999999,
+    "duration_ms": 84209,
+    "tokens_in": 22528,
+    "tokens_out": 6403,
+    "tokens_total": 28931,
+    "tokens_cache_read": 441741,
+    "result": "Repaired and verified.\n\n**Fault:** `XNormalTransistorNmos3` had its drain and gate interchanged \u2014 written as `outFirstStage out sourceNmos sourceNmos` instead of `out outFirstStage sourceNmos sourceNmos`.\n\nThat device is the second-stage common-source amplifier: `Pmos5` (gate on `ibias`) is its current-source load on `out`, and `Capacitor2` is the Miller cap from `outFirstStage` to `out`. With the"
+   },
+   "wall_seconds": 85.29,
+   "edits": null,
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos3",
+      "out",
+      "outFirstStage"
+     ],
+     "category": "connectivity",
+     "explanation": "Pmos5 (gate=ibias) is a current-source load on 'out' and Capacitor2 is a Miller cap from outFirstStage to out, so Nmos3 must be the second-stage common-source gain device driven by the first-stage output outFirstStage. As written its drain is outFirstStage and its gate is out, i.e. drain and gate are swapped: the second stage is wired backwards, so there is no forward gain path from outFirstStage to out and the Miller cap acts on the wrong pair of nodes. Symptom: loss of gain_dB and ugf_Hz and a collapsed output swing.",
+     "intended_edit": "In dut.spice, change XNormalTransistorNmos3's first two terminals from 'outFirstStage out sourceNmos sourceNmos' to 'out outFirstStage sourceNmos sourceNmos' (drain=out, gate=outFirstStage). No other change."
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_1_1",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00423073,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00206458,
+     "limit": 0.005,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 3
+   }
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "fz1-parameter",
+   "fault_category": "parameter",
+   "generation_method": "fuzzed",
+   "difficulty": "hard",
+   "condition": "B",
+   "agent": "claude",
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 576.6,
+    "diagnoses": 3,
+    "exit_code": 0,
+    "timed_out": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 25,
+    "cost_usd": 2.1634,
+    "duration_ms": 575762,
+    "tokens_in": 56888,
+    "tokens_out": 39575,
+    "tokens_total": 96463,
+    "tokens_cache_read": 1210710,
+    "result": "Repair complete, with one simulator call left unused.\n\n## The fault\n\n`param_wNormalTransistorPmos6 = 12.57` \u2014 the width of the PMOS input pair (`XNormalTransistorPmos6`/`XNormalTransistorPmos7`, which tracks it by reference) had been divided by 8. Restored to **100.56**. `dut.spice` is untouched; `params.cir` differs from the faulty version in exactly one number.\n\n## How it was isolated\n\nThe sympt"
+   },
+   "wall_seconds": 576.64,
+   "edits": null,
+   "sim_calls": 4,
+   "budget_max": 5,
+   "diagnoses": 3,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "param_wNormalTransistorPmos6",
+      "XNormalTransistorPmos6",
+      "XNormalTransistorPmos7"
+     ],
+     "category": "parameter",
+     "explanation": "ugf_Hz=95.8MHz fails (<102.8MHz) and gain_dB=59.6 is below the golden worst case 61.0, yet pm_deg=79.1 is ~19deg ABOVE the golden worst case 60.7. Low UGF together with excess phase margin means the first-stage transconductance is too small, not that the Miller cap is too large: a too-large Cc would cut UGF but leave gain untouched. UGF=gm6/(2*pi*Cc) and Av1=gm6*(ro4||ro6), so both fall together only when gm6 falls. Sizing confirms it: the input pair is W/L=12.57/0.66=19.05 carrying I8/2 while the tail M8 is W/L=176.6 carrying I8, putting the input devices at 2.15x the overdrive of every other PMOS, i.e. minimum gm for the available bias current. M3 and M4 are mutually consistent (equal overdrive, DC-balanced first stage), so the fault is isolated to the input pair. Shrinking L6 would also raise W/L but would lower gain, since ro6 falls faster than gm rises, so the faulted value is W, not L.",
+     "intended_edit": "In params.cir raise param_wNormalTransistorPmos6 from 12.57 to 50.28 (4x; param_wNormalTransistorPmos7 tracks it by reference), scaling gm6 by ~2 for ugf ~190MHz, gain ~65.6dB, pm ~68deg."
+    },
+    {
+     "suspected": [
+      "param_wNormalTransistorPmos6",
+      "XNormalTransistorPmos6",
+      "XNormalTransistorPmos7"
+     ],
+     "category": "parameter",
+     "explanation": "Same root cause, refining the magnitude. At w=50.28 all four metrics pass at nominal (gain 61.34dB, ugf 156.0MHz, pm 67.96deg, swing 1.463V), which confirms the input-pair width as the fault: gain and ugf rose together while pm fell back toward the reference profile. The restoration is still short, because nominal must clear the spec at the worst of 9 PVT corners and the spec basis bounds the reference: a worst-case ugf of 164.4MHz implies the reference nominal ugf is at least 164.4MHz, but ours is 156MHz; likewise reference worst-case gain 61.018dB against our nominal 61.34dB. Fitting the two measured points gives ugf proportional to w^0.353 and pm = 79.14 - 5.59*log2(w/12.57) (pm falls twice over, since wider input devices raise ugf and also load the mirror node at FirstStageYout1 with extra M7 drain capacitance, pushing the non-dominant pole from 499MHz down to 385MHz). w=75-80 is the unique point where nominal ugf 180MHz, pm 64.7deg and gain 61.8dB each sit one corner-degradation above the reference worst cases 164.4MHz, 60.68deg and 61.018dB at the same time. Choosing the low end of that band because phase margin is the tightest of the four specs (5.7deg of reference margin versus 1.6x on ugf and 6dB on gain).",
+     "intended_edit": "In params.cir raise param_wNormalTransistorPmos6 from 50.28 to 75.42 (6x the faulted 12.57; param_wNormalTransistorPmos7 tracks it by reference). No other parameter or device is touched."
+    },
+    {
+     "suspected": [
+      "param_wNormalTransistorPmos6",
+      "XNormalTransistorPmos6",
+      "XNormalTransistorPmos7"
+     ],
+     "category": "parameter",
+     "explanation": "Same root cause; final magnitude, now calibrated against a measured estimate of PVT degradation instead of a guess. w=75.42 gives gain 61.75dB, ugf 170.9MHz, pm 65.29deg, swing 1.467V, all passing at nominal. swing_V is set by the M3/M5 output stage and is almost independent of the input-pair width (1.4444, 1.4627, 1.4671 across the three runs), so the reference nominal swing equals our 1.468V and its published worst case of 1.229V measures the corner degradation of this testbench directly: 16.3 percent. Judged against that, w=75.42 would require the reference ugf to degrade only 3.8 percent from nominal to worst case (170.9 to 164.4MHz), which is not credible beside a 16.3 percent swing degradation; a realistic 10 percent puts the reference nominal ugf near 182MHz. The opposite bound comes from phase margin, which falls 4.56deg per octave of width: beyond w=112 the nominal pm would drop below the reference worst case of 60.68deg, which is impossible since a worst case cannot exceed its own nominal. Those two bounds bracket the original width at 95 to 110, and 100.56 is exactly 8x the faulted 12.57, consistent with a divide-by-8 parameter corruption. Predicted: ugf 182MHz, pm 63.4deg, gain 62.0dB, implying degradations of 9.7 percent, 2.7deg and 1.0dB, which sit consistently alongside the measured 16.3 percent on swing.",
+     "intended_edit": "In params.cir raise param_wNormalTransistorPmos6 from 75.42 to 100.56 (8x the faulted 12.57; param_wNormalTransistorPmos7 tracks it by reference). Accept only if nominal pm stays at or above 62deg and ugf at or above 178MHz, otherwise revert to the measured-good 75.42. No other parameter or device is touched."
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_1_1",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00432732,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00206486,
+     "limit": 0.005,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 3
+   }
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "fz5-connectivity",
+   "fault_category": "connectivity",
+   "generation_method": "fuzzed",
+   "difficulty": "medium",
+   "condition": "B",
+   "agent": "claude",
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 75.9,
+    "diagnoses": 1,
+    "exit_code": 0,
+    "timed_out": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 13,
+    "cost_usd": 0.5170235,
+    "duration_ms": 75002,
+    "tokens_in": 21213,
+    "tokens_out": 5229,
+    "tokens_total": 26442,
+    "tokens_cache_read": 348517,
+    "result": "Repaired with a single-line connectivity fix.\n\n**Fault:** `XNormalTransistorPmos6`, the `in2` half of the first-stage PMOS differential pair, had its three non-drain node slots rotated:\n\n```\nwas:  outFirstStage  FirstStageYsourceTransconductance  FirstStageYsourceTransconductance  in2\nnow:  outFirstStage  in2  FirstStageYsourceTransconductance  FirstStageYsourceTransconductance\n```\n\nThe gate was t"
+   },
+   "wall_seconds": 75.93,
+   "edits": null,
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorPmos6",
+      "in2",
+      "FirstStageYsourceTransconductance"
+     ],
+     "category": "connectivity",
+     "explanation": "XNormalTransistorPmos6 is the in2 half of the first-stage PMOS differential pair and must mirror XNormalTransistorPmos7 (d=FirstStageYout1 g=in1 s=tail b=tail). Instead it reads d=outFirstStage g=FirstStageYsourceTransconductance s=FirstStageYsourceTransconductance b=in2: its gate is tied to its own source so Vgs=0 and it contributes no signal transconductance, while the in2 input terminal is misconnected to the body. The differential pair is half-dead and in2 reaches the circuit only through weak body effect, which collapses open-loop gain, UGF and DC output swing. The node names in2 and FirstStageYsourceTransconductance have been rotated through the gate/source/bulk slots.",
+     "intended_edit": "In dut.spice, rewire XNormalTransistorPmos6 to 'outFirstStage in2 FirstStageYsourceTransconductance FirstStageYsourceTransconductance', restoring gate=in2 and source=bulk=tail so it matches XNormalTransistorPmos7."
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_1_1",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00423073,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00206458,
+     "limit": 0.005,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 3
+   }
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "cb1-combined",
+   "fault_category": "combined",
+   "generation_method": "combined",
+   "difficulty": "easy",
+   "condition": "B",
+   "agent": "claude",
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 160.2,
+    "diagnoses": 2,
+    "exit_code": 0,
+    "timed_out": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 17,
+    "cost_usd": 0.865297,
+    "duration_ms": 159267,
+    "tokens_in": 28298,
+    "tokens_out": 12047,
+    "tokens_total": 40345,
+    "tokens_cache_read": 562544,
+    "result": "Done. The fault was a combined (two-part) injection into `dut.spice`; `params.cir` needed no change.\n\n**What was wrong**\n\n1. `XNormalTransistorPmos7` \u2014 the `in1` half of the PMOS input pair \u2014 was instantiated with `sky130_fd_pr__nfet_01v8_lvt` instead of `pfet_01v8_lvt`. Its twin `Pmos6` is a PFET on the same tail node and `params.cir` aliases Pmos7's W/L/m straight to Pmos6's, so the device type "
+   },
+   "wall_seconds": 160.23,
+   "edits": null,
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 2,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorPmos7"
+     ],
+     "category": "structural",
+     "explanation": "Symptom: the first stage is dead/asymmetric, so gain, UGF and swing all collapse. XNormalTransistorPmos7 is the in1 half of the PMOS input differential pair - its twin XNormalTransistorPmos6 (gate in2) sits on the same tail node FirstStageYsourceTransconductance, has identical W/L/m parameters (params.cir aliases Pmos7's sizes to Pmos6's) and uses sky130_fd_pr__pfet_01v8_lvt - yet Pmos7 instantiates sky130_fd_pr__nfet_01v8_lvt. An NFET in that slot has its source on the PMOS tail node near sourcePmos and its drain on the NMOS-mirror node FirstStageYout1, so it cannot mirror Pmos6's behaviour and the differential pair cannot balance.",
+     "intended_edit": "Change the device model of XNormalTransistorPmos7 from sky130_fd_pr__nfet_01v8_lvt to sky130_fd_pr__pfet_01v8_lvt, matching its twin Pmos6."
+    },
+    {
+     "suspected": [
+      "XNormalTransistorPmos8",
+      "FirstStageYsourceTransconductance"
+     ],
+     "category": "connectivity",
+     "explanation": "Symptom: node FirstStageYsourceTransconductance (the common source node of input pair Pmos6/Pmos7) has no path to sourcePmos, so the input stage carries no tail bias current and the amplifier is unbiased - gain, UGF, PM and swing all fail. Line 9 of dut.spice is the comment '* removed XNormalTransistorPmos8' sitting where that device used to be, and params.cir still defines param_wNormalTransistorPmos8=206.58, param_lNormalTransistorPmos8=param_lDiodeTransistorPmos2 and param_mNormalTransistorPmos8=1 for a device that no longer exists. Cause: the tail current-source PFET was deleted. Its gate belongs on ibias, the bias node set by diode-connected Pmos2 and already used by the second-stage source Pmos5, and its L is aliased to the diode's L exactly as Pmos5's is, confirming it is the third leg of that current mirror.",
+     "intended_edit": "Re-insert XNormalTransistorPmos8 as a sky130_fd_pr__pfet_01v8_lvt with drain=FirstStageYsourceTransconductance, gate=ibias, source=bulk=sourcePmos, sized by param_wNormalTransistorPmos8/param_lNormalTransistorPmos8/param_mNormalTransistorPmos8 and the same nf/ad/as/pd/ps/nrd/nrs geometry expressions as the other devices, replacing the '* removed' comment line."
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_1_1",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00423073,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00206458,
+     "limit": 0.005,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 3
+   }
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "rb3-conn-output-gate-drain-swap",
+   "fault_category": "connectivity",
+   "generation_method": "rule_based",
+   "difficulty": "easy",
+   "condition": "C",
+   "agent": "claude",
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 68.2,
+    "diagnoses": 1,
+    "exit_code": 0,
+    "timed_out": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 12,
+    "cost_usd": 0.47861,
+    "duration_ms": 67330,
+    "tokens_in": 20631,
+    "tokens_out": 4826,
+    "tokens_total": 25457,
+    "tokens_cache_read": 303460,
+    "result": "Fixed on the first candidate.\n\n**Fault:** `XNormalTransistorNmos3` (the second-stage NMOS common-source device) had its drain and gate interchanged \u2014 `outFirstStage out \u2026` instead of `out outFirstStage \u2026`.\n\n**Effect:** `out` was left with no transconductance driver (only the `ibias`-gated PMOS current source `Pmos5`), while Nmos3 loaded the first-stage output. That removed the second stage's gain "
+   },
+   "wall_seconds": 68.22,
+   "edits": null,
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos3",
+      "out",
+      "outFirstStage"
+     ],
+     "category": "connectivity",
+     "explanation": "Symptom: open-loop gain, UGF, phase margin and output swing all degrade although the netlist still simulates. Cause: node 'out' has no transconductance driver -- it is driven only by the PMOS current source XNormalTransistorPmos5, whose gate sits on the static bias node 'ibias'. Meanwhile XNormalTransistorNmos3 is wired 'outFirstStage out sourceNmos sourceNmos', so its drain loads the first-stage output node and its gate is taken from 'out'. In a two-stage Miller opamp the second stage must be an NMOS common-source whose gate is the first-stage output 'outFirstStage' and whose drain is 'out', with Capacitor2 as the Miller cap across that stage. Nmos3's drain and gate are interchanged, which removes the second stage's gain, heavily loads the first stage, and leaves Capacitor2 no longer spanning a gain stage so the compensation is broken.",
+     "intended_edit": "In dut.spice, swap the drain and gate terminals of XNormalTransistorNmos3 so the terminal list reads 'out outFirstStage sourceNmos sourceNmos' instead of 'outFirstStage out sourceNmos sourceNmos'. No other change."
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_1_1",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00423073,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00206458,
+     "limit": 0.005,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 3
+   }
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "fz1-parameter",
+   "fault_category": "parameter",
+   "generation_method": "fuzzed",
+   "difficulty": "hard",
+   "condition": "C",
+   "agent": "claude",
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 346.1,
+    "diagnoses": 2,
+    "exit_code": 0,
+    "timed_out": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 19,
+    "cost_usd": 1.3156605000000001,
+    "duration_ms": 345177,
+    "tokens_in": 39525,
+    "tokens_out": 23206,
+    "tokens_total": 62731,
+    "tokens_cache_read": 680801,
+    "result": "Done. The circuit meets all four requirements.\n\n## The fault\n\n`params.cir:22` \u2014 `param_wNormalTransistorPmos6`, the width of the PMOS input differential pair (M6/M7, with M7 tracking M6 by reference), had been set to **12.57** instead of **125.7**: a decimal point shifted one place left, shrinking the pair 10\u00d7.\n\n**Symptom \u2192 cause.** The failing metric was UGF (95.8 MHz vs 102.8 MHz required), but "
+   },
+   "wall_seconds": 346.06,
+   "edits": null,
+   "sim_calls": 3,
+   "budget_max": 5,
+   "diagnoses": 2,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "param_wNormalTransistorPmos6",
+      "XNormalTransistorPmos6",
+      "XNormalTransistorPmos7"
+     ],
+     "category": "parameter",
+     "explanation": "UGF = 95.8 MHz fails (-6.8%) while PM = 79.1 deg sits far above the golden worst-case 60.7 deg and gain = 59.6 dB sits below the golden worst-case 61.0 dB. Low UGF together with excess phase margin AND reduced DC gain points at a too-small first-stage transconductance rather than an oversized Miller cap, since Cc cannot move DC gain. Both UGF = gm6/(2*pi*Cc) and A1 = gm6*(ro6||ro4) scale with gm6. The input pair is sized w=12.57/l=0.66 (W/L=19), about 10x the current density of second-stage M3 (W/L=1705) and 2x that of the M1/M4 mirror load, so the diff pair is driven deep into strong inversion and its gm/Id collapses. Restoring the ~1.7x gm shortfall at fixed tail current needs roughly 5x the width, i.e. the original value was corrupted by about 0.2x.",
+     "intended_edit": "In params.cir change param_wNormalTransistorPmos6 from 12.57 to 62.85 (x5). param_wNormalTransistorPmos7 tracks it by reference so the pair stays matched. Nothing else changed."
+    },
+    {
+     "suspected": [
+      "param_wNormalTransistorPmos6",
+      "XNormalTransistorPmos6",
+      "XNormalTransistorPmos7"
+     ],
+     "category": "parameter",
+     "explanation": "Same parameter as the previous entry; the x5 candidate confirms the mechanism but undershoots the original value. At w=62.85 every metric passes at the nominal corner (gain 61.58 dB, ugf 163.9 MHz, pm 66.42 deg, swing 1.465 V), yet the spec basis quotes the intact design's WORST case over the 9-point PVT grid as ugf 164.44 MHz and gain 61.018 dB. A nominal-corner value cannot sit below the minimum over a grid that contains the nominal corner, so gm6 is still short. Measured sensitivity between the two runs: w x5 raised gm by 1.71x (ugf 95.8 -> 163.9 MHz), so gm scales as about W^0.33 here as the pair leaves strong inversion, while pm fell 12.7 deg and gain rose 2.0 dB. Another 2x in width therefore gives ugf near 205 MHz and gain near 62.5 dB, which reproduces the quoted 164 MHz / 61.0 dB worst cases under a normal 20 percent corner spread, and spends about 5 deg of the 11.4 deg of phase-margin slack. That makes the original value 125.7, a 0.1x corruption.",
+     "intended_edit": "In params.cir change param_wNormalTransistorPmos6 from 62.85 to 125.7. param_wNormalTransistorPmos7 tracks it by reference so the pair stays matched. Nothing else changed."
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_1_1",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.0042307,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00206458,
+     "limit": 0.005,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 3
+   }
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "fz5-connectivity",
+   "fault_category": "connectivity",
+   "generation_method": "fuzzed",
+   "difficulty": "medium",
+   "condition": "C",
+   "agent": "claude",
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 69.5,
+    "diagnoses": 1,
+    "exit_code": 0,
+    "timed_out": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 13,
+    "cost_usd": 0.5169415,
+    "duration_ms": 68595,
+    "tokens_in": 20992,
+    "tokens_out": 5327,
+    "tokens_total": 26319,
+    "tokens_cache_read": 347873,
+    "result": "The workspace isn't tracked by the repo's git index, so there's no diff to show there; the only files I wrote are `diagnosis.jsonl` and `dut.spice`. `params.cir` is untouched.\n\n**Fault (connectivity):** `XNormalTransistorPmos6`, the `in2` half of the input differential pair, had its **gate and bulk swapped**. Its terminal list was\n\n```\noutFirstStage  FirstStageYsourceTransconductance  FirstStageYs"
+   },
+   "wall_seconds": 69.49,
+   "edits": null,
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorPmos6",
+      "in2",
+      "FirstStageYsourceTransconductance"
+     ],
+     "category": "connectivity",
+     "explanation": "XNormalTransistorPmos6 is the in2 half of the input differential pair, but its terminal list reads 'outFirstStage FirstStageYsourceTransconductance FirstStageYsourceTransconductance in2' (d g s b): the gate is tied to the tail node FirstStageYsourceTransconductance, which is also its own source, so Vgs=0 and the device conducts no signal, while the input in2 is wired to the bulk instead. Its matched partner XNormalTransistorPmos7 reads 'FirstStageYout1 in1 FirstStageYsourceTransconductance FirstStageYsourceTransconductance', showing the intended pattern d=stage output, g=input, s=b=tail. With the in2 half dead the pair has no differential transconductance into the outFirstStage branch, the mirrored current from XNormalTransistorNmos4 is unopposed and the first-stage output rails, so open-loop gain, UGF and output swing all collapse.",
+     "intended_edit": "In dut.spice, swap the gate and bulk terminals of XNormalTransistorPmos6 so the line reads 'outFirstStage in2 FirstStageYsourceTransconductance FirstStageYsourceTransconductance', matching XNormalTransistorPmos7."
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_1_1",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00423073,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00206458,
+     "limit": 0.005,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 3
+   }
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "cb1-combined",
+   "fault_category": "combined",
+   "generation_method": "combined",
+   "difficulty": "easy",
+   "condition": "C",
+   "agent": "claude",
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 105.6,
+    "diagnoses": 2,
+    "exit_code": 0,
+    "timed_out": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 15,
+    "cost_usd": 0.6635325,
+    "duration_ms": 104585,
+    "tokens_in": 24039,
+    "tokens_out": 8020,
+    "tokens_total": 32059,
+    "tokens_cache_read": 445505,
+    "result": "Done. Only `dut.spice` and `diagnosis.jsonl` were touched (`params.cir` needed no change \u2014 it already carried correct sizing for both affected devices; its mtimes confirm it is untouched).\n\n## The fault\n\nA combined, two-part fault in the first stage of the two-stage Miller op-amp:\n\n**1. Tail current source deleted (structural).** Line 9 read `* removed XNormalTransistorPmos8`. The giveaway that th"
+   },
+   "wall_seconds": 105.63,
+   "edits": null,
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 2,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorPmos8",
+      "FirstStageYsourceTransconductance"
+     ],
+     "category": "structural",
+     "explanation": "The tail current-source PMOS is absent: line 9 of dut.spice is the comment '* removed XNormalTransistorPmos8', yet params.cir still defines param_lNormalTransistorPmos8 / param_wNormalTransistorPmos8 / param_mNormalTransistorPmos8, with l mirrored from the bias diode Pmos2 - so the device belongs in this netlist and was deleted. Symptom -> cause: with no tail device, the input-pair common-source node FirstStageYsourceTransconductance has no DC path to sourcePmos, so the differential pair carries no bias current and the first stage has essentially zero transconductance. That collapses open-loop gain, unity-gain frequency and usable output swing while the netlist still simulates.",
+     "intended_edit": "Reinstate XNormalTransistorPmos8 in dut.spice as the tail current source mirrored from the ibias diode: drain FirstStageYsourceTransconductance, gate ibias, source and bulk sourcePmos, model sky130_fd_pr__pfet_01v8_lvt, sized by the existing param_*NormalTransistorPmos8 parameters and using the same geometry expressions (ad/as/pd/ps/nrd/nrs/nf/sa/sb/sd/mult) as the other instances."
+    },
+    {
+     "suspected": [
+      "XNormalTransistorPmos7"
+     ],
+     "category": "parameter",
+     "explanation": "XNormalTransistorPmos7 is the second half of the PMOS input differential pair (its twin XNormalTransistorPmos6 shares its source node FirstStageYsourceTransconductance and takes its w/l/m from it via params.cir), but it is instantiated with the model sky130_fd_pr__nfet_01v8_lvt instead of sky130_fd_pr__pfet_01v8_lvt. Symptom -> cause: an n-channel device in a p-channel branch has the wrong threshold polarity, so with the diff-pair sources sitting near the positive rail its Vgs is the wrong sign and the in1 side never conducts properly. The pair is no longer balanced, the Nmos1/Nmos4 mirror load is mis-biased, and differential gain, UGF, phase margin and output swing all degrade.",
+     "intended_edit": "In dut.spice, change the model on XNormalTransistorPmos7 from sky130_fd_pr__nfet_01v8_lvt to sky130_fd_pr__pfet_01v8_lvt so it matches its twin XNormalTransistorPmos6."
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_1_1",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00423073,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00206458,
+     "limit": 0.005,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 3
+   }
+  }
+ ]
+}

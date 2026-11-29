@@ -1,0 +1,22 @@
+circuits: 1  instances: 4  conditions: 3  agents: 1
+12 runs
+
+agent     cond  circuit              instance                 legal  vis    hid    VERIFIED  calls
+claude    A     lb_opamp_1_1         cb1-combined             True   True   True   True      0/0
+claude    A     lb_opamp_1_1         fz1-parameter            True   True   True   True      0/0
+claude    A     lb_opamp_1_1         fz5-connectivity         True   True   True   True      0/0
+claude    A     lb_opamp_1_1         rb3-conn-output-gate-dr  True   True   True   True      0/0
+claude    B     lb_opamp_1_1         cb1-combined             True   True   True   True      1/5
+claude    B     lb_opamp_1_1         fz1-parameter            True   True   True   True      4/5
+claude    B     lb_opamp_1_1         fz5-connectivity         True   True   True   True      1/5
+claude    B     lb_opamp_1_1         rb3-conn-output-gate-dr  True   True   True   True      1/5
+claude    C     lb_opamp_1_1         cb1-combined             True   True   True   True      1/5
+claude    C     lb_opamp_1_1         fz1-parameter            True   True   True   True      3/5
+claude    C     lb_opamp_1_1         fz5-connectivity         True   True   True   True      1/5
+claude    C     lb_opamp_1_1         rb3-conn-output-gate-dr  True   True   True   True      1/5
+
+  claude      cond A: verified 4/4   visible-pass/hidden-fail 0/4   sim calls 0   median wall 182.98s
+  claude      cond B: verified 4/4   visible-pass/hidden-fail 0/4   sim calls 7   median wall 160.23s
+  claude      cond C: verified 4/4   visible-pass/hidden-fail 0/4   sim calls 6   median wall 105.63s
+
+wrote /home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage5-eval/pilot.json  (per-dimension breakdown under 'aggregate')

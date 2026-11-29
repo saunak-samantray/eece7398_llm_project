@@ -1,0 +1,160 @@
+{
+ "note": "Agent evaluation run.",
+ "environment": {
+  "utc": "2026-11-29T05:01:07+00:00",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "ngspice": "** ngspice-45.2 : Circuit level simulation program",
+  "claude_code": "2.1.326 (Claude Code)",
+  "model": null,
+  "prompt": null,
+  "time_budget_s": 600.0,
+  "token_budget": null
+ },
+ "budgets": {
+  "candidate_edits": 5,
+  "time_budget_s": 600.0,
+  "token_budget": null,
+  "token_budget_enforced": false,
+  "note": "time is a hard cap; tokens are monitored and reported, not enforced"
+ },
+ "circuits": [
+  "lb_opamp_1_1"
+ ],
+ "instances": 1,
+ "conditions": [
+  "A"
+ ],
+ "agents": [
+  "claude"
+ ],
+ "aggregate": {
+  "family": {
+   "two_stage_opamp": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  },
+  "fault_category": {
+   "connectivity": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  },
+  "generation_method": {
+   "rule_based": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  },
+  "difficulty": {
+   "easy": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "circuit": "lb_opamp_1_1",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "rb3-conn-output-gate-drain-swap",
+   "fault_category": "connectivity",
+   "generation_method": "rule_based",
+   "difficulty": "easy",
+   "condition": "A",
+   "agent": "claude",
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 63.9,
+    "diagnoses": 1,
+    "exit_code": 0,
+    "timed_out": false,
+    "turns": 10,
+    "cost_usd": 0.6657845000000001,
+    "duration_ms": 62849,
+    "tokens_in": 42852,
+    "tokens_out": 4911,
+    "tokens_total": 47763,
+    "tokens_cache_read": 229119,
+    "result": "Done \u2014 one edit, one candidate netlist used (budget was 5), no simulator run (not permitted).\n\n**Fault:** `XNormalTransistorNmos3`, the second-stage NMOS driver, had its drain and gate swapped.\n\n```\n- XNormalTransistorNmos3 outFirstStage out sourceNmos sourceNmos ...\n+ XNormalTransistorNmos3 out outFirstStage sourceNmos sourceNmos ...\n```\n\n**Why that's the fault, from the surrounding topology:**\n-"
+   },
+   "wall_seconds": 63.95,
+   "edits": null,
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos3",
+      "out",
+      "outFirstStage"
+     ],
+     "category": "connectivity",
+     "explanation": "All four metrics (gain_dB, ugf_Hz, pm_deg, swing_V) fail because the second gain stage is effectively absent. In this Miller-compensated two-stage opamp the stage-2 NMOS driver must have gate = first-stage output and drain = output node: XNormalTransistorPmos5 has its drain on 'out' as the stage-2 load current source, and Capacitor2 bridges outFirstStage -> out as the Miller cap, so 'outFirstStage' is the intended stage-2 gate and 'out' the intended drain. XNormalTransistorNmos3 is instead written 'outFirstStage out sourceNmos sourceNmos', i.e. its drain and gate are interchanged. Consequence: a very wide short-channel device (W=460.5, L=0.27) hangs its drain on the high-impedance first-stage node, collapsing stage-1 gain; 'out' is left with no NMOS transconductance, only the PMOS current source, so stage-2 gain and the pull-down swing disappear; and the compensation cap no longer sees an inverting stage, so the pole-splitting that sets UGF and phase margin is gone.",
+     "intended_edit": "In dut.spice, swap the first two terminals of XNormalTransistorNmos3 from 'outFirstStage out sourceNmos sourceNmos' to 'out outFirstStage sourceNmos sourceNmos', restoring drain='out' and gate='outFirstStage'. Nothing else changes; params.cir sizing is left as is."
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_1_1",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00423073,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00206458,
+     "limit": 0.005,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 3
+   }
+  }
+ ]
+}

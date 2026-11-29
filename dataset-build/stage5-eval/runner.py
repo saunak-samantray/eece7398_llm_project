@@ -32,13 +32,13 @@ def environment(agent_names):
                            capture_output=True,text=True,timeout=30).stdout
         env['ngspice']=next((l.strip() for l in out.splitlines() if 'ngspice-' in l),None)
     except Exception: pass
-    if 'claude_code' in agent_names:
+    if set(agent_names) & agents.REAL_AGENTS:
         try:
             env['claude_code']=subprocess.run([agents.CLAUDE,'--version'],capture_output=True,
                                               text=True,timeout=60).stdout.strip() or None
         except Exception: pass
-        env['model']=getattr(agents,'MODEL',None)
-        env['prompt']=getattr(agents,'PROMPT',None)
+        env['model']=getattr(agents,'MODEL',None)     # set only when --model was passed
+        env['prompt']=agents.AGENT_PROMPT             # B19: the exact prompt every agent received
     return env
 
 def one(job):
@@ -61,7 +61,7 @@ def one(job):
                 condition=cond,agent=agent_name,agent_error=res.get('error'),
                 agent_meta={k:v for k,v in res.items()
                     if k in ('turns','cost_usd','duration_ms','wall_s','exit_code','result','applied','note',
-                             'tokens_in','tokens_out','tokens_total','tokens_cache_read',
+                             'tokens_in','tokens_out','tokens_total','tokens_cache_read','models',
                              'timed_out','timeout_s','diagnoses')},
                 wall_seconds=wall,edits=res.get('edits'),sim_calls=b.get('calls',0),
                 budget_max=b.get('max',0),diagnoses=len(diag),diagnosis_records=diag,
@@ -103,7 +103,7 @@ def main():
     if a.instances: sel=[i for i in sel if i['name'] in a.instances.split(',')]
     agl=a.agents.split(','); cnd=a.conditions.split(',')
     jobs=[(i,c,g) for g in agl for c in cnd for i in sel]
-    stub=[g for g in agl if g!='claude_code']
+    stub=[g for g in agl if g not in agents.REAL_AGENTS]
     print(f'circuits: {len(cids)}  instances: {len(sel)}  conditions: {len(cnd)}  agents: {len(agl)}')
     print(f'{len(jobs)} runs\n')
     with ThreadPoolExecutor(a.workers) as ex: rows=list(ex.map(one,jobs))

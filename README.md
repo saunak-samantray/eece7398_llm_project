@@ -102,11 +102,14 @@ legal + every visible spec + every hidden test.
 **Part 1 is complete and frozen.** Part 2 is not run. What is missing is recorded in
 `audit/` rather than left for a reader to discover:
 
-- **No real agent evaluation has been run.** The three-condition experiment is the
-  remaining work; the harness is proven end-to-end only with stub agents.
-- Time and token budgets are deliberately unset (`None`). `stage5-eval/budget.py`
-  measures them from a development pilot; writing a cap before that measurement would be
-  the guess the proposal exists to avoid.
+- **The held-out evaluation has not been run.** A 12-task development pilot ran all
+  three conditions end to end with the real agent and graded every run, but the
+  experiment itself is still ahead.
+- **The pilot hit a ceiling: 4/4 verified in every condition.** Those instances cannot
+  tell the conditions apart. The held-out run needs the hard tier and more tasks per
+  condition. See `stage5-eval/BUDGET.md`.
+- Budgets are measured, not guessed: 900 s hard cap, 120,000-token monitored threshold,
+  frozen in `agents.py` from the pilot.
 - Diagnosis explanation validity needs two human raters; only the automatic scores
   (localization, category, diagnosis-edit consistency) and the Cohen's kappa calculation
   are in code.

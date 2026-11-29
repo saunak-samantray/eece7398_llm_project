@@ -132,10 +132,10 @@ CLAIMS=[
   'both call the same evaluator at the nominal point; only the printing differs.'),
  ('B12','Neither reveals fault location or hidden tests','PASS',
   'C prints only metric, target, deviation and pass/fail for specs already disclosed in TASK.md.'),
- ('B13','Time budget calibrated on pilots, frozen before held-out','PARTIAL',
-  'budget.py now measures time, tokens, cost and turns per task and reports what a proposed cap '
-  'would cut, including whether it would cut a solved task. No pilot has produced measurements '
-  'yet, so no cap is set - deliberately, rather than guessed.'),
+ ('B13','Time budget calibrated on pilots, frozen before held-out','PASS',
+  'measured on a 12-task development pilot (stage5-eval/BUDGET.md): 900 s hard cap and a '
+  '120,000-token monitored threshold, both verified to cut no solved task. Frozen in '
+  'agents.py; no held-out run has happened, so nothing has been retuned after one.'),
  ('B14','Structured diagnosis before each edit','PASS','required by TASK.md; diagnosis.jsonl seeded.'),
  ('B15','Diagnosis scored four ways including Cohen kappa','PARTIAL',
   'diagnosis.py scores localization, category and diagnosis-edit consistency automatically, and '
@@ -149,8 +149,11 @@ CLAIMS=[
  ('B19','Logs model, version, date, prompt, settings','PASS',
   'runner.environment records ngspice and Claude Code versions, model, prompt, timestamps; '
   'per-run tokens, cost, turns and wall time are captured.'),
- ('B20','One full three-condition evaluation, then repeated trials','FAIL',
-  'No real agent evaluation has been run. One attempt timed out without producing a cost figure.'),
+ ('B20','One full three-condition evaluation, then repeated trials','PARTIAL',
+  'A 12-task development pilot ran all three conditions end to end with the real agent '
+  '(claude-opus-5, Claude Code 2.1.326) and graded every run: 4/4 verified in each '
+  'condition, a ceiling that cannot discriminate between them. The held-out evaluation '
+  'and repeated trials have not been run.'),
  ('C1','GitHub repository','PARTIAL','a local git repository now exists; nothing has been pushed.'),
  ('C2','README covers structure, running, dataset and results','PASS',
   'rewritten; the previous one described the project before any work was done.'),
