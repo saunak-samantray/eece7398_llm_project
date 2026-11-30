@@ -15,6 +15,14 @@ Two pins of a single device are exchanged, for example drain with gate. The devi
 + XNormalTransistorPmos6 outFirstStage FirstStageYsourceTransconductance FirstStageYsourceTransconductance in2 sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos6} l={param_lNormalTransistorPmos6} m={param_mNormalTransistorPmos6} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
 ```
 
+## Why this breaks the circuit
+
+**`XNormalTransistorPmos6`** is the `in2` half of the PMOS differential pair. The edit itself: terminals swapped: bulk ↔ source. Two of its terminals have changed places: the device is still present and still touching the same nets, but the one that was carrying current is now setting the gate voltage, or the reverse. In effect one half of the differential pair stops responding. The pair is no longer a pair: the stage still passes a signal through the other half, but it has lost the balance that makes it reject common-mode input and hold its offset. On top of that, the net it now sits on, `in2`, is touched by no other device in the faulty netlist — in SPICE that is a new node with nothing else on it, so the terminal is left dangling.
+
+Measured on this instance: `ugf_Hz` came out 2.97598e+06 where it needs to be above 1.02776e+08; `pm_deg` came out -17.0618 where it needs to be above 54.982. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XNormalTransistorPmos6 | nets involved: FirstStageYsourceTransconductance, in2

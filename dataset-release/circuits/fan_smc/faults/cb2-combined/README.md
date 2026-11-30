@@ -28,6 +28,18 @@ A device card is commented out. The device is gone: its bias path, its load, or 
 
 The two edits are applied **in this order**, and step 2 was generated against the netlist step 1 had already changed, so the pair is a real sequence rather than two independent edits. Reversal replays them backwards.
 
+## Why this breaks the circuit
+
+**`xm15`** is the NMOS cascode lifting the `in1` side of the input pair up to `VOUTN`. The edit itself: bulk moved from `GNDA` to `VOUT`. Only the body terminal moved. Nothing in the signal path is disconnected, which is what makes this one hard to spot by reading the netlist: the device still conducts, but its threshold now follows whatever that net does, and if the net sits at the wrong potential the body junction can forward-bias. The effect is a shift rather than a break — the stacked device's drive changes, which moves both the output resistance it contributes and the headroom it consumes.
+
+**`xm10`** is the PMOS that carries `net050` into the second stage at `net043`. The device is gone from the netlist entirely, so the second stage has no device driving the output. The first stage still works and its output node still moves, but nothing is turning that movement into output current.
+
+Those two edits are applied in order, and everything measured below is of the pair together. This page does not claim which of the two is responsible for which part of the shortfall — the dataset measured the combination, not the halves.
+
+Measured on this instance: `gain_dB` came out -13.8215 where it needs to be above 57.976. It also produced no number at all for `ugf_Hz`, `pm_deg` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: xm10, xm15 | nets involved: GNDA, VOUT

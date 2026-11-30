@@ -15,6 +15,14 @@ One terminal is pointed at another net that already exists in the circuit. This 
 + xm15 VOUTN VB3 DM_2 VOUT sky130_fd_pr__nfet_01v8 l='MOSFET_17_7_L_BIASCM_NMOS' w='MOSFET_17_7_W_BIASCM_NMOS*1' m='MOSFET_17_7_M_BIASCM_NMOS*4'
 ```
 
+## Why this breaks the circuit
+
+**`xm15`** is the NMOS cascode lifting the `in1` side of the input pair up to `VOUTN`. The edit itself: bulk moved from `GNDA` to `VOUT`. Only the body terminal moved. Nothing in the signal path is disconnected, which is what makes this one hard to spot by reading the netlist: the device still conducts, but its threshold now follows whatever that net does, and if the net sits at the wrong potential the body junction can forward-bias. The effect is a shift rather than a break — the stacked device's drive changes, which moves both the output resistance it contributes and the headroom it consumes.
+
+Measured on this instance: `gain_dB` came out -53.4604 where it needs to be above 57.976. It also produced no number at all for `ugf_Hz`, `pm_deg` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: xm15 | nets involved: GNDA, VOUT

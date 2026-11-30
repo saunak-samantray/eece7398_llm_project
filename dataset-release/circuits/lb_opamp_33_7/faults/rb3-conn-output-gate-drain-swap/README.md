@@ -15,6 +15,14 @@ Two pins of a single device are exchanged, for example drain with gate. The devi
 + XNormalTransistorNmos7 ibias out sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
 ```
 
+## Why this breaks the circuit
+
+**`XNormalTransistorNmos7`** is the current-source load of the second stage. The edit itself: terminals swapped: drain ↔ gate. Two of its terminals have changed places: the device is still present and still touching the same nets, but the one that was carrying current is now setting the gate voltage, or the reverse. In effect the second stage loses the current source it works against. The driving device is left pulling against nothing, so the output sits at a rail instead of amplifying.
+
+Measured on this instance: `gain_dB` came out -136.725 where it needs to be above 38.232; `swing_V` came out 2.2e-05 where it needs to be above 0.723. It also produced no number at all for `ugf_Hz`, `pm_deg` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XNormalTransistorNmos7 | nets involved: ibias, out

@@ -28,6 +28,18 @@ An nfet becomes a pfet or the reverse. The connections are unchanged, so the net
 
 The two edits are applied **in this order**, and step 2 was generated against the netlist step 1 had already changed, so the pair is a real sequence rather than two independent edits. Reversal replays them backwards.
 
+## Why this breaks the circuit
+
+**`XDiodeTransistorNmos1`** is the diode-connected NMOS generating `inputVoltageBiasXXnXX2`, the cascode gate voltage for the first stage. The device is gone from the netlist entirely, so nothing converts the reference current into a gate voltage any more, so every branch that was biased from it loses its operating point. This is the failure that travels furthest from its cause: the symptom appears in the gain or the bandwidth, several stages away from the device that actually broke.
+
+**`XNormalTransistorPmos18`** is the cascode in the first stage's PMOS load stack on the `in1` side. The edit itself: pfet → nfet. The device keeps its name, its connections and its size, but it is now the opposite polarity, so it no longer conducts the way the circuit needs it to: the load stack loses its upper device, so the load's output resistance drops to whatever the single remaining device provides. In a circuit whose gain comes from stacking, that is most of the gain.
+
+Those two edits are applied in order, and everything measured below is of the pair together. This page does not claim which of the two is responsible for which part of the shortfall — the dataset measured the combination, not the halves.
+
+Measured on this instance: `gain_dB` came out -165.612 where it needs to be above 47.82; `swing_V` came out 0 where it needs to be above 0.375. It also produced no number at all for `ugf_Hz`, `pm_deg` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XDiodeTransistorNmos1, XNormalTransistorPmos18

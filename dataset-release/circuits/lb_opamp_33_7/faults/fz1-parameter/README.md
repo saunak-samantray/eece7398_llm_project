@@ -15,6 +15,14 @@ One `.param` literal in `params.cir` is multiplied by a fixed factor. The netlis
 + .param param_wNormalTransistorNmos11=10.72
 ```
 
+## Why this breaks the circuit
+
+**`XNormalTransistorNmos11`** is the bottom device of the two-deep tail current sink. The edit itself: param_wNormalTransistorNmos11 107.22 → 10.72. No connection changed; only a number did. The tail current changes, and with it the input pair's transconductance. Gain and unity-gain frequency both follow it, and the compensation that was matched to the old transconductance is no longer matched to the new one.
+
+Measured on this instance: `ugf_Hz` came out 8.05408e+06 where it needs to be above 2.11223e+07; `pm_deg` came out 48.5824 where it needs to be above 54.007. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XNormalTransistorNmos11

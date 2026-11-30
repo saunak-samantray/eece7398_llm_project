@@ -15,6 +15,14 @@ Same idea as a `.param` scale, but the circuit writes its sizing inline on the d
 + xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=4 m=4
 ```
 
+## Why this breaks the circuit
+
+**`xmp1`** is the PMOS feeding the one-times bipolar branch, one third of the mirror that holds the core branches matched. The edit itself: w 40 → 4. No connection changed; only a number did. The matched branches are no longer matched, so the currents through the one-times and eight-times bipolars differ and the temperature-proportional voltage they generate is no longer the design value.
+
+Measured on this instance: `vref_V` came out 0.671573 where it has to land between 1.1 and 1.22; `iq_A` came out 9.89617e-07 where it has to land between 2e-05 and 8e-05. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: xmp1

@@ -28,6 +28,18 @@ A device card is commented out. The device is gone: its bias path, its load, or 
 
 The two edits are applied **in this order**, and step 2 was generated against the netlist step 1 had already changed, so the pair is a real sequence rather than two independent edits. Reversal replays them backwards.
 
+## Why this breaks the circuit
+
+**`XMo1`** is the times-one output copy of the reference current, and the device `iout1_A` is measured on. The device is gone from the netlist entirely, so that output copy of the reference current stops being delivered. The reference itself may still be running perfectly; what fails is the thing that was supposed to use it.
+
+**`XM2`** is the four-times NMOS with the resistor string under its source — the other side of that ratio. The device is gone from the netlist entirely, so the ratio the reference is built on is gone. A beta multiplier settles where two unequal devices carrying equal current disagree by exactly the drop across the resistor; with one of those devices missing there is no such point, and the loop has nothing to settle to.
+
+Those two edits are applied in order, and everything measured below is of the pair together. This page does not claim which of the two is responsible for which part of the shortfall — the dataset measured the combination, not the halves.
+
+Measured on this instance: `iout1_A` came out 0 where it has to land between 5e-06 and 2e-05. It also produced no number at all for `mirror_ratio` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XM2, XMo1

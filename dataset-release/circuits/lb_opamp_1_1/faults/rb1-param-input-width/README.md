@@ -15,6 +15,18 @@ One `.param` literal in `params.cir` is multiplied by a fixed factor. The netlis
 + .param param_wNormalTransistorPmos6=6.28
 ```
 
+## Why this breaks the circuit
+
+**`XNormalTransistorPmos6`** is the `in2` half of the PMOS differential pair. The edit itself: param_wNormalTransistorPmos6 125.69 → 6.28. No connection changed; only a number did. The pair's transconductance changes. In these netlists the two input devices are sized by the same parameter, so the pair usually stays matched and what moves is gain and bandwidth rather than offset — the circuit page lists which devices share a size.
+
+**`XNormalTransistorPmos7`** is the `in1` half of the PMOS differential pair. The edit itself: param_wNormalTransistorPmos7 125.69 → 6.28. No connection changed; only a number did. The pair's transconductance changes. In these netlists the two input devices are sized by the same parameter, so the pair usually stays matched and what moves is gain and bandwidth rather than offset — the circuit page lists which devices share a size.
+
+Those two edits are applied in order, and everything measured below is of the pair together. This page does not claim which of the two is responsible for which part of the shortfall — the dataset measured the combination, not the halves.
+
+Measured on this instance: `ugf_Hz` came out 5.99214e+07 where it needs to be above 1.02776e+08. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XNormalTransistorPmos6

@@ -15,6 +15,14 @@ A resistor or capacitor is commented out, removing a branch of the passive netwo
 + * removed Rq1
 ```
 
+## Why this breaks the circuit
+
+**`Rq1`** is the loss resistor across the first integrator; it is the component that sets `q`. The device is gone from the netlist entirely, so a branch of the RC network is open. The transfer function is set directly by these components, so removing one does not degrade the response — it replaces it with a different circuit's response.
+
+Measured on this instance: `peak_gain_dB` came out 35.1347 where it has to land between 5 and 7; `q` came out 90.1142 where it has to land between 4 and 6. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: Rq1

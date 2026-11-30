@@ -15,6 +15,14 @@ A device card is commented out. The device is gone: its bias path, its load, or 
 + * removed XNormalTransistorPmos8
 ```
 
+## Why this breaks the circuit
+
+**`XNormalTransistorPmos8`** is the output side of the first stage's PMOS mirror load. The device is gone from the netlist entirely, so the active load stops delivering current to the stage output node. The differential signal is no longer folded into a single-ended one, which costs roughly half the first-stage gain even when the rest of the stage is intact.
+
+Measured on this instance: `gain_dB` came out -165.975 where it needs to be above 39.822. It also produced no number at all for `ugf_Hz`, `pm_deg`, `swing_V` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XNormalTransistorPmos8

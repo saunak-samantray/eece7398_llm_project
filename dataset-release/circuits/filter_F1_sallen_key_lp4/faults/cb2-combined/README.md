@@ -28,6 +28,18 @@ A device card is commented out. The device is gone: its bias path, its load, or 
 
 The two edits are applied **in this order**, and step 2 was generated against the netlist step 1 had already changed, so the pair is a real sequence rather than two independent edits. Reversal replays them backwards.
 
+## Why this breaks the circuit
+
+**`XDiodeTransistorNmos1`** is the diode side of the NMOS current mirror that loads the first stage. The device is gone from the netlist entirely, so the active load has no reference side. The mirror cannot copy a current it is not being shown, so the first stage's load collapses and with it the stage gain.
+
+**`XNormalTransistorPmos8`** is the tail current source feeding the input pair. The device is gone from the netlist entirely, so no current reaches the differential pair. With no tail current the pair has no transconductance, so the first stage has no gain to give and everything downstream is amplifying nothing.
+
+Those two edits are applied in order, and everything measured below is of the pair together. This page does not claim which of the two is responsible for which part of the shortfall — the dataset measured the combination, not the halves.
+
+Measured on this instance: `gain_10k_dB` came out -152.315 where it has to land between -0.3 and 0.3; `att_5M_dB` came out 69.297 where it needs to be below -45. It also produced no number at all for `f3dB_Hz` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: (a sizing parameter, no topology change)

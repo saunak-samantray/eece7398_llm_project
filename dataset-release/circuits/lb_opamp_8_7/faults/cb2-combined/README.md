@@ -28,6 +28,18 @@ One `.param` literal in `params.cir` is multiplied by a fixed factor. The netlis
 
 The two edits are applied **in this order**, and step 2 was generated against the netlist step 1 had already changed, so the pair is a real sequence rather than two independent edits. Reversal replays them backwards.
 
+## Why this breaks the circuit
+
+**`XDiodeTransistorPmos2`** is the diode side of the PMOS mirror that loads the first stage. The edit itself: param_lDiodeTransistorPmos2 7.16 → 0.72. No connection changed; only a number did. The load's reference device is mis-sized, so the mirror ratio is wrong and the stage carries a different current than the design intended.
+
+**`XNormalTransistorNmos6`** is the tail current sink under the input pair. The edit itself: param_wNormalTransistorNmos6 148.81 → 14.88. No connection changed; only a number did. The tail current changes, and with it the input pair's transconductance. Gain and unity-gain frequency both follow it, and the compensation that was matched to the old transconductance is no longer matched to the new one.
+
+Those two edits are applied in order, and everything measured below is of the pair together. This page does not claim which of the two is responsible for which part of the shortfall — the dataset measured the combination, not the halves.
+
+Measured on this instance: `gain_dB` came out 20.5532 where it needs to be above 39.822; `ugf_Hz` came out 3.6008e+06 where it needs to be above 4.31129e+07. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XDiodeTransistorPmos2, XNormalTransistorNmos6

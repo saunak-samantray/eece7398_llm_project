@@ -15,6 +15,14 @@ A device card is commented out. The device is gone: its bias path, its load, or 
 + * removed XM2
 ```
 
+## Why this breaks the circuit
+
+**`XM2`** is the four-times NMOS with the resistor string under its source — the other side of that ratio. The device is gone from the netlist entirely, so the ratio the reference is built on is gone. A beta multiplier settles where two unequal devices carrying equal current disagree by exactly the drop across the resistor; with one of those devices missing there is no such point, and the loop has nothing to settle to.
+
+Measured on this instance: `iout1_A` came out 1.21013e-12 where it has to land between 5e-06 and 2e-05. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XM2

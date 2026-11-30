@@ -15,6 +15,14 @@ One `.param` literal in `params.cir` is multiplied by a fixed factor. The netlis
 + .param param_wNormalTransistorPmos20=48.45
 ```
 
+## Why this breaks the circuit
+
+**`XNormalTransistorPmos20`** is the top device of the PMOS load stack on the `in2` side. The edit itself: param_wNormalTransistorPmos20 484.45 → 48.45. No connection changed; only a number did. The top of the load stack changes drive, moving the current the whole stack passes.
+
+Measured on this instance: `pm_deg` came out 43.5263 where it needs to be above 47.053. It fails at **8 of the 9** supply/temperature points, so a check at the nominal point alone would sometimes be measuring a circuit that passes.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XNormalTransistorPmos20

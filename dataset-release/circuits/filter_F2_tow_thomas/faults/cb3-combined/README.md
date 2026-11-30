@@ -28,6 +28,18 @@ A device card is commented out. The device is gone: its bias path, its load, or 
 
 The two edits are applied **in this order**, and step 2 was generated against the netlist step 1 had already changed, so the pair is a real sequence rather than two independent edits. Reversal replays them backwards.
 
+## Why this breaks the circuit
+
+**`XDiodeTransistorNmos1`** is the diode-connected NMOS generating `inputVoltageBiasXXnXX2`, the gate voltage for the first stage's NMOS cascodes. The device is gone from the netlist entirely, so nothing converts the reference current into a gate voltage any more, so every branch that was biased from it loses its operating point. This is the failure that travels furthest from its cause: the symptom appears in the gain or the bandwidth, several stages away from the device that actually broke.
+
+**`XNormalTransistorPmos16`** is the PMOS that feeds the `outInputVoltageBiasXXnXX1` bias string. The device is gone from the netlist entirely, so the branch it fed loses its current. Whatever that branch was biasing — a cascode gate, a load, a second stage — is left sitting at whatever voltage leakage decides.
+
+Those two edits are applied in order, and everything measured below is of the pair together. This page does not claim which of the two is responsible for which part of the shortfall — the dataset measured the combination, not the halves.
+
+Measured on this instance: `peak_gain_dB` came out -1.02558 where it has to land between 5 and 7; `f0_Hz` came out 100 where it has to land between 47500 and 52500; `lp_dc_gain_dB` came out -0.942155 where it has to land between -9 and -7. It also produced no number at all for `q` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: (a sizing parameter, no topology change)

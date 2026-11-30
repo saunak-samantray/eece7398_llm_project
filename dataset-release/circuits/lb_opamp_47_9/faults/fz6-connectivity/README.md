@@ -15,6 +15,14 @@ One terminal is pointed at another net that already exists in the circuit. This 
 + XDiodeTransistorNmos4 outSourceVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 sourceNmos outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos4} l={param_lDiodeTransistorNmos4} m={param_mDiodeTransistorNmos4} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
 ```
 
+## Why this breaks the circuit
+
+**`XDiodeTransistorNmos4`** is the diode-connected NMOS generating `outSourceVoltageBiasXXnXX2`, the gate voltage for the folded-node current sinks. The edit itself: bulk moved from `sourceNmos` to `outSourceVoltageBiasXXnXX1`. Only the body terminal moved. Nothing in the signal path is disconnected, which is what makes this one hard to spot by reading the netlist: the device still conducts, but its threshold now follows whatever that net does, and if the net sits at the wrong potential the body junction can forward-bias. The effect is a shift rather than a break — every current in the amplifier is derived from the voltage this device develops, so mis-sizing it scales the whole bias plan at once rather than changing one stage.
+
+Measured on this instance: `gain_dB` came out -4.23199 where it needs to be above 47.82; `swing_V` came out 0.0395369 where it needs to be above 0.375. It also produced no number at all for `ugf_Hz`, `pm_deg` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XDiodeTransistorNmos4 | nets involved: outSourceVoltageBiasXXnXX1, sourceNmos

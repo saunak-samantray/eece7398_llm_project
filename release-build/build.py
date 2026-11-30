@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Assemble dataset-release/ from the frozen dataset. Reads only what is already on disk."""
-import json,re,sys,shutil,hashlib
+import json,re,sys,os,shutil,hashlib
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 ROOT=next(d for d in HERE.parents if (d/'dataset-build').is_dir())
@@ -10,6 +10,7 @@ sys.path.insert(0,str(ROOT/'dataset-build/stage5-eval'))
 sys.path.insert(0,str(ROOT/'schematic-build'))
 import netlist,plots
 import explain as EXPL, draw as SCH, layouts as SCHLAY
+import faults as FDIFF, why as WHY, roles as ROLES
 from patches import apply_any,sha
 from task_ctx import Circuit,fmt_req
 OUT=ROOT/'dataset-release'
@@ -220,6 +221,8 @@ def build_fault(cid,circ,inst,dut,par,devs,nets,ports,dev_names,vis,refac,refmet
         d,n=touched(p['target'],dev_names,by_name); hdev|=d; hnet|=n; kinds.append(classify(p['target']))
     ftext=faulty if inst['target_file']=='dut.spice' else dut
     fdevs,fnets,fports=netlist.parse(ftext)
+    fpar=faulty if inst['target_file']=='params.cir' else par
+    marks,scope=fault_marks(dut,ftext,par,fpar,devs,fdevs)
     cap=' | '.join(f"{p['target']}" for p in parts_of(patch))
     netlist.render(netlist.to_dot(fdevs,fnets,fports,
         title=f'{cid} / {name} — faulty netlist',highlight_dev=hdev,highlight_net=hnet,
@@ -238,7 +241,7 @@ def build_fault(cid,circ,inst,dut,par,devs,nets,ports,dev_names,vis,refac,refmet
                           failing=set(inst['failing_specs']))
     plots.grid_map(fdir/'images/grid.png',inst.get('grid'),
                    title=f'{name}: specs failing at each condition')
-    write_fault_readme(cid,inst,kinds,hdev,hnet,vis,fdir)
+    write_fault_readme(cid,inst,kinds,hdev,hnet,vis,fdir,marks,scope)
     return dict(circuit=cid,name=name,category=inst['category'],method=inst['generation_method'],
                 difficulty=inst['difficulty'],n_faults=inst.get('n_faults',1),
                 operators=kinds,targets=[p['target'] for p in parts_of(patch)],
@@ -247,7 +250,31 @@ def build_fault(cid,circ,inst,dut,par,devs,nets,ports,dev_names,vis,refac,refmet
                 metrics_nominal=inst.get('metrics_nominal'),
                 faulty_sha256=patch['faulty_sha256'],reference_sha256=patch['reference_sha256'])
 
-def write_fault_readme(cid,inst,kinds,hdev,hnet,vis,fdir):
+def fault_marks(ref_dut,bad_dut,ref_par,bad_par,refdevs,baddevs):
+    """The one diff that both the picture and the prose are built from.
+
+    Returns (marks, scope). `scope` is 'top' for a fault in the circuit itself, or the
+    name of the embedded block when a filter's fault lives inside its op-amp.
+    """
+    rp=_params_from_text(ref_par); bp=_params_from_text(bad_par)
+    m,_=FDIFF.diff(refdevs,baddevs,rp,bp)
+    if m: return m,'top'
+    rsub=netlist.subcircuits(ref_dut); bsub=netlist.subcircuits(bad_dut)
+    for sname,(ports,sdevs,_) in bsub.items():
+        if sname not in ROLES.BLOCK: continue
+        rs=rsub.get(sname,(None,[],None))[1]
+        m2,_=FDIFF.diff(rs,sdevs,rp,bp)
+        if m2: return m2,sname
+    return {},'top'
+
+def _params_from_text(text):
+    import tempfile
+    with tempfile.NamedTemporaryFile('w',suffix='.cir',delete=False) as f:
+        f.write(text); p=f.name
+    try: return SCH.load_params(Path(p))
+    finally: os.unlink(p)
+
+def write_fault_readme(cid,inst,kinds,hdev,hnet,vis,fdir,marks=None,scope='top'):
     p=inst['patch']; parts=parts_of(p); g=inst.get('grid') or {}
     L=[f"# {inst['name']}",'',
        f"**Circuit** `{cid}` | **category** {inst['category']} | **difficulty** {inst['difficulty']} "
@@ -262,6 +289,14 @@ def write_fault_readme(cid,inst,kinds,hdev,hnet,vis,fdir):
         L+=["The two edits are applied **in this order**, and step 2 was generated against the "
             "netlist step 1 had already changed, so the pair is a real sequence rather than two "
             "independent edits. Reversal replays them backwards.",'']
+    if marks:
+        order=[]
+        for q in parts_of(p):
+            t=q['target'].split(':')[0].split('.')[0].strip().lower()
+            for k in marks:
+                if k==t and k not in order: order.append(k)
+        order+= [k for k in sorted(marks) if k not in order]
+        L+=WHY.section(cid,inst,marks,vis,scope,order)
     L+=['## What it does to the circuit','',
         f"Devices touched: {', '.join(sorted(hdev)) or '(a sizing parameter, no topology change)'}"
         +(f" | nets involved: {', '.join(sorted(hnet))}" if hnet else ''),'',
@@ -485,6 +520,8 @@ def write_top(man,allrows):
        '| `circuits/<id>/faults/<name>/` | one folder per fault: patch, diff, broken file, images |',
        '| `dataset.json` | every instance, machine-readable |',
        '| `verify.py` | checks the whole release with pure Python — no simulator needed |','',
+       'A fault folder holds the patch, the exact diff, the broken file, three images and a page '
+       'that explains what the device did, what the edit did to it, and what was measured.','',
        '## Check it yourself','','```bash','python3 verify.py','```','',
        f"It re-applies all {t['instances']} patches to the references shipped here, confirms both "
        'SHA-256 hashes, reverses each one and confirms the reference comes back identical.','',
@@ -509,6 +546,26 @@ def write_top(man,allrows):
        f"{t['instances']} of {t['instances']+sum(t['rejections'].values())} candidates survived. "
        'Rejections are kept with their reasons rather than thrown away: '
        +', '.join(f"{v} {k}" for k,v in sorted(t['rejections'].items()))+'.','',
+       '## Why each fault breaks what it breaks','',
+       'Every fault page carries a **Why this breaks the circuit** section. It is assembled from '
+       'three pieces, and each piece is checked on its own:','',
+       '1. the **job the device holds** in its circuit — the tail current source, the diode side '
+       'of the mirror load, the loss resistor that sets Q — written once per device and checked '
+       'against the netlist;',
+       '2. the **kind of edit**, taken from diffing the faulty netlist against the reference, not '
+       'from the patch text;',
+       '3. the **measurement**, read from the frozen record: which specs failed, by how much, and '
+       'at how many of the nine supply/temperature points.','',
+       'The sentence joining the first two is a general statement about that role under that kind '
+       'of edit, so it is true of every instance that combines them. Nothing in it was written '
+       'for one instance, and nothing between the mechanism and the measurement is asserted. '
+       'Where a fault stacks two edits, the page says plainly that the measurement is of the pair '
+       'and does not attribute halves of it.','',
+       'As a test of those role claims, each is also tagged with the specs it should most directly '
+       'move, and that tag is compared with what actually failed. All 75 top-level instances fail '
+       'at least one spec the role predicts, and 50 of them fail only specs the role predicts. '
+       'The tags are broad — they name 82% of a circuit\'s specs on average — so the first number '
+       'is a weak result and the second is the one worth reading.','',
        '## Reading an image','',
        'Each circuit is drawn two ways, and each fault is drawn the same two ways again with the '
        'break marked.','',

@@ -15,6 +15,14 @@ A resistor or capacitor is commented out, removing a branch of the passive netwo
 + * removed C2
 ```
 
+## Why this breaks the circuit
+
+**`C2`** is the integrating capacitor of the second integrator. The device is gone from the netlist entirely, so the capacitor that set part of the response is no longer there. The filter order or the section's Q changes outright, which moves the corner and the stopband together.
+
+Measured on this instance: `peak_gain_dB` came out -36.0732 where it has to land between 5 and 7; `f0_Hz` came out 1.71133e+06 where it has to land between 47500 and 52500; `q` came out 1.65761 where it has to land between 4 and 6. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: C2

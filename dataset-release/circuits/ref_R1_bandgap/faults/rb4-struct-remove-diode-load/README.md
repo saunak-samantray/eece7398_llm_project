@@ -15,6 +15,14 @@ A device card is commented out. The device is gone: its bias path, its load, or 
 + * removed xmp2
 ```
 
+## Why this breaks the circuit
+
+**`xmp2`** is the diode-connected PMOS the core mirror is referenced to. The device is gone from the netlist entirely, so the two core branches are no longer forced to carry matched currents. Everything in a bandgap depends on that match — the temperature-proportional difference it generates is only correct while the two sides agree.
+
+Measured on this instance: `vref_V` came out 1.85032 where it has to land between 1.1 and 1.22; `iq_A` came out 0.000252676 where it has to land between 2e-05 and 8e-05. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: xmp2

@@ -15,6 +15,14 @@ A device card is commented out. The device is gone: its bias path, its load, or 
 + * removed xm19
 ```
 
+## Why this breaks the circuit
+
+**`xm19`** is the current sink under `DM_2`, the folded node on the `in1` side. The device is gone from the netlist entirely, so the node it was pulling down floats up. In a folded stage that node carries the signal current from the input pair, so losing the sink does not merely shift a bias point — it removes the path the signal was taking.
+
+Measured on this instance: `gain_dB` came out -181.968 where it needs to be above 57.976. It also produced no number at all for `ugf_Hz`, `pm_deg` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: xm19

@@ -28,7 +28,7 @@ def diff(ref_devs,bad_devs,ref_params=None,bad_params=None):
     for k,r in ref.items():
         b=bad.get(k)
         if b is None:
-            ghosts.append(r); marks[k]={'kind':'removed','pins':{},'note':None}; continue
+            ghosts.append(r); marks[k]={'name':r.name,'kind':'removed','pins':{},'note':None}; continue
         # a terminal moved
         if [x.lower() for x in r.pins]!=[x.lower() for x in b.pins]:
             pm_ref=draw.pinmap(r); pm_bad=draw.pinmap(b)
@@ -45,20 +45,29 @@ def diff(ref_devs,bad_devs,ref_params=None,bad_params=None):
             swap=(len(moved)==2 and r.pins[moved[0]].lower()==b.pins[moved[1]].lower()
                   and r.pins[moved[1]].lower()==b.pins[moved[0]].lower())
             terms={g:pm_ref.get(g,('?',''))[0] for g in pins}
-            note=('terminals swapped: '+' ↔ '.join(sorted(terms.values()))
-                  if swap else 'terminal moved')
-            marks[k]={'kind':'swap' if swap else 'rewire','pins':pins,'note':note}
+            tn=sorted(terms.values())
+            # a moved terminal can land on a token that no other device mentions; in SPICE
+            # that is a brand-new node with nothing else on it, so the terminal is dangling
+            use={}
+            for d in bad_devs:
+                for q in d.pins: use[q.lower()]=use.get(q.lower(),0)+1
+            dang=sorted({new for (old,new) in pins.values() if use.get(new.lower(),0)<2})
+            note=('terminals swapped: '+' ↔ '.join(tn)
+                  if swap else ', '.join(f'{terms[g]} moved from `{o}` to `{n}`'
+                                         for g,(o,n) in sorted(pins.items())))
+            marks[k]={'name':b.name,'kind':'swap' if swap else 'rewire','pins':pins,
+                      'note':note,'terms':tn,'bulk_only':tn==['bulk'],'dangling':dang}
             continue
         # the device became a different kind of device
         if (r.model or '')!=(b.model or ''):
-            marks[k]={'kind':'type','pins':{},
+            marks[k]={'name':b.name,'kind':'type','pins':{},
                       'note':f'{tidy(r.model)} → {tidy(b.model)}'}
             continue
         # a number on the card changed
         sr,sb=sizes(r),sizes(b)
         ch=[f'{k2} {draw.plain(sr[k2])} → {draw.plain(sb[k2])}'
             for k2 in sorted(set(sr)|set(sb)) if sr.get(k2)!=sb.get(k2)]
-        if ch: marks[k]={'kind':'param','pins':{},'note':', '.join(ch)}
+        if ch: marks[k]={'name':b.name,'kind':'param','pins':{},'note':', '.join(ch)}
     # a change in the shared parameter file touches every device that uses the name
     if ref_params is not None and bad_params is not None:
         for name in sorted(set(ref_params)|set(bad_params)):
@@ -69,7 +78,7 @@ def diff(ref_devs,bad_devs,ref_params=None,bad_params=None):
                 if tok.search(b.raw):
                     note=f'{name} {draw.plain(a)} → {draw.plain(c)}'
                     if k in marks: marks[k]['note']=(marks[k]['note'] or '')+'; '+note
-                    else: marks[k]={'kind':'param','pins':{},'note':note}
+                    else: marks[k]={'name':b.name,'kind':'param','pins':{},'note':note}
     return marks,ghosts
 
 def tidy(model):

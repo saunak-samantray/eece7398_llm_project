@@ -15,6 +15,14 @@ A resistor or capacitor value is multiplied by a factor. In a filter this moves 
 + R1a in s1a 2500.0
 ```
 
+## Why this breaks the circuit
+
+**`R1a`** is the first series resistor of section one. The edit itself: value 10000 → 2500. No connection changed; only a number did. The RC product that sets the response changes. In a filter the component values *are* the transfer function, so a wrong resistor moves a corner frequency by exactly its own ratio.
+
+Measured on this instance: `f3dB_Hz` came out 1.15147e+06 where it has to land between 950000 and 1.05e+06. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: R1a

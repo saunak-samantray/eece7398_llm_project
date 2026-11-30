@@ -28,11 +28,17 @@ drawn as a schematic, every fault documented with its exact diff and redrawn wit
 marked. It needs no simulator and no PDK to read, and carries `verify.py`, which re-applies all
 84 patches in pure Python to prove the contents are intact.
 
-The schematics are generated from the netlists — only the placement of devices is authored by
-hand — and `schematic-build/check.py` reads each finished drawing back and refuses it unless it
-matches the netlist device for device and net for net. `schematic-build/check_text.py` does the
-same for the written explanations: every device named in prose must exist, and the structural
-claims are asserted against the netlist.
+Each fault page also explains **why** that edit breaks that circuit, assembled from the device's
+role, the kind of edit the diff found, and the measured outcome — so nothing in it is written per
+instance except the numbers.
+
+Three checkers keep all of that honest, and the build fails if any of them does:
+
+| checker | what it proves |
+|---|---|
+| `schematic-build/check.py` | each finished drawing matches its netlist device for device and net for net |
+| `schematic-build/check_text.py` | every device named in prose exists; the structural claims hold (242 checks) |
+| `schematic-build/check_roles.py` | every touched device has a role, and the role's predicted specs are compared with the specs that actually failed (376 checks) |
 
 ```bash
 cd dataset-release && python3 verify.py

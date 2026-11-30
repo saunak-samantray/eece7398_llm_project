@@ -15,6 +15,14 @@ A resistor or capacitor is commented out, removing a branch of the passive netwo
 + * removed C2g
 ```
 
+## Why this breaks the circuit
+
+**`C2g`** is the grounded capacitor of section two. The device is gone from the netlist entirely, so the capacitor that set part of the response is no longer there. The filter order or the section's Q changes outright, which moves the corner and the stopband together.
+
+Measured on this instance: `f3dB_Hz` came out 718544 where it has to land between 950000 and 1.05e+06; `att_5M_dB` came out -27.2976 where it needs to be below -45. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: C2g

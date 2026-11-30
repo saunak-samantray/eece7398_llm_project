@@ -15,6 +15,8 @@ Every instance is a working circuit with one or two deliberate faults injected i
 | `dataset.json` | every instance, machine-readable |
 | `verify.py` | checks the whole release with pure Python — no simulator needed |
 
+A fault folder holds the patch, the exact diff, the broken file, three images and a page that explains what the device did, what the edit did to it, and what was measured.
+
 ## Check it yourself
 
 ```bash
@@ -45,6 +47,18 @@ A candidate is kept only if all four hold:
 4. the instance is **distinct** from everything already kept.
 
 84 of 131 candidates survived. Rejections are kept with their reasons rather than thrown away: 26 does not simulate, 4 duplicate, 17 still passes every spec.
+
+## Why each fault breaks what it breaks
+
+Every fault page carries a **Why this breaks the circuit** section. It is assembled from three pieces, and each piece is checked on its own:
+
+1. the **job the device holds** in its circuit — the tail current source, the diode side of the mirror load, the loss resistor that sets Q — written once per device and checked against the netlist;
+2. the **kind of edit**, taken from diffing the faulty netlist against the reference, not from the patch text;
+3. the **measurement**, read from the frozen record: which specs failed, by how much, and at how many of the nine supply/temperature points.
+
+The sentence joining the first two is a general statement about that role under that kind of edit, so it is true of every instance that combines them. Nothing in it was written for one instance, and nothing between the mechanism and the measurement is asserted. Where a fault stacks two edits, the page says plainly that the measurement is of the pair and does not attribute halves of it.
+
+As a test of those role claims, each is also tagged with the specs it should most directly move, and that tag is compared with what actually failed. All 75 top-level instances fail at least one spec the role predicts, and 50 of them fail only specs the role predicts. The tags are broad — they name 82% of a circuit's specs on average — so the first number is a weak result and the second is the one worth reading.
 
 ## Reading an image
 

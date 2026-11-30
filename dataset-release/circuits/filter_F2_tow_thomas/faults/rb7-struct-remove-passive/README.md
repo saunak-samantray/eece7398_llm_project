@@ -15,6 +15,14 @@ A resistor or capacitor is commented out, removing a branch of the passive netwo
 + * removed R4
 ```
 
+## Why this breaks the circuit
+
+**`R4`** is the feedback resistor of that inverter; with `R3` it makes the inversion unity-gain. The device is gone from the netlist entirely, so a branch of the RC network is open. The transfer function is set directly by these components, so removing one does not degrade the response — it replaces it with a different circuit's response.
+
+Measured on this instance: `peak_gain_dB` came out -32.7498 where it has to land between 5 and 7; `f0_Hz` came out 630957 where it has to land between 47500 and 52500; `q` came out 0.83951 where it has to land between 4 and 6; `lp_dc_gain_dB` came out -94.6658 where it has to land between -9 and -7. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: R4

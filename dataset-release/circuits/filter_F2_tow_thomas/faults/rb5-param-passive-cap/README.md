@@ -15,6 +15,14 @@ A resistor or capacitor value is multiplied by a factor. In a filter this moves 
 + C1 n1 o1 4e-11
 ```
 
+## Why this breaks the circuit
+
+**`C1`** is the integrating capacitor of the first integrator. The edit itself: value 1e-11 → 4e-11. No connection changed; only a number did. The capacitor sets part of the transfer function directly, so its value moves the corner frequency, the Q, or both, with no feedback loop to absorb the error.
+
+Measured on this instance: `f0_Hz` came out 25118.9 where it has to land between 47500 and 52500; `q` came out 10.0577 where it has to land between 4 and 6. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: C1

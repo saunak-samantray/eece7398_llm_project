@@ -15,6 +15,14 @@ A device card is commented out. The device is gone: its bias path, its load, or 
 + * removed Xrb6
 ```
 
+## Why this breaks the circuit
+
+**`Xrb6`** is the seventh resistor of that ladder. The device is gone from the netlist entirely, so the ladder is broken, so the output node is no longer tied to the bipolar below it through a defined resistance. The reference voltage is not merely shifted — the path that sets it is open.
+
+Measured on this instance: `vref_V` came out 1.89 where it has to land between 1.1 and 1.22. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: Xrb6

@@ -15,6 +15,14 @@ One `.param` literal in `params.cir` is multiplied by a fixed factor. The netlis
 + .param param_lDiodeTransistorPmos2=0.72
 ```
 
+## Why this breaks the circuit
+
+**`XDiodeTransistorPmos2`** is the diode side of the PMOS mirror that loads the first stage. The edit itself: param_lDiodeTransistorPmos2 7.16 → 0.72. No connection changed; only a number did. The load's reference device is mis-sized, so the mirror ratio is wrong and the stage carries a different current than the design intended.
+
+Measured on this instance: `ugf_Hz` came out 3.40353e+07 where it needs to be above 4.31129e+07. It fails at **8 of the 9** supply/temperature points, so a check at the nominal point alone would sometimes be measuring a circuit that passes.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XDiodeTransistorPmos2

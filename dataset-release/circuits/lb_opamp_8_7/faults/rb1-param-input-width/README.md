@@ -15,6 +15,14 @@ One `.param` literal in `params.cir` is multiplied by a fixed factor. The netlis
 + .param param_wNormalTransistorNmos5=17.22
 ```
 
+## Why this breaks the circuit
+
+**`XNormalTransistorNmos5`** is the `in1` half of the NMOS differential pair. The edit itself: param_wNormalTransistorNmos5 344.32 → 17.22. No connection changed; only a number did. The pair's transconductance changes. In these netlists the two input devices are sized by the same parameter, so the pair usually stays matched and what moves is gain and bandwidth rather than offset — the circuit page lists which devices share a size.
+
+Measured on this instance: `gain_dB` came out 2.29195 where it needs to be above 39.822; `ugf_Hz` came out 1.24589e+07 where it needs to be above 4.31129e+07. It fails at **6 of the 9** supply/temperature points, so a check at the nominal point alone would sometimes be measuring a circuit that passes.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XNormalTransistorNmos5

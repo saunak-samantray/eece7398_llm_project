@@ -28,6 +28,18 @@ A device card is commented out. The device is gone: its bias path, its load, or 
 
 The two edits are applied **in this order**, and step 2 was generated against the netlist step 1 had already changed, so the pair is a real sequence rather than two independent edits. Reversal replays them backwards.
 
+## Why this breaks the circuit
+
+**`XNormalTransistorPmos14`** is the cascode device in the first stage's PMOS load stack. The edit itself: pfet → nfet. The device keeps its name, its connections and its size, but it is now the opposite polarity, so it no longer conducts the way the circuit needs it to: the load stack loses its upper device, so the load's output resistance drops to whatever the single remaining device provides. In a circuit whose gain comes from stacking, that is most of the gain.
+
+**`XNormalTransistorPmos15`** is the PMOS that generates the `outVoltageBiasXXnXX1` cascode bias voltage. The device is gone from the netlist entirely, so the branch it fed loses its current. Whatever that branch was biasing — a cascode gate, a load, a second stage — is left sitting at whatever voltage leakage decides.
+
+Those two edits are applied in order, and everything measured below is of the pair together. This page does not claim which of the two is responsible for which part of the shortfall — the dataset measured the combination, not the halves.
+
+Measured on this instance: `gain_dB` came out -25.5717 where it needs to be above 38.232. It also produced no number at all for `ugf_Hz`, `pm_deg`, `swing_V` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XNormalTransistorPmos14, XNormalTransistorPmos15

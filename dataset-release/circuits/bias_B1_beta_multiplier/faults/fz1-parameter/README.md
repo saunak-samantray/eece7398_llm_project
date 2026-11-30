@@ -15,6 +15,14 @@ Same idea as a `.param` scale, but the circuit writes its sizing inline on the d
 + XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=1.6 l=1 m=1
 ```
 
+## Why this breaks the circuit
+
+**`XM3`** is the diode-connected PMOS of the mirror that forces the two branches to carry equal current. The edit itself: w 16 → 1.6. No connection changed; only a number did. The two branches no longer carry equal current, so the balance between the device ratio and the resistor string settles somewhere other than the design point. The reference still runs; it just runs to the wrong number.
+
+Measured on this instance: `iout1_A` came out 0.000213296 where it has to land between 5e-06 and 2e-05. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XM3

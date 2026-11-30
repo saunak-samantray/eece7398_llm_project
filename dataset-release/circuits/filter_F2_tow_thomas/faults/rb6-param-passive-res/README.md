@@ -15,6 +15,14 @@ A resistor or capacitor value is multiplied by a factor. In a filter this moves 
 + Rin in n1 198943.8
 ```
 
+## Why this breaks the circuit
+
+**`Rin`** is the input resistor into the first integrator's summing node — with `Rf` it sets the passband gain. The edit itself: value 795775 → 198944. No connection changed; only a number did. The RC product that sets the response changes. In a filter the component values *are* the transfer function, so a wrong resistor moves a corner frequency by exactly its own ratio.
+
+Measured on this instance: `peak_gain_dB` came out 18.1661 where it has to land between 5 and 7; `lp_dc_gain_dB` came out 4.08317 where it has to land between -9 and -7. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: Rin

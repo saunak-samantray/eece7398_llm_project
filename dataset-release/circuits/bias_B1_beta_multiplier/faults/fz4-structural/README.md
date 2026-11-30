@@ -15,6 +15,14 @@ A device card is commented out. The device is gone: its bias path, its load, or 
 + * removed XMo1
 ```
 
+## Why this breaks the circuit
+
+**`XMo1`** is the times-one output copy of the reference current, and the device `iout1_A` is measured on. The device is gone from the netlist entirely, so that output copy of the reference current stops being delivered. The reference itself may still be running perfectly; what fails is the thing that was supposed to use it.
+
+Measured on this instance: `iout1_A` came out 0 where it has to land between 5e-06 and 2e-05. It also produced no number at all for `mirror_ratio` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XMo1

@@ -15,6 +15,14 @@ Same idea as a `.param` scale, but the circuit writes its sizing inline on the d
 + XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=0.8 l=1 m=1
 ```
 
+## Why this breaks the circuit
+
+**`XM1`** is the one-times diode-connected NMOS — the reference side of the ratio the whole loop balances. The edit itself: w 8 → 0.8. No connection changed; only a number did. The device ratio the reference balances against the resistor string is wrong, so the reference settles at a different current. The circuit still works — it just works to the wrong number, which is why a check at one operating point can miss it.
+
+Measured on this instance: `iout1_A` came out 6.77761e-05 where it has to land between 5e-06 and 2e-05. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XM1

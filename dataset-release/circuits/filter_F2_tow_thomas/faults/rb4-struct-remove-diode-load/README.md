@@ -15,6 +15,14 @@ A device card is commented out. The device is gone: its bias path, its load, or 
 + * removed XDiodeTransistorNmos1
 ```
 
+## Why this breaks the circuit
+
+**`XDiodeTransistorNmos1`** is the diode-connected NMOS generating `inputVoltageBiasXXnXX2`, the gate voltage for the first stage's NMOS cascodes. The device is gone from the netlist entirely, so nothing converts the reference current into a gate voltage any more, so every branch that was biased from it loses its operating point. This is the failure that travels furthest from its cause: the symptom appears in the gain or the bandwidth, several stages away from the device that actually broke.
+
+Measured on this instance: `peak_gain_dB` came out -19.1688 where it has to land between 5 and 7; `f0_Hz` came out 89125.1 where it has to land between 47500 and 52500; `q` came out 0.283657 where it has to land between 4 and 6; `lp_dc_gain_dB` came out -32.3199 where it has to land between -9 and -7. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: (a sizing parameter, no topology change)

@@ -15,6 +15,14 @@ Two pins of a single device are exchanged, for example drain with gate. The devi
 + Xrb2 vdd rb2 rb1 sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25
 ```
 
+## Why this breaks the circuit
+
+**`Xrb2`** is the third resistor of the twelve-resistor ladder between `vref` and `XQ3`. The edit itself: terminals swapped: bulk ↔ terminal1. Two of its terminals have changed places: the device is still present and still touching the same nets, but the one that was carrying current is now setting the gate voltage, or the reverse. In effect the ladder is broken, so the output node is no longer tied to the bipolar below it through a defined resistance. The reference voltage is not merely shifted — the path that sets it is open.
+
+Measured on this instance: `vref_V` came out 1.89 where it has to land between 1.1 and 1.22. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: Xrb2 | nets involved: rb1, vdd

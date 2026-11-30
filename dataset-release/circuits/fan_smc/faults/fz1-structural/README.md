@@ -15,6 +15,14 @@ A resistor or capacitor is commented out, removing a branch of the passive netwo
 + * removed C0
 ```
 
+## Why this breaks the circuit
+
+**`C0`** is the single Miller capacitor, from `net050` to `VOUT`. The device is gone from the netlist entirely, so the compensation is gone. The amplifier usually keeps most of its gain — that is what makes this fault deceptive — but the poles are no longer split, so the phase margin collapses and the unity-gain frequency jumps to wherever the uncompensated poles put it.
+
+Measured on this instance: `pm_deg` came out -52.4224 where it needs to be above 68.315. It fails at **all 9** supply/temperature points.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: C0

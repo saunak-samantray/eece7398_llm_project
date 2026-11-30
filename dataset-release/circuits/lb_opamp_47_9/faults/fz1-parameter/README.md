@@ -15,6 +15,14 @@ One `.param` literal in `params.cir` is multiplied by a fixed factor. The netlis
 + .param param_wNormalTransistorNmos11=29.07
 ```
 
+## Why this breaks the circuit
+
+**`XNormalTransistorNmos11`** is the current sink under `FirstStageYsourceGCC1`, the folded node on the `in1` side. The edit itself: param_wNormalTransistorNmos11 290.68 → 29.07. No connection changed; only a number did. The current pulled out of the folded node changes, so the balance between what the input pair delivers and what the sink removes is off, and the stage's quiescent point moves.
+
+Measured on this instance: `gain_dB` came out 33.6255 where it needs to be above 47.82; `ugf_Hz` came out 1.60304e+07 where it needs to be above 2.90349e+08. It fails at **8 of the 9** supply/temperature points, so a check at the nominal point alone would sometimes be measuring a circuit that passes.
+
+*The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
+
 ## What it does to the circuit
 
 Devices touched: XNormalTransistorNmos11
