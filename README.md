@@ -21,6 +21,20 @@ that merely parses and runs?
 | `audit/` | independent audit of this project against its own proposal |
 | `dataset-build/stage1-screen/` … `stage3-*/` | how circuits were screened and qualified |
 
+## Sharing the dataset
+
+`dataset-release/` is a self-contained, shareable copy: every circuit explained, every fault
+documented with its exact diff, and images of both the circuit and what each fault did to it.
+It needs no simulator and no PDK to read, and carries `verify.py`, which re-applies all 84
+patches in pure Python to prove the contents are intact.
+
+```bash
+cd dataset-release && python3 verify.py
+```
+
+Built by `release-build/build.py` from the frozen dataset; `release-build/BUILD-PROMPT.md` is the
+specification it was built to.
+
 ## The dataset
 
 10 circuits, 84 verified fault instances.

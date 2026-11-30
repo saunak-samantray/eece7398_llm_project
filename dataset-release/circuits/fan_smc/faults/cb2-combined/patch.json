@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "category": "combined",
+ "kind": "chain",
+ "seed": 205,
+ "target": "xm15:bulk->VOUT + xm10:removed",
+ "parts": [
+  {
+   "version": 1,
+   "category": "connectivity",
+   "seed": 205,
+   "target": "xm15:bulk->VOUT",
+   "old_line": "xm15 VOUTN VB3 DM_2 GNDA sky130_fd_pr__nfet_01v8 l='MOSFET_17_7_L_BIASCM_NMOS' w='MOSFET_17_7_W_BIASCM_NMOS*1' m='MOSFET_17_7_M_BIASCM_NMOS*4'\n",
+   "new_line": "xm15 VOUTN VB3 DM_2 VOUT sky130_fd_pr__nfet_01v8 l='MOSFET_17_7_L_BIASCM_NMOS' w='MOSFET_17_7_W_BIASCM_NMOS*1' m='MOSFET_17_7_M_BIASCM_NMOS*4'\n",
+   "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec",
+   "faulty_sha256": "8b9fce37247403aac7e35439d18eac863709d9a6c53d0d1fc07c82e234470aa6"
+  },
+  {
+   "version": 1,
+   "category": "structural",
+   "seed": 203,
+   "target": "xm10:removed",
+   "old_line": "xm10 net043 net050 VDDA VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_10_1_L_gm2_PMOS' w='MOSFET_10_1_W_gm2_PMOS*1' m='MOSFET_10_1_M_gm2_PMOS'\n",
+   "new_line": "* removed xm10\n",
+   "reference_sha256": "8b9fce37247403aac7e35439d18eac863709d9a6c53d0d1fc07c82e234470aa6",
+   "faulty_sha256": "b09b4efd583e1aab6b28e6c558522f72084f8d3622b5e0c1b1856e603dafa15b"
+  }
+ ],
+ "n_faults": 2,
+ "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec",
+ "faulty_sha256": "b09b4efd583e1aab6b28e6c558522f72084f8d3622b5e0c1b1856e603dafa15b"
+}

@@ -1,0 +1,50 @@
+# fz6-connectivity
+
+**Circuit** `lb_opamp_43_9` | **category** connectivity | **difficulty** easy | **made by** fuzzed | **faults in this instance** 1
+
+## What is broken
+
+**Connectivity — one terminal moved to a different net**
+
+Target: `XNormalTransistorPmos15:gate->out` in `dut.spice`
+
+One terminal is pointed at another net that already exists in the circuit. This is the classic mis-wire: a gate taken from the wrong node, or a bulk tied to the wrong rail.
+
+```diff
+- XNormalTransistorPmos15 outFirstStage FirstStageYout1 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
++ XNormalTransistorPmos15 outFirstStage out sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+```
+
+## What it does to the circuit
+
+Devices touched: XNormalTransistorPmos15 | nets involved: FirstStageYout1, out
+
+| spec | requirement | measured (nominal) | verdict |
+|---|---|---|---|
+| `gain_dB` | > 75.106 | -25.4372 | **FAILS** |
+| `ugf_Hz` | > 1.47529e+07 | — | **FAILS** |
+| `pm_deg` | > 50.283 | — | **FAILS** |
+| `swing_V` | > 0.734 | 1.56749 | ok |
+
+Fails **3 of 4** visible specs at nominal: `gain_dB`, `ugf_Hz`, `pm_deg`.
+
+Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+![grid](images/grid.png)
+
+## Images
+
+![faulty netlist](images/fault.svg)
+
+The changed device is outlined in red; nets it touches are orange. Rendered from the faulty netlist, not a drawn schematic.
+
+![effect](images/effect.png)
+
+## Files
+
+| file | what it is |
+|---|---|
+| `patch.json` | the reversible patch, with SHA-256 of the netlist before and after |
+| `change.diff` | the exact lines removed and added |
+| `faulty_dut.spice` | the broken file as the agent receives it |
+
+Reference SHA-256 `c6dea04695a62629…` → faulty `cbc0bfbfdeb02ad5…`. `verify.py` at the top of this release re-applies the patch and checks both.

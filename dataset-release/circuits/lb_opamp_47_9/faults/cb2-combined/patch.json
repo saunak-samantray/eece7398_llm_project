@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "category": "combined",
+ "kind": "chain",
+ "seed": 201,
+ "target": "XNormalTransistorPmos20:pfet->nfet + XDiodeTransistorNmos4:bulk->outSourceVoltageBiasXXnXX1",
+ "parts": [
+  {
+   "version": 1,
+   "category": "structural",
+   "seed": 201,
+   "target": "XNormalTransistorPmos20:pfet->nfet",
+   "old_line": "XNormalTransistorPmos20 FirstStageYinnerTransistorStack2Load2 FirstStageYinnerSourceLoad2 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos20} l={param_lNormalTransistorPmos20} m={param_mNormalTransistorPmos20} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "new_line": "XNormalTransistorPmos20 FirstStageYinnerTransistorStack2Load2 FirstStageYinnerSourceLoad2 sourcePmos sourcePmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorPmos20} l={param_lNormalTransistorPmos20} m={param_mNormalTransistorPmos20} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "reference_sha256": "81e12966315ef3f49a589d5573e68636feea45f5cf6ec9f95d473d517ab1afd8",
+   "faulty_sha256": "5232bdeec07118a7bc6bcce963448db9ca227589be2e0d0b9f7f6b77dee5d521"
+  },
+  {
+   "version": 1,
+   "category": "connectivity",
+   "seed": 205,
+   "target": "XDiodeTransistorNmos4:bulk->outSourceVoltageBiasXXnXX1",
+   "old_line": "XDiodeTransistorNmos4 outSourceVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos4} l={param_lDiodeTransistorNmos4} m={param_mDiodeTransistorNmos4} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "new_line": "XDiodeTransistorNmos4 outSourceVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 sourceNmos outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos4} l={param_lDiodeTransistorNmos4} m={param_mDiodeTransistorNmos4} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "reference_sha256": "5232bdeec07118a7bc6bcce963448db9ca227589be2e0d0b9f7f6b77dee5d521",
+   "faulty_sha256": "f85ed7488a3b8ec974e5be20a0845494362c08968f65d081616d4a80e4ca1c87"
+  }
+ ],
+ "n_faults": 2,
+ "reference_sha256": "81e12966315ef3f49a589d5573e68636feea45f5cf6ec9f95d473d517ab1afd8",
+ "faulty_sha256": "f85ed7488a3b8ec974e5be20a0845494362c08968f65d081616d4a80e4ca1c87"
+}

@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "category": "combined",
+ "kind": "chain",
+ "seed": 201,
+ "target": "XNormalTransistorPmos7:pfet->nfet + XNormalTransistorPmos8:removed",
+ "parts": [
+  {
+   "version": 1,
+   "category": "structural",
+   "seed": 201,
+   "target": "XNormalTransistorPmos7:pfet->nfet",
+   "old_line": "XNormalTransistorPmos7 out outFirstStage sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos7} l={param_lNormalTransistorPmos7} m={param_mNormalTransistorPmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "new_line": "XNormalTransistorPmos7 out outFirstStage sourcePmos sourcePmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorPmos7} l={param_lNormalTransistorPmos7} m={param_mNormalTransistorPmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "reference_sha256": "7d17a31d8b4b17917fdc275a7f0f660e7af0e5c5fa37024dcd61b38b6e0641ad",
+   "faulty_sha256": "d42cc8989713c42d4d04f21cab0b0184e374b7af1795ab0a4f0aafb14634ce42"
+  },
+  {
+   "version": 1,
+   "category": "structural",
+   "seed": 202,
+   "target": "XNormalTransistorPmos8:removed",
+   "old_line": "XNormalTransistorPmos8 outFirstStage FirstStageYout1 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos8} l={param_lNormalTransistorPmos8} m={param_mNormalTransistorPmos8} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "new_line": "* removed XNormalTransistorPmos8\n",
+   "reference_sha256": "d42cc8989713c42d4d04f21cab0b0184e374b7af1795ab0a4f0aafb14634ce42",
+   "faulty_sha256": "958e37ae38d8c5a50a04f193d8332e852124d6289febfe4e3a5cd954848cfdc9"
+  }
+ ],
+ "n_faults": 2,
+ "reference_sha256": "7d17a31d8b4b17917fdc275a7f0f660e7af0e5c5fa37024dcd61b38b6e0641ad",
+ "faulty_sha256": "958e37ae38d8c5a50a04f193d8332e852124d6289febfe4e3a5cd954848cfdc9"
+}

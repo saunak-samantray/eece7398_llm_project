@@ -1,0 +1,49 @@
+# rb4-struct-remove-diode-load
+
+**Circuit** `fan_smc` | **category** structural | **difficulty** easy | **made by** rule_based | **faults in this instance** 1
+
+## What is broken
+
+**Structural — device deleted**
+
+Target: `xm5:removed` in `dut.spice`
+
+A device card is commented out. The device is gone: its bias path, its load, or its compensation disappears with it. Commenting rather than deleting keeps the change a single-line edit, which is what makes it exactly reversible.
+
+```diff
+- xm5 VOUTN VOUTN VDDA VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_0_8_L_BIASCM_PMOS' w='MOSFET_0_8_W_BIASCM_PMOS*1' m='MOSFET_0_8_M_BIASCM_PMOS'
++ * removed xm5
+```
+
+## What it does to the circuit
+
+Devices touched: xm5
+
+| spec | requirement | measured (nominal) | verdict |
+|---|---|---|---|
+| `gain_dB` | > 57.976 | -186.942 | **FAILS** |
+| `ugf_Hz` | > 1.26298e+06 | — | **FAILS** |
+| `pm_deg` | > 68.315 | — | **FAILS** |
+
+Fails **3 of 3** visible specs at nominal: `gain_dB`, `ugf_Hz`, `pm_deg`.
+
+Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+![grid](images/grid.png)
+
+## Images
+
+![faulty netlist](images/fault.svg)
+
+The changed device is outlined in red; nets it touches are orange. Rendered from the faulty netlist, not a drawn schematic.
+
+![effect](images/effect.png)
+
+## Files
+
+| file | what it is |
+|---|---|
+| `patch.json` | the reversible patch, with SHA-256 of the netlist before and after |
+| `change.diff` | the exact lines removed and added |
+| `faulty_dut.spice` | the broken file as the agent receives it |
+
+Reference SHA-256 `1d1558e1cbbc003d…` → faulty `34bc0689ed3786b8…`. `verify.py` at the top of this release re-applies the patch and checks both.

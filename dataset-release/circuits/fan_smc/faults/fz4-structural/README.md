@@ -1,0 +1,49 @@
+# fz4-structural
+
+**Circuit** `fan_smc` | **category** structural | **difficulty** easy | **made by** fuzzed | **faults in this instance** 1
+
+## What is broken
+
+**Structural — device deleted**
+
+Target: `xm10:removed` in `dut.spice`
+
+A device card is commented out. The device is gone: its bias path, its load, or its compensation disappears with it. Commenting rather than deleting keeps the change a single-line edit, which is what makes it exactly reversible.
+
+```diff
+- xm10 net043 net050 VDDA VDDA sky130_fd_pr__pfet_01v8 l='MOSFET_10_1_L_gm2_PMOS' w='MOSFET_10_1_W_gm2_PMOS*1' m='MOSFET_10_1_M_gm2_PMOS'
++ * removed xm10
+```
+
+## What it does to the circuit
+
+Devices touched: xm10
+
+| spec | requirement | measured (nominal) | verdict |
+|---|---|---|---|
+| `gain_dB` | > 57.976 | -15.228 | **FAILS** |
+| `ugf_Hz` | > 1.26298e+06 | — | **FAILS** |
+| `pm_deg` | > 68.315 | — | **FAILS** |
+
+Fails **3 of 3** visible specs at nominal: `gain_dB`, `ugf_Hz`, `pm_deg`.
+
+Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+![grid](images/grid.png)
+
+## Images
+
+![faulty netlist](images/fault.svg)
+
+The changed device is outlined in red; nets it touches are orange. Rendered from the faulty netlist, not a drawn schematic.
+
+![effect](images/effect.png)
+
+## Files
+
+| file | what it is |
+|---|---|
+| `patch.json` | the reversible patch, with SHA-256 of the netlist before and after |
+| `change.diff` | the exact lines removed and added |
+| `faulty_dut.spice` | the broken file as the agent receives it |
+
+Reference SHA-256 `1d1558e1cbbc003d…` → faulty `e4e367ff33ef5c77…`. `verify.py` at the top of this release re-applies the patch and checks both.

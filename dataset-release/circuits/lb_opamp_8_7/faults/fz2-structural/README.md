@@ -1,0 +1,50 @@
+# fz2-structural
+
+**Circuit** `lb_opamp_8_7` | **category** structural | **difficulty** easy | **made by** fuzzed | **faults in this instance** 1
+
+## What is broken
+
+**Structural — device type replaced by its complement**
+
+Target: `XNormalTransistorPmos7:pfet->nfet` in `dut.spice`
+
+An nfet becomes a pfet or the reverse. The connections are unchanged, so the netlist still reads plausibly, but the device now conducts under the opposite gate condition and the stage usually stops working altogether.
+
+```diff
+- XNormalTransistorPmos7 out outFirstStage sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos7} l={param_lNormalTransistorPmos7} m={param_mNormalTransistorPmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
++ XNormalTransistorPmos7 out outFirstStage sourcePmos sourcePmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorPmos7} l={param_lNormalTransistorPmos7} m={param_mNormalTransistorPmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+```
+
+## What it does to the circuit
+
+Devices touched: XNormalTransistorPmos7
+
+| spec | requirement | measured (nominal) | verdict |
+|---|---|---|---|
+| `gain_dB` | > 39.822 | -151.124 | **FAILS** |
+| `ugf_Hz` | > 4.31129e+07 | — | **FAILS** |
+| `pm_deg` | > 45.152 | — | **FAILS** |
+| `swing_V` | > 0.582 | — | **FAILS** |
+
+Fails **4 of 4** visible specs at nominal: `gain_dB`, `ugf_Hz`, `pm_deg`, `swing_V`.
+
+Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+![grid](images/grid.png)
+
+## Images
+
+![faulty netlist](images/fault.svg)
+
+The changed device is outlined in red; nets it touches are orange. Rendered from the faulty netlist, not a drawn schematic.
+
+![effect](images/effect.png)
+
+## Files
+
+| file | what it is |
+|---|---|
+| `patch.json` | the reversible patch, with SHA-256 of the netlist before and after |
+| `change.diff` | the exact lines removed and added |
+| `faulty_dut.spice` | the broken file as the agent receives it |
+
+Reference SHA-256 `7d17a31d8b4b1791…` → faulty `d42cc8989713c42d…`. `verify.py` at the top of this release re-applies the patch and checks both.

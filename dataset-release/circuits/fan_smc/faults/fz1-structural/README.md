@@ -1,0 +1,49 @@
+# fz1-structural
+
+**Circuit** `fan_smc` | **category** structural | **difficulty** hard | **made by** fuzzed | **faults in this instance** 1
+
+## What is broken
+
+**Structural — passive deleted**
+
+Target: `C0:removed` in `dut.spice`
+
+A resistor or capacitor is commented out, removing a branch of the passive network.
+
+```diff
+- C0 net050 VOUT 'CAPACITOR_0'
++ * removed C0
+```
+
+## What it does to the circuit
+
+Devices touched: C0
+
+| spec | requirement | measured (nominal) | verdict |
+|---|---|---|---|
+| `gain_dB` | > 57.976 | 78.9604 | ok |
+| `ugf_Hz` | > 1.26298e+06 | 1.81108e+07 | ok |
+| `pm_deg` | > 68.315 | -52.4224 | **FAILS** |
+
+Fails **1 of 3** visible specs at nominal: `pm_deg`.
+
+Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+![grid](images/grid.png)
+
+## Images
+
+![faulty netlist](images/fault.svg)
+
+The changed device is outlined in red; nets it touches are orange. Rendered from the faulty netlist, not a drawn schematic.
+
+![effect](images/effect.png)
+
+## Files
+
+| file | what it is |
+|---|---|
+| `patch.json` | the reversible patch, with SHA-256 of the netlist before and after |
+| `change.diff` | the exact lines removed and added |
+| `faulty_dut.spice` | the broken file as the agent receives it |
+
+Reference SHA-256 `1d1558e1cbbc003d…` → faulty `60b54a6aab46f26d…`. `verify.py` at the top of this release re-applies the patch and checks both.

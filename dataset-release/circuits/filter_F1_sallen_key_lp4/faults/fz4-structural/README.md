@@ -1,0 +1,49 @@
+# fz4-structural
+
+**Circuit** `filter_F1_sallen_key_lp4` | **category** structural | **difficulty** medium | **made by** fuzzed | **faults in this instance** 1
+
+## What is broken
+
+**Structural — device deleted**
+
+Target: `XNormalTransistorPmos8:removed` in `dut.spice`
+
+A device card is commented out. The device is gone: its bias path, its load, or its compensation disappears with it. Commenting rather than deleting keeps the change a single-line edit, which is what makes it exactly reversible.
+
+```diff
+- XNormalTransistorPmos8 FirstStageYsourceTransconductance ibias sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos8} l={param_lNormalTransistorPmos8} m={param_mNormalTransistorPmos8} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
++ * removed XNormalTransistorPmos8
+```
+
+## What it does to the circuit
+
+Devices touched: (a sizing parameter, no topology change)
+
+| spec | requirement | measured (nominal) | verdict |
+|---|---|---|---|
+| `gain_10k_dB` | between -0.3 and 0.3 | -152.312 | **FAILS** |
+| `f3dB_Hz` | between 950000 and 1.05e+06 | — | **FAILS** |
+| `att_5M_dB` | < -45 | 69.2943 | **FAILS** |
+
+Fails **3 of 3** visible specs at nominal: `gain_10k_dB`, `f3dB_Hz`, `att_5M_dB`.
+
+Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+![grid](images/grid.png)
+
+## Images
+
+![faulty netlist](images/fault.svg)
+
+The changed device is outlined in red; nets it touches are orange. Rendered from the faulty netlist, not a drawn schematic.
+
+![effect](images/effect.png)
+
+## Files
+
+| file | what it is |
+|---|---|
+| `patch.json` | the reversible patch, with SHA-256 of the netlist before and after |
+| `change.diff` | the exact lines removed and added |
+| `faulty_dut.spice` | the broken file as the agent receives it |
+
+Reference SHA-256 `5afcf9619162e56a…` → faulty `10739ba578157e09…`. `verify.py` at the top of this release re-applies the patch and checks both.

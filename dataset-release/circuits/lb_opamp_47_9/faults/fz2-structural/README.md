@@ -1,0 +1,50 @@
+# fz2-structural
+
+**Circuit** `lb_opamp_47_9` | **category** structural | **difficulty** medium | **made by** fuzzed | **faults in this instance** 1
+
+## What is broken
+
+**Structural — device type replaced by its complement**
+
+Target: `XNormalTransistorPmos20:pfet->nfet` in `dut.spice`
+
+An nfet becomes a pfet or the reverse. The connections are unchanged, so the netlist still reads plausibly, but the device now conducts under the opposite gate condition and the stage usually stops working altogether.
+
+```diff
+- XNormalTransistorPmos20 FirstStageYinnerTransistorStack2Load2 FirstStageYinnerSourceLoad2 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos20} l={param_lNormalTransistorPmos20} m={param_mNormalTransistorPmos20} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
++ XNormalTransistorPmos20 FirstStageYinnerTransistorStack2Load2 FirstStageYinnerSourceLoad2 sourcePmos sourcePmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorPmos20} l={param_lNormalTransistorPmos20} m={param_mNormalTransistorPmos20} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+```
+
+## What it does to the circuit
+
+Devices touched: XNormalTransistorPmos20
+
+| spec | requirement | measured (nominal) | verdict |
+|---|---|---|---|
+| `gain_dB` | > 47.82 | 45.6656 | **FAILS** |
+| `ugf_Hz` | > 2.90349e+08 | 4.67322e+08 | ok |
+| `pm_deg` | > 47.053 | 43.6894 | **FAILS** |
+| `swing_V` | > 0.375 | — | **FAILS** |
+
+Fails **3 of 4** visible specs at nominal: `gain_dB`, `pm_deg`, `swing_V`.
+
+Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+![grid](images/grid.png)
+
+## Images
+
+![faulty netlist](images/fault.svg)
+
+The changed device is outlined in red; nets it touches are orange. Rendered from the faulty netlist, not a drawn schematic.
+
+![effect](images/effect.png)
+
+## Files
+
+| file | what it is |
+|---|---|
+| `patch.json` | the reversible patch, with SHA-256 of the netlist before and after |
+| `change.diff` | the exact lines removed and added |
+| `faulty_dut.spice` | the broken file as the agent receives it |
+
+Reference SHA-256 `81e12966315ef3f4…` → faulty `5232bdeec07118a7…`. `verify.py` at the top of this release re-applies the patch and checks both.

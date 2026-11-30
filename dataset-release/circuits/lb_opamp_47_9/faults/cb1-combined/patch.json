@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "category": "combined",
+ "kind": "chain",
+ "seed": 104,
+ "target": "XDiodeTransistorNmos1:removed + XNormalTransistorPmos18:pfet->nfet",
+ "parts": [
+  {
+   "version": 1,
+   "category": "structural",
+   "seed": 104,
+   "target": "XDiodeTransistorNmos1:removed",
+   "old_line": "XDiodeTransistorNmos1 inputVoltageBiasXXnXX2 inputVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "new_line": "* removed XDiodeTransistorNmos1\n",
+   "reference_sha256": "81e12966315ef3f49a589d5573e68636feea45f5cf6ec9f95d473d517ab1afd8",
+   "faulty_sha256": "112204f992ab6108e533ddb56395b767ecf989043ae08b8faab49be0ad927678"
+  },
+  {
+   "version": 1,
+   "category": "structural",
+   "seed": 202,
+   "target": "XNormalTransistorPmos18:pfet->nfet",
+   "old_line": "XNormalTransistorPmos18 FirstStageYinnerSourceLoad2 inputVoltageBiasXXpXX1 FirstStageYinnerTransistorStack1Load2 FirstStageYinnerTransistorStack1Load2 sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos18} l={param_lNormalTransistorPmos18} m={param_mNormalTransistorPmos18} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "new_line": "XNormalTransistorPmos18 FirstStageYinnerSourceLoad2 inputVoltageBiasXXpXX1 FirstStageYinnerTransistorStack1Load2 FirstStageYinnerTransistorStack1Load2 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorPmos18} l={param_lNormalTransistorPmos18} m={param_mNormalTransistorPmos18} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "reference_sha256": "112204f992ab6108e533ddb56395b767ecf989043ae08b8faab49be0ad927678",
+   "faulty_sha256": "89ffa03a7144bd85fcb4daaff20351e78d3c1fd31c8c2ca633b0f8068c5513e4"
+  }
+ ],
+ "n_faults": 2,
+ "reference_sha256": "81e12966315ef3f49a589d5573e68636feea45f5cf6ec9f95d473d517ab1afd8",
+ "faulty_sha256": "89ffa03a7144bd85fcb4daaff20351e78d3c1fd31c8c2ca633b0f8068c5513e4"
+}

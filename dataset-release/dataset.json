@@ -1,0 +1,2495 @@
+{
+ "generated": "2026-11-28",
+ "circuits": [
+  "bias_B1_beta_multiplier",
+  "fan_smc",
+  "filter_F1_sallen_key_lp4",
+  "filter_F2_tow_thomas",
+  "lb_opamp_1_1",
+  "lb_opamp_33_7",
+  "lb_opamp_43_9",
+  "lb_opamp_47_9",
+  "lb_opamp_8_7",
+  "ref_R1_bandgap"
+ ],
+ "totals": {
+  "circuits": 10,
+  "instances": 84,
+  "by_split": {
+   "development": 51,
+   "held_out": 33
+  },
+  "by_category": {
+   "parameter": 23,
+   "structural": 30,
+   "combined": 16,
+   "connectivity": 15
+  },
+  "by_method": {
+   "rule_based": 30,
+   "fuzzed": 38,
+   "combined": 16
+  },
+  "by_difficulty": {
+   "hard": 19,
+   "medium": 23,
+   "easy": 42
+  },
+  "by_fault_count": {
+   "1": 68,
+   "2": 16
+  },
+  "rejections": {
+   "still passes every spec": 17,
+   "does not simulate": 26,
+   "duplicate": 4
+  },
+  "acceptance_by_method": {
+   "combined": {
+    "candidates": 30,
+    "retained": 16,
+    "acceptance_rate": 0.533
+   },
+   "fuzzed": {
+    "candidates": 64,
+    "retained": 38,
+    "acceptance_rate": 0.594
+   },
+   "rule_based": {
+    "candidates": 37,
+    "retained": 30,
+    "acceptance_rate": 0.811
+   }
+  },
+  "rejections_by_method": {
+   "combined/does not simulate": 11,
+   "combined/duplicate": 3,
+   "fuzzed/does not simulate": 13,
+   "fuzzed/duplicate": 1,
+   "fuzzed/still passes every spec": 12,
+   "rule_based/does not simulate": 2,
+   "rule_based/still passes every spec": 5
+  },
+  "families_development": [
+   "active_filter",
+   "bias_reference",
+   "two_stage_opamp"
+  ],
+  "families_held_out": [
+   "active_filter",
+   "multi_stage_opamp",
+   "two_stage_opamp",
+   "voltage_reference"
+  ]
+ },
+ "instances": [
+  {
+   "circuit": "bias_B1_beta_multiplier",
+   "name": "rb1-param-device-width",
+   "category": "parameter",
+   "method": "rule_based",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "device_param"
+   ],
+   "targets": [
+    "XM1.w"
+   ],
+   "failing_specs": [
+    "iout1_A"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "iout1_A": 6.77761e-05,
+    "mirror_ratio": 2.0
+   },
+   "faulty_sha256": "3dcedc41c8ba3f95772035df154127c402f953ab4c905184aac13e558eed7495",
+   "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f"
+  },
+  {
+   "circuit": "bias_B1_beta_multiplier",
+   "name": "rb2-param-device-length",
+   "category": "parameter",
+   "method": "rule_based",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "device_param"
+   ],
+   "targets": [
+    "XM2.l"
+   ],
+   "failing_specs": [
+    "iout1_A"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "iout1_A": 4.227441e-06,
+    "mirror_ratio": 2.0000002365497234
+   },
+   "faulty_sha256": "fda8fea14ee1dc20fcf7afe30d1aa420952c6db8742637c666ccb15f7ffb9c97",
+   "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f"
+  },
+  {
+   "circuit": "bias_B1_beta_multiplier",
+   "name": "rb4-struct-remove-diode-load",
+   "category": "structural",
+   "method": "rule_based",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "XM1:removed"
+   ],
+   "failing_specs": [
+    "iout1_A"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "iout1_A": 6.872894e-05,
+    "mirror_ratio": 2.0000002909982317
+   },
+   "faulty_sha256": "ea642282ddf08d85f27f89bed7b1c300253dee5cebfcd325c9d5397c90a1c140",
+   "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f"
+  },
+  {
+   "circuit": "bias_B1_beta_multiplier",
+   "name": "fz1-parameter",
+   "category": "parameter",
+   "method": "fuzzed",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "device_param"
+   ],
+   "targets": [
+    "XM3.w"
+   ],
+   "failing_specs": [
+    "iout1_A"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "iout1_A": 0.000213296,
+    "mirror_ratio": 1.9999995311679546
+   },
+   "faulty_sha256": "3e1fd34114a0d82dad27e7ce0c156bcf25adb6d380c2fea8512f57b95d5a5bb2",
+   "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f"
+  },
+  {
+   "circuit": "bias_B1_beta_multiplier",
+   "name": "fz4-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "XMo1:removed"
+   ],
+   "failing_specs": [
+    "iout1_A",
+    "mirror_ratio"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "iout1_A": 0.0,
+    "mirror_ratio": null
+   },
+   "faulty_sha256": "c247086f4c21eeefb8cc0ef4f8efb36470b4f11b9c1a354ceb0554924de11c79",
+   "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f"
+  },
+  {
+   "circuit": "bias_B1_beta_multiplier",
+   "name": "fz6-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "XM2:removed"
+   ],
+   "failing_specs": [
+    "iout1_A"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "iout1_A": 1.210129e-12,
+    "mirror_ratio": 1.9999991736418181
+   },
+   "faulty_sha256": "605e50ffa240d5260b8e8ecdc5fb8a02ebd8f8c8e57c9f7da31edace2b88cb46",
+   "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f"
+  },
+  {
+   "circuit": "bias_B1_beta_multiplier",
+   "name": "cb1-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "medium",
+   "n_faults": 2,
+   "operators": [
+    "remove",
+    "remove"
+   ],
+   "targets": [
+    "XMo1:removed",
+    "XM2:removed"
+   ],
+   "failing_specs": [
+    "iout1_A",
+    "mirror_ratio"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "iout1_A": 0.0,
+    "mirror_ratio": null
+   },
+   "faulty_sha256": "e3795944efb5ebc9bc37bd02396dc75996b62cd10d45b87ed361e02006020b07",
+   "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f"
+  },
+  {
+   "circuit": "bias_B1_beta_multiplier",
+   "name": "cb3-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "hard",
+   "n_faults": 2,
+   "operators": [
+    "passive_rewire",
+    "device_param"
+   ],
+   "targets": [
+    "Rkick:terminal1->sky130_fd_pr__res_high_po_1p41",
+    "XM3.w"
+   ],
+   "failing_specs": [
+    "iout1_A"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "iout1_A": 0.0002132903,
+    "mirror_ratio": 2.0
+   },
+   "faulty_sha256": "caf5534cceab8f8d80922a5c2516904ee3d777cdd83ec8575cd9c04579fe5d94",
+   "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f"
+  },
+  {
+   "circuit": "fan_smc",
+   "name": "rb4-struct-remove-diode-load",
+   "category": "structural",
+   "method": "rule_based",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "xm5:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -186.94242454422874,
+    "ugf_Hz": null,
+    "pm_deg": null
+   },
+   "faulty_sha256": "34bc0689ed3786b817fd92cde11a4be112aba917e1f9c7f3ba35baeaf5d25c2d",
+   "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec"
+  },
+  {
+   "circuit": "fan_smc",
+   "name": "fz1-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "passive_remove"
+   ],
+   "targets": [
+    "C0:removed"
+   ],
+   "failing_specs": [
+    "pm_deg"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": 78.96036530316258,
+    "ugf_Hz": 18110804.155169155,
+    "pm_deg": -52.42244532237197
+   },
+   "faulty_sha256": "60b54a6aab46f26dbb3c3596b2eef2039aa816d59b8a9275957bcaaeea6660d0",
+   "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec"
+  },
+  {
+   "circuit": "fan_smc",
+   "name": "fz2-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "xm19:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -181.9679773757813,
+    "ugf_Hz": null,
+    "pm_deg": null
+   },
+   "faulty_sha256": "f471e917d256f0064cb4245092c0938d932dd46ec8b126ba4575b0768f8c2def",
+   "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec"
+  },
+  {
+   "circuit": "fan_smc",
+   "name": "fz4-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "xm10:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -15.22801028156583,
+    "ugf_Hz": null,
+    "pm_deg": null
+   },
+   "faulty_sha256": "e4e367ff33ef5c77311c013b529071e80cb6a6be34193825f88a1f6fb525e211",
+   "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec"
+  },
+  {
+   "circuit": "fan_smc",
+   "name": "fz5-parameter",
+   "category": "parameter",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "inline_param"
+   ],
+   "targets": [
+    "MOSFET_0_8_L_BIASCM_PMOS x10.0"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -181.3380296294349,
+    "ugf_Hz": null,
+    "pm_deg": null
+   },
+   "faulty_sha256": "cd62c73f6ad40953794223c94b641e5f37854bb9c70cecf21beac8f41574ea2e",
+   "reference_sha256": "7fd9ddc06c2de4aad44e62e406587ebb4778acfabe4d298624efbafac5b03247"
+  },
+  {
+   "circuit": "fan_smc",
+   "name": "fz6-connectivity",
+   "category": "connectivity",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "rewire"
+   ],
+   "targets": [
+    "xm15:bulk->VOUT"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -53.46039715766763,
+    "ugf_Hz": null,
+    "pm_deg": null
+   },
+   "faulty_sha256": "8b9fce37247403aac7e35439d18eac863709d9a6c53d0d1fc07c82e234470aa6",
+   "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec"
+  },
+  {
+   "circuit": "fan_smc",
+   "name": "cb2-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "easy",
+   "n_faults": 2,
+   "operators": [
+    "rewire",
+    "remove"
+   ],
+   "targets": [
+    "xm15:bulk->VOUT",
+    "xm10:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -13.821545263065323,
+    "ugf_Hz": null,
+    "pm_deg": null
+   },
+   "faulty_sha256": "b09b4efd583e1aab6b28e6c558522f72084f8d3622b5e0c1b1856e603dafa15b",
+   "reference_sha256": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec"
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "name": "rb3-conn-output-gate-drain-swap",
+   "category": "connectivity",
+   "method": "rule_based",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "pin_swap"
+   ],
+   "targets": [
+    "XNormalTransistorNmos3:drain<->gate"
+   ],
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_10k_dB": -152.4062952481699,
+    "att_5M_dB": 69.37146996702418,
+    "f3dB_Hz": null
+   },
+   "faulty_sha256": "ca58bb9f0ea7cbf146059a643b0bcb8e50d4aa551cdb4ba67937bba2db8238dd",
+   "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386"
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "name": "rb4-struct-remove-diode-load",
+   "category": "structural",
+   "method": "rule_based",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "XDiodeTransistorNmos1:removed"
+   ],
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_10k_dB": -152.40746167967748,
+    "att_5M_dB": 69.37069742684768,
+    "f3dB_Hz": null
+   },
+   "faulty_sha256": "2c0b8ab35ce1fe96b7100c9169a7547d0772feba51f98a8ad85560e5f2d32c65",
+   "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386"
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "name": "rb5-param-passive-cap",
+   "category": "parameter",
+   "method": "rule_based",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "passive_scale"
+   ],
+   "targets": [
+    "C1f value x4.0"
+   ],
+   "failing_specs": [
+    "f3dB_Hz"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_10k_dB": -0.003155709384017789,
+    "att_5M_dB": -67.86859108143454,
+    "f3dB_Hz": 766699.0887308598
+   },
+   "faulty_sha256": "825adba0c4e7de89d63a874963c5836c1b1e6e9f00c84f4f446b4fd54ff8aeaf",
+   "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386"
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "name": "rb6-param-passive-res",
+   "category": "parameter",
+   "method": "rule_based",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "passive_scale"
+   ],
+   "targets": [
+    "R1a value x0.25"
+   ],
+   "failing_specs": [
+    "f3dB_Hz"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_10k_dB": -0.005508919996270574,
+    "att_5M_dB": -45.65713273276397,
+    "f3dB_Hz": 1151467.4333589775
+   },
+   "faulty_sha256": "5fc59fe6c00fa8ea4670fe25973041b64ade9128386961e9cf8485882738012b",
+   "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386"
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "name": "rb7-struct-remove-passive",
+   "category": "structural",
+   "method": "rule_based",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "passive_remove"
+   ],
+   "targets": [
+    "C2g:removed"
+   ],
+   "failing_specs": [
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_10k_dB": -0.006375083450539718,
+    "att_5M_dB": -27.297603907099024,
+    "f3dB_Hz": 718544.2690434396
+   },
+   "faulty_sha256": "2b9d1891e65bb296a19d8728fbd3b33955abac509ac4dc95afd6579d922ac237",
+   "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386"
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "name": "fz4-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "XNormalTransistorPmos8:removed"
+   ],
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_10k_dB": -152.31176018338346,
+    "att_5M_dB": 69.29430601853149,
+    "f3dB_Hz": null
+   },
+   "faulty_sha256": "10739ba578157e09e8f2b77ae3b56fd55e640344f83dce5e69035cbf344bdbe7",
+   "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386"
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "name": "cb2-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "medium",
+   "n_faults": 2,
+   "operators": [
+    "remove",
+    "remove"
+   ],
+   "targets": [
+    "XDiodeTransistorNmos1:removed",
+    "XNormalTransistorPmos8:removed"
+   ],
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_10k_dB": -152.31462345721513,
+    "att_5M_dB": 69.29695419015283,
+    "f3dB_Hz": null
+   },
+   "faulty_sha256": "f919d89ccb4aa229b85b78a313744299b999211ec7be7307a75fa4d0c9ef1e97",
+   "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386"
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "name": "rb3-conn-output-gate-drain-swap",
+   "category": "connectivity",
+   "method": "rule_based",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "pin_swap"
+   ],
+   "targets": [
+    "XNormalTransistorNmos7:drain<->gate"
+   ],
+   "failing_specs": [
+    "peak_gain_dB",
+    "f0_Hz",
+    "q",
+    "lp_dc_gain_dB"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "peak_gain_dB": -3.88602906503243,
+    "f0_Hz": 100.0,
+    "q": null,
+    "lp_dc_gain_dB": -9.984840953265584
+   },
+   "faulty_sha256": "e4bb29933b46999a78424c6785e315646b299b531a3bff4ed30395300e5b2e5d",
+   "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26"
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "name": "rb4-struct-remove-diode-load",
+   "category": "structural",
+   "method": "rule_based",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "XDiodeTransistorNmos1:removed"
+   ],
+   "failing_specs": [
+    "peak_gain_dB",
+    "f0_Hz",
+    "q",
+    "lp_dc_gain_dB"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "peak_gain_dB": -19.168754840329992,
+    "f0_Hz": 89125.0938,
+    "q": 0.28365741959753493,
+    "lp_dc_gain_dB": -32.319871034579236
+   },
+   "faulty_sha256": "07ebb46c0158e4970bdbdd90d05b7ecd2f6a4ef9df142c1d80657ae555f4654b",
+   "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26"
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "name": "rb5-param-passive-cap",
+   "category": "parameter",
+   "method": "rule_based",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "passive_scale"
+   ],
+   "targets": [
+    "C1 value x4.0"
+   ],
+   "failing_specs": [
+    "f0_Hz",
+    "q"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "peak_gain_dB": 6.077296093129679,
+    "f0_Hz": 25118.8643,
+    "q": 10.057687781533959,
+    "lp_dc_gain_dB": -7.957927378494581
+   },
+   "faulty_sha256": "1b4321013afe2db6c4d8a06c4c9f080f6c0b0e1ae53d8988e0fd1d1ce9ff716b",
+   "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26"
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "name": "rb6-param-passive-res",
+   "category": "parameter",
+   "method": "rule_based",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "passive_scale"
+   ],
+   "targets": [
+    "Rin value x0.25"
+   ],
+   "failing_specs": [
+    "peak_gain_dB",
+    "lp_dc_gain_dB"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "peak_gain_dB": 18.166130413840424,
+    "f0_Hz": 50118.7234,
+    "q": 5.093163884429905,
+    "lp_dc_gain_dB": 4.083165968506856
+   },
+   "faulty_sha256": "63a6d773bcb88265f179e9d811d508bff752c17fa7a3665ffb1ff80300748790",
+   "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26"
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "name": "rb7-struct-remove-passive",
+   "category": "structural",
+   "method": "rule_based",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "passive_remove"
+   ],
+   "targets": [
+    "R4:removed"
+   ],
+   "failing_specs": [
+    "peak_gain_dB",
+    "f0_Hz",
+    "q",
+    "lp_dc_gain_dB"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "peak_gain_dB": -32.749817651382415,
+    "f0_Hz": 630957.344,
+    "q": 0.8395095851630706,
+    "lp_dc_gain_dB": -94.66579946587387
+   },
+   "faulty_sha256": "b61d3228fb2e001ef5a01fec801e93d6ef0b4c3c444a4878b7c857bde8d6267e",
+   "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26"
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "name": "fz1-parameter",
+   "category": "parameter",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "param_scale"
+   ],
+   "targets": [
+    "param_wNormalTransistorNmos11 x0.1"
+   ],
+   "failing_specs": [
+    "peak_gain_dB",
+    "f0_Hz",
+    "q",
+    "lp_dc_gain_dB"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "peak_gain_dB": -19.144324442352584,
+    "f0_Hz": 92611.8728,
+    "q": 0.29130086677784844,
+    "lp_dc_gain_dB": -32.338765095114454
+   },
+   "faulty_sha256": "ae39cad5f0445dfd682f3fd0220fec1ed66a2de151f892b945e4fa057eac957e",
+   "reference_sha256": "1e95320eb897f246f83aa76cd961193e7041fb4dc16c73a43caa44d5505f186f"
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "name": "fz2-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "passive_remove"
+   ],
+   "targets": [
+    "Rq1:removed"
+   ],
+   "failing_specs": [
+    "peak_gain_dB",
+    "q"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "peak_gain_dB": 35.134683785305086,
+    "f0_Hz": 50118.7234,
+    "q": 90.11424622136003,
+    "lp_dc_gain_dB": -7.95795077837025
+   },
+   "faulty_sha256": "ab9662c66b18c40fff8a44c04b4398c7695232ef0184ea869730acb46159efc7",
+   "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26"
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "name": "fz4-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "XNormalTransistorPmos16:removed"
+   ],
+   "failing_specs": [
+    "peak_gain_dB",
+    "f0_Hz",
+    "q",
+    "lp_dc_gain_dB"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "peak_gain_dB": -3.694244082725871,
+    "f0_Hz": 100.0,
+    "q": null,
+    "lp_dc_gain_dB": -10.171524056278201
+   },
+   "faulty_sha256": "1428afec3a2f7bf9cd4aee2863e60d20e0360f6d22514fbbb208eef467cf3827",
+   "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26"
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "name": "fz6-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "passive_remove"
+   ],
+   "targets": [
+    "C2:removed"
+   ],
+   "failing_specs": [
+    "peak_gain_dB",
+    "f0_Hz",
+    "q"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "peak_gain_dB": -36.07323572265067,
+    "f0_Hz": 1711328.3,
+    "q": 1.6576086358145927,
+    "lp_dc_gain_dB": -7.958065790780509
+   },
+   "faulty_sha256": "453b48502dd660e22d7ea18aa078de8214f03bd081c84d191820a670e45d878e",
+   "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26"
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "name": "cb3-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "easy",
+   "n_faults": 2,
+   "operators": [
+    "remove",
+    "remove"
+   ],
+   "targets": [
+    "XDiodeTransistorNmos1:removed",
+    "XNormalTransistorPmos16:removed"
+   ],
+   "failing_specs": [
+    "peak_gain_dB",
+    "f0_Hz",
+    "q",
+    "lp_dc_gain_dB"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "peak_gain_dB": -1.025575164546539,
+    "f0_Hz": 100.0,
+    "q": null,
+    "lp_dc_gain_dB": -0.9421554477109629
+   },
+   "faulty_sha256": "301c003c22d5442b107e258789d1f04f7147dd92d684b8b7498d0716529ab53b",
+   "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26"
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "name": "rb1-param-input-width",
+   "category": "parameter",
+   "method": "rule_based",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "param_scale"
+   ],
+   "targets": [
+    "param_wNormalTransistorPmos6 x0.05"
+   ],
+   "failing_specs": [
+    "ugf_Hz"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": 58.71386232435971,
+    "ugf_Hz": 59921406.98457063,
+    "pm_deg": 83.32688559744945,
+    "swing_V": 1.4275297
+   },
+   "faulty_sha256": "cc30e5e2469f95740c80a2b70c5ae9029556e7f0bb2ee0e5ba2993578b341e15",
+   "reference_sha256": "316259d4b890e3ea2a72efa883f805ab67518fd58d94a1f7cfbb923313f61845"
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "name": "rb3-conn-output-gate-drain-swap",
+   "category": "connectivity",
+   "method": "rule_based",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "pin_swap"
+   ],
+   "targets": [
+    "XNormalTransistorNmos3:drain<->gate"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -247.88811098768903,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "c01b29bd7beaca71c50e5dedae3608df9fc057c9ca96989860eb3659b40cab62",
+   "reference_sha256": "133b4d9775f3a7d196dc674f8a68a187e4d7dbcf2a667330ebdb1de77c62115e"
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "name": "rb4-struct-remove-diode-load",
+   "category": "structural",
+   "method": "rule_based",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "XDiodeTransistorNmos1:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -163.64727941845356,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "7f0f0549bc78c6e99a2865d4e38d49b634859d78edb00676db327dc8ebd05278",
+   "reference_sha256": "133b4d9775f3a7d196dc674f8a68a187e4d7dbcf2a667330ebdb1de77c62115e"
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "name": "fz1-parameter",
+   "category": "parameter",
+   "method": "fuzzed",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "param_scale"
+   ],
+   "targets": [
+    "param_wNormalTransistorPmos6 x0.1"
+   ],
+   "failing_specs": [
+    "ugf_Hz"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 7,
+   "metrics_nominal": {
+    "gain_dB": 59.61471408366256,
+    "ugf_Hz": 95802475.42723937,
+    "pm_deg": 79.14041364003877,
+    "swing_V": 1.4444059
+   },
+   "faulty_sha256": "1a7425f62164854b673046ef88de79678195fd9ac0c37c4509d550bad425c40b",
+   "reference_sha256": "316259d4b890e3ea2a72efa883f805ab67518fd58d94a1f7cfbb923313f61845"
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "name": "fz2-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "type_swap"
+   ],
+   "targets": [
+    "XNormalTransistorPmos7:pfet->nfet"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -309.09461126599933,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "b0ec46de5c0ecc79e38d9d3a0e9b232d056d4d8b80a3e1438a2689da974d46bc",
+   "reference_sha256": "133b4d9775f3a7d196dc674f8a68a187e4d7dbcf2a667330ebdb1de77c62115e"
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "name": "fz3-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "XNormalTransistorPmos8:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -198.93428711860182,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "0b5762457ba9297b7414ce3be5807fa81b034ed69c36fd58fb31626880b79764",
+   "reference_sha256": "133b4d9775f3a7d196dc674f8a68a187e4d7dbcf2a667330ebdb1de77c62115e"
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "name": "fz5-connectivity",
+   "category": "connectivity",
+   "method": "fuzzed",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "pin_swap"
+   ],
+   "targets": [
+    "XNormalTransistorPmos6:gate<->bulk"
+   ],
+   "failing_specs": [
+    "ugf_Hz",
+    "pm_deg"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": 56.17299179901391,
+    "ugf_Hz": 2975984.374981202,
+    "pm_deg": -17.061845536349075,
+    "swing_V": 1.5033837
+   },
+   "faulty_sha256": "ac6ca42c1e20d656831dfc2daf7a5d3b47f49ef92909ec9d83d43ced6ba0d139",
+   "reference_sha256": "133b4d9775f3a7d196dc674f8a68a187e4d7dbcf2a667330ebdb1de77c62115e"
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "name": "cb1-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "easy",
+   "n_faults": 2,
+   "operators": [
+    "type_swap",
+    "remove"
+   ],
+   "targets": [
+    "XNormalTransistorPmos7:pfet->nfet",
+    "XNormalTransistorPmos8:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -228.13691852537391,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "92214e92c2f8a96dbd74788815a3dfe640729a55953135d99d8577347ff3e8cb",
+   "reference_sha256": "133b4d9775f3a7d196dc674f8a68a187e4d7dbcf2a667330ebdb1de77c62115e"
+  },
+  {
+   "circuit": "lb_opamp_1_1",
+   "name": "cb3-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "easy",
+   "n_faults": 2,
+   "operators": [
+    "pin_swap",
+    "remove"
+   ],
+   "targets": [
+    "XNormalTransistorNmos3:drain<->gate",
+    "XNormalTransistorPmos8:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -422.87363097392677,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "16156f33a6a461bb0b99f882630c08365640d54e908060ccd0f6c55df1cda8d0",
+   "reference_sha256": "133b4d9775f3a7d196dc674f8a68a187e4d7dbcf2a667330ebdb1de77c62115e"
+  },
+  {
+   "circuit": "lb_opamp_33_7",
+   "name": "rb1-param-input-width",
+   "category": "parameter",
+   "method": "rule_based",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "param_scale"
+   ],
+   "targets": [
+    "param_wNormalTransistorNmos10 x0.05"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "pm_deg"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": 33.14063356105115,
+    "ugf_Hz": 21913973.68610003,
+    "pm_deg": 44.39758891211739,
+    "swing_V": 1.1185527
+   },
+   "faulty_sha256": "4f0bb6bcae73a3e64a9ceff19bca2a10bc08bddb349c63662a65ace47bd20420",
+   "reference_sha256": "339188714a959a5319d5ca318f4384e2bba8e2fd03d2219a9f9c2862ab151da1"
+  },
+  {
+   "circuit": "lb_opamp_33_7",
+   "name": "rb3-conn-output-gate-drain-swap",
+   "category": "connectivity",
+   "method": "rule_based",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "pin_swap"
+   ],
+   "targets": [
+    "XNormalTransistorNmos7:drain<->gate"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -136.7253609712566,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": 2.199999999996649e-05
+   },
+   "faulty_sha256": "b36a93e0c8e02ceda7f33e11d6e9eaae5c22730fb1eb48f385fde3b0e9ae069a",
+   "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9"
+  },
+  {
+   "circuit": "lb_opamp_33_7",
+   "name": "fz1-parameter",
+   "category": "parameter",
+   "method": "fuzzed",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "param_scale"
+   ],
+   "targets": [
+    "param_wNormalTransistorNmos11 x0.1"
+   ],
+   "failing_specs": [
+    "ugf_Hz",
+    "pm_deg"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": 42.7148384474409,
+    "ugf_Hz": 8054078.716947083,
+    "pm_deg": 48.582435082717254,
+    "swing_V": 0.9173988999999999
+   },
+   "faulty_sha256": "75f58ef018746ed47a98476d09f3c9774a1631a1ce52f3752c1e74cc1345a79b",
+   "reference_sha256": "339188714a959a5319d5ca318f4384e2bba8e2fd03d2219a9f9c2862ab151da1"
+  },
+  {
+   "circuit": "lb_opamp_33_7",
+   "name": "fz2-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "type_swap"
+   ],
+   "targets": [
+    "XNormalTransistorPmos14:pfet->nfet"
+   ],
+   "failing_specs": [
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": 38.4488964489173,
+    "ugf_Hz": 39716183.04897269,
+    "pm_deg": 58.121302340404014,
+    "swing_V": 0.36731020000000003
+   },
+   "faulty_sha256": "ccac1b97ed4471f7274c0dc92895d4dab1bf5e7a12fcbf201946d6bd537d4a72",
+   "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9"
+  },
+  {
+   "circuit": "lb_opamp_33_7",
+   "name": "fz3-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "XNormalTransistorPmos15:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -25.384459708455815,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "fad58cb47a9f305448717a16571e0c1e4dc0f157e7291c501e7b5d9417be9000",
+   "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9"
+  },
+  {
+   "circuit": "lb_opamp_33_7",
+   "name": "fz5-connectivity",
+   "category": "connectivity",
+   "method": "fuzzed",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "pin_swap"
+   ],
+   "targets": [
+    "XNormalTransistorNmos11:gate<->bulk"
+   ],
+   "failing_specs": [
+    "ugf_Hz"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": 41.68496691325167,
+    "ugf_Hz": 11092.233148954174,
+    "pm_deg": 70.30310534505935,
+    "swing_V": 0.9110229200000001
+   },
+   "faulty_sha256": "e841aa25441c4ff3f85599f404ad1044b4f3bfddd1adc1cb986fb913354d06c0",
+   "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9"
+  },
+  {
+   "circuit": "lb_opamp_33_7",
+   "name": "cb1-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "easy",
+   "n_faults": 2,
+   "operators": [
+    "type_swap",
+    "remove"
+   ],
+   "targets": [
+    "XNormalTransistorPmos14:pfet->nfet",
+    "XNormalTransistorPmos15:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -25.57169673845694,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "62b737ca7a1447c468a417ba91b70c7b68342d85809b7229f37696199521ea6b",
+   "reference_sha256": "bd32e20cff8a2679608955c863147f86e4dff37c903e5b6f0e54aa6f9b19e8a9"
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "name": "rb1-param-input-width",
+   "category": "parameter",
+   "method": "rule_based",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "param_scale"
+   ],
+   "targets": [
+    "param_wNormalTransistorPmos17 x0.05"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 7,
+   "metrics_nominal": {
+    "gain_dB": 44.516123793810834,
+    "ugf_Hz": 6699451.9827188,
+    "pm_deg": 60.98621847651781,
+    "swing_V": 1.2365059
+   },
+   "faulty_sha256": "e831bf667c26db96bdd108d76888c394b5c32f616fd6da4f92acfad7929a58b9",
+   "reference_sha256": "1e95320eb897f246f83aa76cd961193e7041fb4dc16c73a43caa44d5505f186f"
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "name": "rb3-conn-output-gate-drain-swap",
+   "category": "connectivity",
+   "method": "rule_based",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "pin_swap"
+   ],
+   "targets": [
+    "XNormalTransistorNmos7:drain<->gate"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -238.56522229098331,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": 0.004015000000000102
+   },
+   "faulty_sha256": "4b38955c1bf33db723ae85d0eda524f00742c3c5667d0d6e3497c2d230de97a4",
+   "reference_sha256": "c6dea04695a6262978cda8f26d55f013b6b9cfd4b46870387b2a7f71cc90926d"
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "name": "rb4-struct-remove-diode-load",
+   "category": "structural",
+   "method": "rule_based",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "XDiodeTransistorNmos1:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -164.12332659644352,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "bde5495bd48c62bfd8ce30bd512270a6d61bf803cef698a0b99bd5681c71331a",
+   "reference_sha256": "c6dea04695a6262978cda8f26d55f013b6b9cfd4b46870387b2a7f71cc90926d"
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "name": "fz1-parameter",
+   "category": "parameter",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "param_scale"
+   ],
+   "targets": [
+    "param_wNormalTransistorNmos11 x0.1"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -24.454434459647008,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "ae39cad5f0445dfd682f3fd0220fec1ed66a2de151f892b945e4fa057eac957e",
+   "reference_sha256": "1e95320eb897f246f83aa76cd961193e7041fb4dc16c73a43caa44d5505f186f"
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "name": "fz2-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "type_swap"
+   ],
+   "targets": [
+    "XNormalTransistorPmos18:pfet->nfet"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -9.200892522101862,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "3856f164463410dc254d0f9e5a0dcffb6f4ea797d380012549182fa37feafb53",
+   "reference_sha256": "c6dea04695a6262978cda8f26d55f013b6b9cfd4b46870387b2a7f71cc90926d"
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "name": "fz3-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "XNormalTransistorPmos15:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": 9.217809337736169,
+    "ugf_Hz": 2.8905053193859285,
+    "pm_deg": 179.40351501420332,
+    "swing_V": 1.3070875000000002
+   },
+   "faulty_sha256": "f5f5fab827d52fec2bcdf67da44ef912e718b79db1a81293e04ea8bea7d0ddf4",
+   "reference_sha256": "c6dea04695a6262978cda8f26d55f013b6b9cfd4b46870387b2a7f71cc90926d"
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "name": "fz4-connectivity",
+   "category": "connectivity",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "pin_swap"
+   ],
+   "targets": [
+    "XNormalTransistorNmos11:gate<->bulk"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -145.56923754647778,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": 0.0002291499999999974
+   },
+   "faulty_sha256": "2766907a26ad5326790753f56a34ab3863fab2d7cbe49d0ce20ddc842597b022",
+   "reference_sha256": "c6dea04695a6262978cda8f26d55f013b6b9cfd4b46870387b2a7f71cc90926d"
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "name": "fz6-connectivity",
+   "category": "connectivity",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "rewire"
+   ],
+   "targets": [
+    "XNormalTransistorPmos15:gate->out"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -25.43720134877797,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": 1.5674922
+   },
+   "faulty_sha256": "cbc0bfbfdeb02ad55bd11f206e36508f9458498dc95bee8ebf67b7d7a6bed7c9",
+   "reference_sha256": "c6dea04695a6262978cda8f26d55f013b6b9cfd4b46870387b2a7f71cc90926d"
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "name": "cb1-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "easy",
+   "n_faults": 2,
+   "operators": [
+    "param_scale",
+    "param_scale"
+   ],
+   "targets": [
+    "param_wNormalTransistorNmos11 x0.1",
+    "param_wNormalTransistorPmos17 x0.05"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -67.29480422333503,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": 0.0003084599999999965
+   },
+   "faulty_sha256": "31dbe365edaa2ae608f237bd93d0c493312115f7353017bb78ec6cef8f36fe04",
+   "reference_sha256": "1e95320eb897f246f83aa76cd961193e7041fb4dc16c73a43caa44d5505f186f"
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "name": "cb2-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "easy",
+   "n_faults": 2,
+   "operators": [
+    "remove",
+    "pin_swap"
+   ],
+   "targets": [
+    "XNormalTransistorPmos15:removed",
+    "XNormalTransistorNmos7:drain<->gate"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -168.010787026162,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": 0.0
+   },
+   "faulty_sha256": "474ea3db751b3f991442771dd68d60b0c9aa7bd624bf36c759350ac80602df0a",
+   "reference_sha256": "c6dea04695a6262978cda8f26d55f013b6b9cfd4b46870387b2a7f71cc90926d"
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "name": "cb3-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "easy",
+   "n_faults": 2,
+   "operators": [
+    "pin_swap",
+    "rewire"
+   ],
+   "targets": [
+    "XNormalTransistorNmos11:gate<->bulk",
+    "XNormalTransistorPmos15:gate->out"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -269.86056949385886,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "1eeb0384a8659ef8d9a654fb16bf70c9aa8c48b9f405c586673b8b4eb48153a1",
+   "reference_sha256": "c6dea04695a6262978cda8f26d55f013b6b9cfd4b46870387b2a7f71cc90926d"
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "name": "rb1-param-input-width",
+   "category": "parameter",
+   "method": "rule_based",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "param_scale"
+   ],
+   "targets": [
+    "param_wNormalTransistorPmos21 x0.05"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -2.2298924421722175,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "dbf86a4ff36d262bd222e419d60a9125416cbeb8149d4b6e39783035352db039",
+   "reference_sha256": "f7ffc6869165f76c15d698aa28d35cd3c8bf3250e691ef4afa1969fcf9678a6c"
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "name": "rb3-conn-output-gate-drain-swap",
+   "category": "connectivity",
+   "method": "rule_based",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "pin_swap"
+   ],
+   "targets": [
+    "XNormalTransistorNmos8:drain<->gate"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -167.98530220165574,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": 1.000000000139778e-06
+   },
+   "faulty_sha256": "86f52401e98a23d24cbcb37f57ac87953a9c787df43249112e289a0d525e4606",
+   "reference_sha256": "81e12966315ef3f49a589d5573e68636feea45f5cf6ec9f95d473d517ab1afd8"
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "name": "rb4-struct-remove-diode-load",
+   "category": "structural",
+   "method": "rule_based",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "XDiodeTransistorNmos1:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -165.61160342287303,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": 0.0
+   },
+   "faulty_sha256": "112204f992ab6108e533ddb56395b767ecf989043ae08b8faab49be0ad927678",
+   "reference_sha256": "81e12966315ef3f49a589d5573e68636feea45f5cf6ec9f95d473d517ab1afd8"
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "name": "fz1-parameter",
+   "category": "parameter",
+   "method": "fuzzed",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "param_scale"
+   ],
+   "targets": [
+    "param_wNormalTransistorNmos11 x0.1"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 8,
+   "metrics_nominal": {
+    "gain_dB": 33.62550066444152,
+    "ugf_Hz": 16030428.015661752,
+    "pm_deg": 105.5194985893904,
+    "swing_V": 0.7873297
+   },
+   "faulty_sha256": "29a90dc40a8cf77cd7af1ea7c935fa83ebb08d814c0a915036a8443c6de2ec5b",
+   "reference_sha256": "f7ffc6869165f76c15d698aa28d35cd3c8bf3250e691ef4afa1969fcf9678a6c"
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "name": "fz2-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "type_swap"
+   ],
+   "targets": [
+    "XNormalTransistorPmos20:pfet->nfet"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": 45.6656182730332,
+    "ugf_Hz": 467322115.4418092,
+    "pm_deg": 43.68939398005155,
+    "swing_V": null
+   },
+   "faulty_sha256": "5232bdeec07118a7bc6bcce963448db9ca227589be2e0d0b9f7f6b77dee5d521",
+   "reference_sha256": "81e12966315ef3f49a589d5573e68636feea45f5cf6ec9f95d473d517ab1afd8"
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "name": "fz4-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "XNormalTransistorPmos15:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -94.50662047250378,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": 4.000000000115023e-06
+   },
+   "faulty_sha256": "4f820a4f6bda05758fce64a1966f4e08693ee52d57f47c17ef08b81b63b6f014",
+   "reference_sha256": "81e12966315ef3f49a589d5573e68636feea45f5cf6ec9f95d473d517ab1afd8"
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "name": "fz5-parameter",
+   "category": "parameter",
+   "method": "fuzzed",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "param_scale"
+   ],
+   "targets": [
+    "param_wNormalTransistorPmos20 x0.1"
+   ],
+   "failing_specs": [
+    "pm_deg"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 8,
+   "metrics_nominal": {
+    "gain_dB": 57.458963571051115,
+    "ugf_Hz": 555487989.6194086,
+    "pm_deg": 43.52626395676631,
+    "swing_V": 0.5969659999999999
+   },
+   "faulty_sha256": "b98f6b0457a8dfd29f70f3a2e40905a63ee529fda79d0f8721263ac245c4e90b",
+   "reference_sha256": "f7ffc6869165f76c15d698aa28d35cd3c8bf3250e691ef4afa1969fcf9678a6c"
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "name": "fz6-connectivity",
+   "category": "connectivity",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "rewire"
+   ],
+   "targets": [
+    "XDiodeTransistorNmos4:bulk->outSourceVoltageBiasXXnXX1"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -4.2319893156400905,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": 0.03953690000000004
+   },
+   "faulty_sha256": "7842065a1f6dde4c06d2d6e12b491f4555021c1bd551e23d358cbec37fa9769f",
+   "reference_sha256": "81e12966315ef3f49a589d5573e68636feea45f5cf6ec9f95d473d517ab1afd8"
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "name": "cb1-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "easy",
+   "n_faults": 2,
+   "operators": [
+    "remove",
+    "type_swap"
+   ],
+   "targets": [
+    "XDiodeTransistorNmos1:removed",
+    "XNormalTransistorPmos18:pfet->nfet"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -165.6116353744659,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": 0.0
+   },
+   "faulty_sha256": "89ffa03a7144bd85fcb4daaff20351e78d3c1fd31c8c2ca633b0f8068c5513e4",
+   "reference_sha256": "81e12966315ef3f49a589d5573e68636feea45f5cf6ec9f95d473d517ab1afd8"
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "name": "cb2-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "easy",
+   "n_faults": 2,
+   "operators": [
+    "type_swap",
+    "rewire"
+   ],
+   "targets": [
+    "XNormalTransistorPmos20:pfet->nfet",
+    "XDiodeTransistorNmos4:bulk->outSourceVoltageBiasXXnXX1"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -6.170810723266475,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "f85ed7488a3b8ec974e5be20a0845494362c08968f65d081616d4a80e4ca1c87",
+   "reference_sha256": "81e12966315ef3f49a589d5573e68636feea45f5cf6ec9f95d473d517ab1afd8"
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "name": "cb3-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "easy",
+   "n_faults": 2,
+   "operators": [
+    "rewire",
+    "remove"
+   ],
+   "targets": [
+    "XDiodeTransistorNmos4:bulk->outSourceVoltageBiasXXnXX1",
+    "XNormalTransistorPmos15:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -123.39669065763103,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": 4.8000000000048004e-05
+   },
+   "faulty_sha256": "a555afc860c6546b63e6c184363f3c5189b64c9fa427ff29aa8f85fbebb3704a",
+   "reference_sha256": "81e12966315ef3f49a589d5573e68636feea45f5cf6ec9f95d473d517ab1afd8"
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "name": "rb1-param-input-width",
+   "category": "parameter",
+   "method": "rule_based",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "param_scale"
+   ],
+   "targets": [
+    "param_wNormalTransistorNmos5 x0.05"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 6,
+   "metrics_nominal": {
+    "gain_dB": 2.2919532999340873,
+    "ugf_Hz": 12458907.108051913,
+    "pm_deg": 117.81870327032908,
+    "swing_V": 1.3118301
+   },
+   "faulty_sha256": "98c23c5dfbc53bed1fe603ef5be3478eb0728a30a027fb5ee8530abfc906ee1c",
+   "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376"
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "name": "rb3-conn-output-gate-drain-swap",
+   "category": "connectivity",
+   "method": "rule_based",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "pin_swap"
+   ],
+   "targets": [
+    "XNormalTransistorNmos3:drain<->gate"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -149.12927907952482,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": 0.000248000000000026
+   },
+   "faulty_sha256": "f8a565a17a8c727a2d282ca2a1a3157bfa8415d2114f76550a6b0c782ee4747c",
+   "reference_sha256": "7d17a31d8b4b17917fdc275a7f0f660e7af0e5c5fa37024dcd61b38b6e0641ad"
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "name": "fz1-parameter",
+   "category": "parameter",
+   "method": "fuzzed",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "param_scale"
+   ],
+   "targets": [
+    "param_wNormalTransistorNmos6 x0.1"
+   ],
+   "failing_specs": [
+    "ugf_Hz"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": 47.34533871212452,
+    "ugf_Hz": 14316613.36830618,
+    "pm_deg": 55.80122905642204,
+    "swing_V": 0.8612718999999999
+   },
+   "faulty_sha256": "e7c385e9edd334c6fc8c2cde027f3d5dcda387ea635e7d9c3bb40bab351ba485",
+   "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376"
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "name": "fz2-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "type_swap"
+   ],
+   "targets": [
+    "XNormalTransistorPmos7:pfet->nfet"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -151.1240534945826,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "d42cc8989713c42d4d04f21cab0b0184e374b7af1795ab0a4f0aafb14634ce42",
+   "reference_sha256": "7d17a31d8b4b17917fdc275a7f0f660e7af0e5c5fa37024dcd61b38b6e0641ad"
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "name": "fz3-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "easy",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "XNormalTransistorPmos8:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -165.97515252578788,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": null
+   },
+   "faulty_sha256": "af3578932b7a0e4165f68c2ad78143b6e0aa5f7558bff0e4fb323242e1d82ffa",
+   "reference_sha256": "7d17a31d8b4b17917fdc275a7f0f660e7af0e5c5fa37024dcd61b38b6e0641ad"
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "name": "fz4-parameter",
+   "category": "parameter",
+   "method": "fuzzed",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "param_scale"
+   ],
+   "targets": [
+    "param_lDiodeTransistorPmos2 x0.1"
+   ],
+   "failing_specs": [
+    "ugf_Hz"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 8,
+   "metrics_nominal": {
+    "gain_dB": 41.94854691136272,
+    "ugf_Hz": 34035346.50432264,
+    "pm_deg": 66.22564845609006,
+    "swing_V": 0.9444632
+   },
+   "faulty_sha256": "0d184910c788d96a0a613b356e3370c6707f843c271c1915fd1eed8af7ad0f8f",
+   "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376"
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "name": "fz5-connectivity",
+   "category": "connectivity",
+   "method": "fuzzed",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "pin_swap"
+   ],
+   "targets": [
+    "XNormalTransistorNmos6:gate<->bulk"
+   ],
+   "failing_specs": [
+    "ugf_Hz"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": 50.352076625354144,
+    "ugf_Hz": 9221.768135806558,
+    "pm_deg": 68.98215148754197,
+    "swing_V": 1.0275318
+   },
+   "faulty_sha256": "f9b041c874e8794be851d2a18c88fb4fe9b35ad87a903d866d03867081f374a4",
+   "reference_sha256": "7d17a31d8b4b17917fdc275a7f0f660e7af0e5c5fa37024dcd61b38b6e0641ad"
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "name": "cb1-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "easy",
+   "n_faults": 2,
+   "operators": [
+    "type_swap",
+    "remove"
+   ],
+   "targets": [
+    "XNormalTransistorPmos7:pfet->nfet",
+    "XNormalTransistorPmos8:removed"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": -319.29199438000853,
+    "ugf_Hz": null,
+    "pm_deg": null,
+    "swing_V": 1.0000000005838672e-07
+   },
+   "faulty_sha256": "958e37ae38d8c5a50a04f193d8332e852124d6289febfe4e3a5cd954848cfdc9",
+   "reference_sha256": "7d17a31d8b4b17917fdc275a7f0f660e7af0e5c5fa37024dcd61b38b6e0641ad"
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "name": "cb2-combined",
+   "category": "combined",
+   "method": "combined",
+   "difficulty": "medium",
+   "n_faults": 2,
+   "operators": [
+    "param_scale",
+    "param_scale"
+   ],
+   "targets": [
+    "param_lDiodeTransistorPmos2 x0.1",
+    "param_wNormalTransistorNmos6 x0.1"
+   ],
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz"
+   ],
+   "target_file": "params.cir",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "gain_dB": 20.553178301849364,
+    "ugf_Hz": 3600802.734712137,
+    "pm_deg": 78.88163143370618,
+    "swing_V": 1.0280939299999998
+   },
+   "faulty_sha256": "9988204b55ac374d8ba88fe65c2ec16ceb3fcb6f29adc6a10b769f570d14020b",
+   "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376"
+  },
+  {
+   "circuit": "ref_R1_bandgap",
+   "name": "rb1-param-device-width",
+   "category": "parameter",
+   "method": "rule_based",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "device_param"
+   ],
+   "targets": [
+    "xmp1.w"
+   ],
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "vref_V": 0.6715734,
+    "iq_A": 9.89617e-07
+   },
+   "faulty_sha256": "b96e8719efdb748968d7976860b8caf62a8aa38d78d02e325d369c4c4672f6ef",
+   "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669"
+  },
+  {
+   "circuit": "ref_R1_bandgap",
+   "name": "rb2-param-device-length",
+   "category": "parameter",
+   "method": "rule_based",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "device_param"
+   ],
+   "targets": [
+    "xmp2.l"
+   ],
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "vref_V": 1.799596,
+    "iq_A": 0.000147945
+   },
+   "faulty_sha256": "11a39e7676eaec9ecd46ba2d91c743567e0ae1874b28bfb693901acd906185ce",
+   "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669"
+  },
+  {
+   "circuit": "ref_R1_bandgap",
+   "name": "rb4-struct-remove-diode-load",
+   "category": "structural",
+   "method": "rule_based",
+   "difficulty": "medium",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "xmp2:removed"
+   ],
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "vref_V": 1.850316,
+    "iq_A": 0.000252676
+   },
+   "faulty_sha256": "9a4b83fd9e457d5121fbfdcf45e6765d7dd407abd0bb37fc9eb1878c90a2d906",
+   "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669"
+  },
+  {
+   "circuit": "ref_R1_bandgap",
+   "name": "fz2-structural",
+   "category": "structural",
+   "method": "fuzzed",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "remove"
+   ],
+   "targets": [
+    "Xrb6:removed"
+   ],
+   "failing_specs": [
+    "vref_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "vref_V": 1.89,
+    "iq_A": 2.79391e-05
+   },
+   "faulty_sha256": "25e2f6b5ad3ea1220d92ef5939dd69af055862cd3c74caf5f94cb1d1c54ca48e",
+   "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669"
+  },
+  {
+   "circuit": "ref_R1_bandgap",
+   "name": "fz5-connectivity",
+   "category": "connectivity",
+   "method": "fuzzed",
+   "difficulty": "hard",
+   "n_faults": 1,
+   "operators": [
+    "pin_swap"
+   ],
+   "targets": [
+    "Xrb2:drain<->source"
+   ],
+   "failing_specs": [
+    "vref_V"
+   ],
+   "target_file": "dut.spice",
+   "conditions_failing": 9,
+   "metrics_nominal": {
+    "vref_V": 1.89,
+    "iq_A": 7.02449e-05
+   },
+   "faulty_sha256": "739d1a1b6f1412ad62db03823a217a724fd014f939fbcf2dad442f787ea95cc1",
+   "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669"
+  }
+ ]
+}

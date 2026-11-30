@@ -1,0 +1,48 @@
+# rb4-struct-remove-diode-load
+
+**Circuit** `ref_R1_bandgap` | **category** structural | **difficulty** medium | **made by** rule_based | **faults in this instance** 1
+
+## What is broken
+
+**Structural — device deleted**
+
+Target: `xmp2:removed` in `dut.spice`
+
+A device card is commented out. The device is gone: its bias path, its load, or its compensation disappears with it. Commenting rather than deleting keeps the change a single-line edit, which is what makes it exactly reversible.
+
+```diff
+- xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4
++ * removed xmp2
+```
+
+## What it does to the circuit
+
+Devices touched: xmp2
+
+| spec | requirement | measured (nominal) | verdict |
+|---|---|---|---|
+| `vref_V` | between 1.1 and 1.22 | 1.85032 | **FAILS** |
+| `iq_A` | between 2e-05 and 8e-05 | 0.000252676 | **FAILS** |
+
+Fails **2 of 2** visible specs at nominal: `vref_V`, `iq_A`.
+
+Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+![grid](images/grid.png)
+
+## Images
+
+![faulty netlist](images/fault.svg)
+
+The changed device is outlined in red; nets it touches are orange. Rendered from the faulty netlist, not a drawn schematic.
+
+![effect](images/effect.png)
+
+## Files
+
+| file | what it is |
+|---|---|
+| `patch.json` | the reversible patch, with SHA-256 of the netlist before and after |
+| `change.diff` | the exact lines removed and added |
+| `faulty_dut.spice` | the broken file as the agent receives it |
+
+Reference SHA-256 `33c32bf49e430d49…` → faulty `9a4b83fd9e457d51…`. `verify.py` at the top of this release re-applies the patch and checks both.

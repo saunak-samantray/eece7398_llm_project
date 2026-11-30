@@ -1,0 +1,63 @@
+{
+ "circuit_id": "filter_F1_sallen_key_lp4",
+ "subckt": "F1 network around SimpleTwoStageOpAmp_SimpleOpAmp1_1",
+ "family": "active_filter",
+ "split": "development",
+ "source": {
+  "dataset": "project-authored",
+  "embeds": "SimpleTwoStageOpAmp_SimpleOpAmp1_1 (LOADBench, CC-BY-4.0)",
+  "design_basis": "textbook filter topology, component values from design equations"
+ },
+ "simulator": "ngspice 45.2",
+ "pdk": "LOADBench continuous SKY130 (reduced_sky130_combined)",
+ "conditions": {
+  "supply_V": [
+   1.62,
+   1.8,
+   1.98
+  ],
+  "temperature_C": [
+   -40,
+   27,
+   125
+  ],
+  "corner": "tt"
+ },
+ "visible_specs": {
+  "gain_10k_dB": {
+   "op": "between",
+   "lo": -0.3,
+   "hi": 0.3,
+   "analysis": "AC",
+   "provenance": "project-defined",
+   "basis": "design-equation band; the verified reference sits well inside it"
+  },
+  "f3dB_Hz": {
+   "op": "between",
+   "lo": 950000.0,
+   "hi": 1050000.0,
+   "analysis": "AC",
+   "provenance": "project-defined",
+   "basis": "design-equation band; the verified reference sits well inside it"
+  },
+  "att_5M_dB": {
+   "op": "<",
+   "limit": -45,
+   "analysis": "AC",
+   "provenance": "project-defined",
+   "basis": "design-equation limit"
+  }
+ },
+ "spec_note": "Design-equation bands frozen before any fault was generated; the verified reference sits well inside every one of them.",
+ "mutable_files": [
+  "dut.spice",
+  "params.cir"
+ ],
+ "protected_files": [
+  "testbench.cir",
+  "evaluator.py",
+  "spec.json",
+  ".spiceinit",
+  "the PDK tree"
+ ]
+}

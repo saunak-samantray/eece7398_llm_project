@@ -1,0 +1,69 @@
+{
+ "circuit_id": "lb_opamp_47_9",
+ "subckt": "SimpleTwoStageOpAmp_SimpleOpAmp47_9",
+ "family": "two_stage_opamp",
+ "split": "development",
+ "source": {
+  "dataset": "LOADBench",
+  "doi": "10.5281/zenodo.21759759",
+  "licence": "CC-BY-4.0",
+  "design": "SimpleTwoStageOpAmp_SimpleOpAmp47_9"
+ },
+ "simulator": "ngspice 45.2",
+ "pdk": "LOADBench continuous SKY130 (reduced_sky130_combined)",
+ "conditions": {
+  "supply_V": [
+   1.8,
+   1.89,
+   1.98
+  ],
+  "temperature_C": [
+   -40,
+   27,
+   125
+  ],
+  "corner": "tt"
+ },
+ "visible_specs": {
+  "gain_dB": {
+   "op": ">",
+   "limit": 47.82,
+   "analysis": "AC, open loop",
+   "provenance": "project-defined",
+   "basis": "verified worst case 53.820 dB, 6 dB margin"
+  },
+  "ugf_Hz": {
+   "op": ">",
+   "limit": 290349378.1,
+   "analysis": "AC, unity-gain frequency",
+   "provenance": "project-defined",
+   "basis": "verified worst case 464559005 Hz, 1.6x margin"
+  },
+  "pm_deg": {
+   "op": ">",
+   "limit": 47.053,
+   "analysis": "AC, phase margin",
+   "provenance": "project-defined",
+   "basis": "verified worst case 52.753 deg, 5.7 deg margin"
+  },
+  "swing_V": {
+   "op": ">",
+   "limit": 0.375,
+   "analysis": "DC sweep, output range",
+   "provenance": "project-defined",
+   "basis": "verified worst case 0.605 V, 0.23 V margin"
+  }
+ },
+ "spec_note": "Limits are a uniform tolerance band below this circuit's stage-3 verified worst case over its own 9-point grid (see circuits.spec_rule), frozen before any fault was generated. Selection-grade limits are far looser and let real faults pass.",
+ "mutable_files": [
+  "dut.spice",
+  "params.cir"
+ ],
+ "protected_files": [
+  "testbench.cir",
+  "evaluator.py",
+  "spec.json",
+  ".spiceinit",
+  "the PDK tree"
+ ]
+}

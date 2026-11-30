@@ -1,0 +1,50 @@
+# fz1-parameter
+
+**Circuit** `lb_opamp_47_9` | **category** parameter | **difficulty** medium | **made by** fuzzed | **faults in this instance** 1
+
+## What is broken
+
+**Parameter — device sizing scaled**
+
+Target: `param_wNormalTransistorNmos11 x0.1` in `params.cir`
+
+One `.param` literal in `params.cir` is multiplied by a fixed factor. The netlist topology is untouched: every wire is where it should be, and only a width, length or multiplier is wrong. Shrinking a width cuts that device's transconductance and drive current; stretching a length does the same while raising output resistance. These are the faults that survive a glance at the netlist, because nothing *looks* disconnected.
+
+```diff
+- .param param_wNormalTransistorNmos11=290.68
++ .param param_wNormalTransistorNmos11=29.07
+```
+
+## What it does to the circuit
+
+Devices touched: XNormalTransistorNmos11
+
+| spec | requirement | measured (nominal) | verdict |
+|---|---|---|---|
+| `gain_dB` | > 47.82 | 33.6255 | **FAILS** |
+| `ugf_Hz` | > 2.90349e+08 | 1.60304e+07 | **FAILS** |
+| `pm_deg` | > 47.053 | 105.519 | ok |
+| `swing_V` | > 0.375 | 0.78733 | ok |
+
+Fails **2 of 4** visible specs at nominal: `gain_dB`, `ugf_Hz`.
+
+Across the nine supply/temperature points it fails at **8 of 9** — so a check at nominal alone would not see it at every corner.
+![grid](images/grid.png)
+
+## Images
+
+![faulty netlist](images/fault.svg)
+
+The changed device is outlined in red; nets it touches are orange. Rendered from the faulty netlist, not a drawn schematic.
+
+![effect](images/effect.png)
+
+## Files
+
+| file | what it is |
+|---|---|
+| `patch.json` | the reversible patch, with SHA-256 of the netlist before and after |
+| `change.diff` | the exact lines removed and added |
+| `faulty_params.cir` | the broken file as the agent receives it |
+
+Reference SHA-256 `f7ffc6869165f76c…` → faulty `29a90dc40a8cf77c…`. `verify.py` at the top of this release re-applies the patch and checks both.
