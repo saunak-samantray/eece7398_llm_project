@@ -7,7 +7,9 @@ ROOT=next(d for d in HERE.parents if (d/'dataset-build').is_dir())
 S4=ROOT/'dataset-build/stage4-faults'
 sys.path.insert(0,str(HERE)); sys.path.insert(0,str(S4)); sys.path.insert(0,str(S4.parent))
 sys.path.insert(0,str(ROOT/'dataset-build/stage5-eval'))
+sys.path.insert(0,str(ROOT/'schematic-build'))
 import netlist,plots
+import explain as EXPL, draw as SCH, layouts as SCHLAY
 from patches import apply_any,sha
 from task_ctx import Circuit,fmt_req
 OUT=ROOT/'dataset-release'
@@ -121,6 +123,50 @@ def diff_text(patch):
         out.append('+ '+p['new_line'].rstrip('\n'))
     return '\n'.join(out)+'\n'
 
+PDK_NOTE={'pinned SKY130 open_pdks 54435919':
+            'open_pdks 54435919, file sky130A/libs.tech/ngspice/sky130.lib.spice',
+          'LOADBench continuous SKY130 (reduced_sky130_combined)':
+            "LOADBench's reduced continuous models, file reduced_sky130_combined/sky130.lib.spice"}
+
+def scrub_paths(tb,pdk):
+    """Replace the absolute model-library path with a placeholder.
+
+    The testbench points at a PDK that is far too large to ship, and the path it used
+    names this machine and its user. A release that is meant to be handed to someone
+    else must not carry either, so the line becomes a placeholder and the README says
+    which library to put there.
+    """
+    if not tb.exists(): return
+    txt=tb.read_text()
+    new=re.sub(r'(?im)^(\s*\.lib\s+)"[^"]*"',r'\1"{PDK_LIB}"',txt)
+    if new!=txt:
+        new=('* {PDK_LIB} is a placeholder: point it at '+PDK_NOTE.get(pdk,pdk)+'\n'
+             '* It was replaced here so the release carries no path from the machine that built it.\n')+new
+        tb.write_text(new)
+
+def has_block_schematic(sname,sdevs,topdevs):
+    """A block gets its own schematic only when it is a different circuit from the top
+    level (so: the filters' embedded op-amp) and a placement for it exists."""
+    m=re.search(r'SimpleOpAmp(\d+_\d+)$',sname or '')
+    if not m or f'lb_opamp_{m.group(1)}' not in SCHLAY.LAY or not sdevs: return False
+    return {d.name.lower() for d in sdevs}!={d.name.lower() for d in topdevs}
+
+def matched_sets(devs,params):
+    """Devices the design sizes as one. In the LOADBench decks this is literal: the
+    parameter of one device is defined as the parameter of another, so an edit to one
+    moves both. Elsewhere it means the cards carry identical numbers."""
+    sig={}
+    for d in devs:
+        if d.kind not in ('nfet','pfet'): continue
+        kv={k.lower():v for k,v in (x.split('=',1) for x in d.raw.split() if '=' in x)
+            if k.lower() in ('w','l','m')}
+        roots=[]
+        for k in ('w','l','m'):
+            t=kv.get(k,'1').strip("'\"").strip('{}')
+            roots.append((params.get(t) or (t,None))[1] or t)
+        sig.setdefault((d.kind,tuple(roots)),[]).append(d.name)
+    return sorted((v for v in sig.values() if len(v)>1),key=lambda v:v[0])
+
 def build_circuit(cid,man):
     circ=Circuit(cid)
     spec=circ.spec; vis=spec['visible_specs']
@@ -129,6 +175,7 @@ def build_circuit(cid,man):
     (cdir/'reference').mkdir(parents=True,exist_ok=True)
     for f in ('dut.spice','params.cir','spec.json','testbench.cir','evaluator.py'):
         if (circ.ref/f).exists(): shutil.copy2(circ.ref/f,cdir/'reference'/f)
+    scrub_paths(cdir/'reference'/'testbench.cir',spec.get('pdk',''))
     devs,nets,ports=netlist.parse(dut)
     dev_names={d.name for d in devs}
     netlist.render(netlist.to_dot(devs,nets,ports,title=f'{cid} — netlist connectivity graph',
@@ -232,6 +279,13 @@ def write_fault_readme(cid,inst,kinds,hdev,hnet,vis,fdir):
             +(" — it fails everywhere." if g['fails_everywhere'] else
               " — so a check at nominal alone would not see it at every corner.")+'','![grid](images/grid.png)','']
     L+=['## Images','',
+        '![schematic with the fault marked](images/schematic.svg)','',
+        'The same schematic as the circuit page, redrawn from the **faulty** netlist. Red is what',
+        'changed; a deleted device is left in place in grey and dashed with a ✗ so the gap is',
+        'visible. A moved terminal shows the net it is on now, with the net it left beneath it.',
+        'Nothing here is drawn from the patch text — the image is built by diffing the faulty',
+        'netlist against the reference, and the build fails if that diff disagrees with the',
+        'targets recorded for this instance.','',
         '![faulty netlist](images/fault.svg)','',
         'The changed device is outlined in red; nets it touches are orange. Rendered from the '
         'faulty netlist, not a drawn schematic.','',
@@ -263,13 +317,40 @@ def write_circuit_readme(cid,circ,spec,devs,nets,ports,subs,rows,cdir,man,has_ac
        '## Where this circuit comes from','',
        '| | |','|---|---|']
     for k,v in src.items(): L.append(f"| {k} | {v} |")
-    L+=['','## What it is','',describe(cid,spec,devs,subs),'',
-        '## Topology','','![topology](images/topology.svg)','',
+    L+=['','## What it is','',describe(cid,spec,devs,subs),'']
+    e=EXPL.EXPLAIN.get(cid)
+    if e:
+        L+=['## How it works','',e['oneline'].strip(),'',e['body'].strip(),'']
+        if spec['family']=='two_stage_opamp': L+=[EXPL.OPAMP_COMMON.strip(),'']
+    L+=['## Schematic','','![schematic](images/schematic.svg)','',
+        'Standard symbols, supply rail at the top, ground at the bottom, signal left to right.',
+        'A rounded tag is a named net: two tags carrying the same name are the same wire, which',
+        'is how a drawing this size stays free of crossing lines. Device labels give W/L in',
+        'micrometres and the multiplier. Only the *placement* of the devices was chosen by hand —',
+        'every pin, net and wire is read from `reference/dut.spice` when the image is built, and a',
+        'checker reads the finished drawing back and refuses it unless it matches the netlist.','']
+    for sname in subs:
+        if not has_block_schematic(sname,subs[sname][1],devs): continue
+        L+=[f'![{sname} schematic](images/schematic-{sname}.svg)','',
+            f'`{sname}` drawn the same way. `{cid}` instantiates it more than once, so an edit',
+            'inside this block appears in every instance at the same time.','']
+    ms=matched_sets(devs,SCH.load_params(circ.ref/'params.cir'))
+    if ms:
+        L+=['### Devices sized together','',
+            'These groups carry the same size, because the netlist defines one device\'s width,',
+            'length and multiplier in terms of another\'s. One edit to that shared number moves',
+            'every device in the group — which is why some parameter faults mark more than one',
+            'device in the pictures.','',
+            '| group | devices |','|---|---|']
+        for i,g in enumerate(ms,1): L.append(f"| {i} | `"+'`, `'.join(g)+'` |')
+        L.append('')
+    L+=['## Connectivity graph','','![topology](images/topology.svg)','',
         f"Rendered from `reference/dut.spice`: **{len(devs)} devices** across **{len(nets)} nets**"
         +(f", with ports `{'`, `'.join(ports)}`" if ports else " (flat deck, no subcircuit ports)")+'.',
         'Boxes are devices, ellipses are nets, edge labels are terminal roles. Supply nets are',
-        'pinned to the top of the drawing and ground to the bottom. This is a connectivity graph',
-        'drawn from the netlist, not a hand-drawn schematic — the project has no schematic source.','']
+        'pinned to the top of the drawing and ground to the bottom.','',
+        'This is the same circuit as the schematic above, drawn a different way: here every net is',
+        'a node of its own, so it shows the raw connectivity without any placement decision at all.','']
     for sname in subs:
         if subs[sname][1]:
             L+=[f"![{sname}](images/subcircuit-{re.sub(r'\W','_',sname)}.svg)",'',
@@ -429,12 +510,45 @@ def write_top(man,allrows):
        'Rejections are kept with their reasons rather than thrown away: '
        +', '.join(f"{v} {k}" for k,v in sorted(t['rejections'].items()))+'.','',
        '## Reading an image','',
-       'Circuit pictures are **connectivity graphs rendered from the netlist** — boxes are devices, '
-       'ellipses are nets, edge labels are terminal roles (D/G/S/B), supplies sit at the top and '
-       'ground at the bottom. They are not hand-drawn schematics; this project has no schematic '
-       'source, and presenting a generated layout as one would misrepresent it.','',
+       'Each circuit is drawn two ways, and each fault is drawn the same two ways again with the '
+       'break marked.','',
+       '**The schematic** uses standard symbols: a supply rail along the top, ground along the '
+       'bottom, PMOS devices above and NMOS below, signal running left to right. Rounded tags are '
+       'named nets — two tags with the same name are the same wire, which is what keeps a '
+       'twenty-four-transistor amplifier free of crossing lines. Device labels carry W/L in '
+       'micrometres and the multiplier.','',
+       'Only the *placement* of devices in those schematics was chosen by hand. Every pin, every '
+       'net and every wire is read out of the netlist when the image is built, and a checker then '
+       'reads the finished drawing back and refuses it unless it matches: same devices, same nets '
+       'on the same terminals, and no piece of a net left drawn joined to nothing. The schematics '
+       'are therefore as trustworthy as the netlists.','',
+       'Every schematic is SVG, so it is vector: open it on its own and it stays sharp at any '
+       'zoom. The wide ones — `fan_smc`, `lb_opamp_47_9`, `ref_R1_bandgap` — are worth opening '
+       'rather than reading inline.','',
+       '**The connectivity graph** is the same circuit with no placement decision at all: every '
+       'device is a box, every net an ellipse, every edge labelled with its terminal role. It is '
+       'the mechanical view, useful when you want to check the schematic rather than read it.','',
+       'On a fault page, red marks what changed, a deleted device stays in place in grey and '
+       'dashed with a ✗, and a moved terminal shows the net it is on now with the net it left '
+       'beneath it. Those marks come from diffing the faulty netlist against the reference, not '
+       'from the patch text, and the build fails if the diff disagrees with the targets recorded '
+       'for that instance.','',
        'Response plots are built from simulation output captured when the dataset was generated. '
        'Nothing was re-simulated to make this release, so every curve matches the frozen data.','',
+       '## Running the circuits yourself','',
+       'You do not need a simulator to check the dataset — `verify.py` does that with pure '
+       'Python. You do need one to re-measure the circuits.','',
+       'Each circuit ships its `dut.spice`, `params.cir`, `testbench.cir`, `spec.json` and '
+       '`evaluator.py`. It does **not** ship a PDK: the SKY130 model libraries are far larger '
+       'than this release. The `.lib` line in every `testbench.cir` therefore reads '
+       '`{PDK_LIB}`, and you substitute the library yourself. Each circuit names which of the '
+       'two it needs, at the top of its testbench and in its `spec.json`:','',
+       '| PDK | where it comes from |','|---|---|',
+       '| pinned SKY130 open_pdks 54435919 | `sky130A/libs.tech/ngspice/sky130.lib.spice`, corner `tt` |',
+       '| LOADBench continuous SKY130 | `reduced_sky130_combined/sky130.lib.spice`, corner `tt` |','',
+       'The original paths were removed deliberately: they named the machine and the account '
+       'this release was built on, and a dataset meant to be handed to someone else should carry '
+       'neither.','',
        '## Licences','',
        'Circuit provenance is recorded per circuit in `circuits/<id>/README.md`. LOADBench designs '
        'are CC-BY-4.0 (doi 10.5281/zenodo.21759759); four circuits (`filter_F1`, `filter_F2`, '
@@ -588,5 +702,11 @@ def main():
         print(f'  {cid:28s} {len(rows):3d} faults')
     ops,cat=write_top(man,allrows)
     write_faults_doc(man,allrows,ops)
+    print('  rendering schematics ...')
+    import subprocess
+    r=subprocess.run([sys.executable,str(ROOT/'schematic-build/build_schematics.py')],
+                     capture_output=True,text=True)
+    print('  '+r.stdout.strip().replace('\n','\n  '))
+    if r.returncode: print(r.stderr); raise SystemExit('schematics did not verify')
     print(f'\n{len(allrows)} instances written to {OUT}')
 if __name__=='__main__': main()

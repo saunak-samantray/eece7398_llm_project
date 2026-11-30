@@ -33,6 +33,15 @@ Across the nine supply/temperature points it fails at **7 of 9** — so a check 
 
 ## Images
 
+![schematic with the fault marked](images/schematic.svg)
+
+The same schematic as the circuit page, redrawn from the **faulty** netlist. Red is what
+changed; a deleted device is left in place in grey and dashed with a ✗ so the gap is
+visible. A moved terminal shows the net it is on now, with the net it left beneath it.
+Nothing here is drawn from the patch text — the image is built by diffing the faulty
+netlist against the reference, and the build fails if that diff disagrees with the
+targets recorded for this instance.
+
 ![faulty netlist](images/fault.svg)
 
 The changed device is outlined in red; nets it touches are orange. Rendered from the faulty netlist, not a drawn schematic.

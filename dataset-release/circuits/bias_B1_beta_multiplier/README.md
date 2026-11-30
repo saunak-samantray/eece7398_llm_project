@@ -13,14 +13,66 @@
 
 A self-biased beta-multiplier current reference. It generates a current that is set by a resistor and a device ratio rather than by the supply voltage, and mirrors copies of it out. Its job is to stay put: the output current must hold its band across supply and temperature, and the mirror ratio must track. There is no AC path, so everything is measured at the DC operating point.
 
-## Topology
+## How it works
+
+A self-biased current reference: it makes a current that barely depends on the supply.
+
+**The idea.** A beta multiplier does not copy a current from anywhere -- it finds its own.
+`XM3` and `XM4` form a PMOS mirror from `vdd`, which forces the two branches to carry the
+same current. The two branches are then made deliberately unequal: `XM1` is a plain
+diode-connected NMOS, while `XM2` is four of the same device in parallel (`m=4`) with a
+resistor string under its source.
+
+Equal current through a 1x device and a 4x device needs different gate-source voltages.
+Both gates are on `vbn`, so that difference has to appear across the resistors
+`XR0`, `XR1` and `XR2` in series from `sR` to ground. The circuit settles at the one
+current where that is true. Because the balance is between a device ratio and a resistor,
+not between a current and the supply, the result is nearly supply-independent -- and
+that is exactly what `iout1_A` checks across three supply voltages.
+
+**Start-up.** This balance has a second solution: everything off, nothing conducting.
+`Rkick`, a 3 MOhm resistor from `vdd` to `vbn`, leaks a tiny current into the NMOS gates so
+the circuit always leaves the dead state. It carries almost no current once running.
+
+**Outputs.** `XMo1` and `XMo2` copy the branch current out. `XMo2` is `m=2`, so it should
+deliver twice `XMo1`; `mirror_ratio` is the spec that checks it did.
+
+**Where it is fragile.** The current is set by a ratio and a resistance, so the resistor
+string and the `m=4` on `XM2` are the two things the reference cannot survive losing.
+Removing `XM1` removes the diode the whole loop is referenced to.
+
+## Schematic
+
+![schematic](images/schematic.svg)
+
+Standard symbols, supply rail at the top, ground at the bottom, signal left to right.
+A rounded tag is a named net: two tags carrying the same name are the same wire, which
+is how a drawing this size stays free of crossing lines. Device labels give W/L in
+micrometres and the multiplier. Only the *placement* of the devices was chosen by hand —
+every pin, net and wire is read from `reference/dut.spice` when the image is built, and a
+checker reads the finished drawing back and refuses it unless it matches the netlist.
+
+### Devices sized together
+
+These groups carry the same size, because the netlist defines one device's width,
+length and multiplier in terms of another's. One edit to that shared number moves
+every device in the group — which is why some parameter faults mark more than one
+device in the pictures.
+
+| group | devices |
+|---|---|
+| 1 | `XM3`, `XM4`, `XMo1` |
+
+## Connectivity graph
 
 ![topology](images/topology.svg)
 
 Rendered from `reference/dut.spice`: **10 devices** across **9 nets** (flat deck, no subcircuit ports).
 Boxes are devices, ellipses are nets, edge labels are terminal roles. Supply nets are
-pinned to the top of the drawing and ground to the bottom. This is a connectivity graph
-drawn from the netlist, not a hand-drawn schematic — the project has no schematic source.
+pinned to the top of the drawing and ground to the bottom.
+
+This is the same circuit as the schematic above, drawn a different way: here every net is
+a node of its own, so it shows the raw connectivity without any placement decision at all.
 
 ## Devices
 

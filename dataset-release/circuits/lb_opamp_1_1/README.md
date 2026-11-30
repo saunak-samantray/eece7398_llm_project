@@ -15,14 +15,84 @@
 
 A two-stage CMOS operational amplifier: a differential input pair drives a first gain stage, a second common-source stage drives the output, and a compensation capacitor between the two sets the dominant pole so the loop stays stable. The specs that matter are open-loop gain, unity-gain frequency, phase margin and output swing — gain and bandwidth trade against each other, and phase margin is what stops it ringing. This circuit instantiates `SimpleTwoStageOpAmp_SimpleOpAmp1_1` as a block; a fault inside that block is literally the same netlist as the standalone op-amp task, which is why the two are pinned to the same side of the development/held-out split.
 
-## Topology
+## How it works
+
+Two-stage Miller-compensated op-amp with a PMOS input pair.
+
+**Bias.** An external current pulled out of `ibias` flows through
+`XDiodeTransistorPmos2`, a PMOS wired as a diode. The gate voltage this creates is the
+circuit's bias reference, and it is shared by `XNormalTransistorPmos8` and
+`XNormalTransistorPmos5` -- so one external current sets both the first-stage tail
+current and the output-stage pull-up current.
+
+**First stage.** `XNormalTransistorPmos8` sources the tail current into
+`FirstStageYsourceTransconductance`. The differential pair `XNormalTransistorPmos7`
+(gate `in1`) and `XNormalTransistorPmos6` (gate `in2`) sit on that node and split the
+tail current according to the input difference. Their drains land on an NMOS current
+mirror: `XDiodeTransistorNmos1` is the diode side, `XNormalTransistorNmos4` the output
+side. The mirror folds both halves of the differential signal into one node,
+`outFirstStage`.
+
+**Second stage.** `outFirstStage` drives the gate of `XNormalTransistorNmos3`, a common
+-source NMOS, with `XNormalTransistorPmos5` acting as its current-source load. The
+output is `out`.
+
+**Compensation.** `Capacitor2` bridges `outFirstStage` and `out`. It splits the two
+poles apart -- pulling the first-stage pole down and pushing the output pole up -- which
+is what buys the phase margin that `pm_deg` measures.
+
+**What the specs are watching.** `gain_dB` is the product of the two stages' gains, so
+it moves if anything changes the current in either. `ugf_Hz` is set by the input pair's
+transconductance divided by `Capacitor2`, which is why the pair's width and the
+capacitor value are the two most direct handles on it. `pm_deg` fails when the output
+pole moves in without the compensation following. `swing_V` depends on the output
+devices staying in saturation.
+
+All five op-amps here come from LOADBench, and they share one skeleton: a current into
+`ibias` is turned into a gate voltage by a diode-connected device, that voltage biases a
+tail current source, the tail feeds a differential pair, the pair drives a current-mirror
+load that turns the differential signal into a single-ended one at `outFirstStage`, and a
+common-source second stage drives `out`. `Capacitor2` runs from `outFirstStage` to `out`:
+it is the Miller capacitor, and it is what makes the amplifier stable in feedback.
+
+What differs between them is how much is stacked. A plain pair and a plain mirror give
+moderate gain; cascoding the tail, the load, or both raises the gain and costs headroom.
+That is why the gain limits in this dataset range from 38 dB to 75 dB across circuits
+that look, at a glance, like the same amplifier.
+
+## Schematic
+
+![schematic](images/schematic.svg)
+
+Standard symbols, supply rail at the top, ground at the bottom, signal left to right.
+A rounded tag is a named net: two tags carrying the same name are the same wire, which
+is how a drawing this size stays free of crossing lines. Device labels give W/L in
+micrometres and the multiplier. Only the *placement* of the devices was chosen by hand —
+every pin, net and wire is read from `reference/dut.spice` when the image is built, and a
+checker reads the finished drawing back and refuses it unless it matches the netlist.
+
+### Devices sized together
+
+These groups carry the same size, because the netlist defines one device's width,
+length and multiplier in terms of another's. One edit to that shared number moves
+every device in the group — which is why some parameter faults mark more than one
+device in the pictures.
+
+| group | devices |
+|---|---|
+| 1 | `XDiodeTransistorNmos1`, `XNormalTransistorNmos4` |
+| 2 | `XNormalTransistorPmos6`, `XNormalTransistorPmos7` |
+
+## Connectivity graph
 
 ![topology](images/topology.svg)
 
 Rendered from `reference/dut.spice`: **9 devices** across **9 nets**, with ports `ibias`, `in1`, `in2`, `out`, `sourceNmos`, `sourcePmos`.
 Boxes are devices, ellipses are nets, edge labels are terminal roles. Supply nets are
-pinned to the top of the drawing and ground to the bottom. This is a connectivity graph
-drawn from the netlist, not a hand-drawn schematic — the project has no schematic source.
+pinned to the top of the drawing and ground to the bottom.
+
+This is the same circuit as the schematic above, drawn a different way: here every net is
+a node of its own, so it shows the raw connectivity without any placement decision at all.
 
 ![SimpleTwoStageOpAmp_SimpleOpAmp1_1](images/subcircuit-SimpleTwoStageOpAmp_SimpleOpAmp1_1.svg)
 

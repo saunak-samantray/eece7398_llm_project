@@ -15,14 +15,66 @@
 
 A two-stage CMOS operational amplifier: a differential input pair drives a first gain stage, a second common-source stage drives the output, and a compensation capacitor between the two sets the dominant pole so the loop stays stable. The specs that matter are open-loop gain, unity-gain frequency, phase margin and output swing — gain and bandwidth trade against each other, and phase margin is what stops it ringing. This circuit instantiates `SimpleTwoStageOpAmp_SimpleOpAmp33_7` as a block; a fault inside that block is literally the same netlist as the standalone op-amp task, which is why the two are pinned to the same side of the development/held-out split.
 
-## Topology
+## How it works
+
+Two-stage op-amp with an NMOS pair, a cascoded tail and a cascoded load.
+
+**Bias.** `XDiodeTransistorNmos1` takes the `ibias` current. Three separate bias strings
+hang off it, each a PMOS over an NMOS: `XDiodeTransistorPmos3` over
+`XNormalTransistorNmos6` makes `inputVoltageBiasXXpXX1`; `XDiodeTransistorPmos4` over
+`XNormalTransistorNmos9` makes `outVoltageBiasXXpXX0`; and `XNormalTransistorPmos15`
+over `XDiodeTransistorNmos2` makes `outVoltageBiasXXnXX1`. Those three voltages are what
+bias the cascodes.
+
+**Tail.** The tail is two devices deep: `XNormalTransistorNmos12` sits on top of
+`XNormalTransistorNmos11`, meeting at `FirstStageYinnerStageBias`. Stacking the tail
+raises its output resistance, which is one of the things that raises the stage gain.
+
+**First stage.** The NMOS pair is `XNormalTransistorNmos10` (gate `in1`) and
+`XNormalTransistorNmos8` (gate `in2`). The load on the `in1` side is the diode
+`XDiodeTransistorPmos5`; on the `in2` side it is a PMOS cascode,
+`XNormalTransistorPmos16` over `XNormalTransistorPmos14`, meeting at
+`FirstStageYinnerTransistorStack2Load1`. The single-ended output is `outFirstStage`.
+
+**Second stage.** `XNormalTransistorPmos13` drives `out` against
+`XNormalTransistorNmos7`.
+
+**What the stacking costs.** Every device in a stack needs its own saturation voltage,
+so the headroom left for `swing_V` is smaller here than in the plain two-stage designs.
+
+All five op-amps here come from LOADBench, and they share one skeleton: a current into
+`ibias` is turned into a gate voltage by a diode-connected device, that voltage biases a
+tail current source, the tail feeds a differential pair, the pair drives a current-mirror
+load that turns the differential signal into a single-ended one at `outFirstStage`, and a
+common-source second stage drives `out`. `Capacitor2` runs from `outFirstStage` to `out`:
+it is the Miller capacitor, and it is what makes the amplifier stable in feedback.
+
+What differs between them is how much is stacked. A plain pair and a plain mirror give
+moderate gain; cascoding the tail, the load, or both raises the gain and costs headroom.
+That is why the gain limits in this dataset range from 38 dB to 75 dB across circuits
+that look, at a glance, like the same amplifier.
+
+## Schematic
+
+![schematic](images/schematic.svg)
+
+Standard symbols, supply rail at the top, ground at the bottom, signal left to right.
+A rounded tag is a named net: two tags carrying the same name are the same wire, which
+is how a drawing this size stays free of crossing lines. Device labels give W/L in
+micrometres and the multiplier. Only the *placement* of the devices was chosen by hand —
+every pin, net and wire is read from `reference/dut.spice` when the image is built, and a
+checker reads the finished drawing back and refuses it unless it matches the netlist.
+
+## Connectivity graph
 
 ![topology](images/topology.svg)
 
 Rendered from `reference/dut.spice`: **17 devices** across **14 nets**, with ports `ibias`, `in1`, `in2`, `out`, `sourceNmos`, `sourcePmos`.
 Boxes are devices, ellipses are nets, edge labels are terminal roles. Supply nets are
-pinned to the top of the drawing and ground to the bottom. This is a connectivity graph
-drawn from the netlist, not a hand-drawn schematic — the project has no schematic source.
+pinned to the top of the drawing and ground to the bottom.
+
+This is the same circuit as the schematic above, drawn a different way: here every net is
+a node of its own, so it shows the raw connectivity without any placement decision at all.
 
 ![SimpleTwoStageOpAmp_SimpleOpAmp33_7](images/subcircuit-SimpleTwoStageOpAmp_SimpleOpAmp33_7.svg)
 

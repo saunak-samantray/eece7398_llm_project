@@ -1,5 +1,7 @@
+* {PDK_LIB} is a placeholder: point it at open_pdks 54435919, file sky130A/libs.tech/ngspice/sky130.lib.spice
+* It was replaced here so the release carries no path from the machine that built it.
 ** R1 bandgap reference (corrected sky130_bgr topology), nB=12
-.lib "/home/saunak/Coursework/EECE7398/circuit-debugging-project/tools/pdk-sganalog-54435919/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.lib "{PDK_LIB}" tt
 .global vdd gnd
 .include ./dut.spice
 * dVBE monitor (no load: 1T resistor)

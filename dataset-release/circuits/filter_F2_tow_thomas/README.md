@@ -14,14 +14,60 @@
 
 An active RC filter: operational amplifiers plus a resistor/capacitor network whose values set the transfer function directly. The corner frequency and the stopband attenuation are properties of those passive values, so a resistor or capacitor that is wrong moves the response immediately — there is no feedback loop hiding it. This circuit instantiates `SimpleTwoStageOpAmp_SimpleOpAmp43_9` as a block; a fault inside that block is literally the same netlist as the standalone op-amp task, which is why the two are pinned to the same side of the development/held-out split.
 
-## Topology
+## How it works
+
+A Tow-Thomas biquad: a resonant second-order section built from three op-amps.
+
+**Shape.** The Tow-Thomas biquad is a loop of three amplifiers: a lossy integrator, a
+clean integrator, and an inverter that closes the loop with the right sign.
+
+**The loop.** `XA1` is the lossy integrator. Its inverting input `n1` is the summing
+node: `Rin` brings the input in, `C1` is the integrating capacitor around it, and `Rq1`
+sits in parallel with `C1` -- that resistor is the loss, and its value is what sets `q`.
+`XA1`'s output `o1` feeds `R2` into `XA2`, a plain inverting integrator with `C2` around
+it, whose output `o2` is the second state of the system. `XA3` with `R3` and `R4` is a
+unity-gain inverter, and its output `o3` returns through `Rf` to `n1`, closing the loop.
+
+**The reference.** All three non-inverting inputs sit on `vcm`. With a single supply the
+signal has to swing about some mid-rail voltage, and `vcm` is it.
+
+**Bias.** `Ib_A1`, `Ib_A2` and `Ib_A3` supply the `ibias` current for the three blocks.
+
+**What the specs are watching.** `f0_Hz` is set by the two integrator time constants,
+`q` almost entirely by `Rq1`, `peak_gain_dB` by both together, and `lp_dc_gain_dB` by the
+input and feedback resistor ratio. The split is unusually clean: each spec has a component
+it belongs to, which makes this circuit a good test of whether a repair was reasoned about
+or guessed.
+
+**The amplifier inside.** `XA1`, `XA2` and `XA3` are three instances of one op-amp block,
+the netlist of `lb_opamp_43_9`. A fault inside it appears in all three at once.
+
+## Schematic
+
+![schematic](images/schematic.svg)
+
+Standard symbols, supply rail at the top, ground at the bottom, signal left to right.
+A rounded tag is a named net: two tags carrying the same name are the same wire, which
+is how a drawing this size stays free of crossing lines. Device labels give W/L in
+micrometres and the multiplier. Only the *placement* of the devices was chosen by hand —
+every pin, net and wire is read from `reference/dut.spice` when the image is built, and a
+checker reads the finished drawing back and refuses it unless it matches the netlist.
+
+![SimpleTwoStageOpAmp_SimpleOpAmp43_9 schematic](images/schematic-SimpleTwoStageOpAmp_SimpleOpAmp43_9.svg)
+
+`SimpleTwoStageOpAmp_SimpleOpAmp43_9` drawn the same way. `filter_F2_tow_thomas` instantiates it more than once, so an edit
+inside this block appears in every instance at the same time.
+
+## Connectivity graph
 
 ![topology](images/topology.svg)
 
 Rendered from `reference/dut.spice`: **14 devices** across **13 nets** (flat deck, no subcircuit ports).
 Boxes are devices, ellipses are nets, edge labels are terminal roles. Supply nets are
-pinned to the top of the drawing and ground to the bottom. This is a connectivity graph
-drawn from the netlist, not a hand-drawn schematic — the project has no schematic source.
+pinned to the top of the drawing and ground to the bottom.
+
+This is the same circuit as the schematic above, drawn a different way: here every net is
+a node of its own, so it shows the raw connectivity without any placement decision at all.
 
 ![SimpleTwoStageOpAmp_SimpleOpAmp43_9](images/subcircuit-SimpleTwoStageOpAmp_SimpleOpAmp43_9.svg)
 

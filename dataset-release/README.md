@@ -48,9 +48,32 @@ A candidate is kept only if all four hold:
 
 ## Reading an image
 
-Circuit pictures are **connectivity graphs rendered from the netlist** — boxes are devices, ellipses are nets, edge labels are terminal roles (D/G/S/B), supplies sit at the top and ground at the bottom. They are not hand-drawn schematics; this project has no schematic source, and presenting a generated layout as one would misrepresent it.
+Each circuit is drawn two ways, and each fault is drawn the same two ways again with the break marked.
+
+**The schematic** uses standard symbols: a supply rail along the top, ground along the bottom, PMOS devices above and NMOS below, signal running left to right. Rounded tags are named nets — two tags with the same name are the same wire, which is what keeps a twenty-four-transistor amplifier free of crossing lines. Device labels carry W/L in micrometres and the multiplier.
+
+Only the *placement* of devices in those schematics was chosen by hand. Every pin, every net and every wire is read out of the netlist when the image is built, and a checker then reads the finished drawing back and refuses it unless it matches: same devices, same nets on the same terminals, and no piece of a net left drawn joined to nothing. The schematics are therefore as trustworthy as the netlists.
+
+Every schematic is SVG, so it is vector: open it on its own and it stays sharp at any zoom. The wide ones — `fan_smc`, `lb_opamp_47_9`, `ref_R1_bandgap` — are worth opening rather than reading inline.
+
+**The connectivity graph** is the same circuit with no placement decision at all: every device is a box, every net an ellipse, every edge labelled with its terminal role. It is the mechanical view, useful when you want to check the schematic rather than read it.
+
+On a fault page, red marks what changed, a deleted device stays in place in grey and dashed with a ✗, and a moved terminal shows the net it is on now with the net it left beneath it. Those marks come from diffing the faulty netlist against the reference, not from the patch text, and the build fails if the diff disagrees with the targets recorded for that instance.
 
 Response plots are built from simulation output captured when the dataset was generated. Nothing was re-simulated to make this release, so every curve matches the frozen data.
+
+## Running the circuits yourself
+
+You do not need a simulator to check the dataset — `verify.py` does that with pure Python. You do need one to re-measure the circuits.
+
+Each circuit ships its `dut.spice`, `params.cir`, `testbench.cir`, `spec.json` and `evaluator.py`. It does **not** ship a PDK: the SKY130 model libraries are far larger than this release. The `.lib` line in every `testbench.cir` therefore reads `{PDK_LIB}`, and you substitute the library yourself. Each circuit names which of the two it needs, at the top of its testbench and in its `spec.json`:
+
+| PDK | where it comes from |
+|---|---|
+| pinned SKY130 open_pdks 54435919 | `sky130A/libs.tech/ngspice/sky130.lib.spice`, corner `tt` |
+| LOADBench continuous SKY130 | `reduced_sky130_combined/sky130.lib.spice`, corner `tt` |
+
+The original paths were removed deliberately: they named the machine and the account this release was built on, and a dataset meant to be handed to someone else should carry neither.
 
 ## Licences
 

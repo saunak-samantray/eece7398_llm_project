@@ -13,14 +13,74 @@
 
 A bandgap voltage reference: a PTAT current summed against a base-emitter voltage to cancel temperature drift and hold an output voltage steady. It is the most tightly balanced circuit in the set, which is why stacking two faults on it usually stops it converging rather than merely shifting it off spec.
 
-## Topology
+## How it works
+
+A bandgap voltage reference: about 1.16 V, held steady from -40 to 125 degrees C.
+
+**The idea.** Two things in silicon drift with temperature in opposite directions. The
+base-emitter voltage of a bipolar transistor falls as it gets hotter. The *difference*
+between two base-emitter voltages, when the two devices run the same current at different
+emitter areas, rises in exact proportion to absolute temperature. Add the right amount of
+the second to the first and the drift cancels.
+
+**The ratio.** `XQ1` is one PNP. `XQ2_0` through `XQ2_7` are eight identical PNPs wired
+in parallel, so that side has eight times the emitter area. The eight are drawn as the
+array they are; electrically they are one 8x device.
+
+**Forcing equal currents.** `xmp1`, `xmp2` and `xmp3` are a PMOS mirror, so the branches
+carry matched currents. `xmn1` and `xmn2` hold the two branch voltages equal. With equal
+currents and an 8:1 area ratio, the base-emitter difference appears across `Xra0` and
+`Xra1`, so the current through them rises with temperature.
+
+**Summing.** The mirror copies that same current into the output branch, where it flows
+through the twelve-resistor ladder `Xrb0` to `Xrb11` and then into `XQ3`. The voltage at
+`vref` is `XQ3`'s falling base-emitter voltage plus the rising drop down the ladder. The
+ladder length is what sets the balance -- and it is why a single changed resistor in that
+chain moves `vref_V` directly.
+
+**Start-up.** `xmp4`, `xmp5`, `xmn3` and `xmn4` form a detector that pushes current into
+the core through `xmp6` when everything is off, then stops mattering.
+
+**The zero-volt sources.** `vid1` to `vid5` are 0 V sources. They add nothing
+electrically; they exist so the testbench can measure the current flowing through that
+point. They are drawn because they are in the netlist and an agent has to recognise them
+for what they are.
+
+## Schematic
+
+![schematic](images/schematic.svg)
+
+Standard symbols, supply rail at the top, ground at the bottom, signal left to right.
+A rounded tag is a named net: two tags carrying the same name are the same wire, which
+is how a drawing this size stays free of crossing lines. Device labels give W/L in
+micrometres and the multiplier. Only the *placement* of the devices was chosen by hand —
+every pin, net and wire is read from `reference/dut.spice` when the image is built, and a
+checker reads the finished drawing back and refuses it unless it matches the netlist.
+
+### Devices sized together
+
+These groups carry the same size, because the netlist defines one device's width,
+length and multiplier in terms of another's. One edit to that shared number moves
+every device in the group — which is why some parameter faults mark more than one
+device in the pictures.
+
+| group | devices |
+|---|---|
+| 1 | `xmn1`, `xmn2` |
+| 2 | `xmn3`, `xmn4` |
+| 3 | `xmp1`, `xmp2`, `xmp3` |
+| 4 | `xmp4`, `xmp5` |
+
+## Connectivity graph
 
 ![topology](images/topology.svg)
 
 Rendered from `reference/dut.spice`: **39 devices** across **29 nets** (flat deck, no subcircuit ports).
 Boxes are devices, ellipses are nets, edge labels are terminal roles. Supply nets are
-pinned to the top of the drawing and ground to the bottom. This is a connectivity graph
-drawn from the netlist, not a hand-drawn schematic — the project has no schematic source.
+pinned to the top of the drawing and ground to the bottom.
+
+This is the same circuit as the schematic above, drawn a different way: here every net is
+a node of its own, so it shows the raw connectivity without any placement decision at all.
 
 ## Devices
 

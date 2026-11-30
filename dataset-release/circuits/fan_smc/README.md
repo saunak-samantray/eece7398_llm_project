@@ -15,14 +15,71 @@
 
 A multi-stage amplifier with split-capacitor Miller compensation. More gain stages buy more gain but add poles, so the compensation network is doing more work than in a two-stage design and is correspondingly easier to break. This circuit instantiates `fan_smc_pin_3` as a block; a fault inside that block is literally the same netlist as the standalone op-amp task, which is why the two are pinned to the same side of the development/held-out split.
 
-## Topology
+## How it works
+
+A three-stage operational transconductance amplifier with a single Miller capacitor.
+
+**Bias fan-out.** `I0` pushes the reference current into `xm0`, a diode-connected PMOS.
+The gate voltage it makes, `net013`, is shared by `xm4` (the tail), `xm7`, `xm3`, `xm2`
+and `xm1` -- one current setting five branches. `VB3` and `VB4`, the cascode gate
+voltages, come from the strings `xm3`/`xm14`, `xm1`/`xm12`/`xm17` and `xm2`/`xm13`/`xm18`.
+
+**First stage.** `xm4` sources the tail into `net31`. The PMOS input pair is `xm8`
+(`VINN`) and `xm9` (`VINP`). Their drains, `DM_2` and `net063`, are each also the drain
+of a current sink (`xm19`, `xm20`) and the source of an NMOS cascode (`xm15`, `xm16`) --
+the folded-cascode arrangement. `xm15` lands on `VOUTN`, which `xm5` diode-loads and `xm6`
+mirrors onto `net050`, so the differential signal arrives single-ended at `net050`.
+
+**Second and third stages.** `net050` drives the output PMOS `xm11` directly. It also
+goes the long way round to the output NMOS: through `xm10` into `net043`, which `xm21`
+diode-loads, then through `xm22` into `net049`, which `xm7` loads as a current source, and
+finally into the gate of `xm23`. The output `VOUT` sits between `xm11` and `xm23`.
+
+**Compensation.** `C0`, from `net050` to `VOUT`, is the single Miller capacitor that gives
+the topology its name. With three stages and one capacitor, `pm_deg` is the spec that
+notices first when anything in the chain moves.
+
+**A detail worth knowing.** This netlist writes its ports in lower case (`vdda`, `gnda`,
+`vout`) and its device terminals in upper case (`VDDA`, `GNDA`, `VOUT`). SPICE does not
+care; both spellings are the same net. Any tool that reads this file and treats names as
+case-sensitive will draw a supply rail that connects to nothing.
+
+## Schematic
+
+![schematic](images/schematic.svg)
+
+Standard symbols, supply rail at the top, ground at the bottom, signal left to right.
+A rounded tag is a named net: two tags carrying the same name are the same wire, which
+is how a drawing this size stays free of crossing lines. Device labels give W/L in
+micrometres and the multiplier. Only the *placement* of the devices was chosen by hand —
+every pin, net and wire is read from `reference/dut.spice` when the image is built, and a
+checker reads the finished drawing back and refuses it unless it matches the netlist.
+
+### Devices sized together
+
+These groups carry the same size, because the netlist defines one device's width,
+length and multiplier in terms of another's. One edit to that shared number moves
+every device in the group — which is why some parameter faults mark more than one
+device in the pictures.
+
+| group | devices |
+|---|---|
+| 1 | `xm15`, `xm16`, `xm17`, `xm12`, `xm18`, `xm13` |
+| 2 | `xm19`, `xm20` |
+| 3 | `xm22`, `xm21` |
+| 4 | `xm7`, `xm6`, `xm5`, `xm3`, `xm2`, `xm1`, `xm0` |
+| 5 | `xm9`, `xm8` |
+
+## Connectivity graph
 
 ![topology](images/topology.svg)
 
 Rendered from `reference/dut.spice`: **26 devices** across **18 nets**, with ports `gnda`, `vdda`, `vinn`, `vinp`, `vout`.
 Boxes are devices, ellipses are nets, edge labels are terminal roles. Supply nets are
-pinned to the top of the drawing and ground to the bottom. This is a connectivity graph
-drawn from the netlist, not a hand-drawn schematic — the project has no schematic source.
+pinned to the top of the drawing and ground to the bottom.
+
+This is the same circuit as the schematic above, drawn a different way: here every net is
+a node of its own, so it shows the raw connectivity without any placement decision at all.
 
 ![fan_smc_pin_3](images/subcircuit-fan_smc_pin_3.svg)
 

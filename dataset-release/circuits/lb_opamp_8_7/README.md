@@ -15,14 +15,60 @@
 
 A two-stage CMOS operational amplifier: a differential input pair drives a first gain stage, a second common-source stage drives the output, and a compensation capacitor between the two sets the dominant pole so the loop stays stable. The specs that matter are open-loop gain, unity-gain frequency, phase margin and output swing — gain and bandwidth trade against each other, and phase margin is what stops it ringing. This circuit instantiates `SimpleTwoStageOpAmp_SimpleOpAmp8_7` as a block; a fault inside that block is literally the same netlist as the standalone op-amp task, which is why the two are pinned to the same side of the development/held-out split.
 
-## Topology
+## How it works
+
+The same two-stage amplifier built the other way up: NMOS input pair, PMOS mirror load.
+
+**Bias.** `XDiodeTransistorNmos1` is the diode-connected NMOS that turns the `ibias`
+current into a gate voltage, and it biases both `XNormalTransistorNmos6` (the tail) and
+`XNormalTransistorNmos3` (the output pull-down).
+
+**First stage.** `XNormalTransistorNmos6` sinks the tail current from
+`FirstStageYsourceTransconductance`. The NMOS pair is `XNormalTransistorNmos5` (gate
+`in1`) and `XNormalTransistorNmos4` (gate `in2`). The load is a PMOS mirror:
+`XDiodeTransistorPmos2` on the diode side, `XNormalTransistorPmos8` on the output side,
+meeting the signal at `outFirstStage`.
+
+**Second stage.** `XNormalTransistorPmos7` is the common-source device this time, pulling
+`out` up, with `XNormalTransistorNmos3` as the current-source load pulling down.
+
+**Why it is here.** It is the mirror image of `lb_opamp_1_1`: same topology, opposite
+polarity. An agent that has learned "the input pair is PMOS" from one circuit gets that
+assumption tested by the other.
+
+All five op-amps here come from LOADBench, and they share one skeleton: a current into
+`ibias` is turned into a gate voltage by a diode-connected device, that voltage biases a
+tail current source, the tail feeds a differential pair, the pair drives a current-mirror
+load that turns the differential signal into a single-ended one at `outFirstStage`, and a
+common-source second stage drives `out`. `Capacitor2` runs from `outFirstStage` to `out`:
+it is the Miller capacitor, and it is what makes the amplifier stable in feedback.
+
+What differs between them is how much is stacked. A plain pair and a plain mirror give
+moderate gain; cascoding the tail, the load, or both raises the gain and costs headroom.
+That is why the gain limits in this dataset range from 38 dB to 75 dB across circuits
+that look, at a glance, like the same amplifier.
+
+## Schematic
+
+![schematic](images/schematic.svg)
+
+Standard symbols, supply rail at the top, ground at the bottom, signal left to right.
+A rounded tag is a named net: two tags carrying the same name are the same wire, which
+is how a drawing this size stays free of crossing lines. Device labels give W/L in
+micrometres and the multiplier. Only the *placement* of the devices was chosen by hand —
+every pin, net and wire is read from `reference/dut.spice` when the image is built, and a
+checker reads the finished drawing back and refuses it unless it matches the netlist.
+
+## Connectivity graph
 
 ![topology](images/topology.svg)
 
 Rendered from `reference/dut.spice`: **9 devices** across **9 nets**, with ports `ibias`, `in1`, `in2`, `out`, `sourceNmos`, `sourcePmos`.
 Boxes are devices, ellipses are nets, edge labels are terminal roles. Supply nets are
-pinned to the top of the drawing and ground to the bottom. This is a connectivity graph
-drawn from the netlist, not a hand-drawn schematic — the project has no schematic source.
+pinned to the top of the drawing and ground to the bottom.
+
+This is the same circuit as the schematic above, drawn a different way: here every net is
+a node of its own, so it shows the raw connectivity without any placement decision at all.
 
 ![SimpleTwoStageOpAmp_SimpleOpAmp8_7](images/subcircuit-SimpleTwoStageOpAmp_SimpleOpAmp8_7.svg)
 

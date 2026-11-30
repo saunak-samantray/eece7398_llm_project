@@ -23,17 +23,23 @@ that merely parses and runs?
 
 ## Sharing the dataset
 
-`dataset-release/` is a self-contained, shareable copy: every circuit explained, every fault
-documented with its exact diff, and images of both the circuit and what each fault did to it.
-It needs no simulator and no PDK to read, and carries `verify.py`, which re-applies all 84
-patches in pure Python to prove the contents are intact.
+`dataset-release/` is a self-contained, shareable copy: every circuit explained in prose and
+drawn as a schematic, every fault documented with its exact diff and redrawn with the break
+marked. It needs no simulator and no PDK to read, and carries `verify.py`, which re-applies all
+84 patches in pure Python to prove the contents are intact.
+
+The schematics are generated from the netlists — only the placement of devices is authored by
+hand — and `schematic-build/check.py` reads each finished drawing back and refuses it unless it
+matches the netlist device for device and net for net. `schematic-build/check_text.py` does the
+same for the written explanations: every device named in prose must exist, and the structural
+claims are asserted against the netlist.
 
 ```bash
 cd dataset-release && python3 verify.py
 ```
 
-Built by `release-build/build.py` from the frozen dataset; `release-build/BUILD-PROMPT.md` is the
-specification it was built to.
+Built by `release-build/build.py` from the frozen dataset. `release-build/BUILD-PROMPT.md` and
+`schematic-build/SCHEMATIC-PROMPT.md` are the specifications it was built to.
 
 ## The dataset
 

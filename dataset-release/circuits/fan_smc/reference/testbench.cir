@@ -1,3 +1,5 @@
+* {PDK_LIB} is a placeholder: point it at open_pdks 54435919, file sky130A/libs.tech/ngspice/sky130.lib.spice
+* It was replaced here so the release carries no path from the machine that built it.
 .title fan_smc
 * Test OpAmp ACDC (Fan_SMC_Pin_3)
 
@@ -9,7 +11,7 @@
 .param mc_mm_switch=0
 .param mc_pr_switch=0
 
-.lib "/home/saunak/Coursework/EECE7398/circuit-debugging-project/tools/pdk-sganalog-54435919/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.lib "{PDK_LIB}" tt
 .PARAM supply_voltage = 1.8
 .PARAM VCM_ratio = 0.25
 .PARAM PARAM_CLOAD =500.00p 

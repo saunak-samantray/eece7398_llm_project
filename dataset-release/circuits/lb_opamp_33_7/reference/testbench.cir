@@ -1,10 +1,12 @@
+* {PDK_LIB} is a placeholder: point it at LOADBench's reduced continuous models, file reduced_sky130_combined/sky130.lib.spice
+* It was replaced here so the release carries no path from the machine that built it.
 ** combined opamp testbenches
 .include ./params.cir
 .param vdd=1.8
 .param Cload=1e-12
 .param ibias=10u
 
-.lib "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/loadbench/reduced_pdk/reduced_sky130_combined/sky130.lib.spice" tt
+.lib "{PDK_LIB}" tt
 
 .include ./dut.spice
 

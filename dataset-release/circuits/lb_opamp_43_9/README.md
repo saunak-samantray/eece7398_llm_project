@@ -15,14 +15,65 @@
 
 A two-stage CMOS operational amplifier: a differential input pair drives a first gain stage, a second common-source stage drives the output, and a compensation capacitor between the two sets the dominant pole so the loop stays stable. The specs that matter are open-loop gain, unity-gain frequency, phase margin and output swing — gain and bandwidth trade against each other, and phase margin is what stops it ringing. This circuit instantiates `SimpleTwoStageOpAmp_SimpleOpAmp43_9` as a block; a fault inside that block is literally the same netlist as the standalone op-amp task, which is why the two are pinned to the same side of the development/held-out split.
 
-## Topology
+## How it works
+
+Two-stage op-amp whose first stage is a folded cascode; the highest-gain circuit here.
+
+**Bias.** `XDiodeTransistorPmos5` receives `ibias`. Two bias branches follow:
+`XNormalTransistorPmos16` over `XDiodeTransistorNmos2` over `XNormalTransistorNmos12`
+generates `outInputVoltageBiasXXnXX1`, and `XNormalTransistorPmos13` over
+`XDiodeTransistorNmos1` over `XDiodeTransistorNmos4` generates `inputVoltageBiasXXnXX2`
+and `outSourceVoltageBiasXXnXX2`.
+
+**First stage.** `XNormalTransistorPmos19` is the tail. The PMOS pair
+`XNormalTransistorPmos17` (`in1`) and `XNormalTransistorPmos18` (`in2`) drops its drain
+current into `FirstStageYsourceGCC1` and `FirstStageYsourceGCC2`. Those two nodes are
+not the stage output: each one is also the drain of a current sink
+(`XNormalTransistorNmos10`, `XNormalTransistorNmos11`) and the source of an NMOS cascode
+(`XNormalTransistorNmos9`, `XNormalTransistorNmos8`). The signal current is folded up
+through those cascodes into `FirstStageYout1` and `outFirstStage`, where
+`XDiodeTransistorPmos6` and `XNormalTransistorPmos15` act as the mirror load.
+
+**Second stage.** `XNormalTransistorPmos14` drives `out`, loaded by
+`XNormalTransistorNmos7` stacked on `XDiodeTransistorNmos3`.
+
+**Why the gain is 75 dB.** Folding puts a cascode in series with the signal path without
+spending the input pair's headroom, so the first-stage output resistance -- and with it
+the gain -- is much higher than in a plain mirror-loaded stage.
+
+All five op-amps here come from LOADBench, and they share one skeleton: a current into
+`ibias` is turned into a gate voltage by a diode-connected device, that voltage biases a
+tail current source, the tail feeds a differential pair, the pair drives a current-mirror
+load that turns the differential signal into a single-ended one at `outFirstStage`, and a
+common-source second stage drives `out`. `Capacitor2` runs from `outFirstStage` to `out`:
+it is the Miller capacitor, and it is what makes the amplifier stable in feedback.
+
+What differs between them is how much is stacked. A plain pair and a plain mirror give
+moderate gain; cascoding the tail, the load, or both raises the gain and costs headroom.
+That is why the gain limits in this dataset range from 38 dB to 75 dB across circuits
+that look, at a glance, like the same amplifier.
+
+## Schematic
+
+![schematic](images/schematic.svg)
+
+Standard symbols, supply rail at the top, ground at the bottom, signal left to right.
+A rounded tag is a named net: two tags carrying the same name are the same wire, which
+is how a drawing this size stays free of crossing lines. Device labels give W/L in
+micrometres and the multiplier. Only the *placement* of the devices was chosen by hand —
+every pin, net and wire is read from `reference/dut.spice` when the image is built, and a
+checker reads the finished drawing back and refuses it unless it matches the netlist.
+
+## Connectivity graph
 
 ![topology](images/topology.svg)
 
 Rendered from `reference/dut.spice`: **20 devices** across **16 nets**, with ports `ibias`, `in1`, `in2`, `out`, `sourceNmos`, `sourcePmos`.
 Boxes are devices, ellipses are nets, edge labels are terminal roles. Supply nets are
-pinned to the top of the drawing and ground to the bottom. This is a connectivity graph
-drawn from the netlist, not a hand-drawn schematic — the project has no schematic source.
+pinned to the top of the drawing and ground to the bottom.
+
+This is the same circuit as the schematic above, drawn a different way: here every net is
+a node of its own, so it shows the raw connectivity without any placement decision at all.
 
 ![SimpleTwoStageOpAmp_SimpleOpAmp43_9](images/subcircuit-SimpleTwoStageOpAmp_SimpleOpAmp43_9.svg)
 

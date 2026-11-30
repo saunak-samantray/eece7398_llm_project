@@ -14,14 +14,64 @@
 
 An active RC filter: operational amplifiers plus a resistor/capacitor network whose values set the transfer function directly. The corner frequency and the stopband attenuation are properties of those passive values, so a resistor or capacitor that is wrong moves the response immediately — there is no feedback loop hiding it. This circuit instantiates `SimpleTwoStageOpAmp_SimpleOpAmp1_1` as a block; a fault inside that block is literally the same netlist as the standalone op-amp task, which is why the two are pinned to the same side of the development/held-out split.
 
-## Topology
+## How it works
+
+A fourth-order Sallen-Key low-pass filter with a 1 MHz corner, built from two identical sections.
+
+**Shape.** Two second-order Sallen-Key sections in series make a fourth-order filter.
+Each section is two resistors in the signal path, one capacitor to ground, one capacitor
+wrapped around the amplifier, and an op-amp wired as a unity-gain buffer.
+
+**Section one.** The signal enters at `in` through `R1a` to `s1a`, then through `R1b` to
+`s1b`. `C1g` holds `s1b` to ground. `s1b` drives the amplifier's non-inverting input, and
+`XA1`'s output `o1` is tied straight back to its own inverting input -- a buffer with a
+gain of exactly one. `C1f` is the part that makes it second-order: it feeds the output
+back to `s1a`, the junction between the two resistors. At low frequency that feedback does
+nothing; near the corner it lifts the response and sets the section's Q.
+
+**Section two.** `R2a`, `R2b`, `C2g`, `C2f` and `XA2` repeat the arrangement, starting
+from `o1` and ending at `o2`. The two sections carry different capacitor values -- that is
+what gives the pair of sections two different Qs and so a flat fourth-order response
+rather than a lumpy one.
+
+**Bias.** `Ib_A1` and `Ib_A2` supply the `ibias` current each op-amp block needs.
+
+**What the specs are watching.** `gain_10k_dB` checks the passband is flat and unity at
+10 kHz; `f3dB_Hz` checks the corner is where the design equations put it; `att_5M_dB`
+checks the stopband falls at the fourth-order rate. Because the response is set directly
+by resistor and capacitor values, a single wrong passive moves a spec immediately -- there
+is no feedback loop to hide it.
+
+**The amplifier inside.** `XA1` and `XA2` are two instances of the same op-amp block,
+which is the netlist of `lb_opamp_1_1`. A fault injected inside that block is present in
+both instances at once.
+
+## Schematic
+
+![schematic](images/schematic.svg)
+
+Standard symbols, supply rail at the top, ground at the bottom, signal left to right.
+A rounded tag is a named net: two tags carrying the same name are the same wire, which
+is how a drawing this size stays free of crossing lines. Device labels give W/L in
+micrometres and the multiplier. Only the *placement* of the devices was chosen by hand —
+every pin, net and wire is read from `reference/dut.spice` when the image is built, and a
+checker reads the finished drawing back and refuses it unless it matches the netlist.
+
+![SimpleTwoStageOpAmp_SimpleOpAmp1_1 schematic](images/schematic-SimpleTwoStageOpAmp_SimpleOpAmp1_1.svg)
+
+`SimpleTwoStageOpAmp_SimpleOpAmp1_1` drawn the same way. `filter_F1_sallen_key_lp4` instantiates it more than once, so an edit
+inside this block appears in every instance at the same time.
+
+## Connectivity graph
 
 ![topology](images/topology.svg)
 
 Rendered from `reference/dut.spice`: **12 devices** across **11 nets** (flat deck, no subcircuit ports).
 Boxes are devices, ellipses are nets, edge labels are terminal roles. Supply nets are
-pinned to the top of the drawing and ground to the bottom. This is a connectivity graph
-drawn from the netlist, not a hand-drawn schematic — the project has no schematic source.
+pinned to the top of the drawing and ground to the bottom.
+
+This is the same circuit as the schematic above, drawn a different way: here every net is
+a node of its own, so it shows the raw connectivity without any placement decision at all.
 
 ![SimpleTwoStageOpAmp_SimpleOpAmp1_1](images/subcircuit-SimpleTwoStageOpAmp_SimpleOpAmp1_1.svg)
 
