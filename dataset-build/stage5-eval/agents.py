@@ -107,6 +107,13 @@ def claude_cmd(cond,max_turns=30,model=None):
 TIME_BUDGET_S=900
 TOKEN_BUDGET=120000
 
+def res_edits(w):
+    """How many edits the agent recorded before it was cut off, so a truncated run is not
+    reported as having done nothing."""
+    f=w/'diagnosis.jsonl'
+    if not f.exists(): return 0
+    return len([l for l in f.read_text().splitlines() if l.strip()])
+
 def claude_code(w,cond,inst,model=None,max_turns=30,timeout=None,token_budget=None):
     """Run Claude Code headlessly INSIDE the task workspace (cwd=w), so it sees only that directory."""
     import time
@@ -146,6 +153,18 @@ def claude_code(w,cond,inst,model=None,max_turns=30,timeout=None,token_budget=No
     except Exception: usage=dict(raw=out[:400])
     if 'Not logged in' in out or 'Not logged in' in (p.stderr or ''):
         return dict(edits=0,sim_calls=0,error='claude CLI is not authenticated - run `claude` and /login')
+    # A usage-limit refusal is NOT a failed repair. The CLI exits 1 after a second or so having
+    # done nothing, and the run used to be recorded as an ordinary agent failure worth 0/1 - so
+    # 68 runs of trial 1 counted against the agent without it ever having seen the task, and 11
+    # more were cut off mid-task. Both are infrastructure: the runner turns this flag into an
+    # infra_error, which is excluded from every rate and named in the result file.
+    blob=f'{out}\n{p.stderr or ""}'
+    limited=any(s in blob for s in ('hit your 5-hour limit','hit your usage limit',
+                                    'usage limit reached','rate limit','Please try again later'))
+    if limited or (p.returncode==1 and 'limit' in str(usage.get('result') or '').lower()):
+        return dict(edits=res_edits(w),sim_calls=0,usage_limited=True,
+                    error=f'claude CLI refused on a usage limit: {str(usage.get("result") or blob)[:160]}',
+                    partial=bool(usage.get('tokens_total')),**usage)
     ndiag=len([l for l in (w/'diagnosis.jsonl').read_text().splitlines() if l.strip()])
     return dict(edits=None,sim_calls=0,wall_s=round(time.time()-t0,1),diagnoses=ndiag,
                 exit_code=p.returncode,timed_out=False,time_budget_s=timeout,

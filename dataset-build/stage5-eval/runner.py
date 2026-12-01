@@ -64,6 +64,20 @@ def _one(job):
     try: res=agents.AGENTS[agent_name](w,cond,inst)
     except Exception as e: res=dict(edits=0,sim_calls=0,error=str(e))
     wall=round(time.time()-t0,2)
+    if res.get('usage_limited'):
+        # Count them as they arrive. One is bad luck; a run of them means the account is out
+        # for the next few hours, and continuing just fills the result file with null rows -
+        # trial 1 spent an hour doing exactly that for 79 of its 156 runs.
+        with LIMIT_LOCK:
+            LIMIT_RUN[0]+=1; n=LIMIT_RUN[0]
+        if n>=LIMIT_ABORT:
+            raise FatalRunError(
+                f'the CLI refused {n} runs in a row on a usage limit. Stopping: every further '
+                f'run would be recorded as a failure the agent never got to attempt. Rows '
+                f'already finished are on disk and are unaffected. Last message: '
+                f'{res.get("error")}')
+        raise UsageLimited(res.get('error') or 'usage limit')
+    with LIMIT_LOCK: LIMIT_RUN[0]=0
     # The agent's own record - tokens, cost, turns - used to live only in this variable, so
     # when the run of 30 Nov died every completed run lost it. Write it beside the workspace
     # before anything slow happens.
@@ -93,6 +107,12 @@ def _one(job):
                 visible_detail=g.get('visible_detail'),hidden_detail=g.get('hidden_detail'))
 
 GRADE_SEM=threading.Semaphore(8)      # replaced in main() once --grade-workers is known
+LIMIT_LOCK=threading.Lock(); LIMIT_RUN=[0]
+LIMIT_ABORT=5                         # consecutive refusals before the run is called off
+
+class UsageLimited(Exception):
+    """The CLI refused this run on an account usage limit. Infrastructure, not a result."""
+
 ROWLOCK=threading.Lock(); ROWFILE=[None]; DONE=[0]; NJOBS=[0]
 
 def _record(r):
@@ -103,7 +123,8 @@ def _record(r):
         DONE[0]+=1
         if ROWFILE[0] is not None:
             with ROWFILE[0].open('a') as f: f.write(json.dumps(r,default=str)+'\n')
-        flag=('INFRA-FAIL' if r.get('infra_error') else
+        flag=('USAGE-LIMIT' if 'usage limit' in str(r.get('infra_error') or '').lower() else
+              'INFRA-FAIL' if r.get('infra_error') else
               'verified' if r.get('verified_repair') else '-')
         print(f"[{DONE[0]}/{NJOBS[0]}] {str(r['circuit'])[:18]:19s} "
               f"{str(r['instance'])[:22]:23s} {r['condition']} {flag}",flush=True)
