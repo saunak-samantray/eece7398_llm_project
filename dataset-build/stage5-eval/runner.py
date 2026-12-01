@@ -172,6 +172,10 @@ def main():
     ap.add_argument('--split',default='development',choices=['development','held_out','all'])
     ap.add_argument('--instances',default='')
     ap.add_argument('--workers',type=int,default=4)
+    ap.add_argument('--trial-start',type=int,default=1,
+                    help='first trial number to run. Trial 1 writes the original directory '
+                         'names, so --trial-start 2 is how trials 2 and 3 are added to a '
+                         'finished trial 1 without overwriting any of it.')
     ap.add_argument('--trials',type=int,default=1,
                     help='repeat every (instance, condition, agent) this many times. The proposal '
                          'targets 3. Trials are the outermost loop on purpose: trial 1 completes '
@@ -196,7 +200,9 @@ def main():
     sel=[i for c in cids for i in Circuit(c).instances()]
     if a.instances: sel=[i for i in sel if i['name'] in a.instances.split(',')]
     agl=a.agents.split(','); cnd=a.conditions.split(',')
-    jobs=[(i,c,g,tr) for tr in range(1,a.trials+1) for g in agl for c in cnd for i in sel]
+    jobs=[(i,c,g,tr) for tr in range(a.trial_start,a.trials+1)
+          for g in agl for c in cnd for i in sel]
+    if not jobs: sys.exit(f'nothing to do: --trial-start {a.trial_start} > --trials {a.trials}')
     # Longest job first. Grading cost differs by two orders of magnitude between circuits
     # (fan_smc re-simulates for ~46 min, the Tow-Thomas filter for ~6 s), so leaving the slow
     # ones until last means idle workers waiting on a single straggler. Starting them first
