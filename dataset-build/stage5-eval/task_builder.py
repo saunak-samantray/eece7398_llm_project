@@ -85,7 +85,10 @@ def leak_check(w,instance=None,circuit=None):
     reference files, protected filenames and the hidden-test thresholds."""
     w=Path(w)
     names={p.name for p in w.rglob('*')}
-    for bad in ('testbench.cir','evaluator.py','hidden_tests.py','grader.py','instances.json','runner.py','agents.py'):
+    # task_ctx.py carries every hidden limit and probe declaration, so it is as much a secret
+    # as hidden_tests.py itself. simulate.py, the only harness file copied in, imports neither.
+    for bad in ('testbench.cir','evaluator.py','hidden_tests.py','grader.py','instances.json',
+                'runner.py','agents.py','task_ctx.py','task_builder.py'):
         assert bad not in names, f'LEAK: {bad} present in agent workspace'
     blobs={p:p.read_text(errors='ignore') for p in w.rglob('*')
            if p.is_file() and p.suffix in ('.json','.jsonl','.md','.spice','.cir','.py')}

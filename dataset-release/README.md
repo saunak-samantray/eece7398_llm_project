@@ -12,6 +12,8 @@ Every instance is a working circuit with one or two deliberate faults injected i
 | `HOW-FAULTS-ARE-MADE.md` | every fault operator, how targets are chosen, and the full combinatorics |
 | `circuits/<id>/` | one folder per circuit: reference netlist, images, and all its faults |
 | `circuits/<id>/faults/<name>/` | one folder per fault: patch, diff, broken file, images |
+| `LICENSE` | how you may use this dataset (CC BY 4.0 for the project's own work) |
+| `NOTICE.md` | third-party notices you must keep if you pass this dataset on |
 | `dataset.json` | every instance, machine-readable |
 | `verify.py` | checks the whole release with pure Python — no simulator needed |
 

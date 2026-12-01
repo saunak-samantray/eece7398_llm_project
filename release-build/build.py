@@ -518,6 +518,8 @@ def write_top(man,allrows):
        '| `HOW-FAULTS-ARE-MADE.md` | every fault operator, how targets are chosen, and the full combinatorics |',
        '| `circuits/<id>/` | one folder per circuit: reference netlist, images, and all its faults |',
        '| `circuits/<id>/faults/<name>/` | one folder per fault: patch, diff, broken file, images |',
+       '| `LICENSE` | how you may use this dataset (CC BY 4.0 for the project\'s own work) |',
+       '| `NOTICE.md` | third-party notices you must keep if you pass this dataset on |',
        '| `dataset.json` | every instance, machine-readable |',
        '| `verify.py` | checks the whole release with pure Python — no simulator needed |','',
        'A fault folder holds the patch, the exact diff, the broken file, three images and a page '
@@ -762,6 +764,148 @@ def write_faults_doc(man,allrows,ops):
         'measured reason the dataset is graded at nine points rather than one.','']
     (OUT/'HOW-FAULTS-ARE-MADE.md').write_text('\n'.join(L))
 
+BSD3_ANALOGGYM = """BSD 3-Clause License
+
+Copyright (c) 2024, CODA-Team
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."""
+
+def write_legal(man):
+    """LICENSE and NOTICE. Generated here because main() wipes the output directory, so a file
+    added by hand would vanish on the next build.
+
+    Attribution is not decoration: LOADBench is CC-BY-4.0, which requires naming the source,
+    linking the licence AND stating that changes were made -- and injecting faults is a change.
+    AnalogGym is BSD-3-Clause, which requires its copyright notice and licence text to travel
+    with any redistribution, so the text is reproduced in full below.
+    """
+    lb=sorted(c for c,v in man['circuits'].items()
+              if 'loadbench' in json.dumps(v).lower() or c.startswith('lb_opamp'))
+    (OUT/'LICENSE').write_text(f"""\
+Circuit-debugging benchmark -- licence
+======================================
+
+The parts of this dataset authored by the project -- the fault generator, the
+reversible patches, the schematics and their renderer, the specifications,
+the evaluators, the documentation and this packaging -- are released under
+
+    Creative Commons Attribution 4.0 International (CC BY 4.0)
+    https://creativecommons.org/licenses/by/4.0/
+    Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may share and adapt this material, including commercially, provided you
+give appropriate credit, link to the licence, and indicate if changes were
+made.
+
+This licence covers the project's own contributions ONLY. Several circuits
+come from third parties under their own terms, and two of those terms impose
+conditions on anyone who redistributes this dataset further. See NOTICE.md,
+which is part of this distribution.
+
+No SKY130 process models are redistributed here. Every testbench refers to
+them through the placeholder {{PDK_LIB}}; you supply your own copy. See
+README.md.
+
+NO WARRANTY. These circuits are a research artefact, not qualified silicon.
+""")
+
+    rows=[]
+    for cid in sorted(man['circuits']):
+        s=json.loads((Circuit(cid).ref/'spec.json').read_text()).get('source',{})
+        rows.append((cid,s.get('dataset','project-authored'),s.get('licence','see below')))
+    tbl='\n'.join(f'| `{c}` | {d} | {l} |' for c,d,l in rows)
+
+    (OUT/'NOTICE.md').write_text(f"""\
+# Third-party notices
+
+This dataset contains material from the sources below. Redistributing it
+means carrying these notices with it.
+
+| circuit | source | licence |
+|---|---|---|
+{tbl}
+
+## LOADBench — CC BY 4.0
+
+{len(lb)} circuits ({', '.join('`'+c+'`' for c in lb)}) are taken from LOADBench.
+
+- DOI: 10.5281/zenodo.21759759
+- Licence: Creative Commons Attribution 4.0 International
+  <https://creativecommons.org/licenses/by/4.0/>
+
+**Changes were made.** Every one of these circuits has been modified by this
+project: reversible faults were injected into copies of the netlists, and the
+unmodified reference is kept alongside each fault so the change is visible.
+`filter_F1_sallen_key_lp4` and `filter_F2_tow_thomas` are project-authored
+networks that *instantiate* LOADBench op-amps as a block, and are therefore
+also derivative works of LOADBench material.
+
+CC BY 4.0 requires that this attribution, the licence link and this statement
+of changes accompany any further distribution.
+
+## AnalogGym / Open-Source Analog Circuit Sizing Benchmark Suite — BSD 3-Clause
+
+`fan_smc` is derived from the Open-Source Analog Circuit Sizing Benchmark
+Suite, upstream `CODA-Team/AnalogGym`, revision
+`e8308aa273c1a6737a5dee89178c4d48270ff87e`. `ref_R1_bandgap` is a
+project-authored circuit corrected from that suite's `sky130_bgr` topology.
+
+BSD 3-Clause requires the copyright notice, the conditions and the disclaimer
+to be retained in redistributions. They are reproduced here in full:
+
+```
+{BSD3_ANALOGGYM}
+```
+
+## SKY130 PDK — Apache 2.0
+
+The circuits are written against SkyWater SKY130 device models, which are
+licensed under Apache 2.0 by SkyWater Technology and Google.
+
+**No model files are redistributed in this dataset.** Each testbench refers to
+them through the `{{PDK_LIB}}` placeholder, which you point at your own copy.
+See README.md for which models each circuit expects.
+
+## ngspice
+
+Simulated with ngspice 45.2 (<https://ngspice.sourceforge.io/>), which is not
+redistributed here. ngspice is licensed under the BSD 3-Clause licence, with
+some parts under the GNU LGPL.
+
+## Project-authored circuits
+
+`bias_B1_beta_multiplier`, `ref_R1_bandgap`, `filter_F1_sallen_key_lp4` and
+`filter_F2_tow_thomas` were implemented by the project from textbook
+topologies and design equations, with provenance recorded in each circuit's
+README. They fall under the CC BY 4.0 licence in LICENSE, subject to the
+LOADBench and AnalogGym notices above where they build on that material.
+""")
+    return ['LICENSE','NOTICE.md']
+
+
 def main():
     man=json.loads((S4/'DATASET-MANIFEST.json').read_text())
     if OUT.exists(): shutil.rmtree(OUT)
@@ -772,6 +916,7 @@ def main():
         allrows+=rows
         print(f'  {cid:28s} {len(rows):3d} faults')
     ops,cat=write_top(man,allrows)
+    write_legal(man)
     write_faults_doc(man,allrows,ops)
     print('  rendering schematics ...')
     import subprocess

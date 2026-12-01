@@ -9,23 +9,61 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 S4=HERE.parent/'stage4-faults'
 
-# Which hidden probes each circuit's testbench can actually supply. H1 (corner compliance) is
-# universal and needs no probe. H2/H3 read the run log and exist only where the LOADBench
-# testbench prints them; claiming them elsewhere would be a silent pass, so they are declared
-# per circuit and reported as not-applicable where absent.
+# ---------------------------------------------------------------------------
+# HIDDEN CHECKS. Never agent-visible; imported only by the harness, grader and
+# hidden suite. Three kinds, all of them reading quantities or stimuli that NO
+# feedback condition exposes:
+#
+#   log    - a number the circuit's own deck already computes and writes, which
+#            the visible evaluator never reports. Slew rate, PSRR, CMRR, the
+#            DC output level of a filter. Feedback prints visible metrics only,
+#            so none of these reaches the agent under any condition.
+#   spread - the drift of a visible quantity ACROSS the 9-point grid. Feedback
+#            only ever simulates the nominal point, so the spread is invisible
+#            even in condition B, which sees a raw log of that one point. A
+#            reference that holds its value at nominal but wanders over supply
+#            and temperature is not a reference, and no visible spec says so.
+#
+# LIMITS ARE DERIVED, NOT CHOSEN. Every limit below is the reference circuit's
+# own worst value over the full 9-point grid, relaxed by a factor of two in the
+# failing direction, rounded. That rule is uniform across every check and every
+# circuit, so no limit was tuned to make a particular fault appear or a
+# particular repair fail. Calibrate with `python3 hidden_tests.py --calibrate`,
+# which prints measured worst cases and the limits the rule gives.
+#
+# offset_abs_V and idd_abs_A predate this rule and keep their original
+# hand-set bounds.
+# ---------------------------------------------------------------------------
+
+# Log probes each circuit's deck can actually supply. H1 (corner compliance) is
+# universal and needs no probe. Claiming a probe a deck does not write would be
+# a silent pass, so they are declared per circuit and reported as
+# not-applicable where absent.
 HIDDEN_PROBES={
- 'lb_opamp_1_1':  ('offset_abs_V','idd_abs_A'),
- 'lb_opamp_8_7':  ('offset_abs_V','idd_abs_A'),
- 'lb_opamp_33_7': ('offset_abs_V','idd_abs_A'),
- 'lb_opamp_43_9': ('offset_abs_V','idd_abs_A'),
- 'lb_opamp_47_9': ('offset_abs_V','idd_abs_A'),
- 'fan_smc':                 (),
- 'filter_F1_sallen_key_lp4':(),
- 'filter_F2_tow_thomas':    (),
+ 'lb_opamp_1_1':  ('offset_abs_V','idd_abs_A','slew_min_Vs'),
+ 'lb_opamp_8_7':  ('offset_abs_V','idd_abs_A','slew_min_Vs'),
+ 'lb_opamp_33_7': ('offset_abs_V','idd_abs_A','slew_min_Vs'),
+ 'lb_opamp_43_9': ('offset_abs_V','idd_abs_A','slew_min_Vs'),
+ 'lb_opamp_47_9': ('offset_abs_V','idd_abs_A','slew_min_Vs'),
+ 'fan_smc':                 ('psrr_worst_dB','cmrr_dc_dB','vout_tempdrift_V'),
+ 'filter_F1_sallen_key_lp4':('vo_dc_offset_V',),
+ 'filter_F2_tow_thomas':    ('vo_dc_offset_V',),
  'bias_B1_beta_multiplier': (),
  'ref_R1_bandgap':          (),
 }
-HIDDEN_LIMITS=dict(offset_abs_V=dict(op='<',limit=0.05),idd_abs_A=dict(op='<',limit=5e-3))
+
+# Limits shared by every circuit that supplies the probe.
+HIDDEN_LIMITS=dict(offset_abs_V=dict(op='<',limit=0.05),
+                   idd_abs_A=dict(op='<',limit=5e-3))
+
+# Limits that must be per-circuit because the quantity itself differs by orders
+# of magnitude between designs. Filled by the derivation rule above.
+HIDDEN_LIMITS_PER_CIRCUIT={}
+
+# Grid-spread checks: metric, how the spread is formed, and its bound.
+#   'ratio'    - max/min, for a current that must hold its value
+#   'relrange' - (max-min)/mean, for a voltage that must not drift
+HIDDEN_SPREAD={}
 
 class Circuit:
     def __init__(self,cid):
