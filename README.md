@@ -54,7 +54,7 @@ Built by `release-build/build.py` from the frozen dataset. `release-build/BUILD-
 | | |
 |---|---|
 | Families | two-stage op-amp, multi-stage amplifier, active filter, bias/voltage reference |
-| Split | 6 designs development / 4 held-out; 51 / 33 instances |
+| Split | 4 designs development / 6 held-out; 32 / 52 instances (redrawn 30 Nov, before any held-out run) |
 | Categories | 30 structural, 23 parameter, 16 combined, 15 connectivity |
 | Methods | 30 rule-based (81% accepted), 38 fuzzed (59% accepted), 16 combined (53% accepted) |
 | Difficulty | 42 easy, 23 medium, 19 hard |

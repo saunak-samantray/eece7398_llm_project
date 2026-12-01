@@ -17,8 +17,8 @@ Total claims checked: 45
 | # | claim | verdict | evidence |
 |---|---|---|---|
 | A1 | 8-12 reference designs | **PASS** | 10 circuits |
-| A2 | Four families covered | **PASS** | held-out families: active_filter, multi_stage_opamp, two_stage_opamp, voltage_reference |
-| A3 | Sources primarily Sizing Suite + SGAnalog, LOADBench supplementary | **FAIL** | 1 of 10 from the Sizing Suite, 0 from SGAnalog, 5 from LOADBench, 4 project-authored. Provenance is recorded per circuit, which the proposal allows, but the sentence describing the sources is wrong and must be corrected in the report. |
+| A2 | Four families covered | **PASS** | held-out families: active_filter, bias_reference, multi_stage_opamp, two_stage_opamp, voltage_reference |
+| A3 | Candidates from LOADBench, SGAnalog, Analog Design Bench and HF schematic_images | **FAIL** | Of the four sources the proposal names, only LOADBench delivered: 5 circuits. SGAnalog, Analog Design Bench and the Hugging Face set delivered none. One circuit (fan_smc) comes from AnalogGym, which the proposal never names, and 4 are project-authored. Provenance is recorded per circuit and the proposal does allow project-authored fallbacks, so the dataset is defensible; the sentence listing the sources is not, and must be corrected in the report. |
 | A4 | Every reference passes verification before fault injection | **PASS** | 10/10 references pass all 9 points |
 | A5 | References verified at supply and temperature variations | **PASS** | 3 supplies x 3 temperatures = 9 points, enforced by generate.py as a gate |
 | A6 | Three fault categories | **PASS** | {'parameter': 23, 'structural': 30, 'combined': 16, 'connectivity': 15} |
@@ -33,7 +33,7 @@ Total claims checked: 45
 | A17 | Acceptance rate per generation method | **PASS** | combined 16/30; fuzzed 38/64; rule_based 30/37 |
 | A18 | Instance record carries the required fields | **PASS** | checked on every retained instance |
 | A19 | Agent-visible inputs separated from reference and verifier | **PASS** | task_builder.leak_check asserts no testbench, evaluator, grader, hidden tests or instances file in the workspace, and that no pre-fault line appears as a line in any readable file. |
-| A20 | Design-level split, about two-thirds development | **PASS** | 6/10 designs development |
+| A20 | Split: development about one-third, held-out about two-thirds | **PASS** | 4/10 development (40%); the proposal asks for about one-third |
 | A21 | No variants of one design cross the split | **PASS** | no ancestry group straddles the split |
 | A22 | Dataset analysis covers the required topics | **PASS** | DATASET-ANALYSIS.md has coverage, difficulty, solvability, verification, yield, split, limits. |
 | B1 | Runner invokes Claude Code non-interactively in a fresh directory | **PASS** | agents.claude_code runs `claude -p` with cwd set to the task workspace. |

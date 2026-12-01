@@ -624,14 +624,28 @@ def write_top(man,allrows):
         one=DESCRIBE.get(s['family'],'').split('.')[0]+'.'
         L.append(f"| [`{cid}`](circuits/{cid}/) | {s['family'].replace('_',' ')} | {s['split']} | "
                  f"{len(d)} | {k} | {one} |")
+    import collections
+    ns=collections.Counter(Circuit(c).spec['split'] for c in sorted({r['circuit'] for r in allrows}))
+    ni=collections.Counter(Circuit(r['circuit']).spec['split'] for r in allrows)
+    nh=collections.Counter(Circuit(r['circuit']).spec['split'] for r in allrows
+                           if r.get('difficulty')=='hard')
     L+=['','## Why the split is drawn where it is','',
-        'Circuits that share a netlist cannot sit on opposite sides of the development/held-out '
-        'line, or the held-out set would not be held out:','',
-        '- `filter_F1` embeds two copies of `lb_opamp_1_1`; both are **development**.',
-        '- `filter_F2` embeds three copies of `lb_opamp_43_9`; both are **held-out**.',
+        f"**{ns['development']} designs ({ni['development']} faults) development, "
+        f"{ns['held_out']} designs ({ni['held_out']} faults) held out.** Results are reported on "
+        'the held-out side; the development side is what prompts, budgets and tolerance bands '
+        'were tuned against. Keeping the reported side the larger one is why it is split this '
+        'way round.','',
+        f"The hard tier is split {nh['development']} development / {nh['held_out']} held out. "
+        'That is deliberate: a feedback condition can only show its worth on a task that is not '
+        'trivially solvable, so the harder instances belong on the side that gets measured.','',
+        'Circuits that share a netlist cannot sit on opposite sides of the line, or the held-out '
+        'set would not be held out:','',
+        '- `filter_F1` embeds two copies of `lb_opamp_1_1`; all are **development**.',
+        '- `filter_F2` embeds three copies of `lb_opamp_43_9`; all are **held-out**.',
         '- `lb_opamp_1_1` (3 nfet / 5 pfet) and `lb_opamp_8_7` (5 nfet / 3 pfet) are exact '
         'complementary duals, checked by device census; both are **development**.','',
-        'No group straddles the split.','']
+        'No group straddles the split. The split was redrawn on 30 November 2026, before any '
+        'held-out run; `dataset-build/stage4-faults/circuits.py` records what moved and why.','']
     (OUT/'CIRCUITS.md').write_text('\n'.join(L))
     return ops,cat
 

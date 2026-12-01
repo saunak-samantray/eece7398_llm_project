@@ -25,7 +25,7 @@ Primary simulator: project-local ngspice 45.2 (`tools/ngspice-45.2`) with the pi
 
 **Stage 1 — Screening (started).** Run all candidates at default points in copies and tabulate exit, metrics, warnings. Output: `dataset-build/stage1-screen/screen-results.json`. Gate: shortlist of at least 14 circuits that simulate and show finite metrics.
 
-**Stage 2 — Selection.** Apply the criteria in RESEARCH.md section 4. Output `selection.json` with, per circuit: id, family, source, revision, license, DUT boundary, ancestry group, split (development about two-thirds, held-out about one-third), and reason. Gate: user approves the 10–12 circuits and the split.
+**Stage 2 — Selection.** Apply the criteria in RESEARCH.md section 4. Output `selection.json` with, per circuit: id, family, source, revision, license, DUT boundary, ancestry group, split (development about one-third, held-out about two-thirds), and reason. Gate: user approves the 10–12 circuits and the split.
 
 **Stage 3 — Reference qualification.** For each selected circuit define the visible spec table (metric, analysis, limit, provenance label), the stimulus and load, and run nominal plus 3 supply by 3 temperature points under ngspice 45.2. Require margin (state it) and zero unexplained warnings. Replace or drop circuits that fail. Output `references/<id>/` with netlist, testbench, spec JSON, run log, hashes, and a `qualification.json`. Gate: each retained circuit has `qualified: true` with evidence.
 

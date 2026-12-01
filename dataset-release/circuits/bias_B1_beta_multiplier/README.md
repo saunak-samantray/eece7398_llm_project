@@ -1,6 +1,6 @@
 # bias_B1_beta_multiplier
 
-**Family** bias reference | **split** development | **PDK** pinned SKY130 open_pdks 54435919 | **simulator** ngspice 45.2
+**Family** bias reference | **split** held_out | **PDK** pinned SKY130 open_pdks 54435919 | **simulator** ngspice 45.2
 
 ## Where this circuit comes from
 

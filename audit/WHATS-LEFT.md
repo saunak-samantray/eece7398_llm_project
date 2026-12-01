@@ -4,6 +4,11 @@ Everything outstanding before **Dec 15**, from `audit/AUDIT-REPORT.md`,
 `audit/PROPOSAL-FIT.md` and the proposal's own deliverables list. Items
 already done are not here.
 
+> **Updated 30 November.** Items 4 and 12 are done: the split was redrawn to
+> 32 development / 52 held-out before any held-out run, and the audit rows
+> that had the split backwards now quote the proposal. Item 1 grew as a
+> result — 468 runs instead of 297.
+
 Part 1 is finished and verified. Everything below is Part 2, the report, or a
 sentence in the proposal that the data has overtaken.
 
@@ -16,9 +21,15 @@ sentence in the proposal that the data has overtaken.
 with the real agent and graded every run. The held-out experiment — the thing
 the project exists to produce — has not started.
 
-Size, as the split stands: 33 instances x 3 conditions x 3 trials = **297
-runs**. Pilot cost was $10.78 for 12 runs, so roughly **$270** and, at the
-900 s cap, under a day of wall time if run in parallel.
+Size, after the redraw: 52 instances x 3 conditions x 3 trials = **468 runs**.
+Pilot cost was $10.78 for 12 runs, so roughly **$420** and, at the 900 s cap,
+about a day of wall time if run in parallel. The redraw added 171 runs and
+roughly $150; it also put 10 of the 19 hard faults on the measured side, which
+is the only place the three conditions might separate.
+
+This is now the long pole. If budget or time forces a cut, cut **trials**
+before cutting instances — two trials across 52 instances discriminates better
+than three across 33.
 
 ### 2. The IEEE report is not started
 `C5 FAIL`. Dec 15 deliverable. Everything it needs exists except the held-out
@@ -28,17 +39,17 @@ results.
 `C1 PARTIAL`. The repository is local. The proposal promises a GitHub repo.
 Minutes of work, but it gates the deliverable.
 
-### 4. Decide the split before any held-out run starts
-`F12`. The proposal says about one-third development; we built 61%. And the
-held-out set holds 3 of the dataset's 19 hard faults, while the pilot's own
-conclusion was that the hard tier is where a difference between conditions
-could appear. Redrawing — moving `lb_opamp_47_9` and `bias_B1_beta_multiplier`
-across — gives 38% development, lifts held-out hard faults from 3 to 10, and
-puts a bias reference in the test set. Both circuits are legal to move and
-untouched by any real agent run.
+### ~~4. Decide the split~~ — done 30 November
+`F12`. Redrawn before any held-out run. `lb_opamp_47_9` and
+`bias_B1_beta_multiplier` moved to held-out: 32 development / 52 held-out
+(38% / 62%), hard faults held out up from 3 to 10, and a bias reference in
+the test set for the first time. Nothing re-simulated; all 84 patches still
+reverse byte-for-byte and the audit's split check now passes on the rule the
+proposal actually states.
 
-**This is the only item with a deadline inside the project.** After the first
-held-out run, neither option is available and the split is whatever it was.
+One consequence to carry into the report: development is now two families
+wide, so the multi-stage amplifier, bias reference and voltage reference
+cannot be piloted on. That was the trade.
 
 ### 5. Correct the proposal's factual claims in the report
 Three sentences the data has overtaken:
@@ -47,15 +58,17 @@ Three sentences the data has overtaken:
 |---|---|
 | candidates from LOADBench, SGAnalog, Analog Design Bench, HF `schematic_images` | LOADBench 5, AnalogGym 1, project-authored 4. The other three named sources gave nothing. |
 | "ten minutes and 20,000 input-plus-output tokens per task" | 900 s and 120,000 tokens, measured. 20,000 would have killed every pilot task. |
-| development about one-third | 61% — unless item 4 fixes it |
+| development about one-third | now 38% — fixed, but the report should say it was redrawn on 30 Nov and why |
 
 ---
 
 ## Should fix — real weaknesses we could instead disclose
 
-### 6. 22 of 33 held-out instances have no hidden check beyond corners
-`B7 PARTIAL`, `F14`. `filter_F2`, `fan_smc` and `ref_R1_bandgap` are graded on
-H1 corner compliance alone. Meanwhile the five op-amp decks already compute
+### 6. 30 of 52 held-out instances have no hidden check beyond corners
+`B7 PARTIAL`, `F14`. `filter_F2`, `bias_B1`, `fan_smc` and `ref_R1_bandgap`
+are graded on H1 corner compliance alone. The redraw helped the proportion —
+22 of 52 now carry a second check, against 11 of 33 before — but the majority
+still do not. Meanwhile the five op-amp decks already compute
 slew rate, PSRR, CMRR and ICMR, and nothing uses any of them — and the
 proposal specifically names transient step response as hidden stimulus when
 visible checks are AC or DC, which all of ours are.
@@ -63,11 +76,12 @@ visible checks are AC or DC, which all of ours are.
 Cheapest real strengthening available: the measurements already exist.
 
 ### 7. The ceiling effect
-All three conditions scored 4/4 in the pilot. If the held-out set is mostly
-easy — 21 of 33 as drawn — the headline comparison may return no difference
-for want of discriminating tasks rather than because none exists. Item 4 is
-the fix; otherwise this must be stated as a limitation before results, not
-after.
+All three conditions scored 4/4 in the pilot. Item 4 was the main fix: the
+held-out set now carries 10 of the 19 hard faults instead of 3. It is still
+29 easy / 13 medium / 10 hard, so a ceiling on the easy tier remains likely.
+Report results **by difficulty tier**, not pooled — a pooled number will be
+dominated by instances that every condition solves, and will read as "no
+difference" when the right statement is "no difference on tasks this easy".
 
 ### 8. Explanation validity needs two human raters
 `B15 PARTIAL`. The scoring code, the stratified sample and the Cohen kappa
@@ -92,7 +106,7 @@ not vendored — 2.2 GB. Needs a setup script or exact instructions.
 | | item | cost |
 |---|---|---|
 | 11 | Carry `seed` into the released instance record. It exists in `stage4-faults/instances/*/instances.json` and is a field the proposal lists. | trivial |
-| 12 | Fix `audit/AUDIT-PROMPT.md` rows A20 and A3 to quote the proposal, and re-run the audit. A20 currently passes a claim the proposal fails. | small |
+| ~~12~~ | ~~Fix `audit/AUDIT-PROMPT.md` rows A20 and A3.~~ **Done 30 Nov.** Both quote the proposal now; `split_evidence()` had the inverted rule written into code as `dev/tot >= 0.55` and now tests the right one. | done |
 | 13 | Note the fuzzer drifts: no `duplicate` operator, stacks capped at two by design, discrete scale factors rather than log-uniform, no model-card perturbation. | one paragraph |
 | 14 | Note the per-design fault spread: four designs outside the stated band, bandgap has no combined fault. | one line |
 
@@ -112,8 +126,10 @@ not vendored — 2.2 GB. Needs a setup script or exact instructions.
 
 ## Order of work
 
-1. **Item 4 now** — it expires the moment a held-out run starts.
-2. Item 6 while deciding; the measurements are already in the logs.
-3. Item 1, the held-out run. The long pole.
+1. ~~Item 4~~ — done.
+2. **Item 6 next**, before the held-out run: the measurements are already in
+   the logs, and adding hidden checks after results exist looks like moving
+   the goalposts.
+3. Item 1, the held-out run. The long pole — 468 runs, roughly $420.
 4. Items 2 and 3, report and push.
-5. Item 5 while writing the report; items 11–14 alongside.
+5. Item 5 while writing the report; items 11, 13 and 14 alongside.

@@ -21,7 +21,7 @@ more important than family-complete piloting. Stated as a limitation, not resolv
 
 | | count |
 |---|---|
-| instances | 84 (51 development / 33 held-out) |
+| instances | 84 (32 development / 52 held-out) |
 | by category | structural 30, parameter 23, combined 16, connectivity 15 |
 | by method | fuzzed 38, rule-based 30, combined 16 |
 | by difficulty | easy 42, medium 23, hard 19 |
@@ -146,12 +146,18 @@ held-out. **No group straddles the split.**
 
 ## Limitations
 
-- **Instance split is 61/39, not two-thirds/one-third.** The *design-level* split is 6/4 (60/40);
-  instance counts drift because yield varies per circuit.
+- **Instance split is 38/62 against a design-level 4/6 (40/60).** Instance counts drift from
+  design counts because yield varies per circuit. The split was redrawn on 30 November 2026,
+  before any held-out run: the first draw was 61/39 the other way, which inverted the proposal
+  and left 16 of 19 hard-tier faults on the development side. `lb_opamp_47_9` and
+  `bias_B1_beta_multiplier` moved; the hard tier is now 9 development / 10 held out.
 - **Combined faults are pairs only.** Three-or-more chains are supported by the patch format but
   were not generated: at two faults the simulate-rate is already 63%, and longer chains would mostly
   be rejected.
-- **Development has no multi-stage amplifier** (see Coverage).
+- **Development is now two families wide** — active filter and two-stage op-amp only. The
+  multi-stage amplifier, bias reference and voltage reference are all held out, so no
+  pilot can be run on them. This is the cost of putting the harder circuits on the
+  measured side, and it is the trade the redraw accepted.
 - **Role-based rule operators are LOADBench-shaped.** They identify the input pair and output device
   by net name, so on `fan_smc` and the flat references most faults came from fuzzing instead.
 - **Two PDKs in one dataset**: LOADBench circuits (and the filters built on them) use LOADBench's

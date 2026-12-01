@@ -31,7 +31,7 @@ It re-applies all 84 patches to the references shipped here, confirms both SHA-2
 |---|---|
 | circuits | 10 |
 | fault instances | 84 |
-| split | 51 development / 33 held-out |
+| split | 32 development / 52 held-out |
 | by category | combined 16, connectivity 15, parameter 23, structural 30 |
 | by how it was made | combined 16, fuzzed 38, rule_based 30 |
 | by difficulty | easy 42, hard 19, medium 23 |

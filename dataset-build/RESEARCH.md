@@ -10,7 +10,7 @@ From the course topic PDF and the revised proposal (`EECE7398_Final_Project_Prop
 - Every reference must pass electrical checks (nominal plus small supply/temperature variations) **before** any fault is injected.
 - Faults: connectivity, structural, parameter (rule-based, about 3 per design), plus seeded fuzzed faults (2–3 per design), all stored as reversible patches.
 - Keep an instance only if: reference passes, faulty netlist simulates but measurably fails a spec, patch reversal restores a pass, and it is distinct from other tasks.
-- Roughly two-thirds development, one-third held-out, split by design family so variants and related designs never straddle the split.
+- Roughly one-third development, two-thirds held-out, split by design family so variants and related designs never straddle the split. (This line read the other way round until 30 November 2026 and is where the inverted split originated; the proposal says development about one-third.)
 - Hidden tests authored separately (by a different team member) and frozen before agent runs.
 - Named sources in the proposal: Open-Source Analog Circuit Sizing Benchmark Suite (jialinlu), SGAnalog, LOADBench (extra amplifiers), SKY130 models. Analog Design Bench is methodology only.
 

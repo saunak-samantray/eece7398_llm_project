@@ -40,7 +40,7 @@ confirmed by running something, or marked NOT VERIFIED.
 | A17 | Acceptance rate recorded per generation method | proposal II.B | read it from the manifest AND recompute |
 | A18 | Instance record stores the full field list | proposal II.C | check every required field on every instance |
 | A19 | Agent-visible inputs separated from reference/patch/verifier | proposal II.C | check what a built task directory contains |
-| A20 | Design-level split, about two-thirds development | proposal II.C | count designs and instances per split |
+| A20 | Split: development about one-third, held-out about two-thirds | proposal II.C | count designs and instances per split |
 | A21 | No variants of one design cross the split | proposal II.C | check ancestry groups |
 | A22 | Dataset analysis covers coverage, categories, yield, recoverability, limits | Part 1 del. 3 | read the analysis, confirm each section exists |
 

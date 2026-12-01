@@ -49,10 +49,16 @@ def accept_evidence():
     return 'PASS','; '.join(f"{m} {v['retained']}/{v['candidates']}" for m,v in a.items())
 
 def split_evidence():
+    """The proposal: designs go to "development (about one-third) or held-out testing (about
+    two-thirds)". This check used to read dev/tot >= 0.55, which is the opposite, and so passed
+    the inverted split the project actually had. Fixed 30 Nov 2026 along with the split itself."""
     d=(ds.get('totals',{}) or {}).get('designs_by_split') or T.get('by_split')
     if not d: return 'NOT RUN','no split counts'
     dev=d.get('development',0); tot=sum(d.values())
-    return ('PASS' if tot and dev/tot>=0.55 else 'PARTIAL'),f'{dev}/{tot} designs development'
+    if not tot: return 'NOT RUN','no split counts'
+    f=dev/tot
+    ev=f'{dev}/{tot} development ({f:.0%}); the proposal asks for about one-third'
+    return ('PASS' if f<=0.42 else 'PARTIAL' if f<=0.50 else 'FAIL'),ev
 
 def ancestry_evidence():
     p=[x for x in ds.get('problems',[]) if x.startswith('ANCESTRY')]
@@ -74,10 +80,12 @@ CLAIMS=[
  ('A2','Four families covered','auto',lambda:(('PASS' if len(set(T.get('families_development',[]))|
         set(T.get('families_held_out',[])))>=4 else 'FAIL'),
         f"held-out families: {', '.join(T.get('families_held_out',[])) or '?'}")),
- ('A3','Sources primarily Sizing Suite + SGAnalog, LOADBench supplementary','FAIL',
-  '1 of 10 from the Sizing Suite, 0 from SGAnalog, 5 from LOADBench, 4 project-authored. '
-  'Provenance is recorded per circuit, which the proposal allows, but the sentence describing '
-  'the sources is wrong and must be corrected in the report.'),
+ ('A3','Candidates from LOADBench, SGAnalog, Analog Design Bench and HF schematic_images','FAIL',
+  'Of the four sources the proposal names, only LOADBench delivered: 5 circuits. SGAnalog, '
+  'Analog Design Bench and the Hugging Face set delivered none. One circuit (fan_smc) comes '
+  'from AnalogGym, which the proposal never names, and 4 are project-authored. Provenance is '
+  'recorded per circuit and the proposal does allow project-authored fallbacks, so the dataset '
+  'is defensible; the sentence listing the sources is not, and must be corrected in the report.'),
  ('A4','Every reference passes verification before fault injection','auto',ref_evidence),
  ('A5','References verified at supply and temperature variations','auto',
   lambda:('PASS','3 supplies x 3 temperatures = 9 points, enforced by generate.py as a gate')),
@@ -104,7 +112,7 @@ CLAIMS=[
  ('A19','Agent-visible inputs separated from reference and verifier','PASS',
   'task_builder.leak_check asserts no testbench, evaluator, grader, hidden tests or instances '
   'file in the workspace, and that no pre-fault line appears as a line in any readable file.'),
- ('A20','Design-level split, about two-thirds development','auto',split_evidence),
+ ('A20','Split: development about one-third, held-out about two-thirds','auto',split_evidence),
  ('A21','No variants of one design cross the split','auto',ancestry_evidence),
  ('A22','Dataset analysis covers the required topics','PASS',
   'DATASET-ANALYSIS.md has coverage, difficulty, solvability, verification, yield, split, limits.'),

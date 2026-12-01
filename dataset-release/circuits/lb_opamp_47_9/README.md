@@ -1,6 +1,6 @@
 # lb_opamp_47_9
 
-**Family** two stage opamp | **split** development | **PDK** LOADBench continuous SKY130 (reduced_sky130_combined) | **simulator** ngspice 45.2
+**Family** two stage opamp | **split** held_out | **PDK** LOADBench continuous SKY130 (reduced_sky130_combined) | **simulator** ngspice 45.2
 
 ## Where this circuit comes from
 

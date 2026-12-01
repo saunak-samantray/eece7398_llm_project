@@ -21,8 +21,9 @@ later restatement of it.
 Ten circuits, four families, specs and faults built the way the proposal said.
 Two things are out of line with the text we submitted:
 
-1. The development/held-out split is **inverted**. The proposal says about
-   one-third development. We built 61% development.
+1. The development/held-out split was **inverted** — the proposal says about
+   one-third development and we had built 61%. **Fixed on 30 November**, before
+   any held-out run. See F12.
 2. Three of the four named candidate sources contributed **nothing**, and one
    source we never named contributed a circuit.
 
@@ -37,7 +38,7 @@ report has to correct, and one of them changes what Part 2 can claim.
 | specs | F4 F5 | | |
 | faults | F6 F9 F10 | F7 F8 | |
 | record | | F11 | |
-| split | F13 | | F12 |
+| split | F12 F13 | | |
 | hidden tests | | F14 | |
 
 ---
@@ -196,24 +197,33 @@ present.
 
 Cheap fix: copy the seed through into the release.
 
-## F12 — the split. Broken, and it is backwards.
+## F12 — the split. Was broken; redrawn 30 November. Now fits.
 
 > "Designs and their variants, rule-based or fuzzed, are assigned to
 > development (**about one-third**) or held-out testing (**about two-thirds**)
 > before prompt tuning."
 
-Built:
+As first built, and as it stands now:
 
-| | development | held-out |
+| | first draw | redrawn |
 |---|---|---|
-| designs | 6 (60%) | 4 (40%) |
-| instances | 51 (61%) | 33 (39%) |
+| designs | 6 dev / 4 held-out | **4 dev / 6 held-out** |
+| instances | 51 dev (61%) / 33 held-out | **32 dev (38%) / 52 held-out (62%)** |
+| hard faults held out | 3 of 19 | **10 of 19** |
+| families in held-out | 4, one circuit each | 5 labels, two-stage has 2 circuits |
+| bias reference held out | no | **yes** |
 
-The proposal asks for the opposite. **The existing audit misses this** —
-`audit/AUDIT-PROMPT.md` row A20 states the claim as "about two-thirds
-development" and `AUDIT-REPORT.md` marks it PASS on "6/10 designs development".
-Row A3 is paraphrased wrongly too ("Sizing Suite + SGAnalog primary,
-LOADBench supplementary"), though it fails either way.
+The first draw asked for the opposite of what the proposal says.
+`lb_opamp_47_9` and `bias_B1_beta_multiplier` were moved to held-out; the
+change is recorded in `dataset-build/stage4-faults/circuits.py` and the audit
+now checks the claim the proposal actually makes. **The original audit missed it** —
+`audit/AUDIT-PROMPT.md` row A20 stated the claim as "about two-thirds
+development" and `AUDIT-REPORT.md` marked it PASS on "6/10 designs
+development". The check behind it tested `dev/tot >= 0.55`, which is the
+inverted rule written out in code. Row A3 was paraphrased wrongly too
+("Sizing Suite + SGAnalog primary, LOADBench supplementary"), though it failed
+either way. Both rows now quote the proposal, and the split check passes on
+the correct rule.
 
 What is provable: both rows contradict the proposal, and both match the
 framing of the Nov-27 status document, which describes an SGAnalog-primary
@@ -221,56 +231,43 @@ plan. What is **not** provable: that the audit was written from that document.
 All three files entered git in the same initial commit, so nothing orders
 them. The drift is evidenced; its cause is a guess and is left as one.
 
-Two consequences for the held-out set:
+What the first draw cost the held-out set, and what the redraw recovered:
 
 - **One circuit per family.** Held-out is `filter_F2` (filter), `fan_smc`
   (multi-stage), `lb_opamp_43_9` (two-stage), `ref_R1_bandgap` (reference).
   Results "by circuit family" will rest on a single circuit each.
-- **Bias references are absent from held-out entirely.** The beta multiplier is
-  development-only, so the family the proposal named first under biasing is
-  never tested.
-- **The hard faults are on the wrong side.** Held-out holds 3 of the 19
-  hard-tier instances; development holds 16. Held-out is 21 easy, 9 medium,
-  3 hard. The project's own pilot already concluded that "the hard tier ... is
-  where a difference could appear" (`stage5-eval/BUDGET.md`) after all three
-  conditions scored 4/4 on an easy-tier sample. The split as drawn points the
-  experiment at the easy end of the dataset.
+- **Bias references were absent from held-out entirely.** The beta multiplier
+  was development-only, so the family the proposal names first under biasing
+  would never have been tested. It is held out now.
+- **The hard faults were on the wrong side.** Held-out held 3 of the 19
+  hard-tier instances against development's 16. The project's own pilot had
+  already concluded that "the hard tier ... is where a difference could appear"
+  (`stage5-eval/BUDGET.md`), after all three conditions scored 4/4 on an
+  easy-tier sample. The first draw pointed the experiment at the easy end of
+  its own dataset. The hard tier is now 9 development / 10 held out.
 
-**The good news:** the split is still honest. All 14 real Claude runs were on
-`lb_opamp_1_1`, a development circuit. The held-out circuits appear in the run
-directory only under the `oracle` synthetic agent, which applies the known
-reverse patch and does no prompting. Nothing about agent behaviour was learned
-from held-out data.
+**Why redrawing was legal.** All 14 real Claude runs were on `lb_opamp_1_1`,
+which stays development. The circuits that moved appear in the run directory
+only under the `oracle` synthetic agent, which applies the known reverse patch
+and does no prompting. Nothing about agent behaviour had been learned from
+either of them, so moving them to held-out holds them out in fact and not just
+in name.
 
-So the split can still be redrawn. Moving `lb_opamp_47_9` (11 instances) and
-`bias_B1_beta_multiplier` (8) to held-out fixes four things at once:
+`bias_B1_beta_multiplier` alone carries 6 of the 19 hard faults, which is what
+made it the circuit worth moving. `filter_F1` and `lb_opamp_1_1` /
+`lb_opamp_8_7` had to stay development; they are tied by shared netlists.
 
-| | now | redrawn |
-|---|---|---|
-| development instances | 51 (61%) | 32 (38%) |
-| held-out instances | 33 (39%) | 52 (62%) |
-| hard faults held out | 3 of 19 | **10 of 19** |
-| families in held-out | 4, one circuit each | 4, two-stage gets 2 circuits |
-| bias reference held out | no | **yes** |
+Nothing re-simulated — the split is metadata, so no netlist, patch or
+measurement changed, and all 84 patches still reverse byte-for-byte. The cost
+is in Part 2: 52 instances x 3 conditions x 3 trials = **468 runs**, against
+297 under the first draw.
 
-Both circuits are legal to move: neither is embedded in another circuit nor
-embeds one (only `filter_F1`→`lb_opamp_1_1` and `filter_F2`→`lb_opamp_43_9`
-are tied), and neither has been touched by a real agent run.
-`bias_B1_beta_multiplier` alone carries 6 of the dataset's 19 hard faults,
-which is what makes it the circuit worth moving. `filter_F1` and
-`lb_opamp_1_1`/`lb_opamp_8_7` must stay development; they are tied by shared
-netlists.
-
-Cost either way:
-- **Redraw the split:** free in compute, nothing re-simulates, and it costs
-  more held-out runs in Part 2 (52 instances x 3 conditions x 3 trials = 468
-  runs, against 297 now).
-- **Keep it and amend the report:** free, but the proposal sentence must be
-  corrected and the thinness above must be stated as a limitation.
-
-The second is cheaper. The first is more defensible, and it is the one that
-also fixes the missing bias-reference family. Pick one before the held-out runs
-start; after they start, neither is available.
+**What it cost.** Development is now two families wide — active filter and
+two-stage op-amp. The multi-stage amplifier, bias reference and voltage
+reference are all held out, so no pilot can be run on any of them. That is the
+trade: the harder, more varied circuits went to the side that gets measured,
+and the side that gets tuned against became narrower. The report should say so
+rather than present the split as free.
 
 ## F13 — ancestry. Fits.
 
@@ -297,11 +294,15 @@ offset and H3 supply current (only where the testbench exposes the probe).
 | held-out circuit | instances | hidden checks beyond corners |
 |---|---|---|
 | `filter_F2_tow_thomas` | 10 | none |
+| `bias_B1_beta_multiplier` | 8 | none |
 | `fan_smc` | 7 | none |
 | `ref_R1_bandgap` | 5 | none |
 | `lb_opamp_43_9` | 11 | offset, supply current |
+| `lb_opamp_47_9` | 11 | offset, supply current |
 
-**22 of 33 held-out instances are graded on corner compliance alone.** For
+**30 of 52 held-out instances are graded on corner compliance alone.** The
+redraw improved the proportion — 22 of 52 now carry a second check, against 11
+of 33 before — but the majority still do not. For
 those, the hidden suite is the visible specs re-run at eight more
 supply/temperature points. That is a real independent check — feedback only
 ever simulates nominal — but it is much weaker than the proposal describes, and
@@ -340,10 +341,10 @@ of five is unchanged and still enforced.
 
 | | action | cost |
 |---|---|---|
-| 1 | Decide the split: redraw to one-third development, or amend the proposal sentence and declare the limitation. | free; decide before held-out runs |
+| 1 | ~~Decide the split.~~ **Done 30 Nov** — redrawn to 38% development, before any held-out run. | done |
 | 2 | Rewrite the sources sentence: LOADBench + AnalogGym + project-authored; SGAnalog, ADB and the HF set screened and dropped. | one paragraph |
 | 3 | Add hidden checks for the four circuits that have only corners. Slew rate is already measured. | small |
 | 4 | Carry `seed` into the released instance record. | trivial |
-| 5 | Correct `audit/AUDIT-PROMPT.md` rows A20 and A3 to quote the proposal, and re-run the audit. | small |
+| 5 | ~~Correct `audit/AUDIT-PROMPT.md` rows A20 and A3.~~ **Done 30 Nov** — both quote the proposal; the split check tested the inverted rule in code and now tests the right one. | done |
 | 6 | Note in the report: no `duplicate` operator, stacks capped at two by design, scale factors discrete not log-uniform, no model-card perturbation, four designs outside the per-design band, bandgap has no combined fault. | one paragraph |
 | 7 | Replace the proposal's 10 min / 20,000 token budget with the measured 900 s / 120,000, and say why. | one paragraph |
