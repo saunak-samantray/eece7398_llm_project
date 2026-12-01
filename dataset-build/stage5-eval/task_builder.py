@@ -78,7 +78,24 @@ def build(instance, cond, workdir, circuit=None, max_cand=5):
         (w/'.budget.json').write_text(json.dumps({'calls':0,'max':max_cand,'condition':cond}))
     leak_check(w,instance,circ)
     return w
+class LeakError(Exception):
+    """The agent workspace contains something that gives the answer away.
+
+    Its own type, not AssertionError, because build() calls leak_check internally: raised as an
+    AssertionError it was indistinguishable from any other failure, and the runner's per-job
+    handler filed it as an ordinary infrastructure failure and carried on. A leak is systematic
+    - the workspace is built the same way for every instance - so that would have excluded the
+    contaminated circuit from the results without leaving a trace of why."""
+
 def leak_check(w,instance=None,circuit=None):
+    """Fail loudly if anything the agent must not see ended up in the workspace. Every
+    assertion below is a leak, so all of them convert to LeakError."""
+    try:
+        return _leak_check(w,instance,circuit)
+    except AssertionError as e:
+        raise LeakError(str(e)) from None
+
+def _leak_check(w,instance=None,circuit=None):
     """Fail loudly if anything the agent must not see ended up in the workspace.
 
     Checks for the actual secrets, not keywords: the pre-fault line (which is the answer), the

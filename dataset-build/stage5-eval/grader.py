@@ -22,6 +22,7 @@ def _timeout(circ):
     return max(3600,int(ref*6))
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import hidden_tests
+from proc import run_contained
 from task_ctx import Circuit
 def grade(workdir,outdir,circuit):
     circ=circuit if isinstance(circuit,Circuit) else Circuit(circuit)
@@ -33,8 +34,10 @@ def grade(workdir,outdir,circuit):
         if not (w/f).exists(): return dict(legal=False,reason=f'missing {f}',verified_repair=False,visible_pass=False)
         shutil.copy2(w/f,o/f)                      # clean copy, outside the agent's reach
     res=o/'visible.json'
-    subprocess.run([sys.executable,str(REF/'evaluator.py'),str(o/'dut.spice'),str(res),str(o/'vis'),
-                    str(o/'params.cir')],capture_output=True,text=True,timeout=_timeout(circ))
+    # the evaluator spawns ngspice; on a timeout both must go, or the next grading inherits
+    # a core that is already busy
+    run_contained([sys.executable,str(REF/'evaluator.py'),str(o/'dut.spice'),str(res),str(o/'vis'),
+                   str(o/'params.cir')],capture_output=True,text=True,timeout=_timeout(circ))
     if not res.exists(): return dict(legal=False,reason='evaluator produced no result',verified_repair=False,visible_pass=False)
     d=json.loads(res.read_text())
     per={}

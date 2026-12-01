@@ -7,7 +7,9 @@ without model access. They are NOT a substitute for the experiment and are never
 """
 import json,subprocess,sys,shutil
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
+from proc import run_contained
 from patches import apply_any as apply
 S4=next(d for d in Path(__file__).resolve().parents if (d/'dataset-build').is_dir())/'dataset-build/stage4-faults'
 # masking/sabotage below are LOADBench-op-amp-specific diagnostics: they target that family's
@@ -112,7 +114,10 @@ def claude_code(w,cond,inst,model=None,max_turns=30,timeout=None,token_budget=No
     token_budget=token_budget or TOKEN_BUDGET
     cmd=claude_cmd(cond,max_turns,model); t0=time.time()
     try:
-        p=subprocess.run(cmd,cwd=w,capture_output=True,text=True,timeout=timeout,stdin=subprocess.DEVNULL)
+        # run_contained, not subprocess.run: on a timeout this kills the CLI's whole process
+        # group, so the simulate.py and ngspice it started die with it instead of being
+        # reparented to init and holding a core for the rest of the run.
+        p=run_contained(cmd,cwd=w,capture_output=True,text=True,timeout=timeout,stdin=subprocess.DEVNULL)
     except subprocess.TimeoutExpired as e:
         # the proposal submits the latest legal candidate at termination; a timeout is a
         # measurement, not a lost trial, so it is recorded with whatever the agent left behind

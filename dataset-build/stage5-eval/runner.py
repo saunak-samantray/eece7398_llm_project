@@ -16,6 +16,15 @@ from concurrent.futures import ThreadPoolExecutor
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 import task_builder,grader,agents,task_ctx
+
+class FatalRunError(Exception):
+    """Invalidates the experiment rather than one job, so one() never swallows it.
+
+    A leak is systematic: the workspace is built the same way for every instance, so a leak in
+    one is a leak in all of that circuit's. Recorded as an ordinary job failure it would be
+    excluded from the rates like any other, and the contaminated circuit would simply vanish
+    from the results with nothing to show it had ever been there."""
+
 from task_ctx import Circuit
 
 def environment(agent_names):
@@ -49,7 +58,7 @@ def _one(job):
     suffix='' if trial==1 else f'__t{trial}'
     tag=f"{inst['circuit_id']}__{inst['name']}__{cond}__{agent_name}{suffix}"
     w=HERE/'runs'/tag/'workspace'
-    task_builder.build(inst,cond,w,circ)
+    task_builder.build(inst,cond,w,circ)              # calls leak_check itself
     task_builder.leak_check(w,inst,circ)              # re-check after build
     t0=time.time()
     try: res=agents.AGENTS[agent_name](w,cond,inst)
@@ -106,6 +115,8 @@ def one(job):
     inst,cond,agent_name,trial=job
     try:
         r=_one(job)
+    except (FatalRunError,task_builder.LeakError):
+        raise                                  # stop everything; rows already on disk survive
     except Exception as e:
         r=dict(circuit=inst['circuit_id'],family=inst['family'],split=inst['split'],
                instance=inst['name'],fault_category=inst['category'],
