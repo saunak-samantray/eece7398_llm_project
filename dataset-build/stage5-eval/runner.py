@@ -42,9 +42,12 @@ def environment(agent_names):
     return env
 
 def one(job):
-    inst,cond,agent_name=job
+    inst,cond,agent_name,trial=job
     circ=Circuit(inst['circuit_id'])
-    tag=f"{inst['circuit_id']}__{inst['name']}__{cond}__{agent_name}"
+    # trial 1 keeps the original directory name, so a single-trial run is byte-for-byte the
+    # same job it was before --trials existed and the pilot stays comparable.
+    suffix='' if trial==1 else f'__t{trial}'
+    tag=f"{inst['circuit_id']}__{inst['name']}__{cond}__{agent_name}{suffix}"
     w=HERE/'runs'/tag/'workspace'
     task_builder.build(inst,cond,w,circ)
     task_builder.leak_check(w,inst,circ)              # re-check after build
@@ -58,7 +61,7 @@ def one(job):
     return dict(circuit=inst['circuit_id'],family=inst['family'],split=inst['split'],
                 instance=inst['name'],fault_category=inst['category'],
                 generation_method=inst['generation_method'],difficulty=inst.get('difficulty'),
-                condition=cond,agent=agent_name,agent_error=res.get('error'),
+                condition=cond,agent=agent_name,trial=trial,agent_error=res.get('error'),
                 agent_meta={k:v for k,v in res.items()
                     if k in ('turns','cost_usd','duration_ms','wall_s','exit_code','result','applied','note',
                              'tokens_in','tokens_out','tokens_total','tokens_cache_read','models',
@@ -89,6 +92,12 @@ def main():
     ap.add_argument('--split',default='development',choices=['development','held_out','all'])
     ap.add_argument('--instances',default='')
     ap.add_argument('--workers',type=int,default=4)
+    ap.add_argument('--trials',type=int,default=1,
+                    help='repeat every (instance, condition, agent) this many times. The proposal '
+                         'targets 3. Trials are the outermost loop on purpose: trial 1 completes '
+                         'across EVERY instance before trial 2 starts anywhere, so an interrupted '
+                         'run leaves full coverage at lower precision rather than part of the '
+                         'task set at full precision.')
     ap.add_argument('--out',default='results.json')
     ap.add_argument('--time-budget',type=float,default=None,
                     help='hard per-task wall cap in seconds (enforced)')
@@ -102,9 +111,10 @@ def main():
     sel=[i for c in cids for i in Circuit(c).instances()]
     if a.instances: sel=[i for i in sel if i['name'] in a.instances.split(',')]
     agl=a.agents.split(','); cnd=a.conditions.split(',')
-    jobs=[(i,c,g) for g in agl for c in cnd for i in sel]
+    jobs=[(i,c,g,tr) for tr in range(1,a.trials+1) for g in agl for c in cnd for i in sel]
     stub=[g for g in agl if g not in agents.REAL_AGENTS]
-    print(f'circuits: {len(cids)}  instances: {len(sel)}  conditions: {len(cnd)}  agents: {len(agl)}')
+    print(f'circuits: {len(cids)}  instances: {len(sel)}  conditions: {len(cnd)}  '
+          f'agents: {len(agl)}  trials: {a.trials}')
     print(f'{len(jobs)} runs\n')
     with ThreadPoolExecutor(a.workers) as ex: rows=list(ex.map(one,jobs))
     note=('Contains STUB agents, which prove the loop (isolation, feedback, budget, grader, '

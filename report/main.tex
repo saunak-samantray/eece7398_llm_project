@@ -1,0 +1,213 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{url,cite,booktabs,graphicx,xcolor}
+
+% Numbers about the dataset come from dataset.json via refresh.py. Run it before compiling.
+\input{numbers}
+
+% Anything still waiting on the held-out run. Nothing else in this document is a placeholder.
+\newcommand{\PENDING}[1]{\textcolor{red}{\textbf{[PENDING: #1]}}}
+
+\begin{document}
+
+\title{Simulation-Guided Circuit Debugging and Repair with Frontier LLM Agents\\
+\large\textit{EECE 7398 Final Report}}
+
+\author{\IEEEauthorblockN{Pratosh Karthikeyan, Saunak Samantray, Jingshu Yang}
+\IEEEauthorblockA{Northeastern University, Boston, MA, USA\\
+Topic 3: Circuit Debugging and Repair $|$ Part 1 + Part 2 Option A}}
+
+\maketitle
+
+\begin{abstract}
+An electronic circuit can simulate successfully while violating its intended electrical
+specifications. We present a reproducible debugging benchmark of \nInstances{} reversible
+fault instances injected into \nCircuits{} verified analog circuits, and an evaluation of
+Claude agents under three feedback conditions. Every reference passes its specifications at
+nine supply and temperature points before any fault is injected; every fault is a
+hash-checked patch that restores the reference exactly when reversed. Repairs are graded by
+an isolated grader whose hidden tests use stimuli no feedback condition exposes.
+\PENDING{one sentence of headline result} We report negative findings where they occur, and
+state explicitly which of our proposal's claims the data overturned.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Circuit debugging, LLM agents, SPICE simulation, electrical verification, benchmark
+construction, fuzzing.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\PENDING{tighten once results exist} Circuit repair requires more than producing a
+syntactically valid netlist. A changed connection or component value may preserve simulator
+execution while altering bias, gain, frequency response, or stability. We measure how
+reliably frontier LLM agents restore specified electrical behaviour, and whether their stated
+diagnoses identify the actual cause.
+
+\section{Related Work}
+VERA~\cite{vera} generates recoverable tasks from verified circuits;
+AnalogVerifier~\cite{analogverifier} treats specification-based verification; Analog Design
+Bench~\cite{adb} evaluates design agents with isolated electrical tests. Our circuits are
+closer to practical analog design, where faults interact with biasing, loading and
+multi-stage behaviour.
+
+\section{Benchmark Construction}
+
+\subsection{Reference circuits}
+\nCircuits{} circuits across four families: active filters, a multi-stage amplifier,
+five two-stage transistor-level op-amps, and bias and voltage references.
+
+\paragraph*{Correction to the proposal} The proposal named LOADBench, SGAnalog, the Analog
+Design Bench repository and a Hugging Face netlist dataset as candidate sources. Only
+LOADBench delivered usable designs, contributing five circuits. SGAnalog, Analog Design Bench
+and the Hugging Face set were screened and dropped for model incompatibility or missing
+testbench context. One circuit comes from the AnalogGym sizing suite, which the proposal did
+not name, and four are project-authored from textbook topologies under the provision the
+proposal made for that case. Provenance, licence and upstream revision are recorded per
+circuit.
+
+\subsection{Specifications and verification}
+Each circuit has measurable specifications with tolerance bands, fixed stimuli, and DC or AC
+analyses in ngspice 45.2. Limits are derived by a uniform rule from each circuit's verified
+worst case, never hand-tuned per circuit. Every reference passes every specification at all
+nine points of a three-supply by three-temperature grid; that is the precondition for
+injecting any fault.
+
+\subsection{Fault generation}
+\nInstances{} retained instances: \nStructural{} structural, \nParameter{} parameter,
+\nConnectivity{} connectivity, \nCombined{} combined. \nRuleBased{} rule-based and
+\nFuzzed{} fuzzed. Every mutation is a reversible JSON patch; all \nInstances{} reverse to a
+byte-identical reference.
+
+\paragraph*{Correction to the proposal} The fuzzer implements neither element duplication nor
+model-card perturbation, draws scale factors from four fixed values rather than a log-uniform
+distribution, and caps combined faults at two edits rather than one to three. Those are
+limits of the implementation, not of the format.
+
+\subsection{Rejections and yield}
+\nRejSim{} candidates did not simulate, \nRejSpec{} still passed every specification, and
+\nRejDup{} duplicated a retained instance. Acceptance by method is reported in
+Table~\ref{tab:yield}.
+
+\subsection{Split and leakage control}
+\nDev{} instances development, \nHeld{} held out, assigned at design level so that no two
+circuits sharing a netlist straddle the line.
+
+\paragraph*{Correction to the proposal} The split was first drawn with \nHeld{} and \nDev{}
+reversed, which inverted the proposal's own one-third / two-thirds assignment and left 16 of
+19 hard-tier faults on the development side. It was redrawn on 30 November 2026, before any
+held-out run and before any real agent run touched either circuit that moved. The audit check
+that should have caught this had the inverted rule written into its code.
+
+\section{Evaluation Design}
+
+\subsection{Task contract}
+The agent receives the faulty netlist, the visible specifications with numerical limits,
+permitted operating ranges and edit rules, and may edit only the netlist. The reference, the
+injected patch, the verifier and the hidden tests are withheld; a leak check asserts after
+every workspace build that no protected file and no pre-fault line is present.
+
+\subsection{Conditions}
+A, no simulator. B, raw permitted ngspice output. C, a structured wrapper reporting each
+visible metric, its target interval, pass/fail and deviation, without identifying faulty
+components or revealing hidden checks. B and C run the same simulations at the same point.
+
+\subsection{Budgets}
+Five candidate netlists per task in all conditions; at most one simulation per candidate in B
+and C; zero in A.
+
+\paragraph*{Correction to the proposal} The proposal set ten minutes and 20{,}000
+input-plus-output tokens per task. A twelve-task development pilot measured the cheapest task
+in the cheapest condition at 23{,}116 tokens, so that cap would have terminated every task
+mid-repair and read as agent failure. Budgets were re-derived from the pilot and frozen at
+900\,s and 120{,}000 tokens before any held-out run.
+
+\subsection{Hidden tests}
+Authored separately from the visible specifications and the feedback wrapper, run outside the
+agent workspace, frozen before any held-out run. H1 applies the disclosed specifications at
+the eight non-nominal grid points, which no feedback condition simulates. H2 and H3 bound
+input offset and quiescent supply current. H4 reads quantities each deck already computes and
+the visible evaluator never reports, including the slew rate the op-amp testbenches have
+measured all along. H5 bounds the drift of a reference quantity across the grid. Limits are
+derived from each reference's own worst case relaxed by a fixed factor, not chosen.
+
+\subsection{Diagnosis scoring}
+Before each candidate edit the agent emits suspected elements, fault category, a
+symptom-to-cause explanation and the intended edit. Localization, category and
+diagnosis-edit consistency are scored automatically against the recorded fault.
+\PENDING{explanation validity: two raters, Cohen's kappa}
+
+\section{Results}
+\PENDING{everything in this section}
+
+\begin{table}[t]\caption{Fuzzing yield by generation method}\label{tab:yield}
+\centering\begin{tabular}{lrrr}\toprule
+method & candidates & retained & rate\\\midrule
+rule-based & 37 & \nRuleBased{} & 81\%\\
+fuzzed & 64 & \nFuzzed{} & 59\%\\
+combined & 30 & \nCombined{} & 53\%\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Verified repair rate}
+\PENDING{by condition, with numerators and denominators}
+
+\subsection{By difficulty tier}
+Reported by tier rather than pooled. The held-out set is \nEasy{} easy, \nMedium{} medium and
+\nHard{} hard across the whole dataset; a pooled figure is dominated by instances every
+condition solves. \PENDING{table}
+
+\subsection{By family, category and generation method}
+\PENDING{tables}
+
+\subsection{Specification overfitting}
+Repairs that pass every visible specification but fail a hidden check. \PENDING{rate}
+
+\subsection{Cost}
+Candidate edits, simulator calls, wall time and tokens per condition. In the development
+pilot condition C reached the same outcomes in roughly two-thirds the wall time and tokens of
+A and B; whether that survives on held-out tasks is reported here. \PENDING{table}
+
+\subsection{Diagnosis validity}
+\PENDING{localization, category, consistency, explanation validity, kappa, and the
+cross-tabulation of success against diagnosis validity}
+
+\section{Discussion}
+\PENDING{written against the results}
+
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Scale.} \nCircuits{} circuits and \nInstances{} instances. Conclusions are
+descriptive.
+\item \textbf{Family coverage in the held-out set.} Three of its four families are
+represented by a single circuit, so any by-family result rests on one design.
+\item \textbf{Development breadth.} After the split was redrawn, development spans two
+families, so the multi-stage amplifier and both references cannot be piloted on.
+\item \textbf{Ceiling.} All three conditions solved every task in the development pilot.
+Where conditions do not separate, we report that as an absence of discrimination on tasks of
+that difficulty, not as evidence of equivalence.
+\item \textbf{Hidden suite independence.} The hidden checks and the quantities they read are
+separate from the visible ones, but they share one simulation run with the grader rather than
+using their own deck.
+\item \textbf{Freeze dates before version control.} The project had no version control until
+28 November 2026. That the hidden suite was frozen before any agent run is true as far as we
+know but cannot be evidenced for work predating that date.
+\item \textbf{Contamination.} The design-level split prevents overlap among our own variants.
+It cannot rule out that a proprietary model has seen a public source circuit.
+\end{itemize}
+
+\section{Conclusion}
+\PENDING{written last}
+
+\begin{thebibliography}{8}
+\bibitem{vera} VERA, ``Training Beyond Reach: Recursive Self-Improvement with Verifiable
+Circuit Tasks,'' ICLR 2027 submission.
+\bibitem{analogverifier} ``AnalogVerifier: A Neuro-Symbolic Framework for Analog Circuit
+Verification,'' ICML 2026.
+\bibitem{adb} Analog Design Bench Team, ``Long-Horizon Analog Design Bench,''
+arXiv:2609.33356, 2026.
+\bibitem{ngspice} ngspice project. \url{https://ngspice.sourceforge.io/}
+\bibitem{loadbench} ``LOADBench: A Large Open Analog Dataset and Benchmark for Machine
+Learning in IC Design,'' arXiv:2610.21591, 2026.
+\bibitem{sky130} SkyWater Technology and Google, ``SKY130 Open Source PDK.''
+\end{thebibliography}
+
+\end{document}

@@ -70,6 +70,10 @@ re-verified by `audit/verify_dataset.py`: 84/84 reversible, 0 problems.
 
 These are **not** in the repository and must be installed first.
 
+Run `./setup.sh check` to see what is missing on a fresh machine, `./setup.sh ngspice`
+to build the simulator, and `./setup.sh verify` to prove the result by simulating a
+reference circuit over its full nine-point grid.
+
 1. **ngspice 45.2**, built to `tools/ngspice-45.2/bin/ngspice`.
    The evaluators look for exactly that path, walking up from their own location.
 2. **SKY130 PDK**, two variants:

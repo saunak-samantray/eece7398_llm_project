@@ -245,6 +245,9 @@ def build_fault(cid,circ,inst,dut,par,devs,nets,ports,dev_names,vis,refac,refmet
     return dict(circuit=cid,name=name,category=inst['category'],method=inst['generation_method'],
                 difficulty=inst['difficulty'],n_faults=inst.get('n_faults',1),
                 operators=kinds,targets=[p['target'] for p in parts_of(patch)],
+                # the proposal lists the generator seed among the fields each instance stores;
+                # a chained fault carries one per link, so this is always a list
+                seeds=[p.get('seed') for p in parts_of(patch)],
                 failing_specs=inst['failing_specs'],target_file=inst['target_file'],
                 conditions_failing=(inst.get('grid') or {}).get('conditions_failing'),
                 metrics_nominal=inst.get('metrics_nominal'),
