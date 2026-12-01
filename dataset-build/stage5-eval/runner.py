@@ -116,6 +116,17 @@ def main():
     if a.instances: sel=[i for i in sel if i['name'] in a.instances.split(',')]
     agl=a.agents.split(','); cnd=a.conditions.split(',')
     jobs=[(i,c,g,tr) for tr in range(1,a.trials+1) for g in agl for c in cnd for i in sel]
+    # Longest job first. Grading cost differs by two orders of magnitude between circuits
+    # (fan_smc re-simulates for ~46 min, the Tow-Thomas filter for ~6 s), so leaving the slow
+    # ones until last means idle workers waiting on a single straggler. Starting them first
+    # costs nothing and removes that tail. Trial order is preserved: trial 1 still finishes
+    # everywhere before trial 2 begins.
+    try:
+        cost=json.loads((HERE.parent.parent/'audit/results/circuits.json').read_text())
+        secs={k:v.get('ref_seconds',0) for k,v in cost.items()}
+        jobs.sort(key=lambda j:(j[3],-secs.get(j[0]['circuit_id'],0)))
+    except Exception:
+        pass                       # no measurements on disk: run in natural order
     stub=[g for g in agl if g not in agents.REAL_AGENTS]
     print(f'circuits: {len(cids)}  instances: {len(sel)}  conditions: {len(cnd)}  '
           f'agents: {len(agl)}  trials: {a.trials}')
