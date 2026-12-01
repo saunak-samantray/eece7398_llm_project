@@ -86,30 +86,70 @@ HIDDEN_LIMITS_PER_CIRCUIT={
   }
  },
  "lb_opamp_1_1": {
+  "offset_abs_V": {
+   "op": "<",
+   "limit": 0.05
+  },
+  "idd_abs_A": {
+   "op": "<",
+   "limit": 0.005
+  },
   "slew_min_Vs": {
    "op": ">",
    "limit": 236000000.0
   }
  },
  "lb_opamp_33_7": {
+  "offset_abs_V": {
+   "op": "<",
+   "limit": 0.0514
+  },
+  "idd_abs_A": {
+   "op": "<",
+   "limit": 0.0798
+  },
   "slew_min_Vs": {
    "op": ">",
    "limit": 10400000.0
   }
  },
  "lb_opamp_43_9": {
+  "offset_abs_V": {
+   "op": "<",
+   "limit": 0.05
+  },
+  "idd_abs_A": {
+   "op": "<",
+   "limit": 0.005
+  },
   "slew_min_Vs": {
    "op": ">",
    "limit": 17700000.0
   }
  },
  "lb_opamp_47_9": {
+  "offset_abs_V": {
+   "op": "<",
+   "limit": 0.05
+  },
+  "idd_abs_A": {
+   "op": "<",
+   "limit": 0.0184
+  },
   "slew_min_Vs": {
    "op": ">",
    "limit": 828000000.0
   }
  },
  "lb_opamp_8_7": {
+  "offset_abs_V": {
+   "op": "<",
+   "limit": 0.05
+  },
+  "idd_abs_A": {
+   "op": "<",
+   "limit": 0.005
+  },
   "slew_min_Vs": {
    "op": ">",
    "limit": 8320000.0

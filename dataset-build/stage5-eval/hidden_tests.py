@@ -115,17 +115,20 @@ def run(dut,params,workdir,circuit,precomputed=None,case_dir=None):
                                points=len(h1),detail=h1)
     # H2/H3: only where the testbench supplies the probe
     probes=_probe_log(Path(case_dir) if case_dir else w/'grid')
+    per=HIDDEN_LIMITS_PER_CIRCUIT.get(circ.cid,{})
     applicable=[]
     for key,label in (('offset_abs_V','H2_offset'),('idd_abs_A','H3_supply_current')):
         if key not in circ.probes:
             results[label]=dict(applicable=False,reason='testbench does not expose this quantity')
             continue
-        s=HIDDEN_LIMITS[key]; v=probes.get(key)
+        # a per-circuit limit wins, exactly as it does for H4. Reading the family default
+        # directly here is what made lb_opamp_47_9 impossible: its reference draws 9.2 mA
+        # against a 5 mA default, so no repair, not even restoring the reference, could pass.
+        s=per.get(key) or HIDDEN_LIMITS[key]; v=probes.get(key)
         ok=(v is not None and (v<s['limit'] if s['op']=='<' else v>s['limit']))
         results[label]=dict(applicable=True,value=v,limit=s['limit'],passed=ok)
         applicable.append(ok)
     # H4: log probes - quantities the deck computes and the visible evaluator never reports
-    per=HIDDEN_LIMITS_PER_CIRCUIT.get(circ.cid,{})
     h4={}
     for key in circ.probes:
         if key in ('offset_abs_V','idd_abs_A'): continue

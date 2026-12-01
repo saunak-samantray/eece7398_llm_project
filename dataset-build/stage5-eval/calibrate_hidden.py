@@ -18,11 +18,11 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 import hidden_tests
-from task_ctx import Circuit,HIDDEN_PROBES,S4
+from task_ctx import Circuit,HIDDEN_PROBES,HIDDEN_LIMITS,S4
 
 STORE=HERE.parent.parent/'audit/results/work-circuits'
 DIRECTION={'slew_min_Vs':'>','vo_dc_offset_V':'<','psrr_worst_dB':'<','cmrr_dc_dB':'<',
-           'vout_tempdrift_V':'<'}
+           'vout_tempdrift_V':'<','offset_abs_V':'<','idd_abs_A':'<'}
 # Which visible quantity each reference circuit must hold steady across the grid, and how the
 # spread is formed. Only the two references: every other circuit has a log probe instead.
 SPREAD_OF={'bias_B1_beta_multiplier':('iout1_A','ratio'),
@@ -61,13 +61,28 @@ def main():
         print(f'   {len(cases)} stored points, all matching the current reference')
         probes=hidden_tests._probe_log(STORE/cid/'ref')
         for k in HIDDEN_PROBES[cid]:
-            if k in ('offset_abs_V','idd_abs_A'): continue
             v=probes.get(k); op=DIRECTION[k]
             if v is None:
+                if k in HIDDEN_LIMITS:
+                    # the family default applies and the testbench does not expose the probe,
+                    # so there is nothing to calibrate and nothing that can fail
+                    print(f'   {k:18} not exposed by this testbench; family default stands')
+                    continue
                 print(f'   {k:18} NOT MEASURED in the stored runs')
                 problems.append((cid,f'{k} missing')); continue
             lim=hidden_tests._derive(op,v,k)
-            print(f'   {k:18} worst={v:<14.6g} -> {op} {lim:g}')
+            fam=HIDDEN_LIMITS.get(k)
+            note=''
+            if fam is not None and op=='<' and lim>fam['limit']:
+                # Loosen the family default only where this circuit's own reference cannot
+                # meet it. Never tighten below it: that would change circuits whose results
+                # are already in hand. offset_abs_V and idd_abs_A used to skip this entirely,
+                # so a single 5 mA default stood for five op-amps whose references draw
+                # anywhere from 0.01 mA to 40 mA.
+                note=f'   (family default {fam["limit"]:g} cannot be met by this reference)'
+            elif fam is not None and op=='<':
+                lim=fam['limit']; note='   (family default, which this reference meets)'
+            print(f'   {k:18} worst={v:<14.6g} -> {op} {lim:g}{note}')
             out.setdefault(cid,{})[k]=dict(op=op,limit=lim)
         if cid in SPREAD_OF:
             metric,kind=SPREAD_OF[cid]
@@ -97,6 +112,20 @@ def main():
         import task_ctx as TC
         importlib.reload(TC)
         bad=0
+        print('\n-- every applicable limit vs the reference, family defaults included --')
+        for cid in sorted(HIDDEN_PROBES):
+            probes=hidden_tests._probe_log(STORE/cid/'ref')
+            per=TC.HIDDEN_LIMITS_PER_CIRCUIT.get(cid,{})
+            for k in ('offset_abs_V','idd_abs_A'):
+                if k not in Circuit(cid).probes: continue
+                s=per.get(k) or TC.HIDDEN_LIMITS[k]
+                v=probes.get(k)
+                ok=(v is not None and (v<s['limit'] if s['op']=='<' else v>s['limit']))
+                if not ok: bad+=1
+                src='per-circuit' if per.get(k) else 'family default'
+                print(f"  {cid:28} {k:14} {v if v is None else f'{v:.4g}'} vs "
+                      f"{s['op']}{s['limit']:g} ({src}) {'ok' if ok else '*** REFERENCE FAILS ***'}")
+        print()
         for cid in sorted(HIDDEN_PROBES):
             probes=hidden_tests._probe_log(STORE/cid/'ref')
             per=TC.HIDDEN_LIMITS_PER_CIRCUIT.get(cid,{})
