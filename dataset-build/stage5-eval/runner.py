@@ -9,7 +9,7 @@ Selection:  --circuit a,b   explicit circuits
             --split held_out | development
             (default: development, so held-out is never touched by accident)
 """
-import json,sys,argparse,platform,subprocess,time,collections
+import json,sys,argparse,platform,subprocess,time,collections,threading
 from datetime import datetime,timezone
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -41,7 +41,7 @@ def environment(agent_names):
         env['prompt']=agents.AGENT_PROMPT             # B19: the exact prompt every agent received
     return env
 
-def one(job):
+def _one(job):
     inst,cond,agent_name,trial=job
     circ=Circuit(inst['circuit_id'])
     # trial 1 keeps the original directory name, so a single-trial run is byte-for-byte the
@@ -55,13 +55,21 @@ def one(job):
     try: res=agents.AGENTS[agent_name](w,cond,inst)
     except Exception as e: res=dict(edits=0,sim_calls=0,error=str(e))
     wall=round(time.time()-t0,2)
-    g=grader.grade(w,HERE/'runs'/tag/'graded',circ)
+    # The agent's own record - tokens, cost, turns - used to live only in this variable, so
+    # when the run of 30 Nov died every completed run lost it. Write it beside the workspace
+    # before anything slow happens.
+    (HERE/'runs'/tag/'agent.json').write_text(json.dumps(res,indent=1,default=str))
+    # Grading re-simulates nine points of a circuit that can need 46 min of CPU. Agent calls
+    # wait on the network and may run wide; simulators may not, or they all overrun their cap
+    # together - which is exactly how the first held-out attempt died.
+    with GRADE_SEM:
+        g=grader.grade(w,HERE/'runs'/tag/'graded',circ)
     b=json.loads((w/'.budget.json').read_text()) if (w/'.budget.json').exists() else {'calls':0}
     diag=[json.loads(l) for l in (w/'diagnosis.jsonl').read_text().splitlines() if l.strip()]
     return dict(circuit=inst['circuit_id'],family=inst['family'],split=inst['split'],
                 instance=inst['name'],fault_category=inst['category'],
                 generation_method=inst['generation_method'],difficulty=inst.get('difficulty'),
-                condition=cond,agent=agent_name,trial=trial,agent_error=res.get('error'),
+                condition=cond,agent=agent_name,trial=trial,infra_error=None,agent_error=res.get('error'),
                 agent_meta={k:v for k,v in res.items()
                     if k in ('turns','cost_usd','duration_ms','wall_s','exit_code','result','applied','note',
                              'tokens_in','tokens_out','tokens_total','tokens_cache_read','models',
@@ -75,12 +83,48 @@ def one(job):
                 **{k:g[k] for k in ('legal','visible_pass','hidden_pass','verified_repair')},
                 visible_detail=g.get('visible_detail'),hidden_detail=g.get('hidden_detail'))
 
+GRADE_SEM=threading.Semaphore(8)      # replaced in main() once --grade-workers is known
+ROWLOCK=threading.Lock(); ROWFILE=[None]; DONE=[0]; NJOBS=[0]
+
+def _record(r):
+    """Append one finished row to disk the moment it exists. The whole 156-run result set used
+    to be held in memory until the last job returned, so a single failure anywhere threw all of
+    it away."""
+    with ROWLOCK:
+        DONE[0]+=1
+        if ROWFILE[0] is not None:
+            with ROWFILE[0].open('a') as f: f.write(json.dumps(r,default=str)+'\n')
+        flag=('INFRA-FAIL' if r.get('infra_error') else
+              'verified' if r.get('verified_repair') else '-')
+        print(f"[{DONE[0]}/{NJOBS[0]}] {str(r['circuit'])[:18]:19s} "
+              f"{str(r['instance'])[:22]:23s} {r['condition']} {flag}",flush=True)
+
+def one(job):
+    """Never raises. A job that dies records itself as an infrastructure failure and the other
+    155 carry on; previously one grading timeout propagated out of ex.map and destroyed a
+    two-hour run that had nothing written to disk."""
+    inst,cond,agent_name,trial=job
+    try:
+        r=_one(job)
+    except Exception as e:
+        r=dict(circuit=inst['circuit_id'],family=inst['family'],split=inst['split'],
+               instance=inst['name'],fault_category=inst['category'],
+               generation_method=inst['generation_method'],difficulty=inst.get('difficulty'),
+               condition=cond,agent=agent_name,trial=trial,
+               infra_error=f'{type(e).__name__}: {e}'[:600],agent_error=None,agent_meta={},
+               wall_seconds=None,edits=None,edits_source=None,sim_calls=0,budget_max=0,
+               diagnoses=0,diagnosis_records=[],legal=None,visible_pass=None,hidden_pass=None,
+               verified_repair=None,visible_detail=None,hidden_detail=None)
+    _record(r)
+    return r
+
 def aggregate(rows,keys=('family','fault_category','generation_method','difficulty')):
     """B18: verified repair rate broken out by each dimension, with numerators and denominators."""
     out={}
     for k in keys:
         d=collections.defaultdict(lambda:collections.defaultdict(lambda:[0,0]))
         for r in rows:
+            if r.get('infra_error'): continue    # harness failure, not an agent result
             cell=d[r.get(k)][r['condition']]
             cell[0]+=bool(r['verified_repair']); cell[1]+=1
         out[k]={str(kk):{c:{'verified':v[0],'tasks':v[1],
@@ -102,6 +146,11 @@ def main():
                          'across EVERY instance before trial 2 starts anywhere, so an interrupted '
                          'run leaves full coverage at lower precision rather than part of the '
                          'task set at full precision.')
+    ap.add_argument('--grade-workers',type=int,default=0,
+                    help='how many gradings may re-simulate at once. 0 means min(8, workers). '
+                         'This is the CPU-bound half of the job: ngspice is single-threaded and '
+                         'one nine-point grading of fan_smc is ~46 min of CPU, so letting all '
+                         'the workers grade at once makes every one of them miss its cap.')
     ap.add_argument('--out',default='results.json')
     ap.add_argument('--time-budget',type=float,default=None,
                     help='hard per-task wall cap in seconds (enforced)')
@@ -131,6 +180,13 @@ def main():
     print(f'circuits: {len(cids)}  instances: {len(sel)}  conditions: {len(cnd)}  '
           f'agents: {len(agl)}  trials: {a.trials}')
     print(f'{len(jobs)} runs\n')
+    global GRADE_SEM
+    GRADE_SEM=threading.Semaphore(a.grade_workers or min(8,a.workers))
+    NJOBS[0]=len(jobs)
+    ROWFILE[0]=HERE/(a.out+'.jsonl'); ROWFILE[0].write_text('')
+    print(f'workers {a.workers}, of which at most '
+          f'{a.grade_workers or min(8,a.workers)} grading at once')
+    print(f'rows are appended to {ROWFILE[0].name} as they finish\n',flush=True)
     with ThreadPoolExecutor(a.workers) as ex: rows=list(ex.map(one,jobs))
     env=environment(agl)
     # B19 says the model is logged. Each run records what served it; the summary field was
@@ -147,6 +203,8 @@ def main():
                      token_budget=getattr(agents,'TOKEN_BUDGET',None),
                      token_budget_enforced=False,
                      note='time is a hard cap; tokens are monitored and reported, not enforced'),
+        infra_failures=[{k:r.get(k) for k in ('circuit','instance','condition','trial','infra_error')}
+                        for r in rows if r.get('infra_error')],
         circuits=cids,instances=len(sel),
         conditions=cnd,agents=agl,aggregate=aggregate(rows),rows=rows),indent=1))
     print(f"{'agent':9s} {'cond':5s} {'circuit':20s} {'instance':24s} "
@@ -158,8 +216,11 @@ def main():
     print()
     for g in agl:
         for c in cnd:
-            s=[r for r in rows if r['agent']==g and r['condition']==c]
-            if not s: continue
+            s=[r for r in rows if r['agent']==g and r['condition']==c and not r.get('infra_error')]
+            infra=[r for r in rows if r['agent']==g and r['condition']==c and r.get('infra_error')]
+            if not s:
+                if infra: print(f'  {g:11s} cond {c}: ALL {len(infra)} runs failed in the harness')
+                continue
             v=sum(r['verified_repair'] for r in s)
             vo=sum(r['visible_pass'] and not r['hidden_pass'] for r in s)
             err=sum(1 for r in s if r.get('agent_error'))
@@ -167,6 +228,7 @@ def main():
                   f"   sim calls {sum(r['sim_calls'] for r in s)}"
                   f"   median wall {sorted(r['wall_seconds'] for r in s)[len(s)//2]}s")
             if err: line+=f"   [{err}/{len(s)} AGENT DID NOT RUN: {s[0]['agent_error']}]"
+            if infra: line+=f"   [{len(infra)} HARNESS FAILURES, excluded from the rates above]"
             print(line)
     print(f"\nwrote {HERE/a.out}  (per-dimension breakdown under 'aggregate')")
 if __name__=='__main__': main()

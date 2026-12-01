@@ -7,6 +7,19 @@ Also records visible-only passes, which measure specification overfitting.
 """
 import json,sys,shutil,subprocess
 from pathlib import Path
+_COST=[None]
+def _timeout(circ):
+    """Scale the grading cap to how long this circuit's own reference needs. One flat 3600 s
+    for every circuit killed the first held-out run: fan_smc's reference alone is 2778 s, and
+    under contention a single grading of it went past the cap and took the whole run with it."""
+    if _COST[0] is None:
+        try:
+            r=next(d for d in Path(__file__).resolve().parents
+                   if (d/'audit/results/circuits.json').exists())
+            _COST[0]=json.loads((r/'audit/results/circuits.json').read_text())
+        except Exception: _COST[0]={}
+    ref=(_COST[0].get(getattr(circ,'cid',None)) or {}).get('ref_seconds') or 600
+    return max(3600,int(ref*6))
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import hidden_tests
 from task_ctx import Circuit
@@ -21,7 +34,7 @@ def grade(workdir,outdir,circuit):
         shutil.copy2(w/f,o/f)                      # clean copy, outside the agent's reach
     res=o/'visible.json'
     subprocess.run([sys.executable,str(REF/'evaluator.py'),str(o/'dut.spice'),str(res),str(o/'vis'),
-                    str(o/'params.cir')],capture_output=True,text=True,timeout=3600)
+                    str(o/'params.cir')],capture_output=True,text=True,timeout=_timeout(circ))
     if not res.exists(): return dict(legal=False,reason='evaluator produced no result',verified_repair=False,visible_pass=False)
     d=json.loads(res.read_text())
     per={}
