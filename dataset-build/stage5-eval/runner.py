@@ -66,7 +66,11 @@ def one(job):
                     if k in ('turns','cost_usd','duration_ms','wall_s','exit_code','result','applied','note',
                              'tokens_in','tokens_out','tokens_total','tokens_cache_read','models',
                              'timed_out','timeout_s','diagnoses')},
-                wall_seconds=wall,edits=res.get('edits'),sim_calls=b.get('calls',0),
+                wall_seconds=wall,
+                edits=res.get('edits') if res.get('edits') is not None else len(diag),
+                edits_source=('agent' if res.get('edits') is not None else
+                              'diagnosis records; TASK.md requires one per candidate edit'),
+                sim_calls=b.get('calls',0),
                 budget_max=b.get('max',0),diagnoses=len(diag),diagnosis_records=diag,
                 **{k:g[k] for k in ('legal','visible_pass','hidden_pass','verified_repair')},
                 visible_detail=g.get('visible_detail'),hidden_detail=g.get('hidden_detail'))
@@ -117,11 +121,19 @@ def main():
           f'agents: {len(agl)}  trials: {a.trials}')
     print(f'{len(jobs)} runs\n')
     with ThreadPoolExecutor(a.workers) as ex: rows=list(ex.map(one,jobs))
+    env=environment(agl)
+    # B19 says the model is logged. Each run records what served it; the summary field was
+    # left null unless --model was passed, so fill it from what actually ran. A list here
+    # means the runs did not all use one model, which the report must say rather than hide.
+    seen=sorted({m for r in rows for m in (r.get('agent_meta',{}).get('models') or [])})
+    if seen: env['model']=seen[0] if len(seen)==1 else seen
     note=('Contains STUB agents, which prove the loop (isolation, feedback, budget, grader, '
           'metrics) and are NOT the experiment.') if stub else 'Agent evaluation run.'
     (HERE/a.out).write_text(json.dumps(dict(
-        note=note,environment=environment(agl),
-        budgets=dict(candidate_edits=5,time_budget_s=a.time_budget,token_budget=a.token_budget,
+        note=note,environment=env,
+        budgets=dict(candidate_edits=5,
+                     time_budget_s=getattr(agents,'TIME_BUDGET_S',None),
+                     token_budget=getattr(agents,'TOKEN_BUDGET',None),
                      token_budget_enforced=False,
                      note='time is a hard cap; tokens are monitored and reported, not enforced'),
         circuits=cids,instances=len(sel),
