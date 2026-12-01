@@ -58,12 +58,80 @@ HIDDEN_LIMITS=dict(offset_abs_V=dict(op='<',limit=0.05),
 
 # Limits that must be per-circuit because the quantity itself differs by orders
 # of magnitude between designs. Filled by the derivation rule above.
-HIDDEN_LIMITS_PER_CIRCUIT={}
+HIDDEN_LIMITS_PER_CIRCUIT={
+ "fan_smc": {
+  "psrr_worst_dB": {
+   "op": "<",
+   "limit": -8.44
+  },
+  "cmrr_dc_dB": {
+   "op": "<",
+   "limit": -15.2
+  },
+  "vout_tempdrift_V": {
+   "op": "<",
+   "limit": 0.00434
+  }
+ },
+ "filter_F1_sallen_key_lp4": {
+  "vo_dc_offset_V": {
+   "op": "<",
+   "limit": 0.02
+  }
+ },
+ "filter_F2_tow_thomas": {
+  "vo_dc_offset_V": {
+   "op": "<",
+   "limit": 0.02
+  }
+ },
+ "lb_opamp_1_1": {
+  "slew_min_Vs": {
+   "op": ">",
+   "limit": 236000000.0
+  }
+ },
+ "lb_opamp_33_7": {
+  "slew_min_Vs": {
+   "op": ">",
+   "limit": 10400000.0
+  }
+ },
+ "lb_opamp_43_9": {
+  "slew_min_Vs": {
+   "op": ">",
+   "limit": 17700000.0
+  }
+ },
+ "lb_opamp_47_9": {
+  "slew_min_Vs": {
+   "op": ">",
+   "limit": 828000000.0
+  }
+ },
+ "lb_opamp_8_7": {
+  "slew_min_Vs": {
+   "op": ">",
+   "limit": 8320000.0
+  }
+ }
+}
 
 # Grid-spread checks: metric, how the spread is formed, and its bound.
 #   'ratio'    - max/min, for a current that must hold its value
 #   'relrange' - (max-min)/mean, for a voltage that must not drift
-HIDDEN_SPREAD={}
+HIDDEN_SPREAD={
+ "bias_B1_beta_multiplier": {
+  "metric": "iout1_A",
+  "kind": "ratio",
+  "limit": 3.08
+ },
+ "ref_R1_bandgap": {
+  "metric": "vref_V",
+  "kind": "relrange",
+  "limit": 0.026
+ }
+}
 
 class Circuit:
     def __init__(self,cid):

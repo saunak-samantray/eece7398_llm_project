@@ -162,11 +162,21 @@ def _fails(v,s):
     if op=='between': return not (s['lo']<=v<=s['hi'])
     return not (v>s['limit'] if op=='>' else v<s['limit'])
 
-def _derive(op,worst):
-    """The limit rule, applied uniformly: the reference's worst value over the grid, relaxed by
-    a factor of two in the failing direction. Written out so nobody has to trust a typed number."""
+# A multiplicative margin is meaningless for a quantity whose ideal value is zero: twice
+# almost-nothing is still almost-nothing, and the check becomes a hair trigger that a sound
+# repair can trip. Those get an absolute floor instead, set from the physics rather than from
+# the measurement. 20 mV of DC offset is about 1% of a 1.8 V rail -- far below anything that
+# matters electrically, and far above simulator noise.
+FLOOR={'vo_dc_offset_V':0.020}
+
+def _derive(op,worst,key=None):
+    """The limit rule: the reference's worst value over the grid, relaxed by a factor of two in
+    the failing direction, then held out to the floor above where one applies. Written out so
+    nobody has to trust a typed number."""
     v=worst/2.0 if op=='>' else worst*2.0
     if op=='<' and worst<0: v=worst/2.0        # a dB rejection figure: less negative is worse
+    f=FLOOR.get(key)
+    if f is not None and op=='<': v=max(v,f)
     return float(f'{v:.3g}')
 
 if __name__=='__main__':
@@ -189,7 +199,7 @@ if __name__=='__main__':
                 if k in ('offset_abs_V','idd_abs_A'): continue
                 v=r['measured'].get(k); op=DIRECTION.get(k,'<')
                 if v is None: print(f'   {k:18} NOT MEASURED'); continue
-                lim=_derive(op,v)
+                lim=_derive(op,v,k)
                 print(f'   {k:18} worst={v:<14.6g} -> {op} {lim:g}')
                 prop.setdefault(cid,{})[k]=dict(op=op,limit=lim)
             for k,v in sorted((r.get('spreads') or {}).items()):

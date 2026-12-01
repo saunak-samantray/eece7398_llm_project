@@ -67,12 +67,21 @@ def ancestry_evidence():
                                            else '; '.join(p))
 
 def hidden_coverage():
-    import sys; sys.path.insert(0,str(S5))
-    try: from task_ctx import HIDDEN_PROBES
+    """A circuit is covered if anything beyond H1 corner compliance applies to it: a log probe
+    (H2/H3/H4) or a grid-spread bound (H5). Counted in instances as well as circuits, because
+    what matters is how many graded tasks carry a second check."""
+    import sys,json; sys.path.insert(0,str(S5))
+    try: from task_ctx import HIDDEN_PROBES,HIDDEN_SPREAD,Circuit
     except Exception: return 'NOT RUN','could not import task_ctx'
-    full=[c for c,p in HIDDEN_PROBES.items() if p]
-    return 'PARTIAL',(f'{len(full)}/{len(HIDDEN_PROBES)} circuits have a hidden check beyond '
-                      f'corner compliance; the rest rely on H1 alone')
+    cov={c for c,p in HIDDEN_PROBES.items() if p}|set(HIDDEN_SPREAD)
+    n=len(HIDDEN_PROBES)
+    held=[c for c in HIDDEN_PROBES
+          if json.loads((S4/'references'/c/'spec.json').read_text())['split']=='held_out']
+    hi=sum(len(Circuit(c).instances()) for c in held)
+    hic=sum(len(Circuit(c).instances()) for c in held if c in cov)
+    ev=(f'{len(cov)}/{n} circuits carry a check beyond corner compliance; '
+        f'{hic}/{hi} held-out instances do')
+    return ('PASS' if len(cov)==n else 'PARTIAL'),ev
 
 CLAIMS=[
  ('A1','8-12 reference designs','auto',lambda:(('PASS' if 8<=T.get('circuits',0)<=12 else 'FAIL'),
@@ -165,11 +174,21 @@ CLAIMS=[
  ('C1','GitHub repository','PARTIAL','a local git repository now exists; nothing has been pushed.'),
  ('C2','README covers structure, running, dataset and results','PASS',
   'rewritten; the previous one described the project before any work was done.'),
- ('C3','Enough to reproduce the verification','PARTIAL',
-  'all paths are relative and the pipeline runs from a relocated copy, but ngspice 45.2 and both '
-  'SKY130 PDKs must be built or fetched first; they are not in the repository.'),
+ ('C3','Enough to reproduce the verification','auto',
+  lambda:(('PARTIAL' if (HERE.parent/'setup.sh').exists() else 'FAIL'),
+   'setup.sh check reports what a fresh machine is missing, setup.sh ngspice builds the '
+   'simulator, and setup.sh verify simulates a reference over all nine points. The two PDKs '
+   'are deliberately NOT scripted: neither has a stable direct download, and a URL that later '
+   'serves a different revision would silently change every measurement here. 2.2 GB still has '
+   'to be fetched by hand, so this stays PARTIAL.')),
  ('C4','Proprietary dependencies documented','PASS','README records Claude Code and the PDKs.'),
- ('C5','IEEE-format report','FAIL','not started.'),
+ ('C5','IEEE-format report','auto',
+  lambda:(('PARTIAL' if (HERE.parent/'report/main.tex').exists() else 'FAIL'),
+   'report/main.tex holds everything that does not depend on the held-out run: method, '
+   'dataset, evaluation design, limitations, and the three corrections the data forced on the '
+   'proposal. Dataset numbers are generated from dataset.json by report/refresh.py rather than '
+   'typed. Twelve PENDING markers remain, and it has never been compiled - there is no LaTeX '
+   'toolchain on the build machine.')),
 ]
 
 def main():

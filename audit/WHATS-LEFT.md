@@ -17,11 +17,15 @@ Last refreshed 30 November 2026.
 | ✅ | **LICENSE and NOTICE** — dataset is legally shareable | CC BY 4.0 + LOADBench attribution + AnalogGym BSD-3 text |
 | ✅ | **Budgets measured and frozen** — 900 s / 120,000 tokens | `stage5-eval/BUDGET.md`, 12-task pilot |
 
-## In progress
+## Done (continued)
 
-| | item | state |
+| | item | evidence |
 |---|---|---|
-| 🔄 | **Hidden checks** (`B7`) — 30 of 52 held-out instances have only corner compliance | Probes written: slew rate, PSRR, CMRR, filter DC offset, grid spread. Calibration running — limits derive from each reference's own worst case, relaxed 2x. Not yet frozen. |
+| ✅ | **Hidden checks** (`B7` now PASS) — every circuit carries a check beyond corner compliance; **52/52 held-out instances**, up from 22/52 | slew rate, PSRR, CMRR, filter DC offset, grid spread |
+| ✅ | **`runner --trials`** — the proposal promises three; the runner had no way to repeat a job | trials are the outermost loop |
+| ✅ | **`seeds` in the released record** | last missing proposal field |
+| ✅ | **`setup.sh`** (`C3`) — check / ngspice / verify | `verify` simulates a reference over 9 points |
+| ✅ | **Report draft** (`C5` now PARTIAL) — everything not needing results | 12 PENDING markers, never compiled |
 
 ## Must fix — the deliverable is wrong or missing without it
 
@@ -39,13 +43,12 @@ Last refreshed 30 November 2026.
 | ☐ | **5. Report results by difficulty tier, not pooled.** All three conditions scored 4/4 in the pilot. Held-out is still 29 easy / 13 medium / 10 hard, so a pooled number will be dominated by instances every condition solves and will read as "no difference" when the honest statement is "no difference on tasks this easy". | free, but decide before writing results |
 | ☐ | **6. Explanation validity needs two human raters** (`B15`). Scoring code, stratified sample and the Cohen kappa calculation all exist; three of four diagnosis scores are automatic. The fourth is a human job the proposal assigns to two team members. | people, not code |
 | ☐ | **7. Hidden suite shares one simulation run with the visible evaluator** (`B6`). Checks and extracted quantities are separate; the underlying simulation is not. Already disclosed in the docstring. Rewriting it to use its own deck is real work; disclosing it is a sentence. | sentence, or large |
-| ☐ | **8. A stranger cannot run this today** (`C3`). Paths are relative and the pipeline runs from a relocated copy, but ngspice 45.2 and both SKY130 PDKs must be built or fetched first — 2.2 GB, not vendored. | setup script |
+| ☐ | **8. A stranger still needs 2.2 GB of PDKs by hand** (`C3`). `setup.sh` now reports and verifies, but the PDKs are deliberately not scripted. Paths are relative and the pipeline runs from a relocated copy, but ngspice 45.2 and both SKY130 PDKs must be built or fetched first — 2.2 GB, not vendored. | setup script |
 
 ## Tidy-ups
 
 | | item | cost |
 |---|---|---|
-| ☐ | **9. Carry `seed` into the released instance record.** It exists in `stage4-faults/instances/*/instances.json` and the proposal lists it as a stored field. | trivial |
 | ☐ | **10. Note the fuzzer drifts** (`A10`): no `duplicate` operator, stacks capped at two by design, scale factors drawn from four fixed values rather than log-uniform, nothing perturbs a model card. | one paragraph |
 | ☐ | **11. Note the per-design fault spread**: four designs outside the stated band, bandgap has no combined fault. | one line |
 
