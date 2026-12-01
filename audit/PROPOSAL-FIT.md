@@ -3,6 +3,17 @@
 Checked against `docs/proposal-reference.tex` itself, quoted, not against any
 later restatement of it.
 
+> **Revised 30 November.** Every claim in the first version was re-checked
+> against evidence. Six were corrected: the cascode circuits were named from
+> the role table, which covers only fault-touched devices, and were wrong
+> (F2); the fuzzer drifts are now read from the generator source rather than
+> from the faults that survived, which turned up a third drift (F7); the
+> suggestion that the old audit was written from the Nov-27 status document
+> is an inference git cannot settle, and is now labelled one (F12); and the
+> split finding gained the measurement that matters most — held-out holds 3
+> of the 19 hard faults (F12). One row is new (F15, budgets). Nothing in the
+> original verdict changed.
+
 ## Verdict
 
 **The circuits fit. The split does not, and the sources do not.**
@@ -56,8 +67,11 @@ topologies (two-stage CS/CE, differential pair with gain stage, cascode) and
 we built one circuit for the family. It named Sallen-Key low **and** high-pass
 plus a multiple-feedback band-pass; we built the low-pass and a Tow-Thomas
 biquad instead of the MFB. It named cascode and Wilson mirrors; neither exists
-as a circuit, though cascode stages do appear **inside** `lb_opamp_43_9`,
-`lb_opamp_47_9` and `fan_smc`.
+as a circuit, though cascode stages do appear **inside** `lb_opamp_33_7`,
+`lb_opamp_43_9` and `lb_opamp_47_9` — each carries cascode-bias nets
+(`VoltageBiasXXnXX1Yinner` and kin) in its netlist — and inside `fan_smc`,
+where `xm15` is filed as a cascode in the role table. `filter_F2` inherits
+them through the `lb_opamp_43_9` block it embeds.
 
 The proposal says "8--12 ... from four practical families", not four per
 family, so this fits as written. The report should not imply broader topology
@@ -110,7 +124,9 @@ Every measurable the proposal lists is present somewhere:
 > small supply and temperature variations."
 
 Three supplies x three temperatures, corner `tt`, enforced as a gate before any
-fault is injected. 10/10 references pass all nine points.
+fault is injected. 10/10 references pass all nine points, with
+`ref_points_failing` empty for every circuit in `audit/results/circuits.json`
+— a recorded simulation run, not a quoted verdict.
 
 ## F6, F9, F10 — fault generation, validity, yield. Fit.
 
@@ -125,8 +141,21 @@ acceptance is reported per method (rule-based 30/37, fuzzed 38/64, combined
 > "deleting, duplicating, or retyping an element ... and stacking one to three
 > mutations"
 
-No `duplicate` operator exists. Stacks reach two, never three — 68 instances
-with one fault, 16 with two, none with three.
+Three drifts, all confirmed in `dataset-build/stage4-faults/generate.py`
+rather than inferred from the faults that survived:
+
+- **No `duplicate` operator.** The structural fuzz step picks from
+  `['remove','swap_type']`. Duplication is not implemented at all.
+- **Stacks cannot reach three.** `combined()` calls `rng.sample(pool, 2)` —
+  two is hard-coded, not an accident of the filter. 68 instances carry one
+  fault, 16 carry two, none three.
+- **Scale factors are not log-uniform.** The proposal says "scaling a
+  parameter by a log-uniform factor"; the fuzzer draws from the fixed set
+  `[0.1, 0.25, 4.0, 10.0]` (and `[0.1, 0.3, 3.0, 10.0]` for passives).
+
+One more, smaller: the proposal lists "perturbing model parameters" as its own
+operator. Nothing here touches a SKY130 model card. `device_param` scales
+instance geometry — `w`, `l`, `m` — on the device line.
 
 Ten operators are implemented: `remove` 34, `param_scale` 17, `pin_swap` 15,
 `type_swap` 10, `rewire` 7, `device_param` 6, `passive_remove` 5,
@@ -183,11 +212,14 @@ Built:
 The proposal asks for the opposite. **The existing audit misses this** —
 `audit/AUDIT-PROMPT.md` row A20 states the claim as "about two-thirds
 development" and `AUDIT-REPORT.md` marks it PASS on "6/10 designs development".
-That phrasing comes from the Nov-27 status document, not the proposal. The
-audit was written against a restatement that had already drifted, so it
-confirmed the drift instead of catching it. Row A3 is paraphrased wrongly too
-("Sizing Suite + SGAnalog primary, LOADBench supplementary"), though it fails
-either way.
+Row A3 is paraphrased wrongly too ("Sizing Suite + SGAnalog primary,
+LOADBench supplementary"), though it fails either way.
+
+What is provable: both rows contradict the proposal, and both match the
+framing of the Nov-27 status document, which describes an SGAnalog-primary
+plan. What is **not** provable: that the audit was written from that document.
+All three files entered git in the same initial commit, so nothing orders
+them. The drift is evidenced; its cause is a guess and is left as one.
 
 Two consequences for the held-out set:
 
@@ -197,6 +229,12 @@ Two consequences for the held-out set:
 - **Bias references are absent from held-out entirely.** The beta multiplier is
   development-only, so the family the proposal named first under biasing is
   never tested.
+- **The hard faults are on the wrong side.** Held-out holds 3 of the 19
+  hard-tier instances; development holds 16. Held-out is 21 easy, 9 medium,
+  3 hard. The project's own pilot already concluded that "the hard tier ... is
+  where a difference could appear" (`stage5-eval/BUDGET.md`) after all three
+  conditions scored 4/4 on an easy-tier sample. The split as drawn points the
+  experiment at the easy end of the dataset.
 
 **The good news:** the split is still honest. All 14 real Claude runs were on
 `lb_opamp_1_1`, a development circuit. The held-out circuits appear in the run
@@ -205,10 +243,23 @@ reverse patch and does no prompting. Nothing about agent behaviour was learned
 from held-out data.
 
 So the split can still be redrawn. Moving `lb_opamp_47_9` (11 instances) and
-`bias_B1_beta_multiplier` (8) to held-out gives 32 development / 52 held-out —
-about one-third development, as written — and puts a bias reference in the test
-set. `filter_F1` and `lb_opamp_1_1`/`lb_opamp_8_7` must stay development; they
-are tied by shared netlists.
+`bias_B1_beta_multiplier` (8) to held-out fixes four things at once:
+
+| | now | redrawn |
+|---|---|---|
+| development instances | 51 (61%) | 32 (38%) |
+| held-out instances | 33 (39%) | 52 (62%) |
+| hard faults held out | 3 of 19 | **10 of 19** |
+| families in held-out | 4, one circuit each | 4, two-stage gets 2 circuits |
+| bias reference held out | no | **yes** |
+
+Both circuits are legal to move: neither is embedded in another circuit nor
+embeds one (only `filter_F1`→`lb_opamp_1_1` and `filter_F2`→`lb_opamp_43_9`
+are tied), and neither has been touched by a real agent run.
+`bias_B1_beta_multiplier` alone carries 6 of the dataset's 19 hard faults,
+which is what makes it the circuit worth moving. `filter_F1` and
+`lb_opamp_1_1`/`lb_opamp_8_7` must stay development; they are tied by shared
+netlists.
 
 Cost either way:
 - **Redraw the split:** free in compute, nothing re-simulates, and it costs
@@ -266,6 +317,23 @@ the five op-amps, and give `filter_F2`, `fan_smc` and the bandgap one hidden
 quantity each. That would lift the hidden suite from one check to two or three
 on every held-out circuit, using measurements the decks already produce.
 
+## F15 — budgets. Broken, and already known.
+
+> "All conditions allow up to ten minutes and 20,000 input-plus-output tokens
+> per task, stopping at the first limit."
+
+Frozen in `agents.py` after the pilot: **900 s** and **120,000 tokens**.
+
+Both proposal numbers are wrong, and the token figure is wrong by 5x. The
+cheapest task in the cheapest condition used 23,116 tokens; a 20,000-token cap
+would have terminated every one of the twelve pilot tasks mid-repair, and the
+results would have read as agent failure rather than as a budget artefact.
+`stage5-eval/BUDGET.md` records the measurement and says so.
+
+This is the proposal being corrected by data, which is the right direction —
+but the report cannot quote the proposal's numbers. The candidate-edit budget
+of five is unchanged and still enforced.
+
 ---
 
 ## What to do
@@ -277,4 +345,5 @@ on every held-out circuit, using measurements the decks already produce.
 | 3 | Add hidden checks for the four circuits that have only corners. Slew rate is already measured. | small |
 | 4 | Carry `seed` into the released instance record. | trivial |
 | 5 | Correct `audit/AUDIT-PROMPT.md` rows A20 and A3 to quote the proposal, and re-run the audit. | small |
-| 6 | Note in the report: no `duplicate` operator, stacks reach two not three, four designs outside the per-design band, bandgap has no combined fault. | one paragraph |
+| 6 | Note in the report: no `duplicate` operator, stacks capped at two by design, scale factors discrete not log-uniform, no model-card perturbation, four designs outside the per-design band, bandgap has no combined fault. | one paragraph |
+| 7 | Replace the proposal's 10 min / 20,000 token budget with the measured 900 s / 120,000, and say why. | one paragraph |
