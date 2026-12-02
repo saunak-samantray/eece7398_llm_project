@@ -1,0 +1,39 @@
+<section id="f2-netlist" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 10 OF 10 · THE TEXT FILE</p>
+  <h2 class="title-sm">Three amplifiers in a loop.</h2>
+  <div class="body">
+    <p class="code code-sm"><span class="dim">.subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 … &nbsp;(the whole amplifier from page 17, twenty lines)&nbsp; … .ends</span><br>
+    <br>
+    <span class="hit">Rin</span> &nbsp;in n1 &nbsp;<span class="key">795775.0</span> &nbsp;&nbsp;&nbsp;&nbsp;<span class="dim">signal comes in here</span><br>
+    <span class="hit">Rq1</span> &nbsp;n1 o1 &nbsp;<span class="key">1591550.0</span> &nbsp;&nbsp;<span class="dim">this one sets how sharp the peak is</span><br>
+    <span class="hit">C1</span> &nbsp;&nbsp;n1 o1 &nbsp;<span class="key">1e-11</span><br>
+    <span class="hit">Rf</span> &nbsp;&nbsp;o3 n1 &nbsp;<span class="key">318310.0</span> &nbsp;&nbsp;&nbsp;<span class="dim">the loop closes here, from the third amplifier back to the first</span><br>
+    <span class="hit">XA1</span> &nbsp;nib_A1 n1 vcm o1 0 vdd &nbsp;<span class="key">…OpAmp43_9</span><br>
+    <br>
+    <span class="hit">R2</span> &nbsp;&nbsp;o1 n2 &nbsp;<span class="key">318310.0</span> &nbsp;&nbsp;&nbsp;<span class="hit">C2</span> &nbsp;n2 o2 &nbsp;<span class="key">1e-11</span><br>
+    <span class="hit">XA2</span> &nbsp;nib_A2 n2 vcm o2 0 vdd &nbsp;<span class="key">…OpAmp43_9</span><br>
+    <br>
+    <span class="hit">R3</span> &nbsp;&nbsp;o2 n3 &nbsp;<span class="key">318310.0</span> &nbsp;&nbsp;&nbsp;<span class="hit">R4</span> &nbsp;n3 o3 &nbsp;<span class="key">318310.0</span><br>
+    <span class="hit">XA3</span> &nbsp;nib_A3 n3 vcm o3 0 vdd &nbsp;<span class="key">…OpAmp43_9</span></p>
+  </div>
+  <div class="row" style="margin-top: 28px;">
+    <div class="card grow">
+      <h3>Follow the wires</h3>
+      <p>Signal into <span class="mono">n1</span>, out of amplifier one at <span class="mono">o1</span>, into amplifier two, out at <span class="mono">o2</span>, into three, out at <span class="mono">o3</span> — and <span class="mono">Rf</span> carries <span class="mono">o3</span> <b>back to n1</b>. That loop is what makes it peak.</p>
+    </div>
+    <div class="card-dark grow">
+      <h3>One resistor is special</h3>
+      <p><span class="mono">Rq1</span> alone sets how <b>sharp</b> the peak is. Every other resistor here is one of two values; that one is different, and it is the only part that controls sharpness.</p>
+    </div>
+  </div>
+  <p class="footnote">The amplifier is defined once at the top and used three times, exactly as in the previous filter.</p>
+  <aside>Three amplifiers in a loop.
+
+Follow the wires. The signal comes in at n1. Amplifier one puts its output on o1. That goes into amplifier two, which outputs on o2. Into three, out on o3. And then Rf carries o3 back to n1.
+
+That loop is the whole mechanism. A signal going round a loop and arriving back in step with itself is what makes a circuit peak at one frequency, exactly like a swing pushed at the right moment.
+
+The dark card is worth noticing because it is the kind of thing that makes a good fault. Every resistor here is one of two values — about 318 thousand or about 1.59 million. Rq1 is the odd one out, and it alone sets how sharp the peak is.
+
+So changing Rq1 changes only sharpness. Changing any other changes the frequency. One file, two quite different kinds of damage available.</aside>
+</section>

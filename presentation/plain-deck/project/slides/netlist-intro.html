@@ -1,0 +1,39 @@
+<section id="netlist-intro" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">STEP 2 · WHAT A CIRCUIT LOOKS LIKE TO US</p>
+  <h2 class="title">A circuit is a text file. Each line is one component.</h2>
+  <div class="body">
+    <p class="code"><span class="dim">name</span>&nbsp;&nbsp;<span class="dim">── the four wires it touches ──</span>&nbsp;&nbsp;<span class="dim">kind of part</span>&nbsp;&nbsp;<span class="dim">size</span><br>
+    <span class="hit">XM1</span>&nbsp;&nbsp;&nbsp;<span class="key">vbn vbn 0 0</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">nfet_01v8</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">w=8 l=1 m=1</span><br>
+    <span class="hit">XR0</span>&nbsp;&nbsp;&nbsp;<span class="key">sR r1 0</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">res_high_po</span>&nbsp;&nbsp;<span class="key">w=1.41 l=7.8</span></p>
+  </div>
+  <div class="row" style="margin-top: 36px;">
+    <div class="card grow">
+      <h3>The name</h3>
+      <p>What this part is called. Every part has a different one, so you can point at it.</p>
+    </div>
+    <div class="card grow">
+      <h3>The wires</h3>
+      <p>Which wires it is joined to. <span class="mono">vbn</span> and <span class="mono">sR</span> are just names for wires. Two parts naming the same wire are <b>connected</b>.</p>
+    </div>
+    <div class="card grow">
+      <h3>The kind</h3>
+      <p>What sort of part it is. The first line is a <b>transistor</b>, a switch that a voltage turns on and off. The second is a <b>resistor</b>, which simply resists current.</p>
+    </div>
+    <div class="card grow">
+      <h3>The size</h3>
+      <p>How big to make it. Width, length, and how many copies side by side. Size changes how much current flows.</p>
+    </div>
+  </div>
+  <p class="footnote">Those two lines are real, taken from the first circuit in this deck. A whole circuit is ten to forty lines like them.</p>
+  <aside>This is the single most important page in the deck. Everything else depends on it.
+
+A circuit, to us, is a text file. Each line describes one component.
+
+Read the first line across. XM1 is its name. Then four wire names — which wires it touches. Then the kind of part it is. Then how big it is.
+
+The wire names are the clever bit: two parts that name the same wire are connected to each other. That is the whole idea of a netlist. You do not draw lines; you give wires names and let parts refer to them.
+
+The first line is a transistor, which is a switch controlled by a voltage. The second is a resistor, which just resists the flow of current.
+
+Those are real lines from the first circuit we will look at. A whole circuit is ten to forty lines like these.</aside>
+</section>

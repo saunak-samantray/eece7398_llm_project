@@ -1,0 +1,44 @@
+<section id="f1-netlist" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 9 OF 10 · THE TEXT FILE</p>
+  <h2 class="title-sm">An amplifier used as a part, twice.</h2>
+  <div class="body">
+    <p class="code code-sm"><span class="dim">.subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 … &nbsp;(the whole amplifier from page 11, nine lines)&nbsp; … .ends</span><br>
+    <br>
+    <span class="dim">── first section ──</span><br>
+    <span class="hit">R1a</span> &nbsp;in s1a &nbsp;<span class="key">10000.0</span><br>
+    <span class="hit">R1b</span> &nbsp;s1a s1b &nbsp;<span class="key">10000.0</span><br>
+    <span class="hit">C1f</span> &nbsp;s1a o1 &nbsp;<span class="key">1.722693e-11</span><br>
+    <span class="hit">C1g</span> &nbsp;s1b 0 &nbsp;<span class="key">1.470389e-11</span><br>
+    <span class="hit">XA1</span> &nbsp;nib_A1 o1 s1b o1 0 vdd &nbsp;<span class="key">SimpleTwoStageOpAmp_SimpleOpAmp1_1</span><br>
+    <span class="dim">Ib_A1 &nbsp;nib_A1 0 DC {ibias}</span><br>
+    <br>
+    <span class="dim">── second section, identical shape ──</span><br>
+    <span class="hit">R2a</span> &nbsp;o1 s2a &nbsp;<span class="key">10000.0</span> &nbsp;&nbsp;<span class="hit">R2b</span> &nbsp;s2a s2b &nbsp;<span class="key">10000.0</span><br>
+    <span class="hit">C2f</span> &nbsp;s2a o2 &nbsp;<span class="key">4.159037e-11</span> &nbsp;&nbsp;<span class="hit">C2g</span> &nbsp;s2b 0 &nbsp;<span class="key">6.090423e-12</span><br>
+    <span class="hit">XA2</span> &nbsp;nib_A2 o2 s2b o2 0 vdd &nbsp;<span class="key">SimpleTwoStageOpAmp_SimpleOpAmp1_1</span></p>
+  </div>
+  <div class="row" style="margin-top: 30px;">
+    <div class="card grow">
+      <h3>Lines <span class="mono">XA1</span> and <span class="mono">XA2</span></h3>
+      <p>Each is an <b>entire amplifier used as one component</b>. That is what the wrapper on the earlier pages was for. The name at the end says which design to drop in.</p>
+    </div>
+    <div class="card grow">
+      <h3>The numbers are the filter</h3>
+      <p><span class="mono">10000.0</span> is a resistance. <span class="mono">1.72e-11</span> is a capacitance. Those four values <b>are</b> the cut-off point — change one and the filter cuts somewhere else.</p>
+    </div>
+    <div class="card-dark grow">
+      <h3>The two sections differ</h3>
+      <p>Same shape, different capacitor values. Two sections tuned slightly apart give a cleaner cut than two identical ones.</p>
+    </div>
+  </div>
+  <p class="footnote">This is why the amplifiers were written with a wrapper: so they could be used as parts of something larger.</p>
+  <aside>This page shows something new: an amplifier used as a single component.
+
+Look at the lines XA1 and XA2. Each one is an entire nine-transistor amplifier, dropped in as one part. The name at the end says which design to use. That is exactly what the wrapper lines on the earlier pages were for.
+
+So this file contains the whole amplifier definition at the top, then uses it twice.
+
+The numbers are the filter itself. Ten thousand is a resistance. One point seven times ten to the minus eleven is a capacitance. Those four values are what sets the cut-off point — there is no other mechanism. Change one and the filter cuts somewhere else.
+
+And notice the two sections have the same shape but different capacitor values. Two sections tuned slightly apart give a cleaner, squarer cut than two identical ones would.</aside>
+</section>

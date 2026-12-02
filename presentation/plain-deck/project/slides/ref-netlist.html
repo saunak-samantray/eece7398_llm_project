@@ -1,0 +1,51 @@
+<section id="ref-netlist" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 2 OF 10 · THE TEXT FILE</p>
+  <h2 class="title-sm">Thirty-nine lines, in two columns so they fit.</h2>
+  <div class="row body">
+    <div class="grow">
+      <p class="code code-sm"><span class="hit">xmp1</span> net1 net2 vdd vdd <span class="key">pfet</span> l=16 w=40 m=4<br>
+      <span class="hit">xmp2</span> net2 net2 vdd vdd <span class="key">pfet</span> l=16 w=40 m=4<br>
+      <span class="hit">xmp3</span> net3 net2 vdd vdd <span class="key">pfet</span> l=16 w=40 m=4<br>
+      <span class="hit">xmn1</span> net1 net1 q1 gnd <span class="key">nfet</span> l=8 w=40 m=8<br>
+      <span class="hit">xmn2</span> net2 net1 q2 gnd <span class="key">nfet</span> l=8 w=40 m=8<br>
+      <span class="hit">xmp4</span> net4 net2 vdd vdd <span class="key">pfet</span> l=2 w=5<br>
+      <span class="hit">xmp5</span> net5 net2 net4 vdd <span class="key">pfet</span> l=2 w=5<br>
+      <span class="hit">xmp6</span> net7 net6 net2 vdd <span class="key">pfet</span> l=2 w=5 m=8<br>
+      <span class="hit">xmn3</span> net6 net6 net8 gnd <span class="key">nfet</span> l=7 w=1<br>
+      <span class="hit">xmn4</span> net8 net8 gnd gnd <span class="key">nfet</span> l=7 w=1<br>
+      <span class="dim">vid5 net5 net6 dc 0</span><br>
+      <span class="dim">vid4 net7 net1 dc 0</span><br>
+      <span class="hit">XQ1</span> gnd gnd qp1 <span class="key">pnp_05v5</span><br>
+      <span class="hit">XQ2_0</span> gnd gnd qp2 <span class="key">pnp_05v5</span><br>
+      <span class="dim">… XQ2_1 through XQ2_7, identical …</span><br>
+      <span class="hit">XQ3</span> gnd gnd qp3 <span class="key">pnp_05v5</span><br>
+      <span class="hit">Xra0</span> q2x ra0 vdd <span class="key">res</span> w=1.41 l=7.8<br>
+      <span class="hit">Xra1</span> ra0 qp2 vdd <span class="key">res</span> w=1.41 l=7.8</p>
+    </div>
+    <div class="grow">
+      <p class="code code-sm"><span class="hit">Xrb0</span> vref rb0 vdd <span class="key">res</span> w=1.41 l=10.25<br>
+      <span class="hit">Xrb1</span> rb0 rb1 vdd <span class="key">res</span> w=1.41 l=10.25<br>
+      <span class="hit">Xrb2</span> rb1 rb2 vdd <span class="key">res</span> w=1.41 l=10.25<br>
+      <span class="hit">Xrb3</span> rb2 rb3 vdd <span class="key">res</span> w=1.41 l=10.25<br>
+      <span class="dim">… Xrb4 through Xrb10, identical …</span><br>
+      <span class="hit">Xrb11</span> rb10 qp3 vdd <span class="key">res</span> w=1.41 l=10.25<br>
+      <span class="dim">vid1 q1 qp1 dc 0</span><br>
+      <span class="dim">vid2 q2 q2x dc 0</span><br>
+      <span class="dim">vid3 net3 vref dc 0</span></p>
+      <div class="card" style="margin-top: 24px;">
+        <h3>Why so many identical lines</h3>
+        <p><b>Eight copies</b> of <span class="mono">XQ2</span>, and <b>twelve</b> resistors in a chain. On a chip you do not make one big part — you make many identical small ones, because identical things match each other far more accurately than a big thing matches a small one.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">The lines marked dimly are measuring points, not components. They let the simulator report a current without changing the circuit.</p>
+  <aside>Thirty-nine lines, two columns.
+
+Three kinds of thing here. Transistors with names starting xm. Bipolar devices starting XQ — a different sort of transistor, the part that provides one of the two temperature effects. And resistors starting Xr.
+
+The thing worth explaining is the repetition. Eight identical copies of XQ2. Twelve identical resistors in a chain.
+
+That is not clumsiness. On a chip you do not make one big component — you make many identical small ones and join them up. Identical things match each other far more accurately than a big thing matches a small one, and this circuit depends entirely on an accurate ratio between two parts. So you build the ratio out of copies.
+
+The dim lines are not components. They are measuring points — zero-volt sources that let the simulator report the current flowing past without changing anything.</aside>
+</section>

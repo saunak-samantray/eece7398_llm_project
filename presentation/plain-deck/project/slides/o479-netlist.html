@@ -1,0 +1,35 @@
+<section id="o479-netlist" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 7 OF 10 · THE TEXT FILE</p>
+  <h2 class="title-sm">Twenty-four lines. You can count the stack in the names.</h2>
+  <div class="body">
+    <p class="code code-sm"><span class="dim">XDiodeTransistorNmos1 … 2 … 3 … 4</span> &nbsp;&nbsp;<span class="dim">XDiodeTransistorPmos5 … 6</span><br>
+    <span class="dim">XNormalTransistorNmos7 … 8 … 9 … 10 … 11 … 12 … 13</span><br>
+    <span class="dim">XNormalTransistorPmos14 … 15 … 16</span><br>
+    <span class="hit">XNormalTransistorPmos17</span> &nbsp;outFirstStage inputVoltageBias…1 <span class="key">FirstStageYinnerTransistorStack2Load2</span> … &nbsp;<span class="key">pfet</span><br>
+    <span class="hit">XNormalTransistorPmos18</span> &nbsp;FirstStageYinnerSourceLoad2 inputVoltageBias…1 <span class="key">FirstStageYinnerTransistorStack1Load2</span> … &nbsp;<span class="key">pfet</span><br>
+    <span class="hit">XNormalTransistorPmos19</span> &nbsp;<span class="key">FirstStageYinnerTransistorStack1Load2</span> FirstStageYinnerSourceLoad2 sourcePmos … &nbsp;<span class="key">pfet</span><br>
+    <span class="hit">XNormalTransistorPmos20</span> &nbsp;<span class="key">FirstStageYinnerTransistorStack2Load2</span> FirstStageYinnerSourceLoad2 sourcePmos … &nbsp;<span class="key">pfet</span><br>
+    <span class="dim">XNormalTransistorPmos21 … 22</span> &nbsp;<span class="dim">(the input pair)</span> &nbsp;&nbsp;<span class="dim">XNormalTransistorPmos23</span><br>
+    <span class="hit">Capacitor2</span> &nbsp;outFirstStage out &nbsp;{the capacitor value}</p>
+  </div>
+  <div class="row" style="margin-top: 32px;">
+    <div class="card grow">
+      <h3>Read the wire names on 17 to 20</h3>
+      <p><span class="mono">…TransistorStack1Load2</span> and <span class="mono">…Stack2Load2</span>. Those wires exist only to join one stacked transistor to the one above it. The name is literally telling you there is a stack and which layer this is.</p>
+    </div>
+    <div class="card-dark grow">
+      <h3>Why this is worth noticing</h3>
+      <p>A wire whose only job is to join two stacked parts is a <b>good place to hide a fault</b>. Move one end of it somewhere else and nothing looks obviously wrong in the file — but the stack no longer works.</p>
+    </div>
+  </div>
+  <p class="footnote">Those wire names come from the published design, not from us. Whoever wrote it was describing the structure in the names.</p>
+  <aside>Twenty-four lines, and you can count the stack in the wire names.
+
+Look at lines 17 to 20. The wires are called TransistorStack1Load2 and Stack2Load2. Those wires exist only to join one stacked transistor to the one above it. The name is telling you there is a stack and which layer you are looking at.
+
+The dark card is the point. A wire whose only job is to join two stacked parts is a good hiding place for a fault. Move one end of it somewhere else and nothing in the file looks obviously wrong — the line still names a sensible device with a sensible size. But the stack no longer works.
+
+That is the sort of fault we would expect to need measurement to find. We will come back to whether it actually did.
+
+Those names, incidentally, came with the published design. Whoever wrote it was describing the structure in the names, which is a kindness.</aside>
+</section>

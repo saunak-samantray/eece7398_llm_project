@@ -1,0 +1,34 @@
+<section id="o439-netlist" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 6 OF 10 · THE TEXT FILE</p>
+  <h2 class="title-sm">Twenty lines, and the wire names say where the signal folds.</h2>
+  <div class="body">
+    <p class="code code-sm"><span class="dim">.subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 &nbsp;ibias in1 in2 out sourceNmos sourcePmos</span><br>
+    <span class="dim">XDiodeTransistorNmos1 … 2 … 3 … 4</span> &nbsp;<span class="dim">(the voltage makers)</span><br>
+    <span class="dim">XDiodeTransistorPmos5 … 6</span><br>
+    <span class="dim">XNormalTransistorNmos7 … 8 … 9 … 10 … 11 … 12</span><br>
+    <span class="dim">XNormalTransistorPmos13 … 14 … 15 … 16</span><br>
+    <span class="hit">XNormalTransistorPmos17</span> &nbsp;<span class="key">FirstStageYsourceGCC1</span> <span class="key">in1</span> FirstStageYsourceTransconductance … &nbsp;<span class="key">pfet</span><br>
+    <span class="hit">XNormalTransistorPmos18</span> &nbsp;<span class="key">FirstStageYsourceGCC2</span> <span class="key">in2</span> FirstStageYsourceTransconductance … &nbsp;<span class="key">pfet</span><br>
+    <span class="hit">XNormalTransistorPmos19</span> &nbsp;FirstStageYsourceTransconductance ibias sourcePmos … &nbsp;<span class="key">pfet</span><br>
+    <span class="hit">Capacitor2</span> &nbsp;outFirstStage out &nbsp;{the capacitor value}<br>
+    <span class="dim">.ends</span></p>
+  </div>
+  <div class="row" style="margin-top: 32px;">
+    <div class="card grow">
+      <h3>Lines 17 and 18 are the input pair</h3>
+      <p>One takes <span class="mono">in1</span>, the other <span class="mono">in2</span>. Line <b>19</b> above them is the single transistor that feeds both — change it and both halves change together, which is why faults there are so destructive.</p>
+    </div>
+    <div class="card grow">
+      <h3>The wire the signal folds onto</h3>
+      <p>The pair does not send its signal straight to the output. It sends it to wires called <span class="mono">…sourceGCC1</span> and <span class="mono">…GCC2</span>, where another set of transistors picks it up and carries it <b>down</b> instead of up. That is the fold.</p>
+    </div>
+  </div>
+  <p class="footnote">The summarised lines are the voltage makers and ordinary transistors already explained on earlier pages.</p>
+  <aside>Twenty lines. I have summarised the parts that repeat what you have already seen and printed the ones that show the trick.
+
+Lines 17 and 18 are the input pair — one takes in1, one takes in2. Line 19 above them is the single transistor feeding both of them. Change that one and both halves of the pair change together, which is why a fault there does so much damage.
+
+Then the fold. Notice the pair does not send its signal to the output. It sends it to wires named sourceGCC1 and sourceGCC2. Another set of transistors picks the signal up there and carries it downward rather than upward.
+
+That is the whole trick, and you can see it in the wire names without understanding the physics.</aside>
+</section>

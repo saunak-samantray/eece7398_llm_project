@@ -1,0 +1,46 @@
+<section id="fan-netlist" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 8 OF 10 · THE TEXT FILE</p>
+  <h2 class="title-sm">Short lines, because the wires have short names.</h2>
+  <div class="row body">
+    <div class="grow">
+      <p class="code code-sm"><span class="dim">.subckt fan_smc_pin_3 gnda vdda vinn vinp vout</span><br>
+      <span class="hit">xm11</span> VOUT net050 VDDA VDDA <span class="key">pfet</span><br>
+      <span class="hit">xm7</span> net049 net013 VDDA VDDA <span class="key">pfet</span><br>
+      <span class="hit">xm10</span> net043 net050 VDDA VDDA <span class="key">pfet</span><br>
+      <span class="hit">xm6</span> net050 VOUTN VDDA VDDA <span class="key">pfet</span><br>
+      <span class="hit">xm5</span> VOUTN VOUTN VDDA VDDA <span class="key">pfet</span><br>
+      <span class="hit">xm9</span> net063 <span class="key">VINP</span> net31 net31 <span class="key">pfet</span><br>
+      <span class="hit">xm8</span> DM_2 <span class="key">VINN</span> net31 net31 <span class="key">pfet</span><br>
+      <span class="hit">xm4</span> net31 net013 VDDA VDDA <span class="key">pfet</span><br>
+      <span class="dim">xm3 … xm2 … xm1 … xm0</span><br>
+      <span class="dim">xm23 … xm22 … xm21 … xm19 … xm15</span><br>
+      <span class="dim">xm20 … xm16 … xm17 … xm14 … xm12</span><br>
+      <span class="dim">xm18 … xm13</span><br>
+      <span class="hit">I0</span> net013 GNDA &nbsp;<span class="dim">(the current fed in)</span><br>
+      <span class="hit">C0</span> net050 VOUT &nbsp;<span class="dim">(the stabilising capacitor)</span><br>
+      <span class="dim">.ends</span></p>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="card">
+        <h3>Names like <span class="mono">net050</span></h3>
+        <p>This file came from a drawing program, which numbered the wires automatically. Nothing is hidden — the names simply carry <b>no meaning</b>, unlike the previous circuits.</p>
+      </div>
+      <div class="card">
+        <h3>The input pair is still findable</h3>
+        <p>Lines <span class="mono">xm9</span> and <span class="mono">xm8</span> take <span class="mono">VINP</span> and <span class="mono">VINN</span> — the two inputs. Everything else can be worked out from there.</p>
+      </div>
+      <div class="card-dark">
+        <h3>Why this circuit is useful to us</h3>
+        <p>It is the one case where the names give <b>no help at all</b>. An assistant repairing this has to reason about the connections rather than read a helpful label.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Twenty-six transistors, one current source and one capacitor. The middle block is summarised; every line has the same shape.</p>
+  <aside>Short lines here, because the wire names are short.
+
+This file came out of a drawing program, which numbered the wires automatically — net050, net043, and so on. Nothing is being hidden from you. The names simply carry no meaning, unlike the previous circuits where someone had named the wires after their function.
+
+You can still find your way. Lines xm9 and xm8 take VINP and VINN, the two inputs, so that is the input pair. Everything else can be worked out from the connections.
+
+And that is exactly why this circuit is useful to us. It is the one case where the names give no help at all. An assistant repairing this one has to reason about how things are connected rather than read a helpful label — which is a different, and harder, kind of task.</aside>
+</section>

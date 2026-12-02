@@ -1,0 +1,42 @@
+<section id="bias-netlist" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 1 OF 10 · THE TEXT FILE</p>
+  <h2 class="title-sm">The whole circuit, exactly as the computer reads it.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <p class="code code-sm"><span class="hit">XM1</span>&nbsp; vbn vbn 0 0 &nbsp;<span class="key">nfet_01v8</span>&nbsp; w=8 l=1 m=1<br>
+      <span class="hit">XM2</span>&nbsp; vbp vbn sR 0 &nbsp;<span class="key">nfet_01v8</span>&nbsp; w=8 l=1 <span class="hit">m=4</span><br>
+      <span class="hit">XR0</span>&nbsp; sR r1 0 &nbsp;<span class="key">res_high_po_1p41</span>&nbsp; w=1.41 l=7.8<br>
+      <span class="hit">XR1</span>&nbsp; r1 r2 0 &nbsp;<span class="key">res_high_po_1p41</span>&nbsp; w=1.41 l=7.8<br>
+      <span class="hit">XR2</span>&nbsp; r2 0 0 &nbsp;<span class="key">res_high_po_1p41</span>&nbsp; w=1.41 l=7.8<br>
+      <span class="hit">XM3</span>&nbsp; vbp vbp vdd vdd &nbsp;<span class="key">pfet_01v8</span>&nbsp; w=16 l=1 m=1<br>
+      <span class="hit">XM4</span>&nbsp; vbn vbp vdd vdd &nbsp;<span class="key">pfet_01v8</span>&nbsp; w=16 l=1 m=1<br>
+      <span class="hit">XMo1</span>&nbsp; o1 vbp vdd vdd &nbsp;<span class="key">pfet_01v8</span>&nbsp; w=16 l=1 m=1<br>
+      <span class="hit">XMo2</span>&nbsp; o2 vbp vdd vdd &nbsp;<span class="key">pfet_01v8</span>&nbsp; w=16 l=1 <span class="hit">m=2</span><br>
+      <span class="hit">Rkick</span>&nbsp; vdd vbn &nbsp;3Meg</p>
+    </div>
+    <div class="col" style="width: 680px;">
+      <div class="card">
+        <h3>Reading it</h3>
+        <p>Six transistors (the names starting <span class="mono">XM</span>), three resistors in a row (<span class="mono">XR0</span> to <span class="mono">XR2</span>), and one more resistor at the bottom.</p>
+      </div>
+      <div class="card">
+        <h3>The two highlighted numbers</h3>
+        <p><span class="mono">m=4</span> on the second line means <b>four copies side by side</b>. That four against the one above it is the size ratio that sets the current. Change it and the circuit's whole output changes.</p>
+      </div>
+      <div class="card">
+        <h3>The last line</h3>
+        <p><span class="mono">Rkick</span> is a start-up helper. Without it the circuit has a second, useless state where no current flows at all, and it could settle there when switched on.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Ten lines. Nothing has been left out — this is the complete file.</p>
+  <aside>The complete circuit, nothing hidden.
+
+Six transistors, names beginning XM. Three resistors in a row, XR0 to XR2 — three in series rather than one, because that is how you make a large, accurate resistance on a chip. And one more resistor at the bottom.
+
+Two numbers are worth pointing at. On the second line, m equals four, meaning four copies of that transistor side by side. Four against the one on the line above is the size ratio that sets the output current. Change that number and the circuit's whole output changes — and that is exactly one of the faults we inject.
+
+The last line, Rkick, is a start-up helper. This circuit has a second state where no current flows at all, which is perfectly stable and completely useless. Rkick nudges it out of that state at switch-on.
+
+Ten lines, complete. The larger circuits are longer but read the same way.</aside>
+</section>

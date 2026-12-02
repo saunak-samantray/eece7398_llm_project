@@ -1,0 +1,41 @@
+<section id="o11-netlist" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 3 OF 10 · THE TEXT FILE</p>
+  <h2 class="title-sm">Nine components. The names say what each one is for.</h2>
+  <div class="body">
+    <p class="code code-sm"><span class="dim">.subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 &nbsp;ibias in1 in2 out sourceNmos sourcePmos</span><br>
+    <span class="hit">XDiodeTransistorNmos1</span> &nbsp;FirstStageYout1 FirstStageYout1 sourceNmos sourceNmos &nbsp;<span class="key">nfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">XDiodeTransistorPmos2</span> &nbsp;ibias ibias sourcePmos sourcePmos &nbsp;<span class="key">pfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">XNormalTransistorNmos3</span> &nbsp;out outFirstStage sourceNmos sourceNmos &nbsp;<span class="key">nfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">XNormalTransistorNmos4</span> &nbsp;outFirstStage FirstStageYout1 sourceNmos sourceNmos &nbsp;<span class="key">nfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">XNormalTransistorPmos5</span> &nbsp;out ibias sourcePmos sourcePmos &nbsp;<span class="key">pfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">XNormalTransistorPmos6</span> &nbsp;outFirstStage <span class="key">in2</span> FirstStageYsourceTransconductance … &nbsp;<span class="key">pfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">XNormalTransistorPmos7</span> &nbsp;FirstStageYout1 <span class="key">in1</span> FirstStageYsourceTransconductance … &nbsp;<span class="key">pfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">XNormalTransistorPmos8</span> &nbsp;FirstStageYsourceTransconductance ibias sourcePmos sourcePmos &nbsp;<span class="key">pfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">Capacitor2</span> &nbsp;outFirstStage out &nbsp;{the capacitor value}<br>
+    <span class="dim">.ends</span></p>
+  </div>
+  <div class="row" style="margin-top: 30px;">
+    <div class="card grow">
+      <h3>The two inputs</h3>
+      <p>Transistors <b>6</b> and <b>7</b> are the pair that does the comparing. One takes <span class="mono">in1</span>, the other takes <span class="mono">in2</span>. They must be identical, or the amplifier lies about which input is larger.</p>
+    </div>
+    <div class="card grow">
+      <h3>The last line</h3>
+      <p><span class="mono">Capacitor2</span> is the part that stops it howling. One line, and the circuit's stability depends on it.</p>
+    </div>
+    <div class="card grow">
+      <h3>What the dots hide</h3>
+      <p>Each real line also carries manufacturing detail — how the transistor is laid out on silicon. It is the <b>same on every line</b> and tells you nothing about the circuit, so it is left out here.</p>
+    </div>
+  </div>
+  <p class="footnote">The first and last lines just say “this block starts here” and “this block ends here”, so it can be dropped into a larger circuit.</p>
+  <aside>Nine components, and the names do the explaining.
+
+The first and last lines are a wrapper — they say "this block starts here" and "ends here", so the whole amplifier can be dropped into a bigger circuit as one unit. That matters later, because two of our circuits do exactly that.
+
+Transistors 6 and 7 are the pair that does the comparing. One takes in1, the other in2. They have to be identical — if one is bigger than the other, the amplifier reports a difference when there is none.
+
+The last component line is the capacitor that stops it howling. One line, and the whole stability of the circuit rests on it.
+
+About the dots: each real line also carries manufacturing detail about how the transistor is laid out on silicon. It is identical on every line and tells you nothing about this circuit, so it is left out here. The complete files are in the repository.</aside>
+</section>

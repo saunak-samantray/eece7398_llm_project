@@ -1,0 +1,34 @@
+<section id="o337-netlist" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 5 OF 10 · THE TEXT FILE</p>
+  <h2 class="title-sm">Seventeen lines. The wire names start doing the explaining.</h2>
+  <div class="body">
+    <p class="code code-sm"><span class="hit">XDiodeTransistorNmos1</span> &nbsp;ibias ibias sourceNmos … &nbsp;<span class="key">nfet</span><br>
+    <span class="hit">XDiodeTransistorNmos2</span> &nbsp;<span class="key">outVoltageBias…1</span> <span class="key">outVoltageBias…1</span> sourceNmos … &nbsp;<span class="key">nfet</span><br>
+    <span class="hit">XDiodeTransistorPmos3</span> &nbsp;<span class="key">inputVoltageBias…1</span> <span class="key">inputVoltageBias…1</span> sourcePmos … &nbsp;<span class="key">pfet</span><br>
+    <span class="hit">XDiodeTransistorPmos4</span> &nbsp;<span class="key">outVoltageBias…0</span> <span class="key">outVoltageBias…0</span> sourcePmos … &nbsp;<span class="key">pfet</span><br>
+    <span class="hit">XDiodeTransistorPmos5</span> &nbsp;FirstStageYinnerSourceLoad1 … sourcePmos … &nbsp;<span class="key">pfet</span><br>
+    <span class="dim">XNormalTransistorNmos6 … 7 … 8 … 9 … 10 … 11 … 12</span> &nbsp;<span class="dim">(seven more)</span><br>
+    <span class="dim">XNormalTransistorPmos13 … 14 … 15 … 16</span> &nbsp;<span class="dim">(four more)</span><br>
+    <span class="hit">Capacitor2</span> &nbsp;outFirstStage out &nbsp;{the capacitor value}</p>
+  </div>
+  <div class="row" style="margin-top: 32px;">
+    <div class="card grow">
+      <h3>A name repeated twice means something</h3>
+      <p>Look at lines 2, 3 and 4: the <b>same wire name appears twice in a row</b>. That is a transistor wired to its own control terminal. It turns a current into a voltage that other transistors can copy — the part we most often delete when making a fault.</p>
+    </div>
+    <div class="card grow">
+      <h3>Why it needs four of them</h3>
+      <p>Each stacked pair needs its own control voltage, so a bigger amplifier needs more of these little voltage makers. <b>Five</b> here, against <b>two</b> in the simplest amplifier.</p>
+    </div>
+  </div>
+  <p class="footnote">Lines shown in full are the ones worth reading; the repeated middle section is summarised to keep the page readable.</p>
+  <aside>Seventeen lines, and the wire names start carrying meaning.
+
+Look at lines two, three and four. The same wire name appears twice in a row on each. That is a transistor wired to its own control terminal, which makes it turn a current into a voltage that other transistors can copy.
+
+Those parts matter to us because they are the single most common thing we delete when making a fault. Delete one and every transistor that was copying its voltage loses its operating point at once.
+
+The simplest amplifier had two of them. This one has five, because each stacked pair needs its own control voltage. Bigger amplifier, more little voltage makers.
+
+The middle block is summarised rather than printed in full; those lines are ordinary transistors and the pattern is already clear.</aside>
+</section>

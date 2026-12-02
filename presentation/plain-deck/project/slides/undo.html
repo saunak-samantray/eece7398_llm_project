@@ -1,0 +1,41 @@
+<section id="undo" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">THE IDEA THE WHOLE PROJECT RESTS ON</p>
+  <h2 class="title">Every piece of damage can be undone exactly.</h2>
+  <p class="say">We never save a broken copy of a circuit. We save an <b>instruction</b>: replace this exact line with that exact line. Run the instruction forwards and the circuit breaks. Run it backwards and the original comes back, <b>letter for letter</b>.</p>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>How we know it came back perfectly</h3>
+        <p>Along with the instruction we store a <b>fingerprint</b> of the whole file, before and after. A fingerprint is a short code that changes completely if even one character of the file changes.</p>
+      </div>
+      <div class="card">
+        <h3>So the computer checks twice</h3>
+        <p>Before editing: is this the file I was expecting? After editing: is this the result I was expecting? If either answer is no, it stops rather than carrying on.</p>
+      </div>
+    </div>
+    <div class="col grow">
+      <div class="card-dark">
+        <h3>Why this is worth so much</h3>
+        <p>Because it means that for <b>any</b> broken circuit we can build a perfect repair, instantly and for free. Just run the instruction backwards.</p>
+      </div>
+      <div class="card">
+        <h3>And that gives us a test</h3>
+        <p>Feed that perfect repair to our own marking system. It <b>must</b> pass. If it does not, the marking system is wrong — not the repair. This is how we eventually caught the mistake mentioned earlier.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">All 84 pieces of damage were independently checked: every one undoes perfectly, and the restored circuit passes its specification again.</p>
+  <aside>This is the idea the whole project rests on, so it is worth the page.
+
+We never save a broken copy of a circuit. We save an instruction: replace this exact line with that exact line. Run it forwards, the circuit breaks. Run it backwards, the original comes back letter for letter.
+
+How do we know it came back perfectly? Along with the instruction we store a fingerprint of the whole file, before and after. A fingerprint is a short code that changes completely if even one character changes anywhere.
+
+So the computer checks twice. Before editing: is this the file I expected? After editing: is this the result I expected? Either answer being no stops it immediately.
+
+Now the payoff, and it is bigger than it first looks. Because we can run the instruction backwards, we can build a perfect repair for any broken circuit, instantly and for free.
+
+And that gives us a test of our own marking system. Feed it a perfect repair. It must pass. If it does not, our marking is wrong — not the repair.
+
+That test is how we eventually found the mistake with the 9.2 milliamp amplifier. It had been wrong for weeks and nothing else had noticed.</aside>
+</section>

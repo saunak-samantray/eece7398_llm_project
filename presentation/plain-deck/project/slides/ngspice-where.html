@@ -1,0 +1,37 @@
+<section id="ngspice-where" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">WHERE THE SIMULATOR RUNS</p>
+  <h2 class="title">Yes — and it runs four separate times for every puzzle.</h2>
+  <div class="body">
+    <table>
+      <tr><th width="10%">when</th><th width="54%">what it is checking</th><th width="36%">who sees the answer</th></tr>
+      <tr><td class="mono">1</td><td>Before any damage: does the original circuit still pass at all nine conditions?</td><td>us, while building</td></tr>
+      <tr><td class="mono">2</td><td>After damage: does the broken circuit still run, and does it fail something?</td><td>us, while building</td></tr>
+      <tr><td class="mono">3</td><td>During the puzzle: the assistant tests its own attempt — <b>but only in two of the three setups</b></td><td>the assistant</td></tr>
+      <tr><td class="mono">4</td><td>At marking time: we test the finished answer at all nine conditions</td><td>us, after it has finished</td></tr>
+    </table>
+  </div>
+  <div class="row" style="margin-top: 36px;">
+    <div class="card-dark grow">
+      <h3>Run 3 is the entire experiment</h3>
+      <p>Whether the assistant gets that third run — and in what form — is the <b>only</b> thing we vary. Everything else is identical for every puzzle.</p>
+    </div>
+    <div class="card grow">
+      <h3>And it only sees one condition</h3>
+      <p>When the assistant tests its own work, it gets the comfortable middle condition only. We mark it at <b>all nine</b>. A repair that works at room temperature and fails in the cold is caught at marking, not before.</p>
+    </div>
+  </div>
+  <p class="footnote">All the simulation is done by the same program. Nobody builds anything physical at any point.</p>
+  <aside>Does ngspice simulate the circuits? Yes, and it runs four separate times for every puzzle.
+
+Run one, before any damage: does the original still pass at all nine conditions? If not, we stop.
+
+Run two, after damage: does the broken circuit still run, and does it actually fail something?
+
+Run three, during the puzzle: the assistant tests its own attempt. But only in two of our three setups — and whether it gets this run is the whole experiment.
+
+Run four, at marking time: we test the finished answer at all nine conditions.
+
+Two things to stress. The dark card: run three is the only thing that varies. Everything else is identical for every puzzle in every setup.
+
+And the second card, which matters for fairness. When the assistant tests its own work, it sees the comfortable middle condition only — one battery level, room temperature. We mark it at all nine. So a repair that works at room temperature and fails in the cold gets caught at marking, and the assistant had no way to check that for itself.</aside>
+</section>

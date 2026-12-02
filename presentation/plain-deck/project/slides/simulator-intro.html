@@ -1,0 +1,39 @@
+<section id="simulator-intro" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">STEP 4 · HOW WE TEST A CIRCUIT WITHOUT BUILDING IT</p>
+  <h2 class="title">A program predicts what the circuit would do.</h2>
+  <p class="say">We never build anything physical. A program called <b>ngspice</b> reads the text file, works out the physics, and tells us what every measurement would be if the circuit were really made.</p>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>What it needs to do that</h3>
+        <p>The circuit file. And a second file describing how the real transistors behave once manufactured — supplied by the factory that would build them.</p>
+      </div>
+      <div class="card">
+        <h3>What it gives back</h3>
+        <p>A number for every item on the specification. Gain so many decibels. Speed so many hertz. And so on.</p>
+      </div>
+    </div>
+    <div class="col grow">
+      <div class="card-dark">
+        <h3>It is not instant</h3>
+        <p>One test of the simplest circuit takes about <b>six seconds</b>. One test of the largest takes about <b>forty-six minutes</b>. That difference shapes almost every practical decision later in this deck.</p>
+      </div>
+      <div class="card">
+        <h3>And it is honest</h3>
+        <p>If a circuit is broken badly enough, the program cannot find an answer at all and says so. That turns out to matter when we start breaking things.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Simulation is the slow part of this whole project. Everything that follows is arranged around it.</p>
+  <aside>How do we test a circuit without building one?
+
+A program called ngspice reads the text file, works out the physics, and predicts what every measurement would be if the circuit were really manufactured. We never build anything physical.
+
+It needs two things: the circuit file, and a second file describing how real transistors behave once made, which comes from the factory that would build them.
+
+It gives back a number for each item on the specification.
+
+Two things to remember. It is not instant — six seconds for the simplest circuit, forty-six minutes for the largest. That difference drives almost every practical decision later.
+
+And it is honest about failure. Break a circuit badly enough and the program cannot find an answer at all, and says so rather than guessing. That matters once we start breaking things on purpose.</aside>
+</section>

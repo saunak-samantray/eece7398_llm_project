@@ -1,0 +1,37 @@
+<section id="o87-netlist" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 4 OF 10 · THE TEXT FILE</p>
+  <h2 class="title-sm">Compare it with the previous one, line for line.</h2>
+  <div class="body">
+    <p class="code code-sm"><span class="dim">.subckt SimpleTwoStageOpAmp_SimpleOpAmp8_7 &nbsp;ibias in1 in2 out sourceNmos sourcePmos</span><br>
+    <span class="hit">XDiodeTransistorNmos1</span> &nbsp;ibias ibias sourceNmos sourceNmos &nbsp;<span class="key">nfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">XDiodeTransistorPmos2</span> &nbsp;FirstStageYout1 FirstStageYout1 sourcePmos sourcePmos &nbsp;<span class="key">pfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">XNormalTransistorNmos3</span> &nbsp;out ibias sourceNmos sourceNmos &nbsp;<span class="key">nfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">XNormalTransistorNmos4</span> &nbsp;outFirstStage <span class="key">in2</span> FirstStageYsourceTransconductance … &nbsp;<span class="key">nfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">XNormalTransistorNmos5</span> &nbsp;FirstStageYout1 <span class="key">in1</span> FirstStageYsourceTransconductance … &nbsp;<span class="key">nfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">XNormalTransistorNmos6</span> &nbsp;FirstStageYsourceTransconductance ibias sourceNmos sourceNmos &nbsp;<span class="key">nfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">XNormalTransistorPmos7</span> &nbsp;out outFirstStage sourcePmos sourcePmos &nbsp;<span class="key">pfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">XNormalTransistorPmos8</span> &nbsp;outFirstStage FirstStageYout1 sourcePmos sourcePmos &nbsp;<span class="key">pfet</span> &nbsp;w=… l=… m=…<br>
+    <span class="hit">Capacitor2</span> &nbsp;outFirstStage out &nbsp;{the capacitor value}<br>
+    <span class="dim">.ends</span></p>
+  </div>
+  <div class="row" style="margin-top: 30px;">
+    <div class="card grow">
+      <h3>The input pair moved</h3>
+      <p>Here it is transistors <b>4</b> and <b>5</b>, and they are the <span class="mono">nfet</span> sort. In the previous circuit it was <b>6</b> and <b>7</b>, of the <span class="mono">pfet</span> sort.</p>
+    </div>
+    <div class="card grow">
+      <h3>Same count, same last line</h3>
+      <p>Nine components in both, and the stabilising capacitor sits in exactly the same place.</p>
+    </div>
+    <div class="card-dark grow">
+      <h3>This is what “the same fault” means</h3>
+      <p>Damage “the input pair” and it is a <span class="mono">pfet</span> there and an <span class="mono">nfet</span> here. Same instruction, different part, and a real test of whether the fix was understood.</p>
+    </div>
+  </div>
+  <p class="footnote">Worth reading beside the previous page. The two files are the same circuit written two ways.</p>
+  <aside>Read this beside the previous page.
+
+Same nine components. Same stabilising capacitor in the same place. But the input pair has moved: here it is transistors 4 and 5, of the nfet sort. There it was 6 and 7, of the pfet sort.
+
+That is exactly what we mean when we say the same fault lands on a different part. The instruction is "damage the input pair". In one circuit that touches a pfet; in the other, an nfet. The repair is conceptually identical and mechanically different, which is a real test of whether the assistant understood or pattern-matched.</aside>
+</section>
