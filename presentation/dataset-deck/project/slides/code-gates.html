@@ -1,0 +1,50 @@
+<section id="code-gates" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CODE 4 OF 9 · THE FOUR ACCEPTANCE GATES</p>
+  <h2 class="title-sm">Why 47 of 131 candidates were thrown away.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <p class="file">dataset-build/stage4-faults/generate.py</p>
+      <p class="code code-sm"><span class="cm"># gate 2a — it has to still run</span><br>
+      <span class="kw">if</span> <span class="kw">not</span> r[<span class="st">'simulation_ok'</span>]:<br>
+      &nbsp;&nbsp;<span class="kw">return</span> <span class="hi">rejected(<span class="st">'does not simulate'</span>)</span><br>
+      <br>
+      <span class="cm"># gate 2b — and it has to actually fail something</span><br>
+      failing = ctx.<span class="fn">check</span>(n.<span class="fn">get</span>(<span class="st">'metrics'</span>, {}))<br>
+      <span class="kw">if</span> <span class="kw">not</span> failing:<br>
+      &nbsp;&nbsp;<span class="kw">return</span> <span class="hi">rejected(<span class="st">'still passes every visible spec'</span>)</span><br>
+      <br>
+      <span class="cm"># gate 3 — undo it and check we got the original back</span><br>
+      rev = <span class="fn">apply_any</span>(faulty, patch, reverse=<span class="kw">True</span>)<br>
+      sha_ok = (<span class="fn">sha</span>(rev) == <span class="fn">sha</span>(base.<span class="fn">encode</span>()))<br>
+      rev_ok = rr[<span class="st">'simulation_ok'</span>] <span class="kw">and</span> <span class="kw">not</span> ctx.<span class="fn">check</span>(...)<br>
+      <span class="kw">if</span> <span class="kw">not</span> (sha_ok <span class="kw">and</span> rev_ok):<br>
+      &nbsp;&nbsp;<span class="kw">return</span> <span class="hi">rejected(<span class="st">'not reversible'</span>)</span></p>
+    </div>
+    <div class="col" style="width: 660px;">
+      <div class="card">
+        <h3>In plain terms</h3>
+        <p>Break the circuit, then ask three questions. Does it still run? Does it actually fail a spec? Does undoing it give back the original <b>and</b> does that original still pass?</p>
+      </div>
+      <div class="card">
+        <h3>Why “still runs” is a requirement</h3>
+        <p>A circuit that refuses to converge is not a debugging task — there is nothing to measure and nothing to reason from. <b>25 candidates</b> went this way.</p>
+      </div>
+      <div class="card-dark">
+        <h3>The 17 that still passed</h3>
+        <p>Injected, simulated, and shrugged off. Those are not failures of the generator — they are the circuits' <b>design margin</b>, measured. We kept them with their reasons, and much later realised they were telling us subtle single faults are impossible.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Gate 3 is checked two ways: the fingerprint matches, and the restored circuit passes its specs again. Zero candidates ever failed it.</p>
+  <aside>Ninety seconds.
+
+In plain terms: break the circuit, then ask three questions.
+
+Does it still run? If a mutation stops the simulator converging, there is nothing to measure and nothing to reason from, so it is not a debugging task. Twenty-five candidates went that way.
+
+Does it actually fail a spec? If the circuit absorbs the change and still meets everything, there is no fault to find. Seventeen candidates went that way.
+
+Does undoing it give back the original? And — note this is two checks, not one — does that restored original still pass its specs? The fingerprint matching proves the bytes are identical; re-simulating proves we did not somehow restore a file that no longer works. Zero candidates ever failed this gate, which is what the patch engine is for.
+
+The dark card is worth a moment. Those seventeen rejections are not generator failures. They are measurements of the circuits' design margin — mutations the circuit shrugged off. We kept them with their reasons rather than deleting them, and weeks later, when we measured the subtlety threshold directly, we realised those seventeen had been telling us the answer all along: a single small change cannot break these circuits.</aside>
+</section>

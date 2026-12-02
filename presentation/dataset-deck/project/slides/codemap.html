@@ -1,0 +1,50 @@
+<section id="codemap" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">THE CODE · 53 MODULES, ABOUT 7,400 LINES</p>
+  <h2 class="title">Five groups that run in order.</h2>
+  <div class="body">
+    <table>
+      <tr><th width="22%">group</th><th width="30%">what it does</th><th width="48%">the modules that matter</th></tr>
+      <tr>
+        <td><b>Pick the circuits</b><br><span class="num">stages 1–3</span></td>
+        <td>Find circuits that work, prove they meet every spec at nine conditions</td>
+        <td class="num">screen_all · build_selection · qualify · judge · bgr · bias_bm · filters</td>
+      </tr>
+      <tr>
+        <td><b>Break them</b><br><span class="num">stage 4</span></td>
+        <td>Make faults, check each one is valid, freeze what survives</td>
+        <td class="num">patches · fault_ops · generate · characterize · freeze · circuits</td>
+      </tr>
+      <tr>
+        <td><b>Run the test</b><br><span class="num">stage 5</span></td>
+        <td>Give the agent a sealed workspace, run it, grade the result separately</td>
+        <td class="num">task_builder · agents · simulate · grader · hidden_tests · runner · proc</td>
+      </tr>
+      <tr>
+        <td><b>Draw and publish</b></td>
+        <td>Turn netlists into schematics, assemble the shareable release</td>
+        <td class="num">netlist · symbols · draw · roles · explain · faults · why · build</td>
+      </tr>
+      <tr>
+        <td><b>Check our work</b></td>
+        <td>Re-derive every published number and fail if a document disagrees</td>
+        <td class="num">verify_dataset · verify_circuits · check · check_text · check_roles</td>
+      </tr>
+    </table>
+  </div>
+  <div class="row" style="margin-top: 34px;">
+    <div class="card-dark grow">
+      <h3>The rule that shapes all of it</h3>
+      <p><b>Nothing downstream trusts anything upstream.</b> Stage 4 does not take stage 3's word that a circuit qualifies — it re-runs the grid and aborts if the reference fails. The audit scripts recompute every number rather than reading the manifest. A stale file cannot propagate.</p>
+    </div>
+  </div>
+  <p class="footnote">The next nine slides show the specific functions that make the dataset's guarantees true, rather than merely asserted.</p>
+  <aside>One minute. Orientation before the code.
+
+Five groups, running in order. Pick the circuits. Break them. Run the test. Draw and publish. Check our own work.
+
+The design rule is in the dark card and it is the thing worth remembering: nothing downstream trusts anything upstream. Stage four does not accept stage three's word that a circuit qualifies — it re-runs the nine-point grid itself and aborts if the reference fails. The audit scripts recompute every published number rather than reading the manifest.
+
+That matters because this dataset's only value is its trustworthiness. If a reference silently stopped passing after a PDK update, every fault built on it would be meaningless and nothing in the files would say so.
+
+The next nine slides are not a tour of the codebase. They are the specific functions that make each guarantee true rather than merely claimed.</aside>
+</section>

@@ -1,0 +1,36 @@
+<section id="f-structural" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">FAULT 1 OF 4 · STRUCTURAL · 30 INSTANCES</p>
+  <h2 class="title-sm">A device is deleted, or its channel type is flipped.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/578c12ad3f8b3f3959b1586dc9be8c1b" alt="Schematic of the bias reference with its diode-connected load device removed, shown greyed and dashed with a cross where it used to sit." style="width: 880px; height: 520px; object-fit: contain;">
+      </div>
+      <p class="shot-cap">bias_B1_beta_multiplier · rb4-struct-remove-diode-load</p>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="card">
+        <h3>What that device did</h3>
+        <p>The diode-connected device is the <b>reference half of a current mirror</b>. Its job is to turn a current into the gate voltage that the mirror's output devices copy.</p>
+      </div>
+      <div class="card">
+        <h3>What its loss does</h3>
+        <p>Nothing is setting that gate voltage any more, so every branch the mirror feeds loses its operating point. The break is one device; the symptom is everywhere downstream.</p>
+      </div>
+      <div class="card-dark">
+        <h3>The most-used recipe in the set</h3>
+        <p>Ten instances across the circuits that have a diode-connected load. One recipe, stated as a role, lands on a different device in each circuit.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Removal is written as a commented-out line, so the patch stays a one-line change and reverses exactly.</p>
+  <aside>Forty-five seconds.
+
+The diode-connected device is the reference half of a current mirror — it turns a current into the gate voltage the mirror's outputs copy. Delete it and nothing sets that voltage, so every branch the mirror feeds loses its operating point.
+
+Note that this is not a local failure. The break is one device; the symptom is everywhere downstream. That is characteristic of analog faults and it is why localisation is a real task rather than a lookup.
+
+It is the most-used recipe in the set at ten instances, because the recipe is stated as a role — "the diode-connected load" — so it finds a different device in each circuit that has one.
+
+One implementation detail on the footer: removal is written as a commented-out line rather than a deleted line, which keeps the patch a one-line change and therefore exactly reversible.</aside>
+</section>

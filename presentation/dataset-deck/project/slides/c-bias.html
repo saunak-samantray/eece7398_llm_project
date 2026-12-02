@@ -1,0 +1,34 @@
+<section id="c-bias" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 9 OF 10 · BIAS REFERENCE</p>
+  <h2 class="title-sm">bias_B1 — a current that ignores the supply.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/426ec17c5b640887756ca907bbc9138b" alt="Schematic of bias_B1_beta_multiplier, a self-biased beta-multiplier current reference with a degeneration resistor, kick-start branch and two mirrored outputs." style="width: 860px; height: 500px; object-fit: contain;">
+      </div>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="tags"><p class="tag tag-held">held out</p><p class="tag tag-ghost">10 devices</p><p class="tag tag-ghost">8 faults</p></div>
+      <div class="card">
+        <h3>What it is</h3>
+        <p>A self-biased beta-multiplier. Its current is set by a <b>resistor and a device ratio</b>, not by the supply voltage, and it mirrors copies of that current out.</p>
+      </div>
+      <div class="card">
+        <h3>Judged on stability, not performance</h3>
+        <p>The output current must hold its band across supply and temperature, and the mirror ratio must survive both: <code>iout1_A</code> · <code>mirror_ratio</code></p>
+      </div>
+      <div class="card-dark">
+        <h3>Why it needed a new hidden check</h3>
+        <p>A reference can look perfect at the nominal point and drift badly at the corners. H5 measures the <b>spread</b> of its output across all nine points — something no single-point measurement would reveal.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Project-authored · self-biased beta-multiplier current reference with resistor kick-start and two mirrored outputs</p>
+  <aside>Thirty seconds.
+
+A self-biased beta-multiplier. The current it makes is set by a resistor and a device ratio rather than by the supply, and it mirrors copies out. There is a resistor kick-start branch to keep it out of the degenerate zero-current state.
+
+The interesting part is how it is judged. An amplifier is judged on what it does; a reference is judged on what it does not do, which is move. So its whole specification is stability across supply and temperature.
+
+That forced a hidden check we did not originally have. A reference can sit perfectly at nominal and drift badly at the corners. H5 measures the spread of its output across all nine grid points — the agent sees one point, the grader sees all nine.</aside>
+</section>

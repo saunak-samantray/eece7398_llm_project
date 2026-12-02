@@ -1,0 +1,48 @@
+<section id="code-ops" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CODE 3 OF 9 · THE FAULT OPERATORS</p>
+  <h2 class="title-sm">How a circuit actually gets broken.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <p class="file">dataset-build/stage4-faults/fault_ops.py</p>
+      <p class="code code-sm"><span class="kw">def</span> <span class="fn">op_remove</span>(dut, instance, seed):<br>
+      &nbsp;&nbsp;<span class="cm">"""Comment the device out, so the patch stays ONE line."""</span><br>
+      &nbsp;&nbsp;line = <span class="fn">_find</span>(dut, instance)<br>
+      &nbsp;&nbsp;<span class="kw">return</span> <span class="fn">make_patch</span>(dut.<span class="fn">encode</span>(), line.<span class="fn">encode</span>(),<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="st">f'* removed {instance}\n'</span>.<span class="fn">encode</span>(),<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;category=<span class="st">'structural'</span>, seed=seed, ...)<br>
+      <br>
+      <span class="kw">def</span> <span class="fn">match_format</span>(original, value):<br>
+      &nbsp;&nbsp;<span class="cm">"""Render the new number in the SAME style as the old one.</span><br>
+      &nbsp;&nbsp;<span class="cm">Otherwise a mutation is identifiable by its</span><br>
+      &nbsp;&nbsp;<span class="cm">formatting rather than its electrical effect."""</span></p>
+    </div>
+    <div class="col" style="width: 660px;">
+      <div class="card">
+        <h3>In plain terms</h3>
+        <p>Five ways to break a circuit: delete a device, flip its type, change a number, swap two of its terminals, or point one terminal at a different wire.</p>
+      </div>
+      <div class="card">
+        <h3>One detail worth seeing</h3>
+        <p>Deleting a device <b>comments it out</b> rather than removing the line. That keeps the edit to a single line, so the patch stays exactly reversible.</p>
+      </div>
+      <div class="card-dark">
+        <h3>And one that prevents cheating</h3>
+        <p>When a number changes, it is written in the <b>same style</b> as the one it replaced — <code>2.5</code> not <code>2.50000</code>. Otherwise the agent could spot the fault by its formatting instead of by its electrical effect, and we would be measuring the wrong thing.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Every operator is scoped to the device under test, so a mutation cannot escape into the testbench and break the measurement instead of the circuit.</p>
+  <aside>Ninety seconds. The second card is the one people find interesting.
+
+Five operators: delete a device, flip its type, change a number, swap two terminals, rewire one terminal.
+
+First detail. Deleting a device comments the line out rather than removing it. That is not cosmetic — it keeps the edit to exactly one line, which is what the patch engine requires to stay reversible. Remove the line entirely and you have changed the file's line count, which is a messier edit to undo.
+
+Second detail, and this is the one worth dwelling on. When a parameter fault changes a number, the new value is rendered in the same numeric style as the one it replaced. Two point five, not two point five zero zero zero zero.
+
+Why that matters: if the mutated value looked different — more decimal places, scientific notation where the others use plain digits — then the agent could find the fault by spotting unusual formatting rather than by reasoning about the circuit. We would be measuring whether it can spot odd-looking text, which is not the research question.
+
+It is a small function and an easy thing to get wrong by not thinking about it.
+
+The footnote is a third guard: operators are scoped to the device under test, so a mutation cannot escape into the testbench and break the measurement instead of the circuit.</aside>
+</section>

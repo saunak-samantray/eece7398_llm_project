@@ -1,0 +1,36 @@
+<section id="c-fan" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 6 OF 10 · MULTI-STAGE AMPLIFIER</p>
+  <h2 class="title-sm">fan_smc — three stages, and the slowest circuit to simulate.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/7945d3f3cba34694236a4c945508c3b9" alt="Schematic of fan_smc, a three-stage operational transconductance amplifier with split-capacitor Miller compensation." style="width: 880px; height: 520px; object-fit: contain;">
+      </div>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="tags"><p class="tag tag-held">held out</p><p class="tag tag-ghost">26 devices</p><p class="tag tag-ghost">7 faults</p></div>
+      <div class="card">
+        <h3>What it is</h3>
+        <p>A three-stage operational transconductance amplifier with split-capacitor Miller compensation.</p>
+      </div>
+      <div class="card">
+        <h3>Why it is fragile</h3>
+        <p>More gain stages buy more gain but add poles. The compensation network is doing more work than in a two-stage design, so breaking it costs more.</p>
+      </div>
+      <div class="card-dark">
+        <h3>46 minutes per nine-point sweep</h3>
+        <p>Four hundred times slower than the quickest circuit. That one number set the evaluation harness's worker count, its timeouts and its job ordering — and all three of our timeout failures are here.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Open-Source Analog Circuit Sizing Benchmark Suite · CODA-Team/AnalogGym · BSD-3-Clause · revision e8308aa</p>
+  <aside>Forty-five seconds.
+
+A three-stage OTA with split-capacitor Miller compensation. More stages mean more gain but more poles, so the compensation network is doing more work and is correspondingly easier to break.
+
+The number worth saying is the simulation cost: forty-six minutes for one nine-point sweep, against six seconds for the Tow-Thomas filter. Four hundred to one.
+
+That single number drove the whole evaluation harness design — how many workers we run, how long a grading may take before we call it stuck, which jobs start first. It is also where all three of our timeout failures are, because in conditions B and C the agent's own simulator calls eat its 900-second clock on this circuit.
+
+This is the one circuit from AnalogGym rather than LOADBench.</aside>
+</section>

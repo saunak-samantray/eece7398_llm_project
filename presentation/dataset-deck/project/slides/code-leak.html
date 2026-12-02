@@ -1,0 +1,48 @@
+<section id="code-leak" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CODE 5 OF 9 · THE LEAK CHECK</p>
+  <h2 class="title-sm">Making sure the agent cannot see the answer.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <p class="file">dataset-build/stage5-eval/task_builder.py</p>
+      <p class="code code-sm"><span class="cm"># 1. none of the protected files are present</span><br>
+      <span class="kw">for</span> bad <span class="kw">in</span> (<span class="st">'testbench.cir'</span>, <span class="st">'evaluator.py'</span>, <span class="st">'hidden_tests.py'</span>,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="st">'grader.py'</span>, <span class="st">'instances.json'</span>, <span class="st">'task_ctx.py'</span>, ...):<br>
+      &nbsp;&nbsp;<span class="kw">assert</span> bad <span class="kw">not</span> <span class="kw">in</span> names, <span class="st">f'LEAK: {bad} in workspace'</span><br>
+      <br>
+      <span class="cm"># 2. the pre-fault line — the literal answer — appears nowhere</span><br>
+      <span class="kw">for</span> p, t <span class="kw">in</span> blobs.<span class="fn">items</span>():<br>
+      &nbsp;&nbsp;lines = [ln.<span class="fn">strip</span>() <span class="kw">for</span> ln <span class="kw">in</span> t.<span class="fn">splitlines</span>()]<br>
+      &nbsp;&nbsp;<span class="kw">assert</span> answer <span class="kw">not</span> <span class="kw">in</span> <span class="hi">lines</span><br>
+      <br>
+      <span class="cm"># 3. no reference hash, no reference netlist, no hidden-test name</span><br>
+      <span class="kw">assert</span> h <span class="kw">not</span> <span class="kw">in</span> t; <span class="kw">assert</span> ref_dut[:<span class="num">200</span>] <span class="kw">not</span> <span class="kw">in</span> t<br>
+      <span class="kw">for</span> tok <span class="kw">in</span> HIDDEN_LIMIT_TOKENS: <span class="kw">assert</span> tok <span class="kw">not</span> <span class="kw">in</span> t</p>
+    </div>
+    <div class="col" style="width: 660px;">
+      <div class="card">
+        <h3>In plain terms</h3>
+        <p>Before the agent starts, go through every file it can read and check the answer is not sitting in one of them.</p>
+      </div>
+      <div class="card">
+        <h3>It looks for the answer, not for keywords</h3>
+        <p>The strongest check is the second one: the <b>original line</b> — the one the fault replaced — must not appear anywhere as a line.</p>
+      </div>
+      <div class="card-dark">
+        <h3>The bug we hit here</h3>
+        <p>Comparing text <i>within</i> a line flagged every parameter fault: <code>…Pmos6=1</code> is contained in the faulty <code>…Pmos6=10</code>. Comparing <b>whole lines</b> is what makes the check usable at all.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Run on all 156 workspaces, before the agent starts and again after — and a leak now aborts the whole run rather than being filed as one failed task.</p>
+  <aside>Ninety seconds.
+
+In plain terms: before the agent is allowed to start, walk every file it can read and check the answer is not sitting in one of them.
+
+Three things are checked. One: none of the protected files are present — no testbench, no evaluator, no grader, no hidden tests, no instance record. Two, and this is the strongest: the original line, the one the fault replaced, must not appear anywhere as a line in any readable file. Three: no reference hash, no chunk of the reference netlist, no hidden-test field name.
+
+Note the design choice — it looks for the actual secrets, not for keywords. Searching for the word "answer" would prove nothing; searching for the literal line that is the answer proves something.
+
+The dark card is a bug we hit and had to fix. The obvious implementation asks "does the answer appear anywhere in this text?" That flags every single parameter fault, because the reference line ending in Pmos6=1 is contained inside the faulty line ending Pmos6=10. Comparing whole stripped lines instead of substrings is what makes the check usable.
+
+And the footnote is a decision we changed late: a leak now aborts the entire run. It used to be caught and filed as one failed task, which would have quietly removed a contaminated circuit from the results with nothing to say why.</aside>
+</section>

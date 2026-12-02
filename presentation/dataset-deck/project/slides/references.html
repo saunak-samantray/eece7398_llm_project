@@ -1,0 +1,51 @@
+<section id="references" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">REFERENCES AND CIRCUIT PROVENANCE</p>
+  <h2 class="title">Where every circuit came from.</h2>
+  <div class="body">
+    <table class="tbl-sm">
+      <tr><th width="30%">circuits</th><th width="44%">source</th><th width="26%">licence</th></tr>
+      <tr>
+        <td class="num">lb_opamp_1_1<br>lb_opamp_8_7<br>lb_opamp_33_7<br>lb_opamp_43_9<br>lb_opamp_47_9</td>
+        <td><b>LOADBench</b><br>designs <code>SimpleTwoStageOpAmp_SimpleOpAmp{1_1, 8_7, 33_7, 43_9, 47_9}</code><br>doi <span class="num">10.5281/zenodo.21759759</span></td>
+        <td>CC&#8209;BY&#8209;4.0</td>
+      </tr>
+      <tr>
+        <td class="num">fan_smc</td>
+        <td><b>Open-Source Analog Circuit Sizing Benchmark Suite</b><br>CODA&#8209;Team/AnalogGym · revision <span class="num">e8308aa</span></td>
+        <td>BSD&#8209;3&#8209;Clause</td>
+      </tr>
+      <tr>
+        <td class="num">filter_F1_sallen_key_lp4<br>filter_F2_tow_thomas</td>
+        <td><b>Project-authored.</b> Textbook topologies; component values from the filter design equations. F1 embeds <code>…OpAmp1_1</code>, F2 embeds <code>…OpAmp43_9</code> (LOADBench)</td>
+        <td>this project<br><span class="num">+ CC-BY-4.0</span></td>
+      </tr>
+      <tr>
+        <td class="num">bias_B1_beta_multiplier<br>ref_R1_bandgap</td>
+        <td><b>Project-authored.</b> Self-biased beta-multiplier current reference; bandgap voltage reference corrected from the Sizing Suite <code>sky130_bgr</code> topology</td>
+        <td>this project</td>
+      </tr>
+      <tr>
+        <td class="num">process models</td>
+        <td><b>SKY130 PDK</b> — pinned open_pdks <span class="num">54435919</span>, and LOADBench's continuous (unbinned) <code>reduced_sky130_combined</code></td>
+        <td>Apache&#8209;2.0</td>
+      </tr>
+      <tr>
+        <td class="num">simulator</td>
+        <td><b>ngspice 45.2</b>, built with the KLU solver</td>
+        <td>BSD / LGPL</td>
+      </tr>
+    </table>
+  </div>
+  <p class="footnote">Every licence and revision above was read from a repository file at selection time, never typed from memory. Provenance is recorded per circuit in the released <code>instances.json</code> and <code>circuits/&lt;id&gt;/README.md</code>.</p>
+  <aside>Forty-five seconds. Read the sources, not the whole table.
+
+Five of the ten circuits are LOADBench op-amps, CC-BY-4.0, with that DOI. One — fan_smc — is from the Open-Source Analog Circuit Sizing Benchmark Suite, the AnalogGym repository, BSD-3-Clause, at that pinned revision.
+
+Four are ours: the two filters, the bias reference and the bandgap. For those the component values come from the design equations rather than from running the circuit once and declaring the result correct. The two filters embed LOADBench op-amps as their amplifier blocks, so they carry that attribution too.
+
+Two SKY130 PDK variants, Apache-2.0. ngspice 45.2 with KLU.
+
+The footnote is the point worth making to an examiner: every licence and revision in that table was read from a repository file at selection time, by the stage-2 script, rather than typed from memory. And it is recorded per circuit in the released instances.json and in each circuit's README, so a reader can check any single circuit's provenance without trusting this slide.
+
+The shareable release also carries a LICENSE and a NOTICE file with the full BSD text and the attribution statements.</aside>
+</section>

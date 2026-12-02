@@ -1,0 +1,32 @@
+<section id="c-1-1" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 1 OF 10 · TWO-STAGE OP-AMP</p>
+  <h2 class="title-sm">lb_opamp_1_1 — the simplest of the five amplifiers.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/656f98f26e33be7414e0acfac003015e" alt="Schematic of lb_opamp_1_1, a two-stage Miller-compensated CMOS operational amplifier with a PMOS differential input pair." style="width: 880px; height: 520px; object-fit: contain;">
+      </div>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="tags"><p class="tag">development</p><p class="tag tag-ghost">9 devices</p><p class="tag tag-ghost">9 faults</p></div>
+      <div class="card">
+        <h3>What it is</h3>
+        <p>A two-stage Miller-compensated op-amp with a PMOS differential input pair. A tail current source feeds the pair, a mirror load converts to single-ended, and a common-source second stage drives the output.</p>
+      </div>
+      <div class="card">
+        <h3>Specs</h3>
+        <p><code>gain_dB</code> · <code>ugf_Hz</code> · <code>pm_deg</code> · <code>swing_V</code></p>
+      </div>
+      <div class="card-dark">
+        <h3>Its role in the project</h3>
+        <p>The pilot circuit. The 900-second and 120,000-token budgets were measured on this one, which is why it must stay in development — tuning on it and then scoring on it would be circular.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">LOADBench · CC-BY-4.0 · doi 10.5281/zenodo.21759759 · LOADBench continuous SKY130 models</p>
+  <aside>Thirty seconds each for the circuit slides unless someone asks.
+
+The plainest two-stage op-amp in the set: PMOS input pair, mirror load, common-source second stage, Miller capacitor across it.
+
+Its job in the project is specific. This is the circuit the development pilot ran on, so the time and token budgets were measured here. That is exactly why it has to stay on the development side — we fitted a parameter to it, so scoring on it would be circular.</aside>
+</section>

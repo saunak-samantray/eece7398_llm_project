@@ -1,0 +1,49 @@
+<section id="code-patch" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CODE 1 OF 9 · THE PATCH ENGINE</p>
+  <h2 class="title-sm">How a fault can always be undone.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <p class="file">dataset-build/patches.py</p>
+      <p class="code code-sm"><span class="kw">def</span> <span class="fn">apply</span>(data, patch, *, reverse=<span class="kw">False</span>):<br>
+      &nbsp;&nbsp;before = <span class="st">'faulty_sha256'</span> <span class="kw">if</span> reverse <span class="kw">else</span> <span class="st">'reference_sha256'</span><br>
+      &nbsp;&nbsp;after &nbsp;= <span class="st">'reference_sha256'</span> <span class="kw">if</span> reverse <span class="kw">else</span> <span class="st">'faulty_sha256'</span><br>
+      <br>
+      &nbsp;&nbsp;<span class="cm"># is this the file the patch was made for?</span><br>
+      &nbsp;&nbsp;<span class="kw">if</span> <span class="fn">sha</span>(data) != patch[before]:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">raise</span> <span class="hi">PatchError(<span class="st">'input hash mismatch'</span>)</span><br>
+      <br>
+      &nbsp;&nbsp;out = <span class="fn">_replace_once</span>(data, old, new)<br>
+      <br>
+      &nbsp;&nbsp;<span class="cm"># did we get exactly the file we expected?</span><br>
+      &nbsp;&nbsp;<span class="kw">if</span> <span class="fn">sha</span>(out) != patch[after]:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">raise</span> <span class="hi">PatchError(<span class="st">'output hash mismatch'</span>)</span><br>
+      &nbsp;&nbsp;<span class="kw">return</span> out</p>
+    </div>
+    <div class="col" style="width: 660px;">
+      <div class="card">
+        <h3>In plain terms</h3>
+        <p>A fault is stored as “replace this exact line with that exact line”, plus a <b>fingerprint</b> of the whole file before and after.</p>
+      </div>
+      <div class="card">
+        <h3>What the two checks do</h3>
+        <p>Before editing, it checks the file's fingerprint is the one expected. After editing, it checks the result's fingerprint is the one expected. If either is wrong it <b>stops</b> instead of carrying on.</p>
+      </div>
+      <div class="card-dark">
+        <h3>Why that gives us everything else</h3>
+        <p>The same function run backwards restores the original <b>exactly</b>. So for any broken circuit we can always build a known-correct repair — which is what the oracle test is, and it is how we caught two false findings.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">The engine knows nothing about circuits or simulation — which is what lets it be tested entirely on its own.</p>
+  <aside>Ninety seconds. This is the foundation, so take the time.
+
+In plain terms: a fault is not a broken copy of a file. It is an instruction — replace this exact line with that exact line — plus a fingerprint of the whole file before and after. A fingerprint here is a SHA-256 hash: change one character anywhere and the fingerprint changes completely.
+
+The function does two checks. Before it edits anything, it asks "is this the file this patch was made for?" After it edits, it asks "did I get exactly the file I expected?" If either answer is no it raises an error rather than carrying on.
+
+Now why that matters. The same function run backwards restores the original exactly, byte for byte. So for any broken circuit in the dataset we can construct a known-correct repair at any time, for free.
+
+That is what the oracle test is: apply the inverse, grade it, and it must verify. It is how we found that one circuit's hidden limit was impossible, and it is how two false findings were caught. None of it works without this function.
+
+Worth noting: this module knows nothing about circuits or simulation. That is deliberate — it means it can be tested entirely on its own.</aside>
+</section>

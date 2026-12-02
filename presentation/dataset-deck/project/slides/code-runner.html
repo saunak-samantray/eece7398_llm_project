@@ -1,0 +1,50 @@
+<section id="code-runner" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CODE 8 OF 9 · THE RUNNER</p>
+  <h2 class="title-sm">What happens when one job out of 156 goes wrong.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <p class="file">dataset-build/stage5-eval/runner.py</p>
+      <p class="code code-sm"><span class="kw">def</span> <span class="fn">one</span>(job):<br>
+      &nbsp;&nbsp;<span class="cm">"""Never raises. One bad job must not take the other 155."""</span><br>
+      &nbsp;&nbsp;<span class="kw">try</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;r = <span class="fn">_one</span>(job)<br>
+      &nbsp;&nbsp;<span class="kw">except</span> (FatalRunError, task_builder.LeakError):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="hi"><span class="kw">raise</span></span> &nbsp;<span class="cm"># a leak invalidates everything: stop now</span><br>
+      &nbsp;&nbsp;<span class="kw">except</span> <span class="fn">Exception</span> <span class="kw">as</span> e:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;r = <span class="fn">dict</span>(..., infra_error=<span class="fn">str</span>(e), verified_repair=<span class="kw">None</span>)<br>
+      &nbsp;&nbsp;<span class="fn">_record</span>(r) &nbsp;<span class="cm"># written to disk the moment it exists</span><br>
+      &nbsp;&nbsp;<span class="kw">return</span> r<br>
+      <br>
+      <span class="cm"># agents wait on the network and may run wide;</span><br>
+      <span class="cm"># simulators are CPU-bound and may not</span><br>
+      <span class="kw">with</span> GRADE_SEM:<br>
+      &nbsp;&nbsp;g = grader.<span class="fn">grade</span>(w, ...)</p>
+    </div>
+    <div class="col" style="width: 660px;">
+      <div class="card">
+        <h3>In plain terms</h3>
+        <p>156 jobs run in parallel. If one dies, it records itself as a <b>harness failure</b> and the other 155 carry on — and it is excluded from the scores rather than counted against the agent.</p>
+      </div>
+      <div class="card">
+        <h3>Except for one kind</h3>
+        <p>A <b>leak</b> stops everything. It is systematic by nature — the workspace is built the same way every time — so one leak means they are all contaminated.</p>
+      </div>
+      <div class="card-dark">
+        <h3>Both lines are scar tissue</h3>
+        <p>The first version held all results in memory until the last job finished, and let any failure propagate. One slow grading killed a two-hour run with <b>nothing written to disk</b>. Rows are now saved the moment they exist.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">The semaphore is the other half: longest-job-first scheduling had put 16 workers on the slowest circuit simultaneously, so every one of them overran its cap at once.</p>
+  <aside>Ninety seconds. Honest engineering, told as what went wrong.
+
+In plain terms: 156 jobs run in parallel. If one dies, it records itself as a harness failure and the other 155 carry on. And critically, it is excluded from the scores rather than counted against the agent — because the agent did not fail, our code did.
+
+One exception. A leak stops everything, because a leak is systematic: the workspace is built identically for every instance, so a leak in one means they are all contaminated. Continuing would produce clean-looking numbers from a dirty experiment.
+
+Both of those lines are scar tissue, and that is the dark card. The first version of this function held every result in memory until the last job returned, and let exceptions propagate. One fan_smc grading went past its timeout, the exception came out of the thread pool, and two hours of work vanished with nothing on disk. Nineteen paid-for agent runs, gone.
+
+Rows are now written the moment they exist.
+
+The semaphore on the last line is the other half of that failure. We had added longest-job-first scheduling to avoid a slow tail, which put sixteen workers on the most expensive circuit simultaneously — so every one of them blew its cap at the same moment. Agent calls wait on the network and may run wide; simulators are CPU-bound and may not.</aside>
+</section>

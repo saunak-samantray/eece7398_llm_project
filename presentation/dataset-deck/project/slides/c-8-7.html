@@ -1,0 +1,34 @@
+<section id="c-8-7" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 2 OF 10 · TWO-STAGE OP-AMP</p>
+  <h2 class="title-sm">lb_opamp_8_7 — the same amplifier built the other way up.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/e158606df0f6b7da72399368f64ec268" alt="Schematic of lb_opamp_8_7, a two-stage operational amplifier with an NMOS differential input pair and a PMOS mirror load." style="width: 880px; height: 520px; object-fit: contain;">
+      </div>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="tags"><p class="tag">development</p><p class="tag tag-ghost">9 devices</p><p class="tag tag-ghost">9 faults</p></div>
+      <div class="card">
+        <h3>What it is</h3>
+        <p>An NMOS input pair with a PMOS mirror load — the complementary dual of <code>lb_opamp_1_1</code>. Same architecture, every device type inverted.</p>
+      </div>
+      <div class="card">
+        <h3>Why both are in the set</h3>
+        <p>A fault recipe that targets a role — "the tail", "the diode load" — lands on a PMOS device in one and an NMOS device in the other. The pair tests whether a repair generalises across polarity or was pattern-matched.</p>
+      </div>
+      <div class="card-dark">
+        <h3>Pinned to the same split side</h3>
+        <p>Because each fault in one has an exact counterpart in the other, splitting them apart would put a near-copy of a held-out task into development.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">LOADBench · CC-BY-4.0 · doi 10.5281/zenodo.21759759 · LOADBench continuous SKY130 models</p>
+  <aside>Thirty seconds.
+
+The complementary dual of the previous circuit: NMOS input pair, PMOS mirror load, same architecture with every device type inverted.
+
+Having both is deliberate. A recipe that targets a role — the tail, the diode-connected load — lands on a PMOS device in one and an NMOS in the other. So the pair tests whether a repair generalises across polarity or was pattern-matched from something the agent had seen.
+
+And because each fault in one has an exact counterpart in the other, they are pinned to the same side of the split. Separating them would put a near-copy of a held-out task into development.</aside>
+</section>

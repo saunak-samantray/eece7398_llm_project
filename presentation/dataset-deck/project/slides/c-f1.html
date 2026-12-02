@@ -1,0 +1,34 @@
+<section id="c-f1" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 7 OF 10 · ACTIVE FILTER</p>
+  <h2 class="title-sm">filter_F1 — fourth-order Sallen–Key low-pass, 1 MHz corner.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/7da1d7697102573b92a8613b1fdebb31" alt="Schematic of filter_F1_sallen_key_lp4, a fourth-order Sallen-Key low-pass active filter built from two identical second-order sections." style="width: 880px; height: 520px; object-fit: contain;">
+      </div>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="tags"><p class="tag">development</p><p class="tag tag-ghost">21 devices</p><p class="tag tag-ghost">7 faults</p></div>
+      <div class="card">
+        <h3>What it is</h3>
+        <p>Two identical second-order Sallen–Key sections in series, giving a fourth-order roll-off with a 1 MHz corner.</p>
+      </div>
+      <div class="card">
+        <h3>Why a filter breaks differently</h3>
+        <p>Corner frequency and stopband attenuation are properties of the resistor and capacitor values <b>directly</b>. A wrong passive moves the response immediately — there is no feedback loop to absorb it.</p>
+      </div>
+      <div class="card">
+        <h3>Specs</h3>
+        <p><code>gain_10k_dB</code> · <code>f3dB_Hz</code> · <code>att_5M_dB</code></p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Project-authored · textbook topology, component values from design equations · embeds SimpleTwoStageOpAmp_SimpleOpAmp1_1 (LOADBench, CC-BY-4.0)</p>
+  <aside>Thirty seconds.
+
+Two identical second-order Sallen-Key sections in series, giving fourth-order roll-off at a 1 MHz corner.
+
+Why filters are in the set: they fail differently from amplifiers. The corner frequency and the stopband are properties of the resistor and capacitor values directly, so a wrong passive moves the response immediately with no feedback loop to absorb it. Same fault operators, genuinely different task.
+
+This one is ours — textbook topology with component values from the design equations, not from running it once and declaring the result correct. It embeds lb_opamp_1_1 as its amplifier, which is why both are on the development side.</aside>
+</section>

@@ -1,0 +1,36 @@
+<section id="c-33-7" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 3 OF 10 · TWO-STAGE OP-AMP</p>
+  <h2 class="title-sm">lb_opamp_33_7 — cascoded tail, cascoded load.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/5d0827cff8950461ffa425f542f4b1e1" alt="Schematic of lb_opamp_33_7, a two-stage operational amplifier with an NMOS input pair, a cascoded tail current source and a cascoded load." style="width: 880px; height: 520px; object-fit: contain;">
+      </div>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="tags"><p class="tag">development</p><p class="tag tag-ghost">17 devices</p><p class="tag tag-ghost">7 faults</p></div>
+      <div class="card">
+        <h3>What it is</h3>
+        <p>An NMOS pair whose tail and load are both cascoded. Cascoding raises output resistance, and therefore gain, at the cost of headroom.</p>
+      </div>
+      <div class="card-dark">
+        <h3>It draws about 40 mA</h3>
+        <p>By far the thirstiest circuit in the set — four thousand times the quietest. That spread is why a single supply-current limit shared across the op-amp family could never have fitted all five, which is the bug the oracle later caught.</p>
+      </div>
+      <div class="card">
+        <h3>Never run</h3>
+        <p>Its own hidden supply-current limit was unreachable until 1 December, so no agent has ever been scored on it.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">LOADBench · CC-BY-4.0 · doi 10.5281/zenodo.21759759 · LOADBench continuous SKY130 models</p>
+  <aside>Forty-five seconds — this one carries a point.
+
+Architecturally it is an NMOS pair with both the tail and the load cascoded, which buys output resistance and gain at the cost of headroom.
+
+The reason to pause here is the current. This circuit draws about 40 milliamps. The quietest op-amp in the set draws about 10 microamps. That is four thousand to one.
+
+A single supply-current limit shared across all five op-amps was never going to fit that spread, and it did not — the default was 5 milliamps, which this circuit's own reference exceeds eightfold. We only found that when the oracle test was built, and this circuit had never been run, so nothing visible was wrong until we checked deliberately.
+
+It is fixed now: every hidden limit is derived per circuit, floored at the family default.</aside>
+</section>

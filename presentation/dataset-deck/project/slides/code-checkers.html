@@ -1,0 +1,38 @@
+<section id="code-checkers" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CHECKING OUR OWN WORK</p>
+  <h2 class="title">Five scripts whose only job is to catch us being wrong.</h2>
+  <div class="body">
+    <table>
+      <tr><th width="26%">script</th><th width="44%">what it proves</th><th width="30%">scale</th></tr>
+      <tr><td class="num">verify_dataset.py</td><td>Re-applies and reverses all 84 patches from scratch, recomputing everything and reading nothing from the manifest</td><td class="num">84/84, 0 problems</td></tr>
+      <tr><td class="num">check.py</td><td>Reads each finished schematic back and proves it <i>is</i> the netlist — same devices, same nets, same terminals</td><td class="num">94 drawings</td></tr>
+      <tr><td class="num">check_text.py</td><td>Every device named in the prose exists, and the structural claims hold</td><td class="num">242 assertions</td></tr>
+      <tr><td class="num">check_roles.py</td><td>Each claim about what a device does is tested against which specs actually failed when it broke</td><td class="num">376 assertions</td></tr>
+      <tr><td class="num">check_docs.py</td><td>Fails if any document states a dataset number the manifest contradicts</td><td class="num">every published figure</td></tr>
+    </table>
+  </div>
+  <div class="row" style="margin-top: 34px;">
+    <div class="card grow">
+      <h3>The one that reports itself as weak</h3>
+      <p><code>check_roles.py</code> compares what we <i>say</i> a device does against what actually broke. The role tags name 82% of a circuit's specs on average, so “fails a predicted spec” is nearly free: all 75 instances pass it. The number worth reading is the strict one — <b>50 of 75</b> fail <i>only</i> specs their role predicts — and the release says so rather than quoting the flattering figure.</p>
+    </div>
+    <div class="card-dark" style="width: 600px;">
+      <h3>The release build fails if any checker does</h3>
+      <p>So the documentation cannot drift from the dataset: it is not possible to publish a release whose prose disagrees with its own netlists.</p>
+    </div>
+  </div>
+  <p class="footnote">This is the habit that made the oracle test obvious when we finally needed it.</p>
+  <aside>Ninety seconds.
+
+Five scripts that exist only to catch us being wrong.
+
+verify_dataset re-applies and reverses all 84 patches from scratch, recomputing everything and trusting no manifest. check.py reads each finished schematic back and proves it is the netlist. check_text confirms every device named in prose exists. check_roles tests our claims about what devices do. check_docs fails if any document states a number the manifest contradicts.
+
+The release build fails if any of them does, so the documentation cannot drift from the dataset.
+
+Spend the time on the left-hand card, because it is about intellectual honesty rather than engineering. check_roles compares what we claim a device does against which specs actually failed when we broke it. All 75 instances pass the loose version of that test — but the role tags name 82% of a circuit's specs on average, so passing is nearly free. It is a weak test.
+
+So the release reports the strict number instead: 50 of 75 instances fail only specs their role predicts. That is the figure that means something, and we publish it rather than the flattering one.
+
+That habit — asking what a check actually proves, not just whether it passes — is what made the oracle test obvious once we needed it.</aside>
+</section>

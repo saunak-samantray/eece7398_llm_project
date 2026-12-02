@@ -1,0 +1,50 @@
+<section id="running" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">RUNNING IT YOURSELF</p>
+  <h2 class="title">What you need, and what you can check without a simulator.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>Check the dataset — no simulator needed</h3>
+        <p class="code code-sm"><span class="cm"># re-applies all 84 patches in pure Python,</span><br>
+        <span class="cm"># confirms both hashes, reverses each one</span><br>
+        <span class="kw">cd</span> dataset-release<br>
+        python3 verify.py</p>
+      </div>
+      <div class="card">
+        <h3>Generate faults for one circuit</h3>
+        <p class="code code-sm"><span class="kw">cd</span> dataset-build/stage4-faults<br>
+        python3 generate.py lb_opamp_1_1 --fuzz 6</p>
+      </div>
+      <div class="card">
+        <h3>Run the evaluation</h3>
+        <p class="code code-sm"><span class="kw">cd</span> dataset-build/stage5-eval<br>
+        python3 runner.py --split held_out \<br>
+        &nbsp;&nbsp;--agents claude --conditions A,B,C --workers 16</p>
+      </div>
+    </div>
+    <div class="col" style="width: 680px;">
+      <div class="card">
+        <h3>Prerequisites, none of them in the repository</h3>
+        <p>ngspice 45.2 built with KLU · SKY130 PDK, <b>both</b> variants · Python 3.12 with numpy · the Claude Code CLI, for Part 2 only</p>
+      </div>
+      <div class="card">
+        <h3><code>./setup.sh</code></h3>
+        <p><code>check</code> says what is missing · <code>ngspice</code> builds the simulator · <code>verify</code> proves it by simulating a reference over its full nine-point grid</p>
+      </div>
+      <div class="card-dark">
+        <h3>The PDKs are deliberately not scripted</h3>
+        <p>Neither has a stable direct download. Guessing a URL that later serves a different revision would silently change <b>every measurement</b> in the dataset — so they are documented and fetched by hand instead.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">The release ships no PDK: every testbench reads <code>{PDK_LIB}</code> and names which of the two it needs, in its header and its spec file.</p>
+  <aside>Sixty seconds.
+
+The important line is the first one. You can verify the entire dataset with no simulator and no PDK at all — verify.py re-applies all 84 patches in pure Python, confirms both hashes, reverses each one and confirms the reference comes back identical. Anyone can check the contents are intact in about a second.
+
+To re-measure the circuits you need the real stack: ngspice 45.2 built with KLU, both SKY130 variants, Python with numpy, and the Claude Code CLI for Part 2.
+
+setup.sh has three modes: check tells you what is missing, ngspice builds the simulator, verify proves the result by simulating a reference over its full nine-point grid rather than just checking the binary exists.
+
+The dark card is a deliberate decision worth defending. We did not script the PDK downloads. Neither has a stable direct URL, and guessing one that later serves a different revision would silently change every measurement in this dataset without anything failing. So they are documented and fetched by hand. A setup script that works today and quietly corrupts your results next year is worse than one that makes you read a paragraph.</aside>
+</section>

@@ -1,0 +1,47 @@
+<section id="code-hidden" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CODE 7 OF 9 · THE HIDDEN TESTS</p>
+  <h2 class="title-sm">Checks the agent was never shown — and where they come from.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <p class="file">dataset-build/stage5-eval/hidden_tests.py</p>
+      <p class="code code-sm"><span class="cm"># H1: the disclosed specs at the 8 points the agent never sees</span><br>
+      <span class="kw">for</span> cond, v <span class="kw">in</span> d[<span class="st">'conditions'</span>].<span class="fn">items</span>():<br>
+      &nbsp;&nbsp;<span class="kw">if</span> cond == circ.nominal: <span class="kw">continue</span> &nbsp;<span class="cm"># it saw this one</span><br>
+      &nbsp;&nbsp;h1[cond] = [k <span class="kw">for</span> k, s <span class="kw">in</span> circ.vis.<span class="fn">items</span>() <span class="kw">if</span> <span class="fn">_fails</span>(...)]<br>
+      <br>
+      <span class="cm"># a per-circuit limit wins over the family default</span><br>
+      s = <span class="hi">per.<span class="fn">get</span>(key) <span class="kw">or</span> HIDDEN_LIMITS[key]</span><br>
+      <br>
+      <span class="cm"># how every limit is derived — one fixed rule, no hand-picking</span><br>
+      <span class="kw">def</span> <span class="fn">_derive</span>(op, worst, key=<span class="kw">None</span>):<br>
+      &nbsp;&nbsp;v = worst/<span class="num">2.0</span> <span class="kw">if</span> op == <span class="st">'&gt;'</span> <span class="kw">else</span> worst*<span class="num">2.0</span><br>
+      &nbsp;&nbsp;<span class="kw">return</span> <span class="fn">float</span>(<span class="st">f'{v:.3g}'</span>)</p>
+    </div>
+    <div class="col" style="width: 660px;">
+      <div class="card">
+        <h3>In plain terms</h3>
+        <p>The agent is shown one operating point. The grader checks <b>all nine</b>, plus things the agent was never told about: offset, supply current, slew rate, drift.</p>
+      </div>
+      <div class="card">
+        <h3>Where a limit comes from</h3>
+        <p>Not from judgement. Take the <b>reference circuit's own worst value</b> across the nine points and allow twice that. So a repair is measured against what the working circuit actually achieves.</p>
+      </div>
+      <div class="card-dark">
+        <h3>The one-word bug</h3>
+        <p>That <code>per.get(key) <b>or</b></code> was missing for two of the checks — they read the family default directly. One op-amp's reference drew 9.2 mA against a 5 mA default, so <b>33 runs were unpassable</b> and three apparent findings came from it.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">All 52 held-out instances now carry at least one check beyond corner compliance. Where a probe does not exist, the suite reports <code>not_applicable</code> rather than a silent pass.</p>
+  <aside>Two minutes. This slide contains our most consequential bug, so give it room.
+
+In plain terms: the agent is shown one operating point through its simulator tool. The grader checks all nine, plus quantities the agent was never told about at all — input offset, supply current, slew rate, temperature drift, output spread.
+
+Where does a limit come from? Not from judgement. Take the reference circuit's own worst value across the nine points and allow twice that. So the bar is set by what the working circuit actually achieves, and no number was hand-picked to produce an outcome.
+
+Now the dark card. Look at the line with the highlighted "or". A per-circuit limit wins over the family default — that is what it says now. For two of the five checks, that line used to read just the family default, with no per-circuit lookup at all.
+
+One op-amp's own reference draws 9.2 milliamps. The family default was 5. So a perfect repair of that circuit failed the hidden suite every single time. Thirty-three runs were unpassable from the moment they were created, and three apparent findings in our results came from it — including one that looked like a clean, publishable effect.
+
+We found it with the oracle test, not by noticing the numbers looked odd. They did not look odd.</aside>
+</section>

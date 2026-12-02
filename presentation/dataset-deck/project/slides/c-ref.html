@@ -1,0 +1,34 @@
+<section id="c-ref" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 10 OF 10 · VOLTAGE REFERENCE</p>
+  <h2 class="title-sm">ref_R1 — a bandgap holding 1.16 V from −40 to 125 °C.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/7d50e6c530189f2e720d729871bb907c" alt="Schematic of ref_R1_bandgap, a bandgap voltage reference summing a PTAT current against a base-emitter voltage, with bipolar devices and a resistor network." style="width: 860px; height: 500px; object-fit: contain;">
+      </div>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="tags"><p class="tag tag-held">held out</p><p class="tag tag-ghost">39 devices</p><p class="tag tag-ghost">5 faults</p></div>
+      <div class="card">
+        <h3>How a bandgap works</h3>
+        <p>A PTAT current — one that <i>rises</i> with temperature — is summed against a base-emitter voltage, which <i>falls</i> with temperature. Choose the ratio and the two cancel.</p>
+      </div>
+      <div class="card">
+        <h3>The largest circuit here</h3>
+        <p>39 devices, and solved <b>15/15</b> in every condition. The clearest single piece of evidence that size is not difficulty.</p>
+      </div>
+      <div class="card-dark">
+        <h3>Why only five faults</h3>
+        <p>That cancellation is delicate. Stack two faults on it and it usually stops converging rather than shifting off spec — and a circuit that will not converge fails gate 2. 39 devices yield the fewest instances in the set.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Project-authored · bandgap voltage reference, corrected from the Sizing Suite <code>sky130_bgr</code> topology · <code>vref_V</code> · <code>iq_A</code></p>
+  <aside>Forty-five seconds, and it carries two points.
+
+How a bandgap works, in one sentence: a PTAT current rises with temperature, a base-emitter voltage falls with it, and if you pick the ratio right the two cancel and the output holds steady. Ours holds about 1.16 volts from minus forty to a hundred and twenty-five.
+
+First point: this is the largest circuit in the set at 39 devices, and it was solved fifteen out of fifteen in every condition. It is the clearest single piece of evidence that size is not difficulty.
+
+Second: it yields only five fault instances, the fewest in the set, precisely because the cancellation is delicate. Stack two faults and it usually stops converging rather than merely shifting off spec, and a circuit that will not converge fails gate two. So the most complex circuit gives the fewest tasks.</aside>
+</section>

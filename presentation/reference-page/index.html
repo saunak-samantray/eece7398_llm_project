@@ -201,6 +201,7 @@ footer p { font-size: 0.82rem; color: var(--fg-dim); }
     <a href="#making">How faults are made</a>
     <a href="#code">The code</a>
     <a href="#verify">Verifying it</a>
+    <a href="#sources">Sources</a>
   </div>
 </nav>
 
@@ -660,6 +661,63 @@ footer p { font-size: 0.82rem; color: var(--fg-dim); }
       one is deliberately a weak test and reported as such — the role tags name 82% of a circuit's
       specs on average, so the number worth reading is that 50 of 75 instances fail <em>only</em>
       specs their role predicts.</p>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="sec-head">
+    <h2>Where every circuit came from</h2>
+    <p>Every licence and revision below was read from a repository file at selection time, never
+      typed from memory, and is recorded per circuit in the released <code>instances.json</code>
+      and each circuit's own README.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>circuits</th><th>source</th><th>licence</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="mono">lb_opamp_1_1<br>lb_opamp_8_7<br>lb_opamp_33_7<br>lb_opamp_43_9<br>lb_opamp_47_9</td>
+          <td><strong>LOADBench</strong> — designs <code>SimpleTwoStageOpAmp_SimpleOpAmp{1_1, 8_7, 33_7, 43_9, 47_9}</code>.
+            doi <span class="mono">10.5281/zenodo.21759759</span></td>
+          <td class="mono">CC-BY-4.0</td>
+        </tr>
+        <tr>
+          <td class="mono">fan_smc</td>
+          <td><strong>Open-Source Analog Circuit Sizing Benchmark Suite</strong> — CODA-Team/AnalogGym,
+            revision <span class="mono">e8308aa</span></td>
+          <td class="mono">BSD-3-Clause</td>
+        </tr>
+        <tr>
+          <td class="mono">filter_F1_sallen_key_lp4<br>filter_F2_tow_thomas</td>
+          <td><strong>Project-authored.</strong> Textbook topologies with component values from the
+            filter design equations. F1 embeds <code>…OpAmp1_1</code> and F2 embeds
+            <code>…OpAmp43_9</code>, both LOADBench</td>
+          <td class="mono">this project<br>+ CC-BY-4.0</td>
+        </tr>
+        <tr>
+          <td class="mono">bias_B1_beta_multiplier<br>ref_R1_bandgap</td>
+          <td><strong>Project-authored.</strong> A self-biased beta-multiplier current reference, and a
+            bandgap voltage reference corrected from the Sizing Suite <code>sky130_bgr</code> topology</td>
+          <td class="mono">this project</td>
+        </tr>
+        <tr>
+          <td class="mono">process models</td>
+          <td><strong>SKY130 PDK</strong> — pinned open_pdks <span class="mono">54435919</span>, and
+            LOADBench's continuous (unbinned) <code>reduced_sky130_combined</code></td>
+          <td class="mono">Apache-2.0</td>
+        </tr>
+        <tr>
+          <td class="mono">simulator</td>
+          <td><strong>ngspice 45.2</strong>, built with the KLU solver</td>
+          <td class="mono">BSD / LGPL</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <p><strong>The shareable release carries its own LICENSE and NOTICE.</strong> The project's work
+      is CC BY 4.0; the NOTICE reproduces the BSD-3-Clause text in full, states the LOADBench
+      attribution and what was changed, and records that no PDK model files are redistributed.</p>
   </div>
 </section>
 

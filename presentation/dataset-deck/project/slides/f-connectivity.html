@@ -1,0 +1,36 @@
+<section id="f-connectivity" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">FAULT 3 OF 4 · CONNECTIVITY · 15 INSTANCES</p>
+  <h2 class="title-sm">One terminal moves. Nothing is added or removed.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/6d5264060d36ea4ab4ef945c8ec9905c" alt="Schematic of the multi-stage amplifier with one device terminal rewired to a different net, the moved connection marked in red." style="width: 880px; height: 520px; object-fit: contain;">
+      </div>
+      <p class="shot-cap">fan_smc · fz6-connectivity</p>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="card">
+        <h3>The hardest category to see in text</h3>
+        <p>The netlist line still names the same device with the same dimensions. One net name in the middle of it differs. Nothing about the line looks anomalous on its own.</p>
+      </div>
+      <div class="card">
+        <h3>Easy to see in a picture</h3>
+        <p>On the schematic the moved terminal shows the net it is on <b>now</b>, with the net it <b>left</b> printed beneath — one glance rather than a careful read.</p>
+      </div>
+      <div class="card-dark">
+        <h3>Where a simulator should have won</h3>
+        <p>If any category were going to reward measuring over reading, it is this one. It did not: connectivity faults verify <b>8/8 in condition A</b>, which has no simulator at all.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Hand-written version: swap a gate and a drain on an output device. Fuzzed version: pick a random terminal and a random existing net.</p>
+  <aside>One minute. This is the most interesting category and it carries a negative result.
+
+Connectivity faults rewire one terminal. Device count unchanged, dimensions unchanged, only the topology moves. In the netlist text the line still names the same device with the same width and length — one net name in the middle differs. Nothing about that line looks wrong in isolation.
+
+So this is where you would most expect reading to fail and measuring to win. If a simulator is ever going to earn its cost, it should be here.
+
+It did not. Connectivity faults verify eight out of eight in condition A, which has no simulator at all. The agent finds them by reading anyway — presumably by reasoning about what the topology ought to be rather than by spotting an odd-looking line.
+
+That is the strongest single piece of evidence that the null result is about the agent's capability on this fault class, not about our feedback channel being broken.</aside>
+</section>

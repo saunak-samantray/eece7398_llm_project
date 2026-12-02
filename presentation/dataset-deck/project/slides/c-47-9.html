@@ -1,0 +1,32 @@
+<section id="c-47-9" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CIRCUIT 5 OF 10 · TWO-STAGE OP-AMP</p>
+  <h2 class="title-sm">lb_opamp_47_9 — the deepest device stack here.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/76c9a8b5b62a969acb5c80d88c510bbf" alt="Schematic of lb_opamp_47_9, a two-stage operational amplifier with a folded-cascode first stage and a cascoded PMOS load." style="width: 880px; height: 520px; object-fit: contain;">
+      </div>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="tags"><p class="tag tag-held">held out</p><p class="tag tag-ghost">24 devices</p><p class="tag tag-ghost">11 faults</p></div>
+      <div class="card">
+        <h3>What it is</h3>
+        <p>A folded-cascode first stage <i>and</i> a cascoded PMOS load. More devices stacked between the rails than anything else in the set.</p>
+      </div>
+      <div class="card">
+        <h3>Why that matters for faults</h3>
+        <p>Every stacked device needs headroom. One wrong width can push a device out of saturation and take the whole stage with it, so faults here propagate further than in a flatter design.</p>
+      </div>
+      <div class="card-dark">
+        <h3>The circuit that caught our bug</h3>
+        <p>Its reference draws <b>9.2 mA</b> against a family-default limit of <b>5 mA</b>. The oracle failed 11/11 here, which is how we learned the hidden limits were never calibrated per circuit.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">LOADBench · SimpleTwoStageOpAmp_SimpleOpAmp47_9 · CC-BY-4.0 · doi 10.5281/zenodo.21759759</p>
+  <aside>Forty-five seconds.
+
+Folded cascode first stage and a cascoded PMOS load — the deepest stack in the set. Every stacked device needs headroom, so one wrong width can push a device out of saturation and take the stage with it.
+
+This is also the circuit that caught our worst bug. Its own reference draws 9.2 milliamps against a family-default hidden limit of 5. The oracle — a known-perfect repair — failed eleven out of eleven here, which is how we learned the limits were never calibrated per circuit. Thirty-three runs had been unpassable from the start, and three apparent findings came from that.</aside>
+</section>

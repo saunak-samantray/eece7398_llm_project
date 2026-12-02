@@ -1,0 +1,46 @@
+<section id="code-chain" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CODE 2 OF 9 · TWO FAULTS AT ONCE</p>
+  <h2 class="title-sm">How a double fault stays just as reversible.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <p class="file">dataset-build/patches.py</p>
+      <p class="code code-sm"><span class="kw">def</span> <span class="fn">make_chain</span>(parts, *, category=<span class="st">'combined'</span>):<br>
+      &nbsp;&nbsp;<span class="cm"># each part must start where the one before it ended</span><br>
+      &nbsp;&nbsp;<span class="kw">for</span> a, b <span class="kw">in</span> <span class="fn">zip</span>(parts, parts[<span class="num">1</span>:]):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> a[<span class="st">'faulty_sha256'</span>] != b[<span class="st">'reference_sha256'</span>]:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">raise</span> <span class="hi">PatchError(<span class="st">'chain parts do not line up'</span>)</span><br>
+      <br>
+      <span class="kw">def</span> <span class="fn">apply_any</span>(data, patch, *, reverse=<span class="kw">False</span>):<br>
+      &nbsp;&nbsp;<span class="kw">if</span> patch.<span class="fn">get</span>(<span class="st">'kind'</span>) != <span class="st">'chain'</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="fn">apply</span>(data, patch, reverse=reverse)<br>
+      <br>
+      &nbsp;&nbsp;<span class="cm"># forwards in order, backwards in reverse order</span><br>
+      &nbsp;&nbsp;parts = patch[<span class="st">'parts'</span>][::<span class="num">-1</span>] <span class="kw">if</span> reverse <span class="kw">else</span> patch[<span class="st">'parts'</span>]<br>
+      &nbsp;&nbsp;<span class="kw">for</span> p <span class="kw">in</span> parts: out = <span class="fn">apply</span>(out, p, reverse=reverse)</p>
+    </div>
+    <div class="col" style="width: 660px;">
+      <div class="card">
+        <h3>In plain terms</h3>
+        <p>Two faults are stored as a <b>chain</b>: fault 1, then fault 2 applied to the result. The second one's “before” fingerprint has to equal the first one's “after” fingerprint, or the chain is rejected when it is built.</p>
+      </div>
+      <div class="card">
+        <h3>Undoing it</h3>
+        <p>Apply them in order going forwards, and in the <b>opposite</b> order coming back — like unlocking two locks in reverse. Every step is still individually fingerprint-checked.</p>
+      </div>
+      <div class="card-dark">
+        <h3>Why bother</h3>
+        <p>It means a two-fault instance has exactly the same guarantee as a one-fault one: it reverses to a byte-identical reference. <b>16 of the 84 instances</b> are chains, and they are the only part of the dataset where the results move.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">A third or fourth link would work the same way — which is what the proposed subtle-fault experiment needs.</p>
+  <aside>Sixty seconds.
+
+Two faults are stored as a chain: fault one, then fault two applied to the result of fault one. The check at build time is that the links line up — the second patch's "before" fingerprint must equal the first patch's "after" fingerprint. If they do not, the chain is rejected immediately rather than producing something that half-applies later.
+
+Undoing it is the same steps in the opposite order, like unlocking two locks in reverse. And every individual step is still fingerprint-checked on the way.
+
+Why it is worth doing properly: it means a two-fault instance carries exactly the same guarantee as a one-fault instance — it reverses to a byte-identical reference. Sixteen of our eighty-four instances are chains, and they are the only part of the dataset where the measured results actually move: 93% against 98%.
+
+The footnote matters for what comes next. A third or fourth link works the same way, with no new machinery. That is precisely what the subtle-fault experiment needs, since a subtle fault requires at least three changes to break anything.</aside>
+</section>

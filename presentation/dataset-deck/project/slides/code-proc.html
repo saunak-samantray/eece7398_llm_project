@@ -1,0 +1,49 @@
+<section id="code-proc" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CODE 9 OF 9 · PROCESS CONTAINMENT</p>
+  <h2 class="title-sm">Killing a stuck job properly.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <p class="file">dataset-build/stage5-eval/proc.py</p>
+      <p class="code code-sm"><span class="kw">def</span> <span class="fn">run_contained</span>(cmd, timeout=<span class="kw">None</span>, ...):<br>
+      &nbsp;&nbsp;<span class="cm"># start_new_session puts the child in its OWN group,</span><br>
+      &nbsp;&nbsp;<span class="cm"># so the whole group can be signalled together</span><br>
+      &nbsp;&nbsp;p = subprocess.<span class="fn">Popen</span>(cmd, <span class="hi">start_new_session=<span class="kw">True</span></span>, ...)<br>
+      &nbsp;&nbsp;<span class="kw">try</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;out, err = p.<span class="fn">communicate</span>(timeout=timeout)<br>
+      &nbsp;&nbsp;<span class="kw">except</span> subprocess.<span class="fn">TimeoutExpired</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">_killtree</span>(p) &nbsp;<span class="cm"># the whole family, not just the child</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">raise</span><br>
+      <br>
+      <span class="kw">def</span> <span class="fn">_killtree</span>(p):<br>
+      &nbsp;&nbsp;pg = os.<span class="fn">getpgid</span>(p.pid)<br>
+      &nbsp;&nbsp;<span class="kw">for</span> sig <span class="kw">in</span> (signal.SIGTERM, signal.SIGKILL):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;os.<span class="fn">killpg</span>(pg, sig) &nbsp;<span class="cm"># ask nicely, then insist</span></p>
+    </div>
+    <div class="col" style="width: 660px;">
+      <div class="card">
+        <h3>In plain terms</h3>
+        <p>Python's normal “kill this after N seconds” only kills the program it started — not the programs <b>that</b> program started.</p>
+      </div>
+      <div class="card">
+        <h3>Why that bites here</h3>
+        <p>Our agent starts <code>simulate.py</code>, which starts ngspice. Kill the agent and ngspice keeps running, now owned by nobody, holding a CPU core for as long as it likes.</p>
+      </div>
+      <div class="card-dark">
+        <h3>How we found it</h3>
+        <p>After stopping a run, a simulator was <b>still running</b>. Over four hours with a 900-second cap those accumulate and starve the gradings they compete with — so a slow circuit gets slower, times out, and the problem feeds itself.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Deliberately not used inside the agent's own workspace: <code>simulate.py</code>'s children must stay in the agent's group so that killing a timed-out agent takes them too.</p>
+  <aside>Ninety seconds. A small file, a real bug, and a nice illustration of why you run things before trusting them.
+
+In plain terms: Python's ordinary "kill this after N seconds" kills only the program it started directly. It does not kill the programs that program started.
+
+That bites us specifically. Our agent runs simulate.py, which runs ngspice. If the agent hits its 900-second cap and we kill it, ngspice keeps running — now owned by nobody, still holding a CPU core.
+
+How we found it: after stopping a run entirely, a simulator process was still going. One process is a curiosity. But over a four-hour run with a 900-second cap and several timeouts, they accumulate — and they starve the gradings they are competing with, which makes slow circuits slower, which causes more timeouts, which leaves more orphans. The problem feeds itself.
+
+The fix is start_new_session, which puts the child in its own process group so the whole group can be signalled, then SIGTERM followed by SIGKILL — ask nicely, then insist.
+
+The footnote is the subtlety. We deliberately do NOT use this inside the agent's workspace. simulate.py's children need to stay in the agent's own group, so that killing a timed-out agent takes them with it. Putting them in a new group would make them escape the very kill we want.</aside>
+</section>
