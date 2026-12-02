@@ -7,7 +7,13 @@ kept here so they survive and so the next edit starts from the real source.
 |---|---|---|
 | `short-deck/` | Slides artifact | 9 slides, the 12-minute talk |
 | `full-deck/` | Slides artifact | 33 slides, every design decision, with schematics |
+| `dataset-deck/` | Slides artifact | 30 slides, the dataset and the implementation, with real code |
+| `plain-deck/` | Slides artifact | 47 slides, the plain-language explainer: no shortened words, one idea a page |
+| `procedure-deck/` | Slides artifact | 23 slides, the procedure end to end — 17 numbered steps, each with the code behind it |
 | `reference-page/` | HTML artifact | the whole dataset on one page, with its own copy of the images |
+
+`procedure-deck/` is the slide form of `report/how-it-works-step-by-step.md`; the
+two are meant to stay in step, so a change to one belongs in the other.
 
 A deck is `project/deck.json` (the index and slide order), `project/deck.css`
 (shared rules) and one `project/slides/<id>.html` per slide. Speaker notes are the

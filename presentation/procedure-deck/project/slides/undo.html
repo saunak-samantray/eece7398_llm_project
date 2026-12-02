@@ -1,0 +1,33 @@
+<section id="undo" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">STEP 10</p>
+  <h2 class="title">Every edit is written down so it can be undone.</h2>
+  <p class="file">dataset-build/patches.py</p>
+  <p class="say-2">We never just change the file. We save a small record:</p>
+  <div class="body" style="margin-top: 18px;">
+    <div class="code code-sm">
+      { <span class="key">"old_line"</span>: <span class="hit">"C1 n1 o1 1e-11\n"</span>,<br>
+      &nbsp;&nbsp;<span class="key">"new_line"</span>: <span class="hit">"C1 n1 o1 7e-12\n"</span>,<br>
+      &nbsp;&nbsp;<span class="key">"reference_sha256"</span>: <span class="dim">"…"</span>,&nbsp;&nbsp;<span class="key">"faulty_sha256"</span>: <span class="dim">"…"</span> }
+    </div>
+  </div>
+  <div class="row" style="margin-top: 30px;">
+    <div class="card grow">
+      <h3>Those last two are fingerprints</h3>
+      <p>A long code worked out from the file's exact contents. Same contents, same code. <b>One character different, completely different code.</b></p>
+    </div>
+    <div class="card-dark grow">
+      <h3>So the record cannot go wrong</h3>
+      <p>Before the edit, the file's fingerprint must match the first. After, it must match the second. Running it backwards is then <b>guaranteed</b> to give back exactly what we started with.</p>
+    </div>
+  </div>
+  <p class="footnote">A fault with several parts is just several of these records in order, each one's “after” matching the next one's “before”.</p>
+  <aside>Step ten, and this is the mechanism that makes the whole experiment checkable.
+
+We never simply change the file. We save a small record: the line as it was, the line as it became, and two fingerprints.
+
+A fingerprint is a long code worked out from the file's exact contents. Same contents, same code. Change one character anywhere and you get a completely different code.
+
+Here is what that buys us. Before the edit is applied, the file's fingerprint must match the first one recorded. After it is applied, it must match the second. So the record cannot be applied to the wrong file by accident, and running it backwards is guaranteed to return exactly the bytes we started from — not something that merely behaves the same, the same file.
+
+And a fault with several parts is just several of these records in a chain, each one's "after" fingerprint matching the next one's "before". That is how a three-part fault stays as reversible as a one-part fault.</aside>
+</section>

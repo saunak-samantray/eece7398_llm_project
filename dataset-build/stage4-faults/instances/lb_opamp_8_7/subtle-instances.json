@@ -1,0 +1,1386 @@
+{
+ "circuit_id": "lb_opamp_8_7",
+ "family": "two_stage_opamp",
+ "split": "development",
+ "subtlety": "subtle",
+ "factor": 1.5,
+ "max_parts": 3,
+ "simulations": 63,
+ "rule": "gentle edits only; a chain part must pass every visible spec alone",
+ "twin_free": true,
+ "reference_margins": {
+  "gain_dB": 0.2866471781669183,
+  "ugf_Hz": 1.0052005283415257,
+  "pm_deg": 0.1380451852558508,
+  "swing_V": 0.6234381443298969
+ },
+ "reference_sha256": {
+  "dut": "7d17a31d8b4b17917fdc275a7f0f660e7af0e5c5fa37024dcd61b38b6e0641ad",
+  "params": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376"
+ },
+ "screen": [
+  {
+   "name": "param_lDiodeTransistorNmos1 x0.667",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "harmless alone",
+   "margins": {
+    "gain_dB": 0.34778702249419524,
+    "ugf_Hz": 0.8716942328384772,
+    "pm_deg": 0.14181368216673332,
+    "swing_V": 0.7594836769759453
+   }
+  },
+  {
+   "name": "param_wNormalTransistorNmos3 x1.5",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "does not simulate"
+  },
+  {
+   "name": "param_wNormalTransistorPmos8 x1.5",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "harmless alone",
+   "margins": {
+    "gain_dB": 0.30009633250919665,
+    "ugf_Hz": 0.8688198970389833,
+    "pm_deg": 0.1422472744910152,
+    "swing_V": 0.6238201030927837
+   }
+  },
+  {
+   "name": "param_lNormalTransistorPmos7 x0.667",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "does not simulate"
+  },
+  {
+   "name": "param_wDiodeTransistorNmos1 x0.667",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "fails alone",
+   "failing": [
+    "gain_dB"
+   ],
+   "margins": {
+    "gain_dB": -0.5764119464600382,
+    "ugf_Hz": 0.5627224149241291,
+    "pm_deg": 0.4721101166622144,
+    "swing_V": 0.5474562542955328
+   }
+  },
+  {
+   "name": "param_lNormalTransistorPmos8 x1.5",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "harmless alone",
+   "margins": {
+    "gain_dB": 0.2675061381601277,
+    "ugf_Hz": 0.8324771721518704,
+    "pm_deg": 0.24228668611911536,
+    "swing_V": 0.5934103092783508
+   }
+  },
+  {
+   "name": "param_wNormalTransistorPmos7 x0.667",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "fails alone",
+   "failing": [
+    "gain_dB"
+   ],
+   "margins": {
+    "gain_dB": -0.6593121362827685,
+    "ugf_Hz": 0.14188196873534156,
+    "pm_deg": 0.3807658570571296,
+    "swing_V": 0.6844622336769761
+   }
+  },
+  {
+   "name": "param_wNormalTransistorPmos7 x1.5",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "harmless alone",
+   "margins": {
+    "gain_dB": 0.4270502494057415,
+    "ugf_Hz": 1.1246532458747247,
+    "pm_deg": 0.2038925789655895,
+    "swing_V": 0.9516372852233678
+   }
+  },
+  {
+   "name": "param_lDiodeTransistorPmos2 x0.667",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "harmless alone",
+   "margins": {
+    "gain_dB": 0.27018797794406274,
+    "ugf_Hz": 0.969634220450024,
+    "pm_deg": 0.07549195529885795,
+    "swing_V": 0.6286189003436425
+   }
+  },
+  {
+   "name": "param_lNormalTransistorPmos7 x1.5",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "fails alone",
+   "failing": [
+    "gain_dB"
+   ],
+   "margins": {
+    "gain_dB": -0.6729495784259292,
+    "ugf_Hz": 0.04716597596887676,
+    "pm_deg": 0.4553798549526151,
+    "swing_V": 0.7582268728522341
+   }
+  },
+  {
+   "name": "param_lDiodeTransistorNmos1 x1.5",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "fails alone",
+   "failing": [
+    "gain_dB"
+   ],
+   "margins": {
+    "gain_dB": -0.02392562784494663,
+    "ugf_Hz": 1.1630755854895858,
+    "pm_deg": 0.11948603788618958,
+    "swing_V": 0.37932646048109964
+   }
+  },
+  {
+   "name": "param_wNormalTransistorNmos3 x0.667",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "harmless alone",
+   "margins": {
+    "gain_dB": 0.4270719977468394,
+    "ugf_Hz": 1.1936558248718556,
+    "pm_deg": 0.08129772220535755,
+    "swing_V": 0.9520623711340208
+   }
+  },
+  {
+   "name": "param_wNormalTransistorPmos8 x0.667",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "harmless alone",
+   "margins": {
+    "gain_dB": 0.2669541603807903,
+    "ugf_Hz": 1.0307165120129087,
+    "pm_deg": 0.21339366500501675,
+    "swing_V": 0.5933982817869415
+   }
+  },
+  {
+   "name": "param_wDiodeTransistorPmos2 x1.5",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "harmless alone",
+   "margins": {
+    "gain_dB": 0.2711130766118839,
+    "ugf_Hz": 0.9818501756495821,
+    "pm_deg": 0.17967575927546806,
+    "swing_V": 0.6262257731958765
+   }
+  },
+  {
+   "name": "param_lDiodeTransistorPmos2 x1.5",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "harmless alone",
+   "margins": {
+    "gain_dB": 0.29815522618623846,
+    "ugf_Hz": 0.9741166028957577,
+    "pm_deg": 0.22214244541368103,
+    "swing_V": 0.6153819587628866
+   }
+  },
+  {
+   "name": "param_wNormalTransistorNmos6 x1.5",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "harmless alone",
+   "margins": {
+    "gain_dB": 0.26773973308795557,
+    "ugf_Hz": 1.8218714312116866,
+    "pm_deg": 8.20437401596483,
+    "swing_V": 0.43283041237113434
+   }
+  },
+  {
+   "name": "param_wDiodeTransistorNmos1 x1.5",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "harmless alone",
+   "margins": {
+    "gain_dB": 0.4206725815066968,
+    "ugf_Hz": 0.5236636721154214,
+    "pm_deg": 0.1471608953753928,
+    "swing_V": 0.9905683848797255
+   }
+  },
+  {
+   "name": "param_wDiodeTransistorPmos2 x0.667",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "harmless alone",
+   "margins": {
+    "gain_dB": 0.2981219506989124,
+    "ugf_Hz": 0.9358755884162959,
+    "pm_deg": 0.11276494871360565,
+    "swing_V": 0.6160463917525775
+   }
+  },
+  {
+   "name": "param_lNormalTransistorPmos8 x0.667",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "harmless alone",
+   "margins": {
+    "gain_dB": 0.2976320815147799,
+    "ugf_Hz": 1.1104052235761455,
+    "pm_deg": 0.05267337025835332,
+    "swing_V": 0.6238561855670106
+   }
+  },
+  {
+   "name": "param_wNormalTransistorNmos6 x0.667",
+   "cat": "parameter",
+   "file": "params.cir",
+   "twins": 0,
+   "verdict": "harmless alone",
+   "margins": {
+    "gain_dB": 0.28338636606164036,
+    "ugf_Hz": 0.4867005785566772,
+    "pm_deg": 0.19812578695744953,
+    "swing_V": 0.6132604810996565
+   }
+  },
+  {
+   "name": "XNormalTransistorNmos6 type swapped",
+   "cat": "structural",
+   "file": "dut.spice",
+   "twins": 0,
+   "verdict": "fails alone",
+   "failing": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg"
+   ],
+   "margins": {
+    "gain_dB": -1.0040205507403315,
+    "ugf_Hz": -1e+30,
+    "pm_deg": -1e+30,
+    "swing_V": 1.1131082154639174
+   }
+  },
+  {
+   "name": "XNormalTransistorNmos5 type swapped",
+   "cat": "structural",
+   "file": "dut.spice",
+   "twins": 0,
+   "verdict": "fails alone",
+   "failing": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "margins": {
+    "gain_dB": -2.3416358038029927,
+    "ugf_Hz": -1e+30,
+    "pm_deg": -1e+30,
+    "swing_V": -1e+30
+   }
+  },
+  {
+   "name": "XNormalTransistorPmos8 type swapped",
+   "cat": "structural",
+   "file": "dut.spice",
+   "twins": 0,
+   "verdict": "fails alone",
+   "failing": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "margins": {
+    "gain_dB": -2.2592951599106934,
+    "ugf_Hz": -1e+30,
+    "pm_deg": -1e+30,
+    "swing_V": -0.9858373711340206
+   }
+  },
+  {
+   "name": "XNormalTransistorNmos4 type swapped",
+   "cat": "structural",
+   "file": "dut.spice",
+   "twins": 0,
+   "verdict": "fails alone",
+   "failing": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "margins": {
+    "gain_dB": -2.111902999321618,
+    "ugf_Hz": -1e+30,
+    "pm_deg": -1e+30,
+    "swing_V": -1e+30
+   }
+  },
+  {
+   "name": "XDiodeTransistorPmos2 type swapped",
+   "cat": "structural",
+   "file": "dut.spice",
+   "twins": 0,
+   "verdict": "fails alone",
+   "failing": [
+    "ugf_Hz"
+   ],
+   "margins": {
+    "gain_dB": 0.02549024244140329,
+    "ugf_Hz": -0.3417886608470861,
+    "pm_deg": 0.574156944058676,
+    "swing_V": 0.6337017182130587
+   }
+  },
+  {
+   "name": "XNormalTransistorNmos3 type swapped",
+   "cat": "structural",
+   "file": "dut.spice",
+   "twins": 0,
+   "verdict": "fails alone",
+   "failing": [
+    "gain_dB",
+    "ugf_Hz",
+    "swing_V"
+   ],
+   "margins": {
+    "gain_dB": -0.2633338379262182,
+    "ugf_Hz": -0.25688187096740234,
+    "pm_deg": 6.883753525671457,
+    "swing_V": -0.8233128865979382
+   }
+  },
+  {
+   "name": "XDiodeTransistorNmos1 type swapped",
+   "cat": "structural",
+   "file": "dut.spice",
+   "twins": 0,
+   "verdict": "fails alone",
+   "failing": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "margins": {
+    "gain_dB": -4.3080798950732,
+    "ugf_Hz": -1e+30,
+    "pm_deg": -1e+30,
+    "swing_V": -1e+30
+   }
+  },
+  {
+   "name": "XNormalTransistorPmos7 type swapped",
+   "cat": "structural",
+   "file": "dut.spice",
+   "twins": 0,
+   "verdict": "fails alone",
+   "failing": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "margins": {
+    "gain_dB": -4.794989038586274,
+    "ugf_Hz": -1e+30,
+    "pm_deg": -1e+30,
+    "swing_V": -1e+30
+   }
+  }
+ ],
+ "instances": [
+  {
+   "status": "retained",
+   "name": "sb1-subtle-1",
+   "category": "parameter",
+   "subtlety": "subtle",
+   "visible_parts": [],
+   "generation_method": "subtle_single",
+   "n_faults": 1,
+   "composition": "single",
+   "targeted_spec": null,
+   "symmetry_tell": 0,
+   "subtlety_grade": "invisible",
+   "target_file": "params.cir",
+   "target": "param_wDiodeTransistorNmos1 x0.6666666666666666",
+   "failing_specs": [
+    "gain_dB"
+   ],
+   "margins_nominal": {
+    "gain_dB": -0.5764119464600382,
+    "ugf_Hz": 0.5627224149241291,
+    "pm_deg": 0.4721101166622144,
+    "swing_V": 0.5474562542955328
+   },
+   "parts": [
+    {
+     "name": "param_wDiodeTransistorNmos1 x0.667",
+     "category": "parameter",
+     "target": "param_wDiodeTransistorNmos1 x0.6666666666666666",
+     "fails_alone": true
+    }
+   ],
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 4217,
+    "target": "param_wDiodeTransistorNmos1 x0.6666666666666666",
+    "old_line": ".param param_wDiodeTransistorNmos1=2.2\n",
+    "new_line": ".param param_wDiodeTransistorNmos1=1.5\n",
+    "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+    "faulty_sha256": "0fda5dc2706ac7731755dd0b13f594fe98bd09d8091e11cf42a429313a71af5e"
+   },
+   "case": "dataset-build/stage4-faults/instances/lb_opamp_8_7/subtle/instance-001",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   }
+  },
+  {
+   "status": "retained",
+   "name": "sb2-subtle-1",
+   "category": "parameter",
+   "subtlety": "subtle",
+   "visible_parts": [],
+   "generation_method": "subtle_single",
+   "n_faults": 1,
+   "composition": "single",
+   "targeted_spec": null,
+   "symmetry_tell": 0,
+   "subtlety_grade": "invisible",
+   "target_file": "params.cir",
+   "target": "param_wNormalTransistorPmos7 x0.6666666666666666",
+   "failing_specs": [
+    "gain_dB"
+   ],
+   "margins_nominal": {
+    "gain_dB": -0.6593121362827685,
+    "ugf_Hz": 0.14188196873534156,
+    "pm_deg": 0.3807658570571296,
+    "swing_V": 0.6844622336769761
+   },
+   "parts": [
+    {
+     "name": "param_wNormalTransistorPmos7 x0.667",
+     "category": "parameter",
+     "target": "param_wNormalTransistorPmos7 x0.6666666666666666",
+     "fails_alone": true
+    }
+   ],
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 4229,
+    "target": "param_wNormalTransistorPmos7 x0.6666666666666666",
+    "old_line": ".param param_wNormalTransistorPmos7=97.23\n",
+    "new_line": ".param param_wNormalTransistorPmos7=64.82\n",
+    "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+    "faulty_sha256": "cb886c0862a646ae419900478aefa27d6412340cdaa090e9b204606643603e24"
+   },
+   "case": "dataset-build/stage4-faults/instances/lb_opamp_8_7/subtle/instance-002",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   }
+  },
+  {
+   "status": "retained",
+   "name": "sb3-subtle-1",
+   "category": "parameter",
+   "subtlety": "subtle",
+   "visible_parts": [],
+   "generation_method": "subtle_single",
+   "n_faults": 1,
+   "composition": "single",
+   "targeted_spec": null,
+   "symmetry_tell": 0,
+   "subtlety_grade": "invisible",
+   "target_file": "params.cir",
+   "target": "param_lNormalTransistorPmos7 x1.5",
+   "failing_specs": [
+    "gain_dB"
+   ],
+   "margins_nominal": {
+    "gain_dB": -0.6729495784259292,
+    "ugf_Hz": 0.04716597596887676,
+    "pm_deg": 0.4553798549526151,
+    "swing_V": 0.7582268728522341
+   },
+   "parts": [
+    {
+     "name": "param_lNormalTransistorPmos7 x1.5",
+     "category": "parameter",
+     "target": "param_lNormalTransistorPmos7 x1.5",
+     "fails_alone": true
+    }
+   ],
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 4212,
+    "target": "param_lNormalTransistorPmos7 x1.5",
+    "old_line": ".param param_lNormalTransistorPmos7=0.43\n",
+    "new_line": ".param param_lNormalTransistorPmos7=0.65\n",
+    "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+    "faulty_sha256": "a84696a294ab43cbd4e77fc863873168ffd82eca06640e2aa861de70a9d02e2c"
+   },
+   "case": "dataset-build/stage4-faults/instances/lb_opamp_8_7/subtle/instance-003",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   }
+  },
+  {
+   "status": "retained",
+   "name": "sb4-subtle-1",
+   "category": "parameter",
+   "subtlety": "subtle",
+   "visible_parts": [],
+   "generation_method": "subtle_single",
+   "n_faults": 1,
+   "composition": "single",
+   "targeted_spec": null,
+   "symmetry_tell": 0,
+   "subtlety_grade": "invisible",
+   "target_file": "params.cir",
+   "target": "param_lDiodeTransistorNmos1 x1.5",
+   "failing_specs": [
+    "gain_dB"
+   ],
+   "margins_nominal": {
+    "gain_dB": -0.02392562784494663,
+    "ugf_Hz": 1.1630755854895858,
+    "pm_deg": 0.11948603788618958,
+    "swing_V": 0.37932646048109964
+   },
+   "parts": [
+    {
+     "name": "param_lDiodeTransistorNmos1 x1.5",
+     "category": "parameter",
+     "target": "param_lDiodeTransistorNmos1 x1.5",
+     "fails_alone": true
+    }
+   ],
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 4200,
+    "target": "param_lDiodeTransistorNmos1 x1.5",
+    "old_line": ".param param_lDiodeTransistorNmos1=0.73\n",
+    "new_line": ".param param_lDiodeTransistorNmos1=1.09\n",
+    "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+    "faulty_sha256": "b8ac0edeb46d51a3edc71dbdc303e424ddc06ca31017f53e3bd19692a5523e4f"
+   },
+   "case": "dataset-build/stage4-faults/instances/lb_opamp_8_7/subtle/instance-004",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   }
+  },
+  {
+   "status": "retained",
+   "name": "sb5-subtle-2",
+   "category": "combined",
+   "subtlety": "subtle",
+   "visible_parts": [],
+   "generation_method": "subtle_chain",
+   "n_faults": 2,
+   "composition": "same_type",
+   "targeted_spec": "pm_deg",
+   "symmetry_tell": 0,
+   "subtlety_grade": "invisible",
+   "target_file": "params.cir",
+   "target": "param_lNormalTransistorPmos8 x0.6666666666666666 + param_lDiodeTransistorPmos2 x0.6666666666666666",
+   "failing_specs": [
+    "pm_deg"
+   ],
+   "margins_nominal": {
+    "gain_dB": 0.2847683738471184,
+    "ugf_Hz": 1.218056029961921,
+    "pm_deg": -0.014443423457403619,
+    "swing_V": 0.6247051546391752
+   },
+   "parts": [
+    {
+     "name": "param_lNormalTransistorPmos8 x0.667",
+     "category": "parameter",
+     "target": "param_lNormalTransistorPmos8 x0.6666666666666666",
+     "fails_alone": false
+    },
+    {
+     "name": "param_lDiodeTransistorPmos2 x0.667",
+     "category": "parameter",
+     "target": "param_lDiodeTransistorPmos2 x0.6666666666666666",
+     "fails_alone": false
+    }
+   ],
+   "patch": {
+    "version": 1,
+    "category": "combined",
+    "kind": "chain",
+    "seed": 4215,
+    "target": "param_lNormalTransistorPmos8 x0.6666666666666666 + param_lDiodeTransistorPmos2 x0.6666666666666666",
+    "parts": [
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4215,
+      "target": "param_lNormalTransistorPmos8 x0.6666666666666666",
+      "old_line": ".param param_lNormalTransistorPmos8=7.16\n",
+      "new_line": ".param param_lNormalTransistorPmos8=4.77\n",
+      "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+      "faulty_sha256": "104f603c7a2efd33994ec765ebed54c39705a87418d39a0a182f33d1e198ed75"
+     },
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4203,
+      "target": "param_lDiodeTransistorPmos2 x0.6666666666666666",
+      "old_line": ".param param_lDiodeTransistorPmos2=7.16\n",
+      "new_line": ".param param_lDiodeTransistorPmos2=4.77\n",
+      "reference_sha256": "104f603c7a2efd33994ec765ebed54c39705a87418d39a0a182f33d1e198ed75",
+      "faulty_sha256": "ee603cec7faa5ce1dd9845d3c11f204571e913f4b3859d1510a560d961d2600f"
+     }
+    ],
+    "n_faults": 2,
+    "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+    "faulty_sha256": "ee603cec7faa5ce1dd9845d3c11f204571e913f4b3859d1510a560d961d2600f"
+   },
+   "case": "dataset-build/stage4-faults/instances/lb_opamp_8_7/subtle/instance-005",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   }
+  },
+  {
+   "status": "retained",
+   "name": "sb6-subtle-3",
+   "category": "combined",
+   "subtlety": "subtle",
+   "visible_parts": [],
+   "generation_method": "subtle_chain",
+   "n_faults": 3,
+   "composition": "same_type",
+   "targeted_spec": "pm_deg",
+   "symmetry_tell": 0,
+   "subtlety_grade": "invisible",
+   "target_file": "params.cir",
+   "target": "param_lDiodeTransistorPmos2 x0.6666666666666666 + param_wNormalTransistorNmos3 x0.6666666666666666 + param_wDiodeTransistorPmos2 x0.6666666666666666",
+   "failing_specs": [
+    "pm_deg"
+   ],
+   "margins_nominal": {
+    "gain_dB": 0.42691848524219395,
+    "ugf_Hz": 1.1659266321538444,
+    "pm_deg": -0.011717944841606317,
+    "swing_V": 0.9545323024054985
+   },
+   "parts": [
+    {
+     "name": "param_lDiodeTransistorPmos2 x0.667",
+     "category": "parameter",
+     "target": "param_lDiodeTransistorPmos2 x0.6666666666666666",
+     "fails_alone": false
+    },
+    {
+     "name": "param_wNormalTransistorNmos3 x0.667",
+     "category": "parameter",
+     "target": "param_wNormalTransistorNmos3 x0.6666666666666666",
+     "fails_alone": false
+    },
+    {
+     "name": "param_wDiodeTransistorPmos2 x0.667",
+     "category": "parameter",
+     "target": "param_wDiodeTransistorPmos2 x0.6666666666666666",
+     "fails_alone": false
+    }
+   ],
+   "patch": {
+    "version": 1,
+    "category": "combined",
+    "kind": "chain",
+    "seed": 4203,
+    "target": "param_lDiodeTransistorPmos2 x0.6666666666666666 + param_wNormalTransistorNmos3 x0.6666666666666666 + param_wDiodeTransistorPmos2 x0.6666666666666666",
+    "parts": [
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4203,
+      "target": "param_lDiodeTransistorPmos2 x0.6666666666666666",
+      "old_line": ".param param_lDiodeTransistorPmos2=7.16\n",
+      "new_line": ".param param_lDiodeTransistorPmos2=4.77\n",
+      "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+      "faulty_sha256": "0455b6832d97faea698fa71f693b421f76a3d72092c00b7242624899c3f23aa2"
+     },
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4221,
+      "target": "param_wNormalTransistorNmos3 x0.6666666666666666",
+      "old_line": ".param param_wNormalTransistorNmos3=829.99\n",
+      "new_line": ".param param_wNormalTransistorNmos3=553.33\n",
+      "reference_sha256": "0455b6832d97faea698fa71f693b421f76a3d72092c00b7242624899c3f23aa2",
+      "faulty_sha256": "e6562e2eea86ed94569ab7ea8577b3e75545fbd2367f56592c0c0fab10f747d4"
+     },
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4219,
+      "target": "param_wDiodeTransistorPmos2 x0.6666666666666666",
+      "old_line": ".param param_wDiodeTransistorPmos2=155.71\n",
+      "new_line": ".param param_wDiodeTransistorPmos2=103.81\n",
+      "reference_sha256": "e6562e2eea86ed94569ab7ea8577b3e75545fbd2367f56592c0c0fab10f747d4",
+      "faulty_sha256": "08eb909247c0746dc928cdacb4aa0846314809403421e54f57656193509e7bba"
+     }
+    ],
+    "n_faults": 3,
+    "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+    "faulty_sha256": "08eb909247c0746dc928cdacb4aa0846314809403421e54f57656193509e7bba"
+   },
+   "case": "dataset-build/stage4-faults/instances/lb_opamp_8_7/subtle/instance-006",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   }
+  },
+  {
+   "status": "retained",
+   "name": "sb7-subtle-3",
+   "category": "combined",
+   "subtlety": "subtle",
+   "visible_parts": [],
+   "generation_method": "subtle_chain",
+   "n_faults": 3,
+   "composition": "same_type",
+   "targeted_spec": "pm_deg",
+   "symmetry_tell": 0,
+   "subtlety_grade": "invisible",
+   "target_file": "params.cir",
+   "target": "param_wNormalTransistorNmos3 x0.6666666666666666 + param_lNormalTransistorPmos8 x0.6666666666666666 + param_lDiodeTransistorPmos2 x0.6666666666666666",
+   "failing_specs": [
+    "pm_deg"
+   ],
+   "margins_nominal": {
+    "gain_dB": 0.4236721773601314,
+    "ugf_Hz": 1.4024889149200868,
+    "pm_deg": -0.0771478229666833,
+    "swing_V": 0.9569826460481101
+   },
+   "parts": [
+    {
+     "name": "param_wNormalTransistorNmos3 x0.667",
+     "category": "parameter",
+     "target": "param_wNormalTransistorNmos3 x0.6666666666666666",
+     "fails_alone": false
+    },
+    {
+     "name": "param_lNormalTransistorPmos8 x0.667",
+     "category": "parameter",
+     "target": "param_lNormalTransistorPmos8 x0.6666666666666666",
+     "fails_alone": false
+    },
+    {
+     "name": "param_lDiodeTransistorPmos2 x0.667",
+     "category": "parameter",
+     "target": "param_lDiodeTransistorPmos2 x0.6666666666666666",
+     "fails_alone": false
+    }
+   ],
+   "patch": {
+    "version": 1,
+    "category": "combined",
+    "kind": "chain",
+    "seed": 4221,
+    "target": "param_wNormalTransistorNmos3 x0.6666666666666666 + param_lNormalTransistorPmos8 x0.6666666666666666 + param_lDiodeTransistorPmos2 x0.6666666666666666",
+    "parts": [
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4221,
+      "target": "param_wNormalTransistorNmos3 x0.6666666666666666",
+      "old_line": ".param param_wNormalTransistorNmos3=829.99\n",
+      "new_line": ".param param_wNormalTransistorNmos3=553.33\n",
+      "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+      "faulty_sha256": "0c44951eeb7d58f5959b44354c78f9c6dd5791c1088dd7cb6c9c284168421c64"
+     },
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4215,
+      "target": "param_lNormalTransistorPmos8 x0.6666666666666666",
+      "old_line": ".param param_lNormalTransistorPmos8=7.16\n",
+      "new_line": ".param param_lNormalTransistorPmos8=4.77\n",
+      "reference_sha256": "0c44951eeb7d58f5959b44354c78f9c6dd5791c1088dd7cb6c9c284168421c64",
+      "faulty_sha256": "3e973749e4da6d3d8a5d6fda34cea0622a401f7598bab56c2db6d2fadfb24707"
+     },
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4203,
+      "target": "param_lDiodeTransistorPmos2 x0.6666666666666666",
+      "old_line": ".param param_lDiodeTransistorPmos2=7.16\n",
+      "new_line": ".param param_lDiodeTransistorPmos2=4.77\n",
+      "reference_sha256": "3e973749e4da6d3d8a5d6fda34cea0622a401f7598bab56c2db6d2fadfb24707",
+      "faulty_sha256": "4530b5613f2cf1b27cea87decc589137a1e88387157c0581981fa0b7e675710b"
+     }
+    ],
+    "n_faults": 3,
+    "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+    "faulty_sha256": "4530b5613f2cf1b27cea87decc589137a1e88387157c0581981fa0b7e675710b"
+   },
+   "case": "dataset-build/stage4-faults/instances/lb_opamp_8_7/subtle/instance-007",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   }
+  },
+  {
+   "status": "retained",
+   "name": "sb8-subtle-3",
+   "category": "combined",
+   "subtlety": "subtle",
+   "visible_parts": [],
+   "generation_method": "subtle_chain",
+   "n_faults": 3,
+   "composition": "same_type",
+   "targeted_spec": "gain_dB",
+   "symmetry_tell": 0,
+   "subtlety_grade": "invisible",
+   "target_file": "params.cir",
+   "target": "param_wNormalTransistorPmos8 x0.6666666666666666 + param_lNormalTransistorPmos8 x1.5 + param_wNormalTransistorNmos6 x1.5",
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "pm_deg",
+    "swing_V"
+   ],
+   "margins_nominal": {
+    "gain_dB": -1.5048956779473937,
+    "ugf_Hz": -1e+30,
+    "pm_deg": -1e+30,
+    "swing_V": -0.8981168384879725
+   },
+   "parts": [
+    {
+     "name": "param_wNormalTransistorPmos8 x0.667",
+     "category": "parameter",
+     "target": "param_wNormalTransistorPmos8 x0.6666666666666666",
+     "fails_alone": false
+    },
+    {
+     "name": "param_lNormalTransistorPmos8 x1.5",
+     "category": "parameter",
+     "target": "param_lNormalTransistorPmos8 x1.5",
+     "fails_alone": false
+    },
+    {
+     "name": "param_wNormalTransistorNmos6 x1.5",
+     "category": "parameter",
+     "target": "param_wNormalTransistorNmos6 x1.5",
+     "fails_alone": false
+    }
+   ],
+   "patch": {
+    "version": 1,
+    "category": "combined",
+    "kind": "chain",
+    "seed": 4231,
+    "target": "param_wNormalTransistorPmos8 x0.6666666666666666 + param_lNormalTransistorPmos8 x1.5 + param_wNormalTransistorNmos6 x1.5",
+    "parts": [
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4231,
+      "target": "param_wNormalTransistorPmos8 x0.6666666666666666",
+      "old_line": ".param param_wNormalTransistorPmos8=155.71\n",
+      "new_line": ".param param_wNormalTransistorPmos8=103.81\n",
+      "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+      "faulty_sha256": "b759e2b25dbbc4065728b39f5d9cb60f986326e17cc5991f19a5a84268e5a066"
+     },
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4214,
+      "target": "param_lNormalTransistorPmos8 x1.5",
+      "old_line": ".param param_lNormalTransistorPmos8=7.16\n",
+      "new_line": ".param param_lNormalTransistorPmos8=10.74\n",
+      "reference_sha256": "b759e2b25dbbc4065728b39f5d9cb60f986326e17cc5991f19a5a84268e5a066",
+      "faulty_sha256": "6b80a74fd4145bef7d6ee06dec62baee65a02a94fa2c51a04b0597e746df69ab"
+     },
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4226,
+      "target": "param_wNormalTransistorNmos6 x1.5",
+      "old_line": ".param param_wNormalTransistorNmos6=148.81\n",
+      "new_line": ".param param_wNormalTransistorNmos6=223.22\n",
+      "reference_sha256": "6b80a74fd4145bef7d6ee06dec62baee65a02a94fa2c51a04b0597e746df69ab",
+      "faulty_sha256": "3026c16d7301c3cacd12ccccdf423cf2c200248aff770e525b90e3aaae8eddc0"
+     }
+    ],
+    "n_faults": 3,
+    "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+    "faulty_sha256": "3026c16d7301c3cacd12ccccdf423cf2c200248aff770e525b90e3aaae8eddc0"
+   },
+   "case": "dataset-build/stage4-faults/instances/lb_opamp_8_7/subtle/instance-008",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   }
+  },
+  {
+   "status": "retained",
+   "name": "sb9-subtle-2",
+   "category": "combined",
+   "subtlety": "subtle",
+   "visible_parts": [],
+   "generation_method": "subtle_chain",
+   "n_faults": 2,
+   "composition": "same_type",
+   "targeted_spec": "gain_dB",
+   "symmetry_tell": 0,
+   "subtlety_grade": "invisible",
+   "target_file": "params.cir",
+   "target": "param_lNormalTransistorPmos8 x1.5 + param_wNormalTransistorNmos6 x1.5",
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "swing_V"
+   ],
+   "margins_nominal": {
+    "gain_dB": -0.9767132058918898,
+    "ugf_Hz": -0.8253719456663432,
+    "pm_deg": 2.2706407427933413,
+    "swing_V": -1e+30
+   },
+   "parts": [
+    {
+     "name": "param_lNormalTransistorPmos8 x1.5",
+     "category": "parameter",
+     "target": "param_lNormalTransistorPmos8 x1.5",
+     "fails_alone": false
+    },
+    {
+     "name": "param_wNormalTransistorNmos6 x1.5",
+     "category": "parameter",
+     "target": "param_wNormalTransistorNmos6 x1.5",
+     "fails_alone": false
+    }
+   ],
+   "patch": {
+    "version": 1,
+    "category": "combined",
+    "kind": "chain",
+    "seed": 4214,
+    "target": "param_lNormalTransistorPmos8 x1.5 + param_wNormalTransistorNmos6 x1.5",
+    "parts": [
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4214,
+      "target": "param_lNormalTransistorPmos8 x1.5",
+      "old_line": ".param param_lNormalTransistorPmos8=7.16\n",
+      "new_line": ".param param_lNormalTransistorPmos8=10.74\n",
+      "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+      "faulty_sha256": "87de945a6e07f7d4d561da785882250217a1358d6f5e55318aa88d8c8aed78ec"
+     },
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4226,
+      "target": "param_wNormalTransistorNmos6 x1.5",
+      "old_line": ".param param_wNormalTransistorNmos6=148.81\n",
+      "new_line": ".param param_wNormalTransistorNmos6=223.22\n",
+      "reference_sha256": "87de945a6e07f7d4d561da785882250217a1358d6f5e55318aa88d8c8aed78ec",
+      "faulty_sha256": "d7d80d8c0446bfe00f27b80b6652f9151a639a14fbc625926ee1b2f345186111"
+     }
+    ],
+    "n_faults": 2,
+    "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+    "faulty_sha256": "d7d80d8c0446bfe00f27b80b6652f9151a639a14fbc625926ee1b2f345186111"
+   },
+   "case": "dataset-build/stage4-faults/instances/lb_opamp_8_7/subtle/instance-009",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   }
+  },
+  {
+   "status": "retained",
+   "name": "sb10-subtle-2",
+   "category": "combined",
+   "subtlety": "subtle",
+   "visible_parts": [],
+   "generation_method": "subtle_chain",
+   "n_faults": 2,
+   "composition": "same_type",
+   "targeted_spec": "gain_dB",
+   "symmetry_tell": 0,
+   "subtlety_grade": "invisible",
+   "target_file": "params.cir",
+   "target": "param_wNormalTransistorNmos6 x1.5 + param_wNormalTransistorPmos8 x0.6666666666666666",
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "swing_V"
+   ],
+   "margins_nominal": {
+    "gain_dB": -0.9757380272065332,
+    "ugf_Hz": -0.8136531809058092,
+    "pm_deg": 2.2279120906257806,
+    "swing_V": -1e+30
+   },
+   "parts": [
+    {
+     "name": "param_wNormalTransistorNmos6 x1.5",
+     "category": "parameter",
+     "target": "param_wNormalTransistorNmos6 x1.5",
+     "fails_alone": false
+    },
+    {
+     "name": "param_wNormalTransistorPmos8 x0.667",
+     "category": "parameter",
+     "target": "param_wNormalTransistorPmos8 x0.6666666666666666",
+     "fails_alone": false
+    }
+   ],
+   "patch": {
+    "version": 1,
+    "category": "combined",
+    "kind": "chain",
+    "seed": 4226,
+    "target": "param_wNormalTransistorNmos6 x1.5 + param_wNormalTransistorPmos8 x0.6666666666666666",
+    "parts": [
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4226,
+      "target": "param_wNormalTransistorNmos6 x1.5",
+      "old_line": ".param param_wNormalTransistorNmos6=148.81\n",
+      "new_line": ".param param_wNormalTransistorNmos6=223.22\n",
+      "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+      "faulty_sha256": "0293e5647df9f5ed195a230231490a3975d1d70a546b74f975945de65b84497b"
+     },
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4231,
+      "target": "param_wNormalTransistorPmos8 x0.6666666666666666",
+      "old_line": ".param param_wNormalTransistorPmos8=155.71\n",
+      "new_line": ".param param_wNormalTransistorPmos8=103.81\n",
+      "reference_sha256": "0293e5647df9f5ed195a230231490a3975d1d70a546b74f975945de65b84497b",
+      "faulty_sha256": "87bb90071c27cfe8de385b46c15a9ccb218f19a0c953bf728f2e45009081e366"
+     }
+    ],
+    "n_faults": 2,
+    "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+    "faulty_sha256": "87bb90071c27cfe8de385b46c15a9ccb218f19a0c953bf728f2e45009081e366"
+   },
+   "case": "dataset-build/stage4-faults/instances/lb_opamp_8_7/subtle/instance-010",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   }
+  },
+  {
+   "status": "retained",
+   "name": "sb11-subtle-2",
+   "category": "combined",
+   "subtlety": "subtle",
+   "visible_parts": [],
+   "generation_method": "subtle_chain",
+   "n_faults": 2,
+   "composition": "same_type",
+   "targeted_spec": "swing_V",
+   "symmetry_tell": 0,
+   "subtlety_grade": "invisible",
+   "target_file": "params.cir",
+   "target": "param_wNormalTransistorNmos6 x1.5 + param_lDiodeTransistorPmos2 x1.5",
+   "failing_specs": [
+    "swing_V"
+   ],
+   "margins_nominal": {
+    "gain_dB": 0.15670236237938967,
+    "ugf_Hz": 2.6192515172439443,
+    "pm_deg": 8.346335669681311,
+    "swing_V": -1e+30
+   },
+   "parts": [
+    {
+     "name": "param_wNormalTransistorNmos6 x1.5",
+     "category": "parameter",
+     "target": "param_wNormalTransistorNmos6 x1.5",
+     "fails_alone": false
+    },
+    {
+     "name": "param_lDiodeTransistorPmos2 x1.5",
+     "category": "parameter",
+     "target": "param_lDiodeTransistorPmos2 x1.5",
+     "fails_alone": false
+    }
+   ],
+   "patch": {
+    "version": 1,
+    "category": "combined",
+    "kind": "chain",
+    "seed": 4226,
+    "target": "param_wNormalTransistorNmos6 x1.5 + param_lDiodeTransistorPmos2 x1.5",
+    "parts": [
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4226,
+      "target": "param_wNormalTransistorNmos6 x1.5",
+      "old_line": ".param param_wNormalTransistorNmos6=148.81\n",
+      "new_line": ".param param_wNormalTransistorNmos6=223.22\n",
+      "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+      "faulty_sha256": "0293e5647df9f5ed195a230231490a3975d1d70a546b74f975945de65b84497b"
+     },
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4202,
+      "target": "param_lDiodeTransistorPmos2 x1.5",
+      "old_line": ".param param_lDiodeTransistorPmos2=7.16\n",
+      "new_line": ".param param_lDiodeTransistorPmos2=10.74\n",
+      "reference_sha256": "0293e5647df9f5ed195a230231490a3975d1d70a546b74f975945de65b84497b",
+      "faulty_sha256": "6d306a086aa7cb510d9f8e70b8af87a7c6c4b018af6311fd8200a1f080983acc"
+     }
+    ],
+    "n_faults": 2,
+    "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+    "faulty_sha256": "6d306a086aa7cb510d9f8e70b8af87a7c6c4b018af6311fd8200a1f080983acc"
+   },
+   "case": "dataset-build/stage4-faults/instances/lb_opamp_8_7/subtle/instance-011",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   }
+  },
+  {
+   "status": "retained",
+   "name": "sb12-subtle-3",
+   "category": "combined",
+   "subtlety": "subtle",
+   "visible_parts": [],
+   "generation_method": "subtle_chain",
+   "n_faults": 3,
+   "composition": "same_type",
+   "targeted_spec": "swing_V",
+   "symmetry_tell": 0,
+   "subtlety_grade": "invisible",
+   "target_file": "params.cir",
+   "target": "param_wNormalTransistorPmos8 x0.6666666666666666 + param_lDiodeTransistorPmos2 x1.5 + param_wDiodeTransistorPmos2 x0.6666666666666666",
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "swing_V"
+   ],
+   "margins_nominal": {
+    "gain_dB": -0.8450740660401559,
+    "ugf_Hz": -0.6855893498993654,
+    "pm_deg": 1.61455401722896,
+    "swing_V": -1e+30
+   },
+   "parts": [
+    {
+     "name": "param_wNormalTransistorPmos8 x0.667",
+     "category": "parameter",
+     "target": "param_wNormalTransistorPmos8 x0.6666666666666666",
+     "fails_alone": false
+    },
+    {
+     "name": "param_lDiodeTransistorPmos2 x1.5",
+     "category": "parameter",
+     "target": "param_lDiodeTransistorPmos2 x1.5",
+     "fails_alone": false
+    },
+    {
+     "name": "param_wDiodeTransistorPmos2 x0.667",
+     "category": "parameter",
+     "target": "param_wDiodeTransistorPmos2 x0.6666666666666666",
+     "fails_alone": false
+    }
+   ],
+   "patch": {
+    "version": 1,
+    "category": "combined",
+    "kind": "chain",
+    "seed": 4231,
+    "target": "param_wNormalTransistorPmos8 x0.6666666666666666 + param_lDiodeTransistorPmos2 x1.5 + param_wDiodeTransistorPmos2 x0.6666666666666666",
+    "parts": [
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4231,
+      "target": "param_wNormalTransistorPmos8 x0.6666666666666666",
+      "old_line": ".param param_wNormalTransistorPmos8=155.71\n",
+      "new_line": ".param param_wNormalTransistorPmos8=103.81\n",
+      "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+      "faulty_sha256": "b759e2b25dbbc4065728b39f5d9cb60f986326e17cc5991f19a5a84268e5a066"
+     },
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4202,
+      "target": "param_lDiodeTransistorPmos2 x1.5",
+      "old_line": ".param param_lDiodeTransistorPmos2=7.16\n",
+      "new_line": ".param param_lDiodeTransistorPmos2=10.74\n",
+      "reference_sha256": "b759e2b25dbbc4065728b39f5d9cb60f986326e17cc5991f19a5a84268e5a066",
+      "faulty_sha256": "05d2b6bb35668b4ef32473200ba4cca6c52fc203188feea0162dda1741a14b5f"
+     },
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4219,
+      "target": "param_wDiodeTransistorPmos2 x0.6666666666666666",
+      "old_line": ".param param_wDiodeTransistorPmos2=155.71\n",
+      "new_line": ".param param_wDiodeTransistorPmos2=103.81\n",
+      "reference_sha256": "05d2b6bb35668b4ef32473200ba4cca6c52fc203188feea0162dda1741a14b5f",
+      "faulty_sha256": "80308ec418e00fd427415deb544b00ba34922f45d5f01c8e312cf0c369f04d12"
+     }
+    ],
+    "n_faults": 3,
+    "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+    "faulty_sha256": "80308ec418e00fd427415deb544b00ba34922f45d5f01c8e312cf0c369f04d12"
+   },
+   "case": "dataset-build/stage4-faults/instances/lb_opamp_8_7/subtle/instance-012",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   }
+  },
+  {
+   "status": "retained",
+   "name": "sb13-subtle-3",
+   "category": "combined",
+   "subtlety": "subtle",
+   "visible_parts": [],
+   "generation_method": "subtle_chain",
+   "n_faults": 3,
+   "composition": "same_type",
+   "targeted_spec": "swing_V",
+   "symmetry_tell": 0,
+   "subtlety_grade": "invisible",
+   "target_file": "params.cir",
+   "target": "param_lNormalTransistorPmos8 x1.5 + param_lDiodeTransistorPmos2 x1.5 + param_wDiodeTransistorPmos2 x0.6666666666666666",
+   "failing_specs": [
+    "gain_dB",
+    "ugf_Hz",
+    "swing_V"
+   ],
+   "margins_nominal": {
+    "gain_dB": -0.8469753640903933,
+    "ugf_Hz": -0.692016515930169,
+    "pm_deg": 1.7062388842465355,
+    "swing_V": -1e+30
+   },
+   "parts": [
+    {
+     "name": "param_lNormalTransistorPmos8 x1.5",
+     "category": "parameter",
+     "target": "param_lNormalTransistorPmos8 x1.5",
+     "fails_alone": false
+    },
+    {
+     "name": "param_lDiodeTransistorPmos2 x1.5",
+     "category": "parameter",
+     "target": "param_lDiodeTransistorPmos2 x1.5",
+     "fails_alone": false
+    },
+    {
+     "name": "param_wDiodeTransistorPmos2 x0.667",
+     "category": "parameter",
+     "target": "param_wDiodeTransistorPmos2 x0.6666666666666666",
+     "fails_alone": false
+    }
+   ],
+   "patch": {
+    "version": 1,
+    "category": "combined",
+    "kind": "chain",
+    "seed": 4214,
+    "target": "param_lNormalTransistorPmos8 x1.5 + param_lDiodeTransistorPmos2 x1.5 + param_wDiodeTransistorPmos2 x0.6666666666666666",
+    "parts": [
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4214,
+      "target": "param_lNormalTransistorPmos8 x1.5",
+      "old_line": ".param param_lNormalTransistorPmos8=7.16\n",
+      "new_line": ".param param_lNormalTransistorPmos8=10.74\n",
+      "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+      "faulty_sha256": "87de945a6e07f7d4d561da785882250217a1358d6f5e55318aa88d8c8aed78ec"
+     },
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4202,
+      "target": "param_lDiodeTransistorPmos2 x1.5",
+      "old_line": ".param param_lDiodeTransistorPmos2=7.16\n",
+      "new_line": ".param param_lDiodeTransistorPmos2=10.74\n",
+      "reference_sha256": "87de945a6e07f7d4d561da785882250217a1358d6f5e55318aa88d8c8aed78ec",
+      "faulty_sha256": "7cfe87f541d3fcce7cbeac8d70058265db3fd97d9a910dce47987a5b921bdf50"
+     },
+     {
+      "version": 1,
+      "category": "parameter",
+      "seed": 4219,
+      "target": "param_wDiodeTransistorPmos2 x0.6666666666666666",
+      "old_line": ".param param_wDiodeTransistorPmos2=155.71\n",
+      "new_line": ".param param_wDiodeTransistorPmos2=103.81\n",
+      "reference_sha256": "7cfe87f541d3fcce7cbeac8d70058265db3fd97d9a910dce47987a5b921bdf50",
+      "faulty_sha256": "8e11de1d27d97686bc677cda1d6d14505b82860533f2ddff310feb65b1dfb08d"
+     }
+    ],
+    "n_faults": 3,
+    "reference_sha256": "98ee724ad1cc6e43df3a766284f25ad168d245fba4ffcb5b141be039f750c376",
+    "faulty_sha256": "8e11de1d27d97686bc677cda1d6d14505b82860533f2ddff310feb65b1dfb08d"
+   },
+   "case": "dataset-build/stage4-faults/instances/lb_opamp_8_7/subtle/instance-013",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": true
+   }
+  }
+ ]
+}

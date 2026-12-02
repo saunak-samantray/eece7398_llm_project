@@ -1,0 +1,37 @@
+<section id="kinds" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">STEP 9</p>
+  <h2 class="title">Three kinds of damage.</h2>
+  <div class="body">
+    <table>
+      <tr><th width="22%">kind</th><th width="34%">what changes</th><th width="44%">a real example from the collection</th></tr>
+      <tr>
+        <td><b>parameter</b></td>
+        <td>a number</td>
+        <td class="mono" style="font-size: 23px;">C1 n1 o1 1e-11<br><span class="yes">C1 n1 o1 4e-11</span></td>
+      </tr>
+      <tr>
+        <td><b>structural</b></td>
+        <td>a part is gone, or is a different type</td>
+        <td class="mono" style="font-size: 23px;">C1 n1 o1 1e-11<br><span class="yes">* removed C1</span></td>
+      </tr>
+      <tr>
+        <td><b>connectivity</b></td>
+        <td>a part is joined to the wrong wire</td>
+        <td class="mono" style="font-size: 23px;">two of its terminals<br><span class="yes">trade places</span></td>
+      </tr>
+    </table>
+  </div>
+  <p class="say-2">Across the ten circuits: <b>30 structural</b>, <b>23 parameter</b>, <b>15 connectivity</b>, and <b>16 combined</b> — two faults at once.</p>
+  <p class="footnote">The three categories come from the project proposal. Every kept fault is tagged with the one it belongs to.</p>
+  <aside>Step nine. Three kinds of damage, and they are the three the proposal names.
+
+A parameter fault changes a number. The capacitor was one times ten to the minus eleven; now it is four times that.
+
+A structural fault removes a part, or replaces it with a different type. Notice how removal is done — the line is commented out with a star rather than deleted, which keeps the edit to a single line and makes it reversible in one move.
+
+A connectivity fault joins a part to the wrong wire. Two of its terminals trade places.
+
+The counts across the ten circuits: thirty structural, twenty-three parameter, fifteen connectivity, and sixteen combined, meaning two faults at once in the same circuit.
+
+Every kept fault carries its category as a label, which is how we can later ask whether one kind is harder than another.</aside>
+</section>

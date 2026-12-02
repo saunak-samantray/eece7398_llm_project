@@ -1,0 +1,23 @@
+<section id="onerun" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">STEP 5 · PART TWO</p>
+  <h2 class="title">What one simulation actually does.</h2>
+  <p class="file">dataset-build/stage4-faults/references/&lt;circuit&gt;/evaluator.py</p>
+  <div class="steps steps-sm body" style="margin-top: 20px;">
+    <div class="step"><div class="step-n">1</div><p><b>Make a fresh empty folder.</b> Nothing from a previous run can leak in.</p></div>
+    <div class="step"><div class="step-n">2</div><p><b>Edit two numbers in the test harness</b> — the supply voltage and the temperature. This is how nine conditions come from one description.</p></div>
+    <div class="step"><div class="step-n">3</div><p><b>Copy in the circuit</b> being tested, plus its size settings.</p></div>
+    <div class="step"><div class="step-n">4</div><p><b>Run the simulator</b>, with a ten-minute cut-off.</p></div>
+    <div class="step"><div class="step-n">5</div><p><b>Read the numbers it wrote out</b> and work out the measurements.</p></div>
+    <div class="step"><div class="step-n">6</div><p><b>Read the log it printed</b> and look for words that mean real failure.</p></div>
+  </div>
+  <p class="footnote">The simulator is <b class="mono">ngspice</b>, version 45.2. It is free, widely used, and the same program a working engineer would reach for.</p>
+  <aside>Step five. This is the engine — everything else in the project calls this.
+
+The program that does the predicting is called ngspice. It is free, it is widely used, and it is the same program a working engineer would reach for. We did not write it and we do not modify it.
+
+Six things happen for one supply voltage and one temperature.
+
+A fresh empty folder, so nothing from a previous run can leak in. Then we take the test harness file and edit exactly two numbers in it, the supply and the temperature — that is how nine conditions are produced from one description rather than nine hand-written files. Copy in the circuit. Run the simulator with a ten-minute cut-off. Read the numbers it wrote out. And read the log it printed, looking for words that mean something genuinely went wrong.
+
+The next slide shows the actual code for two of those six.</aside>
+</section>

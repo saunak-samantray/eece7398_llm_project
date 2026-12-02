@@ -92,6 +92,9 @@ def _one(job):
     return dict(circuit=inst['circuit_id'],family=inst['family'],split=inst['split'],
                 instance=inst['name'],fault_category=inst['category'],
                 generation_method=inst['generation_method'],difficulty=inst.get('difficulty'),
+                subtlety=inst.get('subtlety'),subtlety_grade=inst.get('subtlety_grade'),
+                n_faults=inst.get('n_faults'),
+                composition=inst.get('composition'),cell=inst.get('cell'),
                 condition=cond,agent=agent_name,trial=trial,infra_error=None,agent_error=res.get('error'),
                 agent_meta={k:v for k,v in res.items()
                     if k in ('turns','cost_usd','duration_ms','wall_s','exit_code','result','applied','note',
@@ -150,7 +153,8 @@ def one(job):
     _record(r)
     return r
 
-def aggregate(rows,keys=('family','fault_category','generation_method','difficulty')):
+def aggregate(rows,keys=('family','fault_category','generation_method','difficulty',
+                         'subtlety','subtlety_grade','n_faults','composition','cell')):
     """B18: verified repair rate broken out by each dimension, with numerators and denominators."""
     out={}
     for k in keys:
@@ -171,6 +175,11 @@ def main():
     ap.add_argument('--circuit',default='')
     ap.add_argument('--split',default='development',choices=['development','held_out','all'])
     ap.add_argument('--instances',default='')
+    ap.add_argument('--faults',default='blatant',
+                    help='which parts of the dataset to run, comma separated, or "all": '
+                         '"blatant" is the frozen set trial 1 used, "blatant3" its three-fault '
+                         'extension, "subtle" the distributed-subtle extension where no single '
+                         'line of the netlist reads as wrong.')
     ap.add_argument('--workers',type=int,default=4)
     ap.add_argument('--trial-start',type=int,default=1,
                     help='first trial number to run. Trial 1 writes the original directory '
@@ -197,7 +206,7 @@ def main():
     if a.token_budget: agents.TOKEN_BUDGET=a.token_budget
     cids=(a.circuit.split(',') if a.circuit else
           task_ctx.all_circuits() if a.split=='all' else task_ctx.circuits_for(a.split))
-    sel=[i for c in cids for i in Circuit(c).instances()]
+    sel=[i for c in cids for i in Circuit(c).instances(source=a.faults)]
     if a.instances: sel=[i for i in sel if i['name'] in a.instances.split(',')]
     agl=a.agents.split(','); cnd=a.conditions.split(',')
     jobs=[(i,c,g,tr) for tr in range(a.trial_start,a.trials+1)

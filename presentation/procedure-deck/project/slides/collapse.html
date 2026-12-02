@@ -1,0 +1,31 @@
+<section id="collapse" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">STEP 6</p>
+  <h2 class="title">Did the run succeed, or did it collapse?</h2>
+  <p class="say-2">This is a different question from “is the circuit good”. A circuit can run perfectly and still be a bad circuit. And a broken-enough circuit will not run at all.</p>
+  <div class="body">
+    <div class="code code-sm">
+      fatal = [line <span class="key">for</span> line <span class="key">in</span> log <span class="key">if</span> re.search(<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;r<span class="hit">'could not find a valid modelname|incomplete or empty netlist'</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;r<span class="hit">'|no convergence|singular matrix|Simulation interrupted'</span>, line)]<br>
+      ok = (<span class="key">rc</span> == 0) <span class="key">and not</span> fatal
+    </div>
+  </div>
+  <div class="row" style="margin-top: 32px;">
+    <div class="card grow">
+      <h3>Two things must be clean</h3>
+      <p><b class="mono">rc</b> is the program's exit code; zero means it finished normally. <b class="mono">fatal</b> collects log lines that mean the simulation genuinely fell over.</p>
+    </div>
+    <div class="card-dark grow">
+      <h3>We do not silence errors</h3>
+      <p>If a part is wired to a model that does not exist, we want that to <b>shout</b>, not be quietly tolerated. The option that would hide it is deliberately left off.</p>
+    </div>
+  </div>
+  <p class="footnote">A run that collapsed produces no usable numbers, so it can never be mistaken for a measurement.</p>
+  <aside>Step six, and it is worth separating carefully from step seven.
+
+"Did the program finish" is a different question from "is the circuit any good". A circuit can simulate perfectly and still be an awful circuit. And a circuit that is broken badly enough will not simulate at all.
+
+So we check two things. The exit code has to be zero, meaning the program finished normally. And we scan the log for phrases that mean it genuinely fell over — could not find a valid model, empty netlist, no convergence, singular matrix.
+
+The dark card is a deliberate choice we should mention if asked. There is an option in the simulator that silences model errors. We leave it off. If a part is wired to a model that does not exist, we want that to shout at us, not be quietly tolerated — because a tolerated error becomes a measurement you believe.</aside>
+</section>

@@ -20,6 +20,13 @@ dataset-build/stage3-loadbench/*.zip
 # Simulation scratch - regenerable, not part of the dataset
 dataset-build/stage4-faults/instances/*/cand-*/
 dataset-build/stage4-faults/instances/*/reference-check/
+dataset-build/stage4-faults/instances/*/subtle-reference-check/
+# the subtle and three-fault generators leave their search behind (screen-, grow-, try-, rev-).
+# Only the retained case folders matter: task_builder copies dut.spice and params.cir from them.
+dataset-build/stage4-faults/instances/*/subtle/*
+!dataset-build/stage4-faults/instances/*/subtle/instance-*/
+dataset-build/stage4-faults/instances/*/combined3/*
+!dataset-build/stage4-faults/instances/*/combined3/instance-*/
 dataset-build/stage5-eval/runs/
 audit/results/work/
 

@@ -1,0 +1,27 @@
+<section id="breaker" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">STEP 8 · PART THREE</p>
+  <h2 class="title">Yes, there is a program that does the breaking.</h2>
+  <p class="file">dataset-build/stage4-faults/generate.py &nbsp;·&nbsp; about 270 lines</p>
+  <p class="say-2">It makes damage two ways at once, and the second one is there to keep us honest.</p>
+  <div class="row body">
+    <div class="card grow">
+      <h3>By rule</h3>
+      <p>Specific edits an engineer would recognise as realistic mistakes: shrink the input transistor, break a matched pair, swap two terminals of a device, delete a load, change a capacitor, change a resistor.</p>
+    </div>
+    <div class="card-dark grow">
+      <h3>By random search</h3>
+      <p>A <b>seeded</b> generator picks a part, a kind of damage, and a size. Seeded means it picks the <b>same</b> things every time it runs, so anyone can reproduce the collection exactly.</p>
+    </div>
+  </div>
+  <p class="say">The random half exists so the results are not limited to the kinds of damage <b>we happened to think of</b>.</p>
+  <p class="footnote">Of the kept faults, 30 came from rules and 38 from the random search. The random half was accepted less often — 59% against 81%.</p>
+  <aside>Step eight. There is a program, about two hundred and seventy lines, and it makes damage in two ways at the same time.
+
+The first way is by rule. These are edits an engineer would recognise: shrink the input transistor, break a matched pair so two devices that should be identical are not, swap two terminals of a device, delete a load, change a capacitor or a resistor.
+
+The second way is random search, and this is the more defensible half. A seeded generator picks a part, picks a kind of damage, picks a size. Seeded is the important word: it picks the same things every single time it runs, so anybody can reproduce the collection exactly from the code.
+
+Why have the random half at all? Because otherwise the results only tell you about the kinds of damage we happened to think of. The random half is our protection against our own imagination.
+
+And the numbers: thirty kept faults from rules, thirty-eight from the random search, so it is not a token gesture. The random half was accepted less often, which is what you would expect.</aside>
+</section>

@@ -1,0 +1,7435 @@
+{
+ "note": "Contains STUB agents, which prove the loop (isolation, feedback, budget, grader, metrics) and are NOT the experiment.",
+ "environment": {
+  "utc": "2026-12-02T20:56:59+00:00",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "ngspice": "** ngspice-45.2 : Circuit level simulation program",
+  "claude_code": null,
+  "model": null,
+  "prompt": null,
+  "time_budget_s": 900,
+  "token_budget": 120000
+ },
+ "budgets": {
+  "candidate_edits": 5,
+  "time_budget_s": 900,
+  "token_budget": 120000,
+  "token_budget_enforced": false,
+  "note": "time is a hard cap; tokens are monitored and reported, not enforced"
+ },
+ "infra_failures": [],
+ "circuits": [
+  "bias_B1_beta_multiplier",
+  "fan_smc",
+  "filter_F1_sallen_key_lp4",
+  "filter_F2_tow_thomas",
+  "lb_opamp_1_1",
+  "lb_opamp_33_7",
+  "lb_opamp_43_9",
+  "lb_opamp_47_9",
+  "lb_opamp_8_7",
+  "ref_R1_bandgap"
+ ],
+ "instances": 24,
+ "conditions": [
+  "A"
+ ],
+ "agents": [
+  "oracle",
+  "noop"
+ ],
+ "aggregate": {
+  "family": {
+   "active_filter": {
+    "A": {
+     "verified": 10,
+     "tasks": 20,
+     "rate": 0.5
+    }
+   },
+   "two_stage_opamp": {
+    "A": {
+     "verified": 14,
+     "tasks": 28,
+     "rate": 0.5
+    }
+   }
+  },
+  "fault_category": {
+   "combined": {
+    "A": {
+     "verified": 24,
+     "tasks": 48,
+     "rate": 0.5
+    }
+   }
+  },
+  "generation_method": {
+   "combined_3": {
+    "A": {
+     "verified": 24,
+     "tasks": 48,
+     "rate": 0.5
+    }
+   }
+  },
+  "difficulty": {
+   "None": {
+    "A": {
+     "verified": 24,
+     "tasks": 48,
+     "rate": 0.5
+    }
+   }
+  },
+  "subtlety": {
+   "blatant": {
+    "A": {
+     "verified": 24,
+     "tasks": 48,
+     "rate": 0.5
+    }
+   }
+  },
+  "n_faults": {
+   "3": {
+    "A": {
+     "verified": 24,
+     "tasks": 48,
+     "rate": 0.5
+    }
+   }
+  },
+  "composition": {
+   "mixed_type": {
+    "A": {
+     "verified": 15,
+     "tasks": 30,
+     "rate": 0.5
+    }
+   },
+   "same_type": {
+    "A": {
+     "verified": 9,
+     "tasks": 18,
+     "rate": 0.5
+    }
+   }
+  },
+  "cell": {
+   "blatant/3/mixed_type": {
+    "A": {
+     "verified": 15,
+     "tasks": 30,
+     "rate": 0.5
+    }
+   },
+   "blatant/3/same_type": {
+    "A": {
+     "verified": 9,
+     "tasks": 18,
+     "rate": 0.5
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "circuit": "lb_opamp_47_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x1-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XDiodeTransistorNmos1"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_47_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000944971,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00920212,
+     "limit": 0.0184,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 1656450000.0,
+      "op": ">",
+      "limit": 828000000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000944971,
+     "idd_abs_A": 0.00920212,
+     "slew_min_Vs": 1656450000.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.1329744699981483,
+      "relrange": 0.12320255748614495
+     },
+     "ugf_Hz": {
+      "ratio": 1.4211082433689735,
+      "relrange": 0.34350902047804505
+     },
+     "pm_deg": {
+      "ratio": 1.0557122996188022,
+      "relrange": 0.05424957698882862
+     },
+     "swing_V": {
+      "ratio": 1.568240724267991,
+      "relrange": 0.4382745933529027
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x2-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "param_wNormalTransistorPmos21"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_47_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000944971,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00920212,
+     "limit": 0.0184,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 1656450000.0,
+      "op": ">",
+      "limit": 828000000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000944971,
+     "idd_abs_A": 0.00920212,
+     "slew_min_Vs": 1656450000.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.1329744699981483,
+      "relrange": 0.12320255748614495
+     },
+     "ugf_Hz": {
+      "ratio": 1.4211082433689735,
+      "relrange": 0.34350902047804505
+     },
+     "pm_deg": {
+      "ratio": 1.0557122996188022,
+      "relrange": 0.05424957698882862
+     },
+     "swing_V": {
+      "ratio": 1.568240724267991,
+      "relrange": 0.4382745933529027
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x3-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XDiodeTransistorNmos1"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_47_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000944971,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00920212,
+     "limit": 0.0184,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 1656450000.0,
+      "op": ">",
+      "limit": 828000000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000944971,
+     "idd_abs_A": 0.00920212,
+     "slew_min_Vs": 1656450000.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.1329744699981483,
+      "relrange": 0.12320255748614495
+     },
+     "ugf_Hz": {
+      "ratio": 1.4211082433689735,
+      "relrange": 0.34350902047804505
+     },
+     "pm_deg": {
+      "ratio": 1.0557122996188022,
+      "relrange": 0.05424957698882862
+     },
+     "swing_V": {
+      "ratio": 1.568240724267991,
+      "relrange": 0.4382745933529027
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x4-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XDiodeTransistorNmos1"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_47_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000944971,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00920212,
+     "limit": 0.0184,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 1656450000.0,
+      "op": ">",
+      "limit": 828000000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000944971,
+     "idd_abs_A": 0.00920212,
+     "slew_min_Vs": 1656450000.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.1329744699981483,
+      "relrange": 0.12320255748614495
+     },
+     "ugf_Hz": {
+      "ratio": 1.4211082433689735,
+      "relrange": 0.34350902047804505
+     },
+     "pm_deg": {
+      "ratio": 1.0557122996188022,
+      "relrange": 0.05424957698882862
+     },
+     "swing_V": {
+      "ratio": 1.568240724267991,
+      "relrange": 0.4382745933529027
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x5-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos8"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_47_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000944971,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00920212,
+     "limit": 0.0184,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 1656450000.0,
+      "op": ">",
+      "limit": 828000000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000944971,
+     "idd_abs_A": 0.00920212,
+     "slew_min_Vs": 1656450000.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.1329744699981483,
+      "relrange": 0.12320255748614495
+     },
+     "ugf_Hz": {
+      "ratio": 1.4211082433689735,
+      "relrange": 0.34350902047804505
+     },
+     "pm_deg": {
+      "ratio": 1.0557122996188022,
+      "relrange": 0.05424957698882862
+     },
+     "swing_V": {
+      "ratio": 1.568240724267991,
+      "relrange": 0.4382745933529027
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x1-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.8_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_47_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.89_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.89_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.944199,
+     "limit": 0.05,
+     "passed": false
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 1.00015e-05,
+     "limit": 0.0184,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": null,
+      "op": ">",
+      "limit": 828000000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.944199,
+     "idd_abs_A": 1.00015e-05
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.3897508738479256,
+      "relrange": 0.3242791220837794
+     },
+     "ugf_Hz": {
+      "ratio": null,
+      "relrange": null
+     },
+     "pm_deg": {
+      "ratio": null,
+      "relrange": null
+     },
+     "swing_V": {
+      "ratio": null,
+      "relrange": null
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x2-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.8_-40": [
+     "ugf_Hz",
+     "swing_V"
+    ],
+    "1.8_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "swing_V"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "swing_V"
+    ],
+    "1.89_-40": [
+     "ugf_Hz"
+    ],
+    "1.89_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "swing_V"
+    ],
+    "1.89_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "swing_V"
+    ],
+    "1.98_-40": [
+     "ugf_Hz"
+    ],
+    "1.98_27": [
+     "gain_dB",
+     "ugf_Hz"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "swing_V"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_47_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [
+       "ugf_Hz",
+       "swing_V"
+      ],
+      "1.8_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "swing_V"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "swing_V"
+      ],
+      "1.89_-40": [
+       "ugf_Hz"
+      ],
+      "1.89_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "swing_V"
+      ],
+      "1.98_-40": [
+       "ugf_Hz"
+      ],
+      "1.98_27": [
+       "gain_dB",
+       "ugf_Hz"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "swing_V"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.191112,
+     "limit": 0.05,
+     "passed": false
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00722975,
+     "limit": 0.0184,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 22472900.0,
+      "op": ">",
+      "limit": 828000000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.191112,
+     "idd_abs_A": 0.00722975,
+     "slew_min_Vs": 22472900.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 10.08032723779426,
+      "relrange": 1.6406938660008725
+     },
+     "ugf_Hz": {
+      "ratio": 26373.154635705356,
+      "relrange": 6.404748404557313
+     },
+     "pm_deg": {
+      "ratio": 2.11269991422342,
+      "relrange": 0.6693051484620519
+     },
+     "swing_V": {
+      "ratio": 15.865032507606095,
+      "relrange": 2.0882086730542806
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x3-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.8_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_47_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.89_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.89_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.944201,
+     "limit": 0.05,
+     "passed": false
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 1.00015e-05,
+     "limit": 0.0184,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": null,
+      "op": ">",
+      "limit": 828000000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.944201,
+     "idd_abs_A": 1.00015e-05
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.2875997498711478,
+      "relrange": 0.24932411593626885
+     },
+     "ugf_Hz": {
+      "ratio": null,
+      "relrange": null
+     },
+     "pm_deg": {
+      "ratio": null,
+      "relrange": null
+     },
+     "swing_V": {
+      "ratio": null,
+      "relrange": null
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x4-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.8_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_47_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.89_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.89_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.684743,
+     "limit": 0.05,
+     "passed": false
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 1.22879e-05,
+     "limit": 0.0184,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 3262240.0,
+      "op": ">",
+      "limit": 828000000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.684743,
+     "idd_abs_A": 1.22879e-05,
+     "slew_min_Vs": 3262240.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.8991739934078244,
+      "relrange": 0.6134196832903167
+     },
+     "ugf_Hz": {
+      "ratio": null,
+      "relrange": null
+     },
+     "pm_deg": {
+      "ratio": null,
+      "relrange": null
+     },
+     "swing_V": {
+      "ratio": null,
+      "relrange": null
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_47_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x5-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.8_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_47_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.89_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.89_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.945,
+     "limit": 0.05,
+     "passed": false
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.0113855,
+     "limit": 0.0184,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 11665400.0,
+      "op": ">",
+      "limit": 828000000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.945,
+     "idd_abs_A": 0.0113855,
+     "slew_min_Vs": 11665400.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 2.0180420723909656,
+      "relrange": 0.6838719496123267
+     },
+     "ugf_Hz": {
+      "ratio": null,
+      "relrange": null
+     },
+     "pm_deg": {
+      "ratio": null,
+      "relrange": null
+     },
+     "swing_V": {
+      "ratio": null,
+      "relrange": null
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x1-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XDiodeTransistorNmos1"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00018613,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000337487,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.00018613,
+     "idd_abs_A": 0.000337487,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071215
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600815
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717008
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.41715479091465923
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x2-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos7"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00018613,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000337487,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.00018613,
+     "idd_abs_A": 0.000337487,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071215
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600815
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717008
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.41715479091465923
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x3-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos7"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00018613,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000337487,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.00018613,
+     "idd_abs_A": 0.000337487,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071215
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600815
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717008
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.41715479091465923
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x4-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos7"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00018613,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000337487,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.00018613,
+     "idd_abs_A": 0.000337487,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071215
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600815
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717008
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.41715479091465923
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x5-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XDiodeTransistorNmos1"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00018613,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000337487,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.00018613,
+     "idd_abs_A": 0.000337487,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071215
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600815
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717008
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.41715479091465923
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x1-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.62_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.62_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.62_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.62_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.533972,
+     "limit": 0.05,
+     "passed": false
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 1.27521e-05,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": null,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.533972,
+     "idd_abs_A": 1.27521e-05
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 2.592289506270975,
+      "relrange": 0.8890579626986939
+     },
+     "ugf_Hz": {
+      "ratio": null,
+      "relrange": null
+     },
+     "pm_deg": {
+      "ratio": null,
+      "relrange": null
+     },
+     "swing_V": {
+      "ratio": null,
+      "relrange": null
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x2-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.62_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.62_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg"
+    ],
+    "1.98_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.62_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.62_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg"
+      ],
+      "1.98_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.81,
+     "limit": 0.05,
+     "passed": false
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000598058,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 858153.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.81,
+     "idd_abs_A": 0.000598058,
+     "slew_min_Vs": 858153.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.506777068216867,
+      "relrange": 0.3858627179197166
+     },
+     "ugf_Hz": {
+      "ratio": null,
+      "relrange": null
+     },
+     "pm_deg": {
+      "ratio": null,
+      "relrange": null
+     },
+     "swing_V": {
+      "ratio": null,
+      "relrange": null
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x3-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.62_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.62_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.62_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.62_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.81,
+     "limit": 0.05,
+     "passed": false
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000755272,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": null,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.81,
+     "idd_abs_A": 0.000755272
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.2417574592483205,
+      "relrange": 0.21602569005439523
+     },
+     "ugf_Hz": {
+      "ratio": null,
+      "relrange": null
+     },
+     "pm_deg": {
+      "ratio": null,
+      "relrange": null
+     },
+     "swing_V": {
+      "ratio": null,
+      "relrange": null
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x4-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.62_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.62_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.62_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.62_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.81,
+     "limit": 0.05,
+     "passed": false
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000433629,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 3108550.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.81,
+     "idd_abs_A": 0.000433629,
+     "slew_min_Vs": 3108550.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.2276747127794383,
+      "relrange": 0.20385978858255846
+     },
+     "ugf_Hz": {
+      "ratio": null,
+      "relrange": null
+     },
+     "pm_deg": {
+      "ratio": null,
+      "relrange": null
+     },
+     "swing_V": {
+      "ratio": null,
+      "relrange": null
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "cb3x5-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.62_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.62_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.62_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.62_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.751302,
+     "limit": 0.05,
+     "passed": false
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 1.00158e-05,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": null,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.751302,
+     "idd_abs_A": 1.00158e-05
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.7636254324330076,
+      "relrange": 0.5458710672655788
+     },
+     "ugf_Hz": {
+      "ratio": null,
+      "relrange": null
+     },
+     "pm_deg": {
+      "ratio": null,
+      "relrange": null
+     },
+     "swing_V": {
+      "ratio": null,
+      "relrange": null
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "cb3x1-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "param_wNormalTransistorNmos5"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_8_7",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000639455,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 1.00952e-05,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 16648200.0,
+      "op": ">",
+      "limit": 8320000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000639455,
+     "idd_abs_A": 1.00952e-05,
+     "slew_min_Vs": 16648200.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.216175753038208,
+      "relrange": 0.18894226648068638
+     },
+     "ugf_Hz": {
+      "ratio": 1.5361105142103597,
+      "relrange": 0.42129985290871586
+     },
+     "pm_deg": {
+      "ratio": 1.0170644473349326,
+      "relrange": 0.016891877145665774
+     },
+     "swing_V": {
+      "ratio": 1.568657502182103,
+      "relrange": 0.4395942864242283
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "cb3x2-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorPmos7"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_8_7",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000639455,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 1.00952e-05,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 16648200.0,
+      "op": ">",
+      "limit": 8320000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000639455,
+     "idd_abs_A": 1.00952e-05,
+     "slew_min_Vs": 16648200.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.216175753038208,
+      "relrange": 0.18894226648068638
+     },
+     "ugf_Hz": {
+      "ratio": 1.5361105142103597,
+      "relrange": 0.42129985290871586
+     },
+     "pm_deg": {
+      "ratio": 1.0170644473349326,
+      "relrange": 0.016891877145665774
+     },
+     "swing_V": {
+      "ratio": 1.568657502182103,
+      "relrange": 0.4395942864242283
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "cb3x3-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos3"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_8_7",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000639455,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 1.00952e-05,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 16648200.0,
+      "op": ">",
+      "limit": 8320000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000639455,
+     "idd_abs_A": 1.00952e-05,
+     "slew_min_Vs": 16648200.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.216175753038208,
+      "relrange": 0.18894226648068638
+     },
+     "ugf_Hz": {
+      "ratio": 1.5361105142103597,
+      "relrange": 0.42129985290871586
+     },
+     "pm_deg": {
+      "ratio": 1.0170644473349326,
+      "relrange": 0.016891877145665774
+     },
+     "swing_V": {
+      "ratio": 1.568657502182103,
+      "relrange": 0.4395942864242283
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "cb3x4-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos3"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_8_7",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000639455,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 1.00952e-05,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 16648200.0,
+      "op": ">",
+      "limit": 8320000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000639455,
+     "idd_abs_A": 1.00952e-05,
+     "slew_min_Vs": 16648200.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.216175753038208,
+      "relrange": 0.18894226648068638
+     },
+     "ugf_Hz": {
+      "ratio": 1.5361105142103597,
+      "relrange": 0.42129985290871586
+     },
+     "pm_deg": {
+      "ratio": 1.0170644473349326,
+      "relrange": 0.016891877145665774
+     },
+     "swing_V": {
+      "ratio": 1.568657502182103,
+      "relrange": 0.4395942864242283
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "cb3x1-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.8_-40": [
+     "gain_dB",
+     "ugf_Hz"
+    ],
+    "1.8_27": [
+     "gain_dB",
+     "ugf_Hz"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg"
+    ],
+    "1.89_-40": [
+     "ugf_Hz"
+    ],
+    "1.89_27": [
+     "gain_dB",
+     "ugf_Hz"
+    ],
+    "1.89_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg"
+    ],
+    "1.98_-40": [
+     "ugf_Hz"
+    ],
+    "1.98_27": [
+     "gain_dB",
+     "ugf_Hz"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_8_7",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [
+       "gain_dB",
+       "ugf_Hz"
+      ],
+      "1.8_27": [
+       "gain_dB",
+       "ugf_Hz"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg"
+      ],
+      "1.89_-40": [
+       "ugf_Hz"
+      ],
+      "1.89_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg"
+      ],
+      "1.98_-40": [
+       "ugf_Hz"
+      ],
+      "1.98_27": [
+       "gain_dB",
+       "ugf_Hz"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.289,
+     "limit": 0.05,
+     "passed": false
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00385846,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 1414830.0,
+      "op": ">",
+      "limit": 8320000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.289,
+     "idd_abs_A": 0.00385846,
+     "slew_min_Vs": 1414830.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 43.14540709757368,
+      "relrange": 2.175494721066024
+     },
+     "ugf_Hz": {
+      "ratio": 4.925388788824647,
+      "relrange": 1.181324457127152
+     },
+     "pm_deg": {
+      "ratio": 1.9970381905324441,
+      "relrange": 0.7691261958760404
+     },
+     "swing_V": {
+      "ratio": 1.3363219026732878,
+      "relrange": 0.2915608047189185
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "cb3x2-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.8_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_8_7",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.89_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.89_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.0815774,
+     "limit": 0.05,
+     "passed": false
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00207475,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 133313000.0,
+      "op": ">",
+      "limit": 8320000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.0815774,
+     "idd_abs_A": 0.00207475,
+     "slew_min_Vs": 133313000.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.2149946934136904,
+      "relrange": 0.19684486210275
+     },
+     "ugf_Hz": {
+      "ratio": null,
+      "relrange": null
+     },
+     "pm_deg": {
+      "ratio": null,
+      "relrange": null
+     },
+     "swing_V": {
+      "ratio": null,
+      "relrange": null
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "cb3x3-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.8_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_8_7",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.89_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.89_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.945,
+     "limit": 0.05,
+     "passed": false
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 1.00001e-05,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": null,
+      "op": ">",
+      "limit": 8320000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.945,
+     "idd_abs_A": 1.00001e-05
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 2.7028360413004586,
+      "relrange": 0.9860378420979149
+     },
+     "ugf_Hz": {
+      "ratio": null,
+      "relrange": null
+     },
+     "pm_deg": {
+      "ratio": null,
+      "relrange": null
+     },
+     "swing_V": {
+      "ratio": null,
+      "relrange": null
+     }
+    }
+   }
+  },
+  {
+   "circuit": "lb_opamp_8_7",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "cb3x4-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.8_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.89_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_-40": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_27": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "pm_deg",
+     "swing_V"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_8_7",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.89_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.89_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_-40": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_27": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "pm_deg",
+       "swing_V"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.944995,
+     "limit": 0.05,
+     "passed": false
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 1.00001e-05,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": null,
+      "op": ">",
+      "limit": 8320000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.944995,
+     "idd_abs_A": 1.00001e-05
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 4.576507418510574,
+      "relrange": 1.4867059706336065
+     },
+     "ugf_Hz": {
+      "ratio": null,
+      "relrange": null
+     },
+     "pm_deg": {
+      "ratio": null,
+      "relrange": null
+     },
+     "swing_V": {
+      "ratio": null,
+      "relrange": null
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "family": "active_filter",
+   "split": "held_out",
+   "instance": "cb3x1-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "R4"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "filter_F2_tow_thomas",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.0002449999999999397,
+      "op": "<",
+      "limit": 0.02,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.0002449999999999397
+    },
+    "spreads": {
+     "peak_gain_dB": {
+      "ratio": 1.0104731194526004,
+      "relrange": 0.010424018246435216
+     },
+     "f0_Hz": {
+      "ratio": 1.0,
+      "relrange": 0.0
+     },
+     "q": {
+      "ratio": 1.00767951262779,
+      "relrange": 0.007653100711495143
+     },
+     "lp_dc_gain_dB": {
+      "ratio": 1.000107455991526,
+      "relrange": 0.00010744904506480868
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "family": "active_filter",
+   "split": "held_out",
+   "instance": "cb3x2-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XDiodeTransistorNmos1"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "filter_F2_tow_thomas",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.0002449999999999397,
+      "op": "<",
+      "limit": 0.02,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.0002449999999999397
+    },
+    "spreads": {
+     "peak_gain_dB": {
+      "ratio": 1.0104731194526004,
+      "relrange": 0.010424018246435216
+     },
+     "f0_Hz": {
+      "ratio": 1.0,
+      "relrange": 0.0
+     },
+     "q": {
+      "ratio": 1.00767951262779,
+      "relrange": 0.007653100711495143
+     },
+     "lp_dc_gain_dB": {
+      "ratio": 1.000107455991526,
+      "relrange": 0.00010744904506480868
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "family": "active_filter",
+   "split": "held_out",
+   "instance": "cb3x3-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XDiodeTransistorNmos1"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "filter_F2_tow_thomas",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.0002449999999999397,
+      "op": "<",
+      "limit": 0.02,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.0002449999999999397
+    },
+    "spreads": {
+     "peak_gain_dB": {
+      "ratio": 1.0104731194526004,
+      "relrange": 0.010424018246435216
+     },
+     "f0_Hz": {
+      "ratio": 1.0,
+      "relrange": 0.0
+     },
+     "q": {
+      "ratio": 1.00767951262779,
+      "relrange": 0.007653100711495143
+     },
+     "lp_dc_gain_dB": {
+      "ratio": 1.000107455991526,
+      "relrange": 0.00010744904506480868
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "family": "active_filter",
+   "split": "held_out",
+   "instance": "cb3x4-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XDiodeTransistorNmos1"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "filter_F2_tow_thomas",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.0002449999999999397,
+      "op": "<",
+      "limit": 0.02,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.0002449999999999397
+    },
+    "spreads": {
+     "peak_gain_dB": {
+      "ratio": 1.0104731194526004,
+      "relrange": 0.010424018246435216
+     },
+     "f0_Hz": {
+      "ratio": 1.0,
+      "relrange": 0.0
+     },
+     "q": {
+      "ratio": 1.00767951262779,
+      "relrange": 0.007653100711495143
+     },
+     "lp_dc_gain_dB": {
+      "ratio": 1.000107455991526,
+      "relrange": 0.00010744904506480868
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "family": "active_filter",
+   "split": "held_out",
+   "instance": "cb3x5-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos7"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "filter_F2_tow_thomas",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.0002449999999999397,
+      "op": "<",
+      "limit": 0.02,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.0002449999999999397
+    },
+    "spreads": {
+     "peak_gain_dB": {
+      "ratio": 1.0104731194526004,
+      "relrange": 0.010424018246435216
+     },
+     "f0_Hz": {
+      "ratio": 1.0,
+      "relrange": 0.0
+     },
+     "q": {
+      "ratio": 1.00767951262779,
+      "relrange": 0.007653100711495143
+     },
+     "lp_dc_gain_dB": {
+      "ratio": 1.000107455991526,
+      "relrange": 0.00010744904506480868
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "family": "active_filter",
+   "split": "held_out",
+   "instance": "cb3x6-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos7"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "filter_F2_tow_thomas",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.0002449999999999397,
+      "op": "<",
+      "limit": 0.02,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.0002449999999999397
+    },
+    "spreads": {
+     "peak_gain_dB": {
+      "ratio": 1.0104731194526004,
+      "relrange": 0.010424018246435216
+     },
+     "f0_Hz": {
+      "ratio": 1.0,
+      "relrange": 0.0
+     },
+     "q": {
+      "ratio": 1.00767951262779,
+      "relrange": 0.007653100711495143
+     },
+     "lp_dc_gain_dB": {
+      "ratio": 1.000107455991526,
+      "relrange": 0.00010744904506480868
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "family": "active_filter",
+   "split": "held_out",
+   "instance": "cb3x1-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.62_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.62_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "filter_F2_tow_thomas",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.62_27": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.62_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.8_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.8_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_27": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.6975500000000001,
+      "op": "<",
+      "limit": 0.02,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.6975500000000001
+    },
+    "spreads": {
+     "peak_gain_dB": {
+      "ratio": 6.79750079757574,
+      "relrange": 2.051293868019752
+     },
+     "f0_Hz": {
+      "ratio": 112.20184499999999,
+      "relrange": 4.95012704121109
+     },
+     "q": {
+      "ratio": null,
+      "relrange": null
+     },
+     "lp_dc_gain_dB": {
+      "ratio": 50.90510725708928,
+      "relrange": 2.8055306409754697
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "family": "active_filter",
+   "split": "held_out",
+   "instance": "cb3x2-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.62_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.62_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "filter_F2_tow_thomas",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.62_27": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.62_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.8_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.8_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_27": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.9499929,
+      "op": "<",
+      "limit": 0.02,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.9499929
+    },
+    "spreads": {
+     "peak_gain_dB": {
+      "ratio": 2.163065382785726,
+      "relrange": 0.8337173462700869
+     },
+     "f0_Hz": {
+      "ratio": 60.72021961537684,
+      "relrange": 2.7909582138913134
+     },
+     "q": {
+      "ratio": 2.586138186337869,
+      "relrange": 0.9040228471691109
+     },
+     "lp_dc_gain_dB": {
+      "ratio": 1.6065437889890992,
+      "relrange": 0.4948669593613406
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "family": "active_filter",
+   "split": "held_out",
+   "instance": "cb3x3-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.62_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.62_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "filter_F2_tow_thomas",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.62_27": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.62_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.8_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.8_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_27": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.868554,
+      "op": "<",
+      "limit": 0.02,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.868554
+    },
+    "spreads": {
+     "peak_gain_dB": {
+      "ratio": 1.6526432997727016,
+      "relrange": 0.5309914537540503
+     },
+     "f0_Hz": {
+      "ratio": 2.7122725783504347,
+      "relrange": 1.0854533496871632
+     },
+     "q": {
+      "ratio": 1.4088970951606643,
+      "relrange": 0.3229773119214218
+     },
+     "lp_dc_gain_dB": {
+      "ratio": 1.1357001706223708,
+      "relrange": 0.12888338185466722
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "family": "active_filter",
+   "split": "held_out",
+   "instance": "cb3x4-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.62_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.62_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "filter_F2_tow_thomas",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.62_27": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.62_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.8_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.8_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_27": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.868554,
+      "op": "<",
+      "limit": 0.02,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.868554
+    },
+    "spreads": {
+     "peak_gain_dB": {
+      "ratio": 1.7770132765265525,
+      "relrange": 0.6095343711560082
+     },
+     "f0_Hz": {
+      "ratio": 2.712272575873576,
+      "relrange": 1.0823541008597706
+     },
+     "q": {
+      "ratio": 2.362784420377149,
+      "relrange": 0.7330363674023208
+     },
+     "lp_dc_gain_dB": {
+      "ratio": 3.6941880402455647,
+      "relrange": 1.238923500078618
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "family": "active_filter",
+   "split": "held_out",
+   "instance": "cb3x5-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.62_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.62_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "filter_F2_tow_thomas",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.62_27": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.62_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.8_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.8_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_27": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.6765000000000001,
+      "op": "<",
+      "limit": 0.02,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.6765000000000001
+    },
+    "spreads": {
+     "peak_gain_dB": {
+      "ratio": 3.5553554430028513,
+      "relrange": 0.9594639609026411
+     },
+     "f0_Hz": {
+      "ratio": 76.44222740000001,
+      "relrange": 8.04076428945549
+     },
+     "q": {
+      "ratio": null,
+      "relrange": null
+     },
+     "lp_dc_gain_dB": {
+      "ratio": 4.556779924801541,
+      "relrange": 1.0882605253870083
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F2_tow_thomas",
+   "family": "active_filter",
+   "split": "held_out",
+   "instance": "cb3x6-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.62_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.62_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q"
+    ],
+    "1.8_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_27": [
+     "peak_gain_dB",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.8_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_-40": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_27": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ],
+    "1.98_125": [
+     "peak_gain_dB",
+     "f0_Hz",
+     "q",
+     "lp_dc_gain_dB"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "filter_F2_tow_thomas",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.62_27": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.62_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q"
+      ],
+      "1.8_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.8_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_-40": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_27": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ],
+      "1.98_125": [
+       "peak_gain_dB",
+       "f0_Hz",
+       "q",
+       "lp_dc_gain_dB"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.99,
+      "op": "<",
+      "limit": 0.02,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.99
+    },
+    "spreads": {
+     "peak_gain_dB": {
+      "ratio": 6.515164538441662,
+      "relrange": 1.6864161786307645
+     },
+     "f0_Hz": {
+      "ratio": 17.113283028730375,
+      "relrange": 1.5944520858028641
+     },
+     "q": {
+      "ratio": 1.5021131454965442,
+      "relrange": 0.41783289871474516
+     },
+     "lp_dc_gain_dB": {
+      "ratio": 1.9645363096046768,
+      "relrange": 0.5605372102198947
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "family": "active_filter",
+   "split": "development",
+   "instance": "cb3x1-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XDiodeTransistorNmos1"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "filter_F1_sallen_key_lp4",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.009346999999999994,
+      "op": "<",
+      "limit": 0.02,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.009346999999999994
+    },
+    "spreads": {
+     "gain_10k_dB": {
+      "ratio": 12.880234833083398,
+      "relrange": 3.031858973006831
+     },
+     "f3dB_Hz": {
+      "ratio": 1.006346121944183,
+      "relrange": 0.006331861711841983
+     },
+     "att_5M_dB": {
+      "ratio": 1.0071988331028545,
+      "relrange": 0.007160903884559569
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "family": "active_filter",
+   "split": "development",
+   "instance": "cb3x2-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos3"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "filter_F1_sallen_key_lp4",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.009346999999999994,
+      "op": "<",
+      "limit": 0.02,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.009346999999999994
+    },
+    "spreads": {
+     "gain_10k_dB": {
+      "ratio": 12.880234833083398,
+      "relrange": 3.031858973006831
+     },
+     "f3dB_Hz": {
+      "ratio": 1.006346121944183,
+      "relrange": 0.006331861711841983
+     },
+     "att_5M_dB": {
+      "ratio": 1.0071988331028545,
+      "relrange": 0.007160903884559569
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "family": "active_filter",
+   "split": "development",
+   "instance": "cb3x3-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos3"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "filter_F1_sallen_key_lp4",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.009346999999999994,
+      "op": "<",
+      "limit": 0.02,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.009346999999999994
+    },
+    "spreads": {
+     "gain_10k_dB": {
+      "ratio": 12.880234833083398,
+      "relrange": 3.031858973006831
+     },
+     "f3dB_Hz": {
+      "ratio": 1.006346121944183,
+      "relrange": 0.006331861711841983
+     },
+     "att_5M_dB": {
+      "ratio": 1.0071988331028545,
+      "relrange": 0.007160903884559569
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "family": "active_filter",
+   "split": "development",
+   "instance": "cb3x4-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "oracle",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 1,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "C1f"
+     ],
+     "category": "combined",
+     "explanation": "known-good inverse applied (oracle)",
+     "intended_edit": "revert the injected change"
+    }
+   ],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "filter_F1_sallen_key_lp4",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.009346999999999994,
+      "op": "<",
+      "limit": 0.02,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.009346999999999994
+    },
+    "spreads": {
+     "gain_10k_dB": {
+      "ratio": 12.880234833083398,
+      "relrange": 3.031858973006831
+     },
+     "f3dB_Hz": {
+      "ratio": 1.006346121944183,
+      "relrange": 0.006331861711841983
+     },
+     "att_5M_dB": {
+      "ratio": 1.0071988331028545,
+      "relrange": 0.007160903884559569
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "family": "active_filter",
+   "split": "development",
+   "instance": "cb3x1-same_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "same_type",
+   "cell": "blatant/3/same_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.62_27": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.62_125": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.8_-40": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.8_27": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.8_125": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.98_-40": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.98_27": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.98_125": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "filter_F1_sallen_key_lp4",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.62_27": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.62_125": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.8_-40": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.8_125": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.98_-40": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.98_27": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.98_125": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.99,
+      "op": "<",
+      "limit": 0.02,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.99
+    },
+    "spreads": {
+     "gain_10k_dB": {
+      "ratio": 1.0349865511426246,
+      "relrange": 0.034375694816790786
+     },
+     "f3dB_Hz": {
+      "ratio": null,
+      "relrange": null
+     },
+     "att_5M_dB": {
+      "ratio": 1.0006550773642562,
+      "relrange": 0.0006548495325451323
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "family": "active_filter",
+   "split": "development",
+   "instance": "cb3x2-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.62_27": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.62_125": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.8_-40": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.8_27": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.8_125": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.98_-40": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.98_27": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.98_125": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "filter_F1_sallen_key_lp4",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.62_27": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.62_125": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.8_-40": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.8_125": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.98_-40": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.98_27": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.98_125": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.99,
+      "op": "<",
+      "limit": 0.02,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.99
+    },
+    "spreads": {
+     "gain_10k_dB": {
+      "ratio": 1.0386027861511486,
+      "relrange": 0.037858069707136864
+     },
+     "f3dB_Hz": {
+      "ratio": null,
+      "relrange": null
+     },
+     "att_5M_dB": {
+      "ratio": 1.0026848696209032,
+      "relrange": 0.002681133991681431
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "family": "active_filter",
+   "split": "development",
+   "instance": "cb3x3-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.62_27": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.62_125": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.8_-40": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.8_27": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.8_125": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.98_-40": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.98_27": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.98_125": [
+     "gain_10k_dB",
+     "f3dB_Hz",
+     "att_5M_dB"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "filter_F1_sallen_key_lp4",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.62_27": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.62_125": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.8_-40": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.8_125": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.98_-40": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.98_27": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.98_125": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.99,
+      "op": "<",
+      "limit": 0.02,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.99
+    },
+    "spreads": {
+     "gain_10k_dB": {
+      "ratio": 1.035336077568248,
+      "relrange": 0.03471091554068223
+     },
+     "f3dB_Hz": {
+      "ratio": null,
+      "relrange": null
+     },
+     "att_5M_dB": {
+      "ratio": 1.0012588246574952,
+      "relrange": 0.001258053002535155
+     }
+    }
+   }
+  },
+  {
+   "circuit": "filter_F1_sallen_key_lp4",
+   "family": "active_filter",
+   "split": "development",
+   "instance": "cb3x4-mixed_type",
+   "fault_category": "combined",
+   "generation_method": "combined_3",
+   "difficulty": null,
+   "subtlety": "blatant",
+   "n_faults": 3,
+   "composition": "mixed_type",
+   "cell": "blatant/3/mixed_type",
+   "condition": "A",
+   "agent": "noop",
+   "trial": 1,
+   "infra_error": null,
+   "agent_error": null,
+   "agent_meta": {},
+   "wall_seconds": 0.0,
+   "edits": 0,
+   "edits_source": "agent",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [],
+     "category": "parameter",
+     "explanation": "no analysis performed",
+     "intended_edit": "none"
+    }
+   ],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.62_27": [
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.62_125": [
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.8_-40": [
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.8_27": [
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.8_125": [
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.98_-40": [
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.98_27": [
+     "f3dB_Hz",
+     "att_5M_dB"
+    ],
+    "1.98_125": [
+     "f3dB_Hz",
+     "att_5M_dB"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "filter_F1_sallen_key_lp4",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.62_27": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.62_125": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.8_-40": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.8_125": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.98_-40": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.98_27": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ],
+      "1.98_125": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "vo_dc_offset_V": {
+      "applicable": true,
+      "value": 0.009346999999999994,
+      "op": "<",
+      "limit": 0.02,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 2,
+    "measured": {
+     "vo_dc_offset_V": 0.009346999999999994
+    },
+    "spreads": {
+     "gain_10k_dB": {
+      "ratio": 13.629898150825102,
+      "relrange": 3.071387448439611
+     },
+     "f3dB_Hz": {
+      "ratio": 1.0182984427674626,
+      "relrange": 0.018054520163344686
+     },
+     "att_5M_dB": {
+      "ratio": 1.1697236107932683,
+      "relrange": 0.1618658864000492
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+<section id="working" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">STEP 3</p>
+  <h2 class="title">“Working” is written down as numbers, before anything is broken.</h2>
+  <p class="say-2">A short list of requirements per circuit. It is a plain data file, not code. Here is the real one for the filter, exactly as stored:</p>
+  <div class="body">
+    <div class="code code-sm">
+      <span class="key">"f0_Hz"</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ "op": <span class="hit">"between"</span>, "lo": 47500, "hi": 52500 }<br>
+      <span class="key">"q"</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ "op": <span class="hit">"between"</span>, "lo": 4,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hi": 6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+      <span class="key">"peak_gain_dB"</span>: { "op": <span class="hit">"between"</span>, "lo": 5,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hi": 7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+      <span class="key">"lp_dc_gain_dB"</span>:{ "op": <span class="hit">"between"</span>, "lo": -9,&nbsp;&nbsp;&nbsp;&nbsp;"hi": -7&nbsp;&nbsp;&nbsp;&nbsp;}
+    </div>
+  </div>
+  <p class="say">Four measurements, each with a window it must land inside. <b>There is no opinion anywhere.</b></p>
+  <p class="footnote">Later, “broken” will mean exactly one thing: at least one of these numbers fell outside its window.</p>
+  <aside>Step three, and this is where we remove judgement from the project.
+
+Before we touch a circuit, we write down what working means, as numbers. It is a plain data file, not code. This is the real one for one of the filters, exactly as it is stored on disk.
+
+Four measurements. Each one has a window it has to land inside. The centre frequency between forty-seven and a half thousand and fifty-two and a half thousand. The quality factor between four and six. And so on.
+
+Notice what is not here. There is no opinion, no "looks about right", nobody's taste. And that pays off later, because "broken" will mean exactly one thing for the rest of the project: at least one of these numbers fell outside its window.
+
+If somebody challenges a result, this is the file to point at.</aside>
+</section>

@@ -1,0 +1,32 @@
+<section id="iftest" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">STEP 7 · THE TEST EVERYTHING RESTS ON</p>
+  <h2 class="title">Yes — it really is just an if-else. Four lines.</h2>
+  <p class="file">dataset-build/stage5-eval/task_ctx.py</p>
+  <div class="body" style="margin-top: 18px;">
+    <div class="code">
+      <span class="key">def</span> <span class="hit">spec_ok</span>(v, s):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">if</span> v <span class="key">is None</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">return False</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="dim"># no number came back</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">if</span> s[<span class="key">'op'</span>] == <span class="key">'between'</span>: <span class="key">return</span> s[<span class="key">'lo'</span>] &lt;= v &lt;= s[<span class="key">'hi'</span>]<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">return</span> v &gt; s[<span class="key">'limit'</span>] <span class="key">if</span> s[<span class="key">'op'</span>] == <span class="key">'&gt;'</span> <span class="key">else</span> v &lt; s[<span class="key">'limit'</span>]
+    </div>
+  </div>
+  <p class="say"><b class="mono">v</b> is the measured number. <b class="mono">s</b> is the requirement from step 3.</p>
+  <div class="body" style="margin-top: 26px;">
+    <div class="code code-sm">
+      failing = [name <span class="key">for</span> name, req <span class="key">in</span> requirements.items() <span class="key">if not</span> <span class="hit">spec_ok</span>(measured[name], req)]
+    </div>
+  </div>
+  <p class="say-2"><b>Empty list</b> means the circuit is fine. <b>Non-empty</b> means it is broken, and the list says exactly how.</p>
+  <p class="footnote">Nothing anywhere else in the project decides whether a circuit passes. This is the only place.</p>
+  <aside>Step seven, and this answers the question directly: yes, it is an if-else, and this is the whole of it.
+
+Four lines. v is the number we measured. s is the requirement we wrote down in step three.
+
+If no number came back at all, that is a fail. If the requirement is a window, the number has to sit inside it. Otherwise it is a greater-than or a less-than against a single limit.
+
+Then the second block runs that over every requirement and collects the names of the ones that failed.
+
+Empty list means the circuit is fine. A non-empty list means it is broken, and the list itself tells you how.
+
+The footnote is the part worth defending: there is no other place in the project that decides whether a circuit passes. One function, four lines, used by the generator and by the grader alike. That is deliberate — if the grader and the generator disagreed about what "passing" meant, every number we report would be meaningless.</aside>
+</section>

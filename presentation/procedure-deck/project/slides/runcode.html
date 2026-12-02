@@ -1,0 +1,31 @@
+<section id="runcode" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">STEP 5, THE ACTUAL CODE</p>
+  <h2 class="title">Set the conditions, then call the simulator.</h2>
+  <div class="body">
+    <div class="code code-sm">
+      tb = (HERE/<span class="key">'testbench.cir'</span>).read_text()<br>
+      tb = re.sub(r<span class="key">'^\.param vdd=[\d.]+'</span>, f<span class="key">'.param vdd={<span class="hit">vdd</span>}'</span>, tb)&nbsp;&nbsp;<span class="dim"># the supply</span><br>
+      tb = re.sub(r<span class="key">'temp=-?[\d.]+ tnom=27'</span>, f<span class="key">'temp={<span class="hit">T</span>} tnom=27'</span>, tb)&nbsp;<span class="dim"># the temperature</span><br>
+      (d/<span class="key">'testbench.cir'</span>).write_text(tb)<br><br>
+      p = subprocess.run([<span class="hit">NG</span>, <span class="key">'-b'</span>, <span class="key">'testbench.cir'</span>], cwd=d, capture_output=<span class="key">True</span>, timeout=<span class="hit">600</span>)
+    </div>
+  </div>
+  <div class="row" style="margin-top: 34px;">
+    <div class="card grow">
+      <h3>The two edits</h3>
+      <p>Find the line that sets the supply, replace the number. Same for the temperature. Nine conditions from one file.</p>
+    </div>
+    <div class="card-dark grow">
+      <h3>The last line</h3>
+      <p><b class="mono">NG</b> is the path to the simulator. <b class="mono">-b</b> means run without asking questions. <b>That one line is where the electrical prediction happens.</b></p>
+    </div>
+  </div>
+  <p class="footnote">Everything else in the project is bookkeeping around this call.</p>
+  <aside>This is the real code, shortened only by leaving out the file copying.
+
+The first three lines are the two edits. Find the line in the test harness that sets the supply voltage and replace the number. Find the one that sets the temperature and replace that. Write the file back out. That is how one description becomes nine conditions.
+
+The last line is the whole point. NG is the path to the simulator. The flag -b means run in batch, without asking any questions. There is a ten-minute cut-off, because a badly broken circuit can sit there forever failing to converge.
+
+That one line is where the actual electrical prediction happens. Everything else in this entire project is bookkeeping arranged around that call.</aside>
+</section>

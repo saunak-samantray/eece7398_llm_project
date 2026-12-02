@@ -1,0 +1,34 @@
+<section id="choosing" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">STEP 12, TWO PROBLEMS WE HAD TO SOLVE</p>
+  <h2 class="title">Which pieces to stack, and one trap we nearly missed.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>Trying every combination is impossible</h3>
+        <p>Millions of runs. So for each harmless piece we record <b>how much room it ate up</b> against one particular requirement.</p>
+      </div>
+      <div class="card">
+        <h3>Then stack the ones pulling together</h3>
+        <p>Pieces eating room off the <b>same</b> requirement compound. Pieces pulling in different directions do not, so they are dropped. Roughly <b>one simulation per piece</b>.</p>
+      </div>
+    </div>
+    <div class="col grow">
+      <div class="card-dark">
+        <h3>The trap: a gentle change can still give itself away</h3>
+        <p>Change one capacitor of a matched pair and leave its twin alone, and anyone who knows the circuit sees the pair no longer matches — <b>however small the change was</b>.</p>
+      </div>
+      <div class="card">
+        <h3>So the program now records it</h3>
+        <p>For every edit: <b>how many other parts carried that same original value</b>. It prefers edits whose value was unique in the first place.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Found by looking at an actual broken file rather than trusting the design. 24 of the first 35 had this tell; all of them were rebuilt.</p>
+  <aside>Two problems had to be solved to make step twelve work, and the second one is the more interesting.
+
+First: trying every combination of harmless pieces would be millions of simulations. So instead, for each piece we record how much room it ate up against one particular requirement. Then we stack the pieces that are eating room off the same requirement, because those compound. Pieces pulling in different directions do not add up, so they get dropped rather than spent. That turns an impossible search into roughly one simulation per piece.
+
+Second, and this is the one I would own up to. A gentle change can still give itself away. If you change one capacitor of a matched pair and leave its twin alone, anybody who knows the circuit sees that the pair no longer matches — and it does not matter how small the change was.
+
+We found that by looking at an actual broken file rather than trusting the design. Twenty-four of the first thirty-five had the problem. The program now records, for every edit, how many other parts carried that same original value, and prefers edits whose value was unique to begin with. All of them were rebuilt.</aside>
+</section>

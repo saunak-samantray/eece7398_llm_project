@@ -1,0 +1,39 @@
+<section id="keeprule" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">STEP 11 · THE RULE THAT DECIDES</p>
+  <h2 class="title">Three outcomes. Only one of them is a puzzle.</h2>
+  <div class="body">
+    <table>
+      <tr><th width="34%">what happened</th><th width="22%">what we do</th><th width="44%">why</th></tr>
+      <tr><td>it will not run at all</td><td class="no">throw away</td><td>a dead circuit is not a puzzle, it is a crash</td></tr>
+      <tr><td>it runs and still passes everything</td><td class="no">throw away</td><td>nothing is wrong, so there is nothing to find</td></tr>
+      <tr><td><b>it runs but fails a requirement</b></td><td class="yes"><b>keep</b></td><td><b>this is a real repair task</b></td></tr>
+    </table>
+  </div>
+  <p class="say-2">Then two more gates: undo the edit — the file must come back <b>identical, character for character</b>, and pass again. And it must not duplicate a fault already kept.</p>
+  <div class="row" style="margin-top: 30px;">
+    <div class="card-dark grow" style="text-align: center;">
+      <p class="big" style="color: var(--accent-light);">131 → 84</p>
+      <p class="big-label" style="color: var(--on-dark);">candidates tried, kept</p>
+    </div>
+    <div class="card grow" style="text-align: center;">
+      <p class="big">26 · 17 · 4</p>
+      <p class="big-label">of the 47 thrown away: would not run · still passed · duplicate</p>
+    </div>
+  </div>
+  <p class="footnote">This rule is not ours. The proposal asks for faults that “still simulate but measurably fail at least one specification”.</p>
+  <aside>Step eleven, and this is the rule the whole collection is built on.
+
+Apply the edit, simulate, and exactly one of three things is true.
+
+It will not run at all — throw it away. A dead circuit is not a debugging puzzle, it is a crash, and nobody learns anything from repairing it.
+
+It runs and still passes everything — throw it away too. Nothing is wrong, so there is nothing to find.
+
+It runs but fails a requirement. Keep it. That is a real repair task.
+
+Then two more gates. Undo the edit: the file has to come back identical, character for character, and pass again. And it must not duplicate a fault we already have.
+
+The numbers: a hundred and thirty-one candidates tried, eighty-four kept. Of the forty-seven thrown away, twenty-six would not run, seventeen still passed everything, four were duplicates.
+
+And the footnote is the one to say out loud if challenged: this rule is not something we invented. It is the proposal's own wording — faults that still simulate but measurably fail at least one specification.</aside>
+</section>

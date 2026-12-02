@@ -1,0 +1,26 @@
+<section id="folder" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">STEP 13 · PART FOUR</p>
+  <h2 class="title">What goes in the folder, and what is kept out.</h2>
+  <p class="file">dataset-build/stage5-eval/task_builder.py</p>
+  <div class="row body">
+    <div class="card grow">
+      <h3>It gets</h3>
+      <p>The broken circuit files.<br>A written task description.<br>The list of requirements with their numbers.<br>A file to write its diagnosis into.<br>In two of the three setups, a testing command.</p>
+    </div>
+    <div class="card-dark grow">
+      <h3>It does not get</h3>
+      <p>The healthy circuit.<br>The record of what we changed.<br>The grading code.<br>The extra checks.</p>
+    </div>
+  </div>
+  <p class="say">A separate function walks the folder before it is handed over and <b>refuses to continue</b> if any of those appear.</p>
+  <p class="footnote">That check raises an error of its own type, so a leak stops the whole run instead of being filed as one failed task and quietly carried past.</p>
+  <aside>Step thirteen. We are now in the experiment itself.
+
+The assistant gets a fresh folder. In it: the broken circuit files, a written description of the task, the list of requirements with their numbers, and an empty file to write its diagnosis into. In two of the three setups there is also a command it can run to test its work.
+
+What it does not get is the important half. Not the healthy circuit. Not the record of what we changed. Not the grading code, and not the extra checks.
+
+And we do not merely intend that — a separate function walks the folder before it is handed over and refuses to continue if any of those turn up.
+
+The footnote is a lesson we learned the hard way. That check raises an error of its own particular type. It used to raise an ordinary one, which meant a leak looked exactly like any other failed task, got filed as one, and the run carried on. A leak is systematic — the folder is built the same way every time — so that would have quietly excluded a whole circuit from the results with no trace of why.</aside>
+</section>

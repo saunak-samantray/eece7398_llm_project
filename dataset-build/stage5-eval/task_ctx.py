@@ -173,6 +173,33 @@ HIDDEN_SPREAD={
  }
 }
 
+def factorial_tags(i,tag):
+    """The three factors the subtlety experiment crosses, derived the same way for both halves of
+    the dataset so a blatant and a subtle row can sit in one table.
+
+    subtlety    blatant - every edit is a 4-10x scaling, a deletion, a type swap or a rewiring,
+                          so the faulty line is visibly out of place
+                subtle  - gentle scalings only; each part of a chain also passes every visible
+                          spec alone, so no single line reads as wrong
+    n_faults    how many edits the instance applies
+    composition single / same_type / mixed_type, by the fault categories the parts mix"""
+    p=i.get('patch') or {}
+    if p.get('kind')=='chain':
+        cats=sorted({q['category'] for q in p['parts']}); n=len(p['parts'])
+        comp='mixed_type' if len(cats)>1 else 'same_type'
+    else:
+        cats=[i.get('category','parameter')]; n=1; comp='single'
+    sub=i.get('subtlety','subtle' if tag=='subtle' else 'blatant')
+    # How a fault gives itself away, which magnitude alone does not capture: a gentle change that
+    # breaks a matched pair is still visible to a reader who knows the topology.
+    grade=i.get('subtlety_grade','visible' if sub=='blatant' else
+                ('invisible' if not i.get('symmetry_tell') else 'broken_match'))
+    return dict(subtlety=sub,subtlety_grade=grade,symmetry_tell=i.get('symmetry_tell',0),
+                n_faults=i.get('n_faults',n),
+                composition=i.get('composition',comp),
+                part_categories='+'.join(cats),
+                cell=f"{sub}/{i.get('n_faults',n)}/{i.get('composition',comp)}")
+
 class Circuit:
     def __init__(self,cid):
         self.cid=cid
@@ -183,12 +210,26 @@ class Circuit:
         self.evaluator=self.ref/'evaluator.py'
         self.probes=HIDDEN_PROBES.get(cid,())
         self.nominal=f"{self.spec['conditions']['supply_V'][len(self.spec['conditions']['supply_V'])//2]}_27"
-    def instances(self,retained_only=True):
-        j=json.loads((S4/'instances'/self.cid/'instances.json').read_text())
+    def instances(self,retained_only=True,source='blatant'):
+        """source: 'blatant' (the frozen dataset), 'subtle' (the distributed-subtle extension),
+        or 'all'. Kept as separate files on purpose - trial 1 ran against the frozen set, and
+        merging the extension into it would silently change what a rerun of trial 1 means."""
+        want=set(('blatant','subtle','blatant3') if source=='all' else source.split(','))
+        files=[]
+        if 'blatant'  in want: files.append(('blatant','instances.json'))
+        if 'blatant3' in want: files.append(('blatant','combined3-instances.json'))
+        if 'subtle'   in want: files.append(('subtle','subtle-instances.json'))
         out=[]
-        for i in j['instances']:
-            if retained_only and i['status']!='retained': continue
-            out.append({**i,'circuit_id':self.cid,'family':j['family'],'split':j['split']})
+        for tag,fn in files:
+            f=S4/'instances'/self.cid/fn
+            if not f.exists():
+                if fn=='instances.json': raise SystemExit(f'{self.cid}: {fn} missing')
+                continue
+            j=json.loads(f.read_text())
+            for i in j['instances']:
+                if retained_only and i['status']!='retained': continue
+                out.append({**i,'circuit_id':self.cid,'family':j['family'],
+                            'split':j['split'],**factorial_tags(i,tag)})
         return out
 
 def all_circuits():
