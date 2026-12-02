@@ -1,0 +1,53 @@
+<section id="validity" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">IS THE RESULT REAL?</p>
+  <h2 class="title">We did not believe it until we had tested the instrument.</h2>
+  <div class="row body">
+    <div class="col" style="width: 620px;">
+      <div class="card-dark">
+        <h3>The oracle test</h3>
+        <p>Apply the exact inverse patch — a byte&#8209;perfect restoration of the reference — and grade it. A perfect repair must verify. If it does not, the task is impossible and any agent score on it is meaningless.</p>
+      </div>
+      <div class="card">
+        <p class="stat stat-xl">52/52</p>
+        <p class="stat-label">held&#8209;out instances now pass the oracle. Every task is provably solvable. This check did not exist before this week.</p>
+      </div>
+    </div>
+    <div class="col grow">
+      <div class="card">
+        <h3>Three results we would have reported, that the oracle killed</h3>
+        <div class="strike">
+          <div class="strike-item">
+            <p class="strike-claim">“Structured feedback cuts specification overfitting fivefold”</p>
+            <p class="strike-verdict">ARTEFACT</p>
+          </div>
+          <div class="strike-item">
+            <p class="strike-claim">“The agent cannot repair op&#8209;amps — 0 of 63”</p>
+            <p class="strike-verdict">ARTEFACT</p>
+          </div>
+          <div class="strike-item">
+            <p class="strike-claim">“Structured feedback is worse than none”</p>
+            <p class="strike-verdict">ARTEFACT</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>What was actually wrong</h3>
+        <p>One hidden limit was unreachable — the reference circuit itself drew 9.2&#8239;mA against a 5&#8239;mA cap. And the agent CLI hit an account usage limit mid&#8209;run, refusing 79 of 156 runs that were then scored as agent failures on tasks no agent ever saw.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Six harness defects found and fixed this week. All 79 compromised runs were re&#8209;run; the 77 valid ones were carried over untouched.</p>
+  <aside>About 2 minutes. This is the slide that earns trust — spend the time.
+
+The argument: a null result is only worth anything if you can show your instrument works. So we built the oracle test — apply the exact inverse patch, which is a perfect repair by construction, and check it verifies. If a perfect repair fails, the task is impossible and any agent score on it is noise.
+
+It failed on one circuit, 11 out of 11. The reference itself drew 9.2 mA against a 5 mA hidden limit, because that limit was a family default that was never calibrated per circuit. 33 runs were unpassable from the start.
+
+Then the bigger one: our account hit a five-hour usage limit mid-run. The CLI refused 79 of 156 runs in about a second each, and the harness recorded them as ordinary agent failures worth zero. That is what produced "the agent cannot repair op-amps" — those runs never started.
+
+All three apparent findings came from those two bugs. We re-ran the 79 compromised runs and kept the 77 valid ones.
+
+If asked what else broke: a grading timeout that killed a whole two-hour run, leaks being swallowed as ordinary failures, and timed-out agents orphaning simulator processes that then stole CPU. Six in total.
+
+The honest framing: we would have presented three false findings today if we had not built this check.</aside>
+</section>

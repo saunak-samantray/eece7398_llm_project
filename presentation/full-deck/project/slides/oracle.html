@@ -1,0 +1,52 @@
+<section id="oracle" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">VALIDITY · THE ORACLE TEST</p>
+  <h2 class="title">Before believing a null, test the instrument.</h2>
+  <div class="row body">
+    <div class="col" style="width: 720px;">
+      <div class="card-dark">
+        <h3>The construction</h3>
+        <p>Apply the <b>exact inverse patch</b> to a faulty instance. By the patch engine's own guarantee that restores the reference byte-for-byte, so it is a known-correct repair. Grade it exactly as an agent's submission.</p>
+      </div>
+      <div class="card">
+        <h3>The invariant</h3>
+        <p>A perfect repair <b>must</b> verify. If it does not, the task is impossible — and any agent score on it measures our grader, not the agent.</p>
+      </div>
+      <div class="card">
+        <h3>It costs nothing to run</h3>
+        <p>No model, no API. Just the patch engine and the simulator, so it can be run over the whole dataset whenever a limit changes.</p>
+      </div>
+    </div>
+    <div class="col grow">
+      <div class="card">
+        <p class="stat stat-xl">52/52</p>
+        <p class="stat-label">held-out instances now pass the oracle. Every task in the experiment is provably solvable, so every agent failure is the agent's.</p>
+      </div>
+      <div class="card">
+        <h3>What it found when first run</h3>
+        <table class="tbl-sm">
+          <tr><th width="52%">circuit</th><th width="24%">oracle</th><th width="24%">verdict</th></tr>
+          <tr><td>filter_F2_tow_thomas</td><td class="num">10/10</td><td>grading sound</td></tr>
+          <tr><td>lb_opamp_43_9</td><td class="num">11/11</td><td>grading sound</td></tr>
+          <tr><td>lb_opamp_47_9</td><td class="num">0/11</td><td><b>impossible</b></td></tr>
+        </table>
+        <p style="margin-top: 16px; font-size: 24px; color: var(--ink-soft);">Its own reference drew <b>9.2 mA</b> against a <b>5 mA</b> hidden limit — a family default that was never calibrated per circuit. 33 runs had been unpassable from the start.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">This check did not exist a week ago. Building it is what turned an unexamined result into a defensible one.</p>
+  <aside>About 2 minutes. This is the most important slide in the deck. Slow down.
+
+The reasoning: a null result is only worth anything if the instrument works. So we built a test that does not depend on the agent at all.
+
+The construction is free and exact. Take a faulty instance, apply the inverse patch. The patch engine guarantees that restores the reference byte-for-byte, so it is a known-correct repair by construction, not by judgement. Grade it exactly as we would grade an agent's submission.
+
+The invariant: a perfect repair must verify. If it does not, that task is impossible, and any agent score on it is measuring our grader rather than the agent.
+
+The first time we ran it, lb_opamp_47_9 failed eleven out of eleven. Its own reference draws 9.2 milliamps against a 5 milliamp hidden limit on supply current — a default shared across the whole op-amp family that had never been calibrated per circuit. Thirty-three of our runs had been unpassable from the moment they were created.
+
+The other two circuits passed, ten of ten and eleven of eleven, which told us their zeros were real and not a grading artefact. That contrast is why the test is useful: it tells you which failures to investigate and which to believe.
+
+It now passes 52 of 52. Every task in the experiment is provably solvable.
+
+Say the footer plainly: this check did not exist a week ago. Building it is what turned an unexamined result into a defensible one.</aside>
+</section>

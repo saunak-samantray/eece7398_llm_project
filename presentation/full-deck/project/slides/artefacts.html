@@ -1,0 +1,56 @@
+<section id="artefacts" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">VALIDITY · THREE RESULTS THAT DID NOT SURVIVE</p>
+  <h2 class="title">Each of these was a plausible finding. None of them is real.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="strike">
+        <div class="strike-item">
+          <p class="strike-claim">“Structured feedback cuts specification overfitting fivefold” — 10 cases in A and B, 2 in C</p>
+          <p class="strike-verdict">ARTEFACT</p>
+        </div>
+        <div class="strike-item">
+          <p class="strike-claim">“The agent cannot repair op-amps” — 0 verified from 63 runs across two circuits</p>
+          <p class="strike-verdict">ARTEFACT</p>
+        </div>
+        <div class="strike-item">
+          <p class="strike-claim">“Structured feedback is worse than raw” — C scored 2/11 where A scored 10/11</p>
+          <p class="strike-verdict">ARTEFACT</p>
+        </div>
+      </div>
+      <div class="card-dark" style="margin-top: 26px;">
+        <h3>What was actually happening</h3>
+        <p>All 22 overfitting cases were on the one circuit whose hidden limit was unreachable. And the agent CLI hit an <b>account rate limit</b> mid-run: it refused 79 of 156 runs in about a second each, and the harness scored them as agent failures on tasks no agent ever saw.</p>
+      </div>
+    </div>
+    <div class="col" style="width: 660px;">
+      <div class="card">
+        <h3>Why they were convincing</h3>
+        <p>Each had a clean mechanism you could tell a story about. Structured feedback reducing overfitting is <i>exactly</i> what we hoped to find — which is precisely why it needed checking hardest.</p>
+      </div>
+      <div class="card">
+        <h3>How the record now reads</h3>
+        <p>A rate-limit refusal is detected from the CLI's own output and recorded as <b>infrastructure</b>: excluded from every rate, named in the result file, and after five in a row the run aborts rather than filling with nulls.</p>
+      </div>
+      <div class="card">
+        <h3>What we did with them</h3>
+        <p>Re-ran all 79 compromised runs. Kept the 77 valid ones untouched — they were paid for and correct.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Both causes were found by the oracle and by reading the record, not by the numbers looking wrong. They did not look wrong.</p>
+  <aside>About 2 minutes. This is the slide that earns the room's trust. Deliver it steadily.
+
+Three results we had in hand and would have reported. None survived.
+
+First: structured feedback cuts overfitting fivefold — ten cases in A and B, two in C. Every one of those twenty-two cases was on lb_opamp_47_9, the circuit whose supply-current limit was unreachable. Exclude it and the count is zero in all three conditions.
+
+Second: the agent cannot repair op-amps, zero from sixty-three runs. Those runs never started. The CLI hit an account rate limit and refused them in about a second each, and our harness recorded a refusal as an ordinary agent failure worth zero.
+
+Third: structured feedback is worse than none. Same cause — the refusals fell disproportionately on conditions B and C because of job ordering, so C lost runs A kept.
+
+The sentence I would most want said out loud is the footer. Neither cause was found because the numbers looked wrong. They did not look wrong. A fivefold reduction in overfitting from structured feedback is a clean, publishable, entirely plausible result — and it is exactly what we were hoping to find, which is why it needed checking hardest.
+
+They were found by the oracle, and by reading what the record actually said about each run.
+
+Both are fixed: rate-limit refusals are now detected from the CLI's own output and recorded as infrastructure, excluded from every rate, and after five in a row the run aborts. We re-ran all 79 compromised runs and kept the 77 good ones untouched.</aside>
+</section>

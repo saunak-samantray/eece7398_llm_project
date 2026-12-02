@@ -1,0 +1,53 @@
+<section id="defects" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">VALIDITY · SIX HARNESS DEFECTS</p>
+  <h2 class="title">Found by running the experiment, not by reading the code.</h2>
+  <div class="body">
+    <table>
+      <tr><th width="30%">defect</th><th width="40%">what it did</th><th width="30%">fix</th></tr>
+      <tr>
+        <td>One flat grading timeout for all ten circuits</td>
+        <td>A <code>fan_smc</code> grading passed 3600 s; the exception killed all 156 jobs after two hours, with nothing written</td>
+        <td>Cap scaled to each circuit's measured reference cost</td>
+      </tr>
+      <tr>
+        <td>No bound on concurrent gradings</td>
+        <td>Longest-job-first put every slow job at the front, so 16 workers graded the most expensive circuit at once</td>
+        <td>A semaphore: agents run wide, simulators do not</td>
+      </tr>
+      <tr>
+        <td>Results held in memory until the last job</td>
+        <td>Any single failure discarded every completed run</td>
+        <td>Each row appended to disk as it finishes</td>
+      </tr>
+      <tr>
+        <td>A leak was swallowed as an ordinary failure</td>
+        <td>Would have removed a contaminated circuit from the results silently</td>
+        <td>Leaks have their own type and abort the run</td>
+      </tr>
+      <tr>
+        <td>Timeouts orphaned their simulators</td>
+        <td>Killed agents left ngspice running, stealing cores for the rest of the run</td>
+        <td>Children run in their own process group; the group is signalled</td>
+      </tr>
+      <tr>
+        <td>An uncalibrated hidden limit</td>
+        <td>33 runs were unpassable from the start</td>
+        <td>Every limit derived per circuit; verification now checks defaults too</td>
+      </tr>
+    </table>
+  </div>
+  <p class="footnote">Three of these produced results that looked like findings. The next slide is those three.</p>
+  <aside>About 2 minutes. Present this as competence, not as confession.
+
+Six defects in our own harness. Every one was found by running the experiment, not by reading the code — which is the honest and more interesting fact.
+
+The first three are a chain. One flat grading timeout for all ten circuits; nothing bounding how many gradings ran at once; and results held in memory until the last job returned. All three had to be true for what happened: a fan_smc grading went past its cap, the exception propagated out of the thread pool, and two hours of work vanished with nothing on disk.
+
+The fourth is the one I would highlight to a methodologist. Our error handling swallowed a leak — a workspace containing the answer would have been filed as an ordinary infrastructure failure and excluded from the rates, which would have removed a contaminated circuit from the results with nothing left to show why. We found it by deliberately injecting a fake leak to see what the harness did.
+
+The fifth: timed-out agents orphaned their ngspice processes, which then held CPU for the rest of the run. We found that one by noticing a process still running after we had stopped everything.
+
+The sixth is the hidden limit the oracle caught.
+
+Then say the footer and move to the next slide: three of these produced results that looked like findings.</aside>
+</section>

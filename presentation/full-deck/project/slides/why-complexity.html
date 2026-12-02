@@ -1,0 +1,46 @@
+<section id="why-complexity" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">DIAGNOSIS · 2 OF 2</p>
+  <h2 class="title">And it is not that the circuits are too simple. We measured that.</h2>
+  <div class="row body">
+    <div class="col" style="width: 800px;">
+      <div class="card">
+        <h3>Device count against success rate</h3>
+        <table class="tbl-sm">
+          <tr><th width="50%">circuit</th><th width="24%">devices</th><th width="26%">verified</th></tr>
+          <tr><td>ref_R1_bandgap</td><td class="num">39</td><td class="num">15/15 — 100%</td></tr>
+          <tr><td>filter_F2_tow_thomas</td><td class="num">34</td><td class="num">30/30 — 100%</td></tr>
+          <tr><td>fan_smc</td><td class="num">26</td><td class="num">19/21 — 90%</td></tr>
+          <tr><td>lb_opamp_47_9</td><td class="num">24</td><td class="num">31/33 — 94%</td></tr>
+          <tr><td>lb_opamp_43_9</td><td class="num">20</td><td class="num">32/33 — 97%</td></tr>
+          <tr><td>bias_B1_beta_multiplier</td><td class="num">10</td><td class="num">24/24 — 100%</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="col grow">
+      <div class="card">
+        <p class="stat stat-lg">r = +0.10</p>
+        <p class="stat-label">Correlation between device count and verified repair rate. Essentially zero — and the sign is <b>positive</b>.</p>
+      </div>
+      <div class="card-dark">
+        <h3>What that rules out</h3>
+        <p>The largest circuit was solved perfectly. So was the smallest. The weakest score belongs to a mid-sized one, and its two misses are <b>timeouts</b> caused by slow simulation, not by the agent struggling to reason.</p>
+      </div>
+      <div class="card">
+        <h3>So adding bigger circuits would not help</h3>
+        <p>It would cost weeks of pipeline work to reproduce this table at a larger scale. Complexity is not difficulty for this agent.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">The one dimension that does move: fault count. Two-fault instances verify 28/30 (93%) against 123/126 (98%) for single faults.</p>
+  <aside>About 90 seconds. This slide exists to kill the most obvious objection before anyone raises it.
+
+The objection is: your circuits are too simple, use harder ones. We measured it.
+
+The correlation between device count and verified repair rate is plus zero point one. That is essentially zero, and note the sign — it is positive. Bigger circuits did very slightly better.
+
+Look at the extremes. The 39-device bandgap, the largest circuit in the set, was solved fifteen out of fifteen. The 10-device bias reference, the smallest, was solved twenty-four out of twenty-four. The weakest score belongs to fan_smc in the middle at 90%, and both of its misses are timeouts — caused by how slow it is to simulate, not by the agent finding it hard.
+
+So complexity is not difficulty for this agent. Adding four more complex circuits would cost weeks of pipeline work and would, on this evidence, reproduce the same table at a larger scale.
+
+Then the footer, which points forward. The one dimension that does move the number is fault count: 93% for doubles against 98% for singles. That is where the next experiment should push — and combined with the previous slide's point about legibility, it tells you exactly what to build.</aside>
+</section>

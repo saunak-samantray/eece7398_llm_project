@@ -1,0 +1,36 @@
+<section id="fault-parameter" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CATEGORY 2 OF 4 · PARAMETER · 23 INSTANCES</p>
+  <h2 class="title-sm">A number changes — and only ever by a lot.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/e82741fc1f8842bd4480a939e5ca0b31" alt="Schematic of the bias reference with one transistor width rescaled, the changed device marked in red." style="width: 900px; height: 500px; object-fit: contain;">
+      </div>
+      <p class="shot-cap">bias_B1 · rb1-param-device-width — one width rescaled, everything else identical</p>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="card">
+        <h3>Why it breaks this circuit</h3>
+        <p>A beta-multiplier sets its current by a device <b>ratio</b>. Change one width of the matched pair and you change the current it defines — and the mirror ratio along with it. Both of its two specs move.</p>
+      </div>
+      <div class="card">
+        <h3>The scale factors, in full</h3>
+        <p class="code"><span class="code-dim">transistor W, L, m</span><br><span class="code-hit">0.1 · 0.25 · 4 · 10</span><br><br><span class="code-dim">resistor, capacitor</span><br><span class="code-hit">0.1 · 0.3 · 3 · 10</span></p>
+      </div>
+      <div class="card-dark">
+        <h3>Remember this card</h3>
+        <p>Every parameter fault in the dataset is at least a <b>4× change</b>. A device four to ten times larger than its matched siblings is an outlier you can see by reading. This is the single fact that explains the experimental result.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">The generator samples these four factors discretely, not log-uniformly — a drift from the proposal, recorded in the dataset notes.</p>
+  <aside>About 60 seconds. This slide plants the explanation for the whole result, so make the dark card land.
+
+The mechanism first: a beta-multiplier reference sets its current by a ratio between two matched devices. Change one width and you change the current it defines, and the mirror ratio with it. Both of this circuit's two specs move together.
+
+Now the important part, which is the list of scale factors. Every parameter fault in this dataset multiplies a value by 0.1, 0.25, 4 or 10 — for passives, 0.1, 0.3, 3 or 10. There is nothing subtler than a factor of four anywhere in the set.
+
+Say the dark card out loud. A device four to ten times larger than its matched siblings is a visible outlier. You do not need to simulate to find it; you need to read the netlist and notice that one number does not belong. That single fact is what explains why condition A, with no simulator at all, scores 96%.
+
+Flag the honest detail in the footer if there is time: the proposal said log-uniform sampling, and the implementation samples four discrete factors. That is a drift from the written plan, it is recorded in the dataset notes, and it does not change the conclusion — but we found it by auditing our own code against the proposal rather than by someone asking.</aside>
+</section>

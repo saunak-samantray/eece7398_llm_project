@@ -1,0 +1,56 @@
+<section id="gates" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">ACCEPTANCE · 131 CANDIDATES IN, 84 OUT</p>
+  <h2 class="title">Four gates, and the rejections are kept.</h2>
+  <div class="body">
+    <div class="steps">
+      <div class="step">
+        <p class="step-n">GATE 1</p>
+        <h3>The reference still passes</h3>
+        <p>All nine points, every disclosed spec, re-checked at generation time. If not, generation aborts — no fault is built on a circuit that has drifted.</p>
+      </div>
+      <div class="step">
+        <p class="step-n">GATE 2</p>
+        <h3>It simulates, and it fails</h3>
+        <p>The faulty netlist must still converge <b>and</b> measurably miss at least one spec. A circuit that will not run is not a debugging task.</p>
+      </div>
+      <div class="step">
+        <p class="step-n">GATE 3</p>
+        <h3>It reverses exactly</h3>
+        <p>Applying the inverse restores the reference byte-for-byte, and the restored circuit passes its grid again.</p>
+      </div>
+      <div class="step">
+        <p class="step-n">GATE 4</p>
+        <h3>It is distinct</h3>
+        <p>Not a duplicate of anything already retained.</p>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 36px;">
+    <div class="card" style="width: 790px;">
+      <h3>Why each rejection happened</h3>
+      <table class="tbl-sm">
+        <tr><th width="70%">reason</th><th width="30%">candidates</th></tr>
+        <tr><td>does not simulate — no AC data, or singular matrix</td><td class="num">25</td></tr>
+        <tr><td>simulates, but still passes every visible spec</td><td class="num">17</td></tr>
+        <tr><td>duplicate of a retained instance</td><td class="num">4</td></tr>
+        <tr><td>not reversible</td><td class="num">0</td></tr>
+      </table>
+    </div>
+    <div class="card-dark grow">
+      <h3>The 17 are a measurement, not waste</h3>
+      <p>Those are mutations the circuit <b>absorbed</b> — injected, simulated, and shrugged off. Which faults a design tolerates is a property of its margin, so the rejections are kept with their reasons rather than deleted. They are also the first evidence that these circuits are robust to small changes.</p>
+    </div>
+  </div>
+  <p class="footnote">Zero candidates failed reversibility, which is what the hash-checked patch design is for.</p>
+  <aside>About 75 seconds.
+
+Four gates. Walk them quickly, but spend the time on the rejection table.
+
+131 candidates generated, 84 kept. Twenty-five would not simulate — no AC data, or a singular matrix. Seventeen simulated fine and still passed every spec. Four were duplicates. Zero failed reversibility, which is exactly what the hash-checked patch design exists to guarantee.
+
+Now the dark card, which is the part worth making an argument about. The seventeen that still passed are not failures of the generator. They are mutations the circuit absorbed — injected, simulated, and shrugged off. Which faults a design tolerates is a real property of its margin, so we keep them with their reasons rather than deleting them.
+
+They are also, in hindsight, the first evidence we had that these circuits are robust to small perturbations. We did not read it that way at the time. When we later measured the subtlety threshold directly, it confirmed what those seventeen rejections were already telling us.
+
+If asked whether keeping rejections inflates the dataset: no, they are recorded separately and the 84 figure is the accepted count throughout.</aside>
+</section>

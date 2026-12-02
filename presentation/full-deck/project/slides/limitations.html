@@ -1,0 +1,48 @@
+<section id="limitations" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">LIMITATIONS AND THREATS TO VALIDITY</p>
+  <h2 class="title">What we would say before anyone has to ask.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>Scope of the claim</h3>
+        <p>One model, one trial, 52 instances, 10 circuits, one process corner. The result is about <b>this fault set</b> — it is not evidence that simulator feedback is useless in general.</p>
+      </div>
+      <div class="card">
+        <h3>Ceiling effect</h3>
+        <p>At 96–98% the design has almost no room to show a difference. The null is real but weak: it says these tasks cannot separate the conditions, not that nothing could.</p>
+      </div>
+      <div class="card">
+        <h3>One trial, so no variance yet</h3>
+        <p>Point estimates only. Claiming the conditions are <i>equivalent</i> rather than <i>similar</i> needs the within-instance variance that trials 2 and 3 would give.</p>
+      </div>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="card">
+        <h3>Not tested</h3>
+        <p>No process corners beyond <code>tt</code>, no Monte Carlo. 32 development instances were never run, correctly — the budgets were tuned on one of them, so scoring there would be circular.</p>
+      </div>
+      <div class="card">
+        <h3>Known drifts from the proposal</h3>
+        <p>Fuzzer scale factors are four discrete values, not log-uniform. The split was redrawn once, before any held-out run. Both are recorded rather than quietly corrected.</p>
+      </div>
+      <div class="card-dark">
+        <h3>What we cannot evidence</h3>
+        <p>That the hidden suite was frozen before <i>every</i> agent run. It is provable from the first commit onward; for the period before version control existed, it is a claim rather than a record.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Explanation-validity scores still need two independent human raters, with Cohen's κ. The scoring code and the κ calculation are written; the second rater is not.</p>
+  <aside>About 90 seconds. Volunteering these is worth more than defending them under questioning.
+
+Scope first. One model, one trial, 52 instances, one process corner. The claim is about this fault set. It is not evidence that simulator feedback is useless in general, and we will not write it that way.
+
+The ceiling is the honest weakness. At 96 to 98 percent there is almost no room for a difference to appear. The null is real but weak — it says these tasks cannot separate the conditions, not that nothing could.
+
+One trial means point estimates only. Claiming equivalence rather than similarity needs within-instance variance, which is the remaining job for trials 2 and 3.
+
+Not tested: no process corners beyond typical, no Monte Carlo. And 32 development instances were never run — correctly, since the budgets were tuned on one of them and scoring there would be circular.
+
+Two drifts from the written proposal, both recorded rather than quietly corrected: the fuzzer samples four discrete scale factors rather than log-uniformly, and the split was redrawn once before any held-out run.
+
+And the one thing we genuinely cannot evidence, in the dark card: that the hidden suite was frozen before every agent run. From the first commit onward it is provable from version control. Before that it is a claim about what we did, not a record. Say that plainly; it is the kind of thing that costs nothing to admit and a lot to be caught on.</aside>
+</section>

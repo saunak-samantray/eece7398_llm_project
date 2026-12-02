@@ -1,0 +1,44 @@
+<section id="why-operators" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">DIAGNOSIS · 1 OF 2</p>
+  <h2 class="title">Every fault in the dataset is visible by reading the netlist.</h2>
+  <div class="row body">
+    <div class="col" style="width: 720px;">
+      <div class="card">
+        <h3>The complete operator set</h3>
+        <p class="code"><span class="code-dim">transistor W, L or m, scaled by</span><br>
+        <span class="code-hit">0.1 · 0.25 · 4 · 10</span><br><br>
+        <span class="code-dim">resistor or capacitor, scaled by</span><br>
+        <span class="code-hit">0.1 · 0.3 · 3 · 10</span><br><br>
+        <span class="code-dim">delete the device</span><br>
+        <span class="code-dim">flip NMOS ↔ PMOS</span><br>
+        <span class="code-dim">rewire one terminal</span></p>
+      </div>
+    </div>
+    <div class="col grow">
+      <div class="card-dark">
+        <h3>Why that makes the simulator redundant</h3>
+        <p>A device four to ten times wider than its matched siblings is an <b>outlier in the file</b>. A missing device leaves a mirror with no reference. A flipped type is visible in the model name. The agent reads the netlist, sees what does not belong, and fixes it. Measurement adds nothing it did not already have.</p>
+      </div>
+      <div class="card">
+        <h3>The evidence that this is the mechanism</h3>
+        <p>Condition A has <b>no Bash tool at all</b> and still verifies 50 of 52. Whatever it is doing, it is doing without measurement — and it is enough.</p>
+      </div>
+      <div class="card">
+        <h3>Including where reading should fail</h3>
+        <p>Connectivity faults change no device and no dimension — only a net name mid-line. They verify <b>8/8</b> in A. Even the category built to defeat reading does not.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">This is a property of the fault set, not a claim about the limits of simulator feedback in general.</p>
+  <aside>About 2 minutes. This is the explanation, and it is what makes the null result publishable rather than merely reported.
+
+On the left is every fault operator in the dataset. Not a sample — all of them. Scale a transistor dimension by 0.1, 0.25, 4 or 10. Scale a passive by 0.1, 0.3, 3 or 10. Delete a device. Flip its type. Rewire one terminal.
+
+Nothing in that list is subtle. There is no operator anywhere in this dataset that changes something by less than a factor of four.
+
+So the mechanism is the dark card. A device four to ten times wider than its matched siblings is an outlier in the file. A missing device leaves a mirror with no reference half. A flipped type shows up in the model name. The agent reads the netlist, sees what does not belong, and fixes it. Measurement adds nothing it did not already have from reading.
+
+Two pieces of evidence that this is really the mechanism rather than a story we like. First, condition A has no Bash tool at all — it physically cannot measure — and it still verifies 50 of 52. Second, connectivity faults, which change no device and no dimension and ought to defeat reading entirely, verify eight of eight in condition A.
+
+End on the footer, because it is the correct scope for the claim. This is a property of our fault set. It is not evidence that simulator feedback is useless in general — only that it cannot help on faults that are already legible.</aside>
+</section>

@@ -1,0 +1,42 @@
+<section id="cost" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">WHERE THE CONDITIONS DO DIFFER</p>
+  <h2 class="title">Same outcome. Measurably different effort.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>Effort per condition, across 52 instances each</h3>
+        <table>
+          <tr><th width="34%">&nbsp;</th><th width="22%">A</th><th width="22%">B</th><th width="22%">C</th></tr>
+          <tr><td>median tokens</td><td class="num">36,107</td><td class="num">43,155</td><td class="num">42,197</td></tr>
+          <tr><td>median wall</td><td class="num">130 s</td><td class="num">226 s</td><td class="num">194 s</td></tr>
+          <tr><td>simulator calls</td><td class="num">0</td><td class="num">72</td><td class="num">68</td></tr>
+          <tr><td>verified</td><td class="num">50/52</td><td class="num">51/52</td><td class="num">50/52</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="card-dark">
+        <h3>Reading it the other way round</h3>
+        <p>Condition A reaches the same result on <b>16% fewer tokens</b> and <b>in 42% less time</b> than B. On this fault set, simulator access is not neutral — it is pure overhead.</p>
+      </div>
+      <div class="card">
+        <h3>Structure beats raw output, slightly</h3>
+        <p>C is faster than B and uses marginally fewer tokens for the same outcome. Interpreting a formatted table costs the agent less than parsing raw simulator output — a real effect, but on effort, not on correctness.</p>
+      </div>
+      <div class="card">
+        <h3>Why only ~70 calls, not 260</h3>
+        <p>The budget allows 5 per task, so 260 were available in each of B and C. The agent chose to use about 70. It was not rationing — it simply stopped once it believed the circuit was correct.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Trial 1 completed in about two hours of wall time on one 16-core workstation, including all grading re-simulation.</p>
+  <aside>About 75 seconds. Having said "no difference" twice, this is where you show something real that we did measure.
+
+The repair rates are identical. The effort is not. Condition A reaches the same outcome on 16% fewer tokens and in 42% less time than condition B.
+
+So on this fault set, giving the agent a simulator is not neutral — it is pure overhead. It spends time and tokens calling it, reading the output and reasoning about it, and arrives where it would have arrived anyway.
+
+The B-versus-C comparison is the cleaner one, because both have the same access and differ only in format. C is faster than B and uses slightly fewer tokens for the same result. Interpreting a formatted table is cheaper for the agent than parsing raw simulator output. That is a real effect — it is just an effect on effort, not on correctness. It is also the only place in the whole study where the format manipulation does anything measurable.
+
+One detail people ask about: the budget allowed five simulator calls per task, so 260 were available in each of B and C, and the agent used about 70. It was not rationing itself against the budget. It called the simulator once or twice, decided the circuit was right, and stopped.</aside>
+</section>

@@ -1,0 +1,40 @@
+<section id="fault-combined" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CATEGORY 4 OF 4 · COMBINED · 16 INSTANCES</p>
+  <h2 class="title-sm">Two edits, chained. Both must be found.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/d774c52b372a17ab96a651d661e6ac06" alt="Schematic of the bias reference carrying two separate chained faults, both marked in red." style="width: 900px; height: 500px; object-fit: contain;">
+      </div>
+      <p class="shot-cap">bias_B1 · cb1-combined — two independent edits in one circuit</p>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="card">
+        <h3>What the measurement can and cannot say</h3>
+        <p>The recorded failure is of the <b>pair</b>. The dataset does not attribute halves of it to one edit or the other, and the fault page says so rather than inventing a decomposition.</p>
+      </div>
+      <div class="card">
+        <h3>The hardest acceptance rate in the set</h3>
+        <p>53% accepted, against 81% for recipes. Two edits on a tightly-coupled circuit usually stop it converging — and a circuit that will not converge is rejected at gate 2.</p>
+      </div>
+      <div class="card-dark">
+        <h3>The only variable that moves the result</h3>
+        <p>Double faults verify <b>28/30 (93%)</b> against <b>123/126 (98%)</b> for singles. Five points. It is small, but it is the one dimension in the whole dataset that is not flat.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Which is why the proposed next experiment varies fault count and subtlety together, rather than circuit complexity.</p>
+  <aside>About 60 seconds. End the fault section on the one number that moves.
+
+Combined faults are two chained patches. Both edits must be found and repaired; fixing one is not partial credit.
+
+Two honest points about them.
+
+First, what the measurement means. The failure recorded for a combined instance is of the pair together. We do not attribute halves of it to one edit or the other, and the fault page says so explicitly rather than inventing a decomposition that the data does not support.
+
+Second, the acceptance rate: 53%, against 81% for the hand-written recipes. Two edits on a tightly-coupled analog circuit usually stop it converging altogether, and a circuit that will not converge is not a debugging task, so it fails gate two.
+
+Then the dark card, which is the payoff. Across the entire dataset — every circuit, every category, every difficulty label — the only dimension where the numbers actually move is fault count. Doubles verify 93%, singles 98%. Five points.
+
+That is small, and on 30 runs it is not significant on its own. But it is the only thing that is not flat, and it is why the next experiment we propose varies fault count and subtlety together rather than reaching for bigger circuits.</aside>
+</section>

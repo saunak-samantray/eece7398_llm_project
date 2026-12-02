@@ -1,0 +1,36 @@
+<section id="circuit-bias" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">ANATOMY · THE REFERENCES</p>
+  <h2 class="title-sm">Two circuits whose only job is to not move.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/3f1c6d1e43cc825413c715b64bd16e6b" alt="Schematic of bias_B1_beta_multiplier: a self-biased beta-multiplier current reference with a degeneration resistor, kick-start branch and two mirrored outputs." style="width: 700px; height: 430px; object-fit: contain;">
+      </div>
+      <p class="shot-cap">bias_B1 — beta-multiplier current reference, 10 devices, the smallest here.</p>
+      <div class="card">
+        <h3>Judged on stability, not performance</h3>
+        <p>Output current must hold its band across supply and temperature, and the mirror ratio must survive both. A hidden check measures the <b>spread</b> across the nine points, which no single-point measurement would reveal.</p>
+      </div>
+    </div>
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/e2de1d3ae6087637b29d0520f14c9e47" alt="Schematic of ref_R1_bandgap: a bandgap voltage reference summing a PTAT current against a base-emitter voltage, with bipolar devices and a resistor network." style="width: 700px; height: 430px; object-fit: contain;">
+      </div>
+      <p class="shot-cap">ref_R1_bandgap — 39 devices, the largest here, holding 1.16 V from −40 to 125 °C.</p>
+      <div class="card">
+        <h3>The most tightly balanced circuit in the set</h3>
+        <p>A PTAT current is summed against a base-emitter voltage so their opposite temperature coefficients cancel. Stack two faults on it and it usually stops converging rather than shifting off spec — which is why it yields only five instances.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">These two are why the hidden suite needed a grid-spread check: a reference can look correct at one point and drift badly across the others.</p>
+  <aside>About 75 seconds.
+
+These two are in the set because they break the amplifier assumption. An amplifier is judged on what it does — gain, bandwidth, phase margin. A reference is judged on what it does NOT do: move. Its whole specification is stability across supply and temperature.
+
+That forced a specific piece of design. For these two, the hidden suite measures the spread of the output across all nine grid points. A reference can sit perfectly at nominal and drift badly at the corners, and no single-point measurement would catch it. The agent sees one point through simulate.py; the grader sees all nine.
+
+The bandgap is worth a sentence on its own. It works by summing a PTAT current — proportional to absolute temperature — against a base-emitter voltage, which has the opposite coefficient, so the two cancel. That balance is delicate: stack two faults and it usually stops converging rather than merely shifting off spec. A circuit that will not converge fails gate two and is rejected. That is why 39 devices yield only five instances, the fewest in the set.
+
+Note also that the largest circuit here, at 39 devices, is a reference rather than an amplifier. Size and difficulty are not the same thing, which comes up again later.</aside>
+</section>

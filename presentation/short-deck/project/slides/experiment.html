@@ -1,0 +1,44 @@
+<section id="experiment" data-transition="fade">
+  <p class="eyebrow">PART 2 · THE EXPERIMENT</p>
+  <h2 class="title">One task set, one budget, one grader. Only the feedback differs.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>The three conditions</h3>
+        <table>
+          <tr><th width="16%">&nbsp;</th><th width="84%">what the agent can run</th></tr>
+          <tr><td class="num">A</td><td>nothing — no simulator, no Bash tool at all</td></tr>
+          <tr><td class="num">B</td><td><span class="num">simulate.py</span>, raw ngspice output, ≤1 call per candidate</td></tr>
+          <tr><td class="num">C</td><td>same measurements, as structured pass/fail with deviations</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>What the agent never sees</h3>
+        <p>The reference, the patch, the testbench, the evaluator, the grader, the hidden tests. A leak check asserts this on every workspace built — including that the pre&#8209;fault line never appears in any readable file.</p>
+      </div>
+    </div>
+    <div class="col" style="width: 660px;">
+      <div class="card">
+        <h3>Budget, frozen from the pilot</h3>
+        <p>900 s hard cap · 120,000 tokens monitored · 5 candidate netlists per task</p>
+      </div>
+      <div class="card-dark">
+        <h3>Verified repair</h3>
+        <p>Grading re&#8209;simulates a clean copy <b>outside</b> the agent's workspace. A repair counts only if it is legal, passes every visible spec at all nine points, <b>and</b> passes a hidden suite the agent was never shown.</p>
+      </div>
+      <div class="card">
+        <h3>Scale</h3>
+        <p><span class="num">52</span> instances × <span class="num">3</span> conditions = <span class="num">156</span> runs per trial</p>
+      </div>
+    </div>
+  </div>
+  <aside>About 75 seconds.
+
+The design point: everything is held constant except simulator access. Same tasks, same budget, same grader.
+
+Condition A has no Bash tool at all, so it physically cannot reach the simulator — that is stronger than asking it not to.
+
+The hidden suite is the important methodological piece. A repair that passes the visible specs but fails hidden checks is specification overfitting — gaming the numbers it can see. That distinction is what the whole grader exists to make.
+
+Budgets were frozen from a 12-task development pilot before any held-out run, so they are not tuned to flatter the result.</aside>
+</section>

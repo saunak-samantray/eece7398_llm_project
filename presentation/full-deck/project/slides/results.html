@@ -1,0 +1,36 @@
+<section id="results" class="result" data-transition="fade">
+  <p class="eyebrow">TRIAL 1 · 156 RUNS · ZERO INFRASTRUCTURE FAILURES</p>
+  <h2 class="title">Simulator access made no measurable difference.</h2>
+  <div class="result-row">
+    <div class="result-cell">
+      <p class="result-cond">CONDITION A</p>
+      <p class="result-what">no simulator</p>
+      <p class="result-pct">96%</p>
+      <p class="result-frac">50 / 52 verified</p>
+    </div>
+    <div class="result-cell">
+      <p class="result-cond">CONDITION B</p>
+      <p class="result-what">raw ngspice output</p>
+      <p class="result-pct">98%</p>
+      <p class="result-frac">51 / 52 verified</p>
+    </div>
+    <div class="result-cell">
+      <p class="result-cond">CONDITION C</p>
+      <p class="result-what">structured pass/fail</p>
+      <p class="result-pct">96%</p>
+      <p class="result-frac">50 / 52 verified</p>
+    </div>
+  </div>
+  <p class="verdict">151 of 156 runs verified. <b>Three of the five failures are the 900 s timeout</b>; two are repairs the agent got wrong. Nothing in any condition passed the visible specs and then failed a hidden check.</p>
+  <aside>About 90 seconds. The headline. Do not hedge it and do not apologise for it.
+
+96, 98, 96 percent. One run apart across three conditions. On 52 instances, a one-run difference is noise.
+
+151 of 156 runs verified. Of the five that did not: three are the 900-second timeout, and only two are repairs the agent actually got wrong.
+
+Then the sentence at the bottom, which is its own finding. Zero runs anywhere passed every visible spec and then failed a hidden check. Specification overfitting — the thing the entire hidden suite was built to catch — does not occur at this difficulty. When the agent gets it right, it gets it right properly; when it fails, it fails visibly.
+
+That is worth stating as a result rather than an absence. We built an instrument to detect gaming, and on this fault set there is nothing to detect.
+
+If someone asks for a confidence interval: a 50-of-52 proportion has a 95% binomial interval of roughly 87 to 99 percent, so A, B and C overlap almost entirely. Trials 2 and 3 would give within-instance variance, which is what you need to claim equivalence rather than just similarity — that is their only remaining purpose.</aside>
+</section>

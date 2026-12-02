@@ -1,0 +1,48 @@
+<section id="patches" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">STAGE 4 · THE PATCH ENGINE</p>
+  <h2 class="title">A fault is a reversible, hash-checked edit — not a broken copy of a file.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>What a patch stores</h3>
+        <p class="code"><span class="code-dim">target_file</span> &nbsp;dut.spice<br>
+        <span class="code-dim">old_line</span> &nbsp;&nbsp;&nbsp;the reference line<br>
+        <span class="code-dim">new_line</span> &nbsp;&nbsp;&nbsp;the faulty line<br>
+        <span class="code-dim">reference_sha256</span>, <span class="code-dim">faulty_sha256</span><br>
+        <span class="code-dim">kind</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;single <span class="code-dim">|</span> chain</p>
+      </div>
+      <div class="card-dark">
+        <h3>Why reversibility is the whole design</h3>
+        <p>Because the inverse patch restores the reference exactly, we can always construct a <b>known-correct repair</b> for any instance. That is what makes the oracle test possible — and the oracle is what caught two of our three false findings.</p>
+      </div>
+    </div>
+    <div class="col" style="width: 720px;">
+      <div class="card">
+        <h3>Both hashes are checked, both ways</h3>
+        <p>Applying a patch verifies the file matches <code>reference_sha256</code> first. Reversing verifies it matches <code>faulty_sha256</code>. A patch cannot be applied to a file it was not made for, and a silent drift cannot survive.</p>
+      </div>
+      <div class="card">
+        <h3>Combined faults chain</h3>
+        <p>Two patches linked so the second's reference hash is the first's faulty hash. They apply in order and reverse in reverse order. 16 instances are chains.</p>
+      </div>
+      <div class="card">
+        <h3>Independently re-verified</h3>
+        <p><code>audit/verify_dataset.py</code> re-applies and reverses all 84 patches from scratch, trusting no manifest: <b>84/84 reversible, zero problems.</b></p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">The engine knows nothing about circuits or simulation, which is what lets it be tested on its own.</p>
+  <aside>About 90 seconds. This is the single most important design decision in Part 1, so do not rush it.
+
+A fault here is not "a broken copy of the file". It is a patch object: the target file, the exact line before, the exact line after, and SHA-256 hashes of the whole file in both states.
+
+Both hashes are checked in both directions. Applying verifies the file matches the reference hash first; reversing verifies it matches the faulty hash. So a patch cannot be applied to a file it was not built for, and if a reference ever drifted, every patch on it would fail loudly instead of silently producing nonsense.
+
+Now the payoff, which is the dark card. Because the inverse patch restores the reference byte-for-byte, we can construct a known-correct repair for any instance in the dataset, at any time, for free. That is what makes the oracle test possible: apply the inverse, grade it, and it must verify. If it does not, the task is impossible and any agent score on it is meaningless.
+
+That test is what caught two of our three false findings. None of it works without reversibility, which is why this is the foundational decision rather than an implementation detail.
+
+Combined faults are chains: two patches where the second's reference hash is the first's faulty hash, so they compose and un-compose in order. Sixteen instances are chains.
+
+And it is independently re-verified: a separate audit script re-applies and reverses all 84 from scratch, trusting no manifest. 84 out of 84, zero problems.</aside>
+</section>

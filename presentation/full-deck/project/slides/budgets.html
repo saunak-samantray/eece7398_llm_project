@@ -1,0 +1,50 @@
+<section id="budgets" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">BUDGETS · MEASURED, NOT GUESSED</p>
+  <h2 class="title">Frozen from a development pilot, before any held-out run.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>The three limits</h3>
+        <table class="tbl-sm">
+          <tr><th width="48%">&nbsp;</th><th width="24%">value</th><th width="28%">enforced?</th></tr>
+          <tr><td>wall time per task</td><td class="num">900 s</td><td>hard cap, process killed</td></tr>
+          <tr><td>input + output tokens</td><td class="num">120,000</td><td>monitored, reported</td></tr>
+          <tr><td>candidate netlists</td><td class="num">5</td><td>hard cap, enforced in the tool</td></tr>
+        </table>
+      </div>
+      <div class="card-dark">
+        <h3>Why tokens are not enforced</h3>
+        <p>The CLI offers no token ceiling, so claiming one would be a hard cap we could not deliver. The proposal allows for this: non-enforceable thresholds are monitored and reported rather than asserted.</p>
+      </div>
+    </div>
+    <div class="col" style="width: 720px;">
+      <div class="card">
+        <h3>How they were set</h3>
+        <p>A 12-task development pilot measured what a task actually costs. Measured p90 was <b>577 s</b> and <b>96,463 tokens</b>. At the chosen values, the number of <i>solved</i> tasks the budget would have cut off was <b>zero</b>.</p>
+      </div>
+      <div class="card">
+        <h3>What the held-out run then used</h3>
+        <table class="tbl-sm">
+          <tr><th width="42%">&nbsp;</th><th width="29%">median</th><th width="29%">cap</th></tr>
+          <tr><td>wall time</td><td class="num">186 s</td><td class="num">900 s</td></tr>
+          <tr><td>tokens</td><td class="num">41,342</td><td class="num">120,000</td></tr>
+        </table>
+        <p style="margin-top: 14px; font-size: 24px; color: var(--ink-soft);">A fifth of the time budget, a third of the token threshold. <b>The agent was never near its limits.</b></p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Three of the five non-verifications are the 900 s timeout, and all three are on the slowest circuits — where the agent's own simulator calls consume the clock.</p>
+  <aside>About 75 seconds. This slide pre-empts the strongest objection to the result.
+
+Three limits: 900 seconds of wall time, a 120,000-token threshold, and five candidate netlists.
+
+Two of the three are hard caps. Tokens are not, and the dark card explains why honestly: the CLI offers no token ceiling, so asserting one would be claiming a guarantee we cannot deliver. The proposal anticipated this — non-enforceable thresholds are monitored and reported rather than claimed as caps.
+
+How they were set matters: a twelve-task development pilot measured what a task actually costs. The p90 was 577 seconds and 96,000 tokens, and at the values we chose, the number of solved tasks the budget would have cut off was zero. So the budgets are measured, and they were frozen before any held-out run.
+
+Now the number that matters, bottom right. In the held-out run the median task used 186 seconds of its 900 and 41,000 tokens of its 120,000 — a fifth of the time and a third of the tokens.
+
+That is the answer to "maybe your budget was too tight and that is why the conditions look the same". It was not. The agent was nowhere near its limits.
+
+The honest exception is in the footer: three of our five non-verifications are timeouts, and all three are on the slowest circuits, where the agent's own simulator calls eat the clock. That is a property of our slow circuits, not of the task difficulty.</aside>
+</section>

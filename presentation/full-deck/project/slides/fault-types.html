@@ -1,0 +1,49 @@
+<section id="fault-types" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">THE FAULT TAXONOMY</p>
+  <h2 class="title">Three categories, plus pairs of them. 84 instances.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>How they are made</h3>
+        <table class="tbl-sm">
+          <tr><th width="42%">method</th><th width="26%">instances</th><th width="32%">accepted</th></tr>
+          <tr><td>rule-based — 10 named recipes</td><td class="num">30</td><td class="num">81%</td></tr>
+          <tr><td>fuzzed — seeded, random target</td><td class="num">38</td><td class="num">59%</td></tr>
+          <tr><td>combined — two chained</td><td class="num">16</td><td class="num">53%</td></tr>
+        </table>
+      </div>
+      <div class="card-dark">
+        <h3>Recipes target roles; the fuzzer does not</h3>
+        <p>A recipe says "remove the diode-connected load" and finds it in any circuit. The fuzzer picks a device at random. The recipes give coverage of the structures that matter; the fuzzer gives cases nobody chose.</p>
+      </div>
+    </div>
+    <div class="col" style="width: 740px;">
+      <div class="card">
+        <h3>What is broken</h3>
+        <table class="tbl-sm">
+          <tr><th width="56%">category</th><th width="44%">instances</th></tr>
+          <tr><td><b>structural</b> — device deleted, or type flipped</td><td class="num">30</td></tr>
+          <tr><td><b>parameter</b> — a width, length, multiplier or passive value</td><td class="num">23</td></tr>
+          <tr><td><b>connectivity</b> — one terminal rewired</td><td class="num">15</td></tr>
+          <tr><td><b>combined</b> — two of the above, chained</td><td class="num">16</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Fault count per instance</h3>
+        <p><b>68</b> single-fault · <b>16</b> double-fault. Both edits must be found and fixed for a double to count as repaired.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">The next four slides show one real instance of each category, with the break marked on the schematic.</p>
+  <aside>About 75 seconds, then straight into the four examples.
+
+Three categories of edit — structural, parameter, connectivity — plus combined, which is two of them chained.
+
+Two generation methods, and the split between them is deliberate. The ten hand-written recipes target roles: "remove the diode-connected load" is a statement about function, and the recipe finds that device in whichever circuit it is pointed at. That gives coverage of the structures that actually matter in analog design. The fuzzer picks a device and an operator at random with a fixed seed, which gives cases nobody chose and so nobody biased.
+
+The acceptance rates are worth reading out: recipes 81%, fuzzer 59%, combined 53%. Targeted faults land more often, which is exactly what you would expect — and the fuzzer's lower rate is not waste, it is the measurement of how much mutation a working circuit absorbs.
+
+Sixty-eight instances carry one fault, sixteen carry two. For a double, both edits have to be found and fixed; getting one of them is not partial credit, it is a failure.
+
+Then move straight into the four examples.</aside>
+</section>

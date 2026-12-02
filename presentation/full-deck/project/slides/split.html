@@ -1,0 +1,38 @@
+<section id="split" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">THE SPLIT · DRAWN BEFORE ANY HELD-OUT RUN</p>
+  <h2 class="title">Split by <i>design</i>, not by instance — and ancestry is part of a design.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>What it holds</h3>
+        <table class="tbl-sm">
+          <tr><th width="34%">&nbsp;</th><th width="22%">designs</th><th width="22%">instances</th><th width="22%">hard</th></tr>
+          <tr><td>development</td><td class="num">4</td><td class="num">32</td><td class="num">9</td></tr>
+          <tr><td>held out</td><td class="num">6</td><td class="num">52</td><td class="num">10</td></tr>
+        </table>
+      </div>
+      <div class="card-dark">
+        <h3>Why by design and not by instance</h3>
+        <p>Two faults on the same circuit share its netlist, its specs and its failure modes. Splitting instances would put near-copies of a task on both sides, and the held-out number would be inflated by familiarity.</p>
+      </div>
+    </div>
+    <div class="col" style="width: 740px;">
+      <div class="card">
+        <h3>Ancestry groups, pinned together</h3>
+        <p><code>filter_F2</code> wraps <code>lb_opamp_43_9</code> as a block — a fault inside that block is the <b>same netlist edit</b> as the standalone task.<br><br><code>lb_opamp_1_1</code> and <code>lb_opamp_8_7</code> are complementary duals of one another.</p>
+      </div>
+      <div class="card">
+        <h3>What development is for</h3>
+        <p>Measuring the budgets, debugging the harness, and — later — calibrating the subtlety threshold. Anything tuned there is, by construction, not tuned on the test set.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Redrawn once, on 30 November, before any held-out run: the first draw gave development two-thirds of the instances, inverting what the proposal asked for.</p>
+  <aside>About 90 seconds. This is a methodology slide and a professor will care about it.
+
+The split is by design, not by instance, and the dark card says why. Two faults on the same circuit share its netlist, its specs and its failure modes. If you split instances, near-copies of the same task land on both sides and your held-out number is inflated by familiarity rather than measuring generalisation.
+
+Then the subtler point, which is ancestry. filter_F2 contains lb_opamp_43_9 as its amplifier block. A fault injected inside that block is literally the same netlist edit as the standalone op-amp task. And lb_opamp_1_1 and 8_7 are complementary duals — the same architecture built the other way up. Those pairs are pinned to the same side. Treating circuits as independent when one contains another is exactly the kind of leak that looks fine until someone checks.
+
+Be straightforward about the footer if asked, and ideally volunteer it. We redrew the split once, on the thirtieth of November. The original draw had put about two-thirds of the instances in development, which inverts what the proposal asked for. We caught it in our own audit, redrew it, and it was legal to do so because no held-out run had happened yet — all fourteen real agent runs to that point were on one development circuit. Volunteering that is better than having it found.</aside>
+</section>

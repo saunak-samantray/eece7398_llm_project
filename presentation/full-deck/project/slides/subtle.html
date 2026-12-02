@@ -1,0 +1,46 @@
+<section id="subtle" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">THE MISSING FAULT CLASS · MEASURED, NOT PROPOSED</p>
+  <h2 class="title">Three harmless changes that break the circuit together.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>Measured on a development op-amp</h3>
+        <p class="code"><span class="code-dim">alone:</span> wDiodeTransistorNmos1 &nbsp;<span class="code-dim">PASSES</span><br>
+        <span class="code-dim">alone:</span> wNormalTransistorNmos4 &nbsp;<span class="code-dim">PASSES</span><br>
+        <span class="code-dim">alone:</span> wNormalTransistorNmos6 &nbsp;<span class="code-dim">PASSES</span><br><br>
+        <span class="code-hit">all three at 1.5× → FAILS phase margin</span></p>
+      </div>
+      <div class="card-dark">
+        <h3>Why this is the fault we cannot currently build</h3>
+        <p>Each line is plausible on its own. No single device is an outlier. No single change breaks anything. The fault <b>cannot be localised by reading</b> — you have to measure and bisect, which is the first regime where a simulator should earn its cost.</p>
+      </div>
+    </div>
+    <div class="col" style="width: 740px;">
+      <div class="card">
+        <h3>And a finding in its own right</h3>
+        <table class="tbl-sm">
+          <tr><th width="38%">perturbation</th><th width="31%">1 fault</th><th width="31%">3 faults</th></tr>
+          <tr><td>blatant (4–10×)</td><td class="num">breaks</td><td class="num">breaks</td></tr>
+          <tr><td>subtle (1.1–1.5×)</td><td class="num">no effect</td><td class="num">breaks</td></tr>
+        </table>
+        <p style="margin-top: 18px; font-size: 25px;"><b>Subtlety requires multiplicity.</b> A single change small enough to hide is too small to break an analog circuit — that margin is what good design <i>is</i>. So the dataset's missing category is not an oversight; it is unreachable with one edit.</p>
+      </div>
+      <div class="card">
+        <h3>Consistent with what we already had</h3>
+        <p>17 candidates were rejected at gate 2 for still passing every spec. Those were the circuits absorbing exactly this kind of change — we simply had not read them that way.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Band calibrated on a development circuit, so the held-out set stays uncontaminated by this design work.</p>
+  <aside>About 2 minutes. This is the forward-looking result and it is genuinely new work, done this week.
+
+We took a development op-amp and scaled three different transistor widths by 1.5 times each. Individually, every one of those changes still passes every spec — the circuit absorbs it. Apply all three and phase margin fails.
+
+That is the fault class our dataset does not contain. Every line looks plausible. No device is an outlier. No single change breaks anything. You cannot find it by reading, because there is nothing wrong to see — you have to measure, and then bisect. That is the first regime where a simulator should actually pay for itself.
+
+The right-hand card is a finding worth stating on its own: subtlety requires multiplicity. A single change small enough to hide is too small to break an analog circuit, because margin is what good analog design is for. So our missing category is not an oversight in the generator — it is unreachable with one edit, by the nature of the circuits.
+
+And it is consistent with evidence we already had and misread: seventeen candidates were rejected at gate two for still passing every spec. Those were circuits absorbing exactly this kind of perturbation. The data was there; we had filed it as rejections rather than as a measurement.
+
+The footer is the methodology guard: the threshold was calibrated on a development circuit specifically so this design work does not touch the held-out set.</aside>
+</section>

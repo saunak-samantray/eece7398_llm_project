@@ -1,0 +1,49 @@
+<section id="next" data-transition="fade">
+  <p class="eyebrow">REMAINING WORK · FOURTEEN DAYS</p>
+  <h2 class="title">The result is in hand. The report is the critical path.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>Analysis — underway</h3>
+        <p>Diagnosis scoring: fault localisation, category, and diagnosis&#8209;to&#8209;edit consistency · aggregate tables by condition, difficulty tier, family and generation method · the remaining numeric results in the IEEE draft</p>
+      </div>
+      <div class="card">
+        <h3>Requires two independent raters</h3>
+        <p>Explanation validity, scored blind by two of us, with Cohen's κ for inter&#8209;rater agreement. The automatic scores and the κ calculation are already implemented.</p>
+      </div>
+    </div>
+    <div class="col" style="width: 770px;">
+      <div class="card">
+        <h3>Further experiments, in priority order</h3>
+        <table>
+          <tr><th width="68%">&nbsp;</th><th width="32%">runs</th></tr>
+          <tr><td>subtle distributed faults — the real test</td><td class="num">156</td></tr>
+          <tr><td>development split, so far untested</td><td class="num">96</td></tr>
+          <tr><td>trials 2 and 3, for within&#8209;instance variance</td><td class="num">312</td></tr>
+        </table>
+        <p style="margin-top: 20px; font-size: 26px; color: var(--ink-soft);">Only the first could change the conclusion; the others tighten it.</p>
+      </div>
+      <div class="card-dark">
+        <h3>What we will claim</h3>
+        <p>A frontier agent verifiably repairs <b>97%</b> of these faults, and simulator access changes neither the rate nor the error profile — because the faults are readable. We state precisely what would change that, and show it is buildable.</p>
+      </div>
+    </div>
+  </div>
+  <aside>About 60 seconds, then take questions.
+
+Close on what we will claim, which is on the slide. Read it out — it is the thesis sentence of the report.
+
+The work left splits three ways. The analysis is underway and does not depend on anything outstanding: diagnosis scoring, the aggregate tables, and the remaining numbers in the draft.
+
+One thing needs people rather than compute: explanation validity has to be rated blind by two of us, with Cohen's kappa for agreement. The scoring code and the kappa calculation are written; what is missing is the second rater.
+
+Three further experiments, in priority order. The subtle-fault study is first because it is the only one that could still change the scientific answer rather than tighten an error bar. Trials 2 and 3 are last: at a 97% ceiling they would confirm what we already have, and their value is the within-instance variance that lets us claim equivalence rather than similarity.
+
+If asked about compute: trial 1 was 156 runs and about two hours of wall time on one workstation. The three outstanding studies are roughly four times that.
+
+Likely questions and the short answers:
+- "Isn't a null result bad?" No — we can explain the mechanism and we proved the instrument works. An unexplained null would be bad.
+- "Why only 52 of 84?" Development split; budgets were tuned on it, so testing there would be circular.
+- "Why not just add harder circuits?" Complexity does not predict difficulty, r = +0.10. We measured it.
+- "How do you know the grader is right?" The oracle passes 52 of 52.</aside>
+</section>

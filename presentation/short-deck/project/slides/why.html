@@ -1,0 +1,50 @@
+<section id="why" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">WHY THE CONDITIONS DID NOT SEPARATE</p>
+  <h2 class="title">Every fault in the dataset is visible by reading the netlist.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>What the fuzzer actually does</h3>
+        <p class="code">scale a width, length or multiplier by<br>
+        <span class="code-hit">0.1 · 0.25 · 4 · 10</span><br><br>
+        scale a resistor or capacitor by<br>
+        <span class="code-hit">0.1 · 0.3 · 3 · 10</span><br><br>
+        <span class="code-dim">or: delete the device, flip its type,<br>rewire one terminal</span></p>
+      </div>
+      <div class="card-dark">
+        <h3>So the simulator is redundant</h3>
+        <p>A device ten times too wide is an obvious outlier among its matched siblings. The agent reads the file, sees the anomaly, fixes it. Measuring adds nothing it did not already know.</p>
+      </div>
+    </div>
+    <div class="col" style="width: 800px;">
+      <div class="card">
+        <h3>And complexity is not the problem either</h3>
+        <table>
+          <tr><th width="52%">circuit</th><th width="24%">devices</th><th width="24%">verified</th></tr>
+          <tr><td>ref_R1_bandgap</td><td class="num">39</td><td class="num">15/15</td></tr>
+          <tr><td>filter_F2_tow_thomas</td><td class="num">34</td><td class="num">30/30</td></tr>
+          <tr><td>fan_smc</td><td class="num">26</td><td class="num">19/21</td></tr>
+          <tr><td>lb_opamp_47_9</td><td class="num">24</td><td class="num">31/33</td></tr>
+          <tr><td>lb_opamp_43_9</td><td class="num">20</td><td class="num">32/33</td></tr>
+          <tr><td>bias_B1_beta_multiplier</td><td class="num">10</td><td class="num">24/24</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <p class="stat stat-lg">r = +0.10</p>
+        <p class="stat-label">correlation between device count and success rate. The largest circuit was solved perfectly; the smallest was too.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Fault count does move the number, slightly: two&#8209;fault instances verify 28/30 (93%) against 123/126 (98%) for single faults.</p>
+  <aside>About 2 minutes. This is the diagnosis, and it is what makes the null result publishable.
+
+The mechanism: look at the perturbation sizes. Ten times. A tenth. Delete the device entirely. Flip its type. Those are not subtle — a device ten times wider than its matched siblings is an obvious outlier.
+
+So the agent reads the netlist, spots the anomaly, and fixes it. The simulator is redundant because the answer is already on the page.
+
+Then kill the obvious objection before it is raised: it is not that the circuits are too simple. The correlation between device count and success is plus zero point one — essentially zero, and positive. Our 39-device bandgap was solved 15 out of 15. Our 10-device bias circuit was solved 24 out of 24.
+
+So complexity is not difficulty. Adding bigger circuits would not change the answer.
+
+The one thing that does move the number is how many faults are in one instance: 93% for two faults versus 98% for one. That points at the fix on the next slide.</aside>
+</section>

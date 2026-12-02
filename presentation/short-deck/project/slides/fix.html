@@ -1,0 +1,46 @@
+<section id="fix" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">THE FIX, WITH EVIDENCE</p>
+  <h2 class="title">Faults you cannot see by reading — and we have shown they are buildable.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>Measured on a development circuit, yesterday</h3>
+        <p class="code"><span class="code-dim">alone:</span> wDiodeTransistorNmos1 &nbsp;<span class="code-dim">PASSES</span><br>
+        <span class="code-dim">alone:</span> wNormalTransistorNmos4 &nbsp;<span class="code-dim">PASSES</span><br>
+        <span class="code-dim">alone:</span> wNormalTransistorNmos6 &nbsp;<span class="code-dim">PASSES</span><br><br>
+        <span class="code-hit">all three at 1.5× → FAILS phase margin</span></p>
+      </div>
+      <div class="card-dark">
+        <h3>Why this is the right test</h3>
+        <p>Every line looks plausible on its own. No single change breaks anything. Only the combination fails — so the fault <b>cannot be localised by reading</b>, and the agent has to measure. That is the first regime where a simulator should earn its cost.</p>
+      </div>
+    </div>
+    <div class="col" style="width: 780px;">
+      <div class="card">
+        <h3>And a finding in its own right</h3>
+        <table>
+          <tr><th width="40%">perturbation</th><th width="30%">1 fault</th><th width="30%">3 faults</th></tr>
+          <tr><td>blatant (4–10×)</td><td class="num">breaks</td><td class="num">breaks</td></tr>
+          <tr><td>subtle (1.1–1.5×)</td><td class="num">no effect</td><td class="num">breaks</td></tr>
+        </table>
+        <p style="margin-top:22px;">A single change small enough to be invisible is also too small to break an analog circuit — that margin is what good design <i>is</i>. <b>Subtlety requires multiplicity.</b></p>
+      </div>
+      <div class="card">
+        <h3>The design this gives us</h3>
+        <p>Cross <b>subtlety</b> × <b>fault count</b> × <b>composition</b> (same type vs mixed), on circuits already qualified — so no new pipeline work, and the band was tuned on a development circuit to keep held&#8209;out clean.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Exploratory, and we will label it so: these faults are designed after seeing trial 1, which the pre&#8209;registered split exists to prevent.</p>
+  <aside>About 2 minutes. This is the forward-looking slide and it answers "so what do you do about it".
+
+The probe we ran yesterday: take a development op-amp, scale three different transistor widths by 1.5 times each. Individually, every one of them still passes every spec. Together, they fail phase margin.
+
+That is the fault we cannot currently build. Every line looks plausible. Nothing is an outlier. You cannot find it by reading — you have to measure and bisect. That is the first regime where a simulator should actually pay for itself.
+
+The second point is a finding in its own right, and worth stating as one: subtlety requires multiplicity. A single change small enough to hide is too small to break the circuit, because analog designs have margin by construction. So you cannot have a subtle single fault. That is a statement about the fault space, not about our generator.
+
+The design: cross subtlety by fault count by composition — same type versus mixed. On circuits already qualified, so no new pipeline work.
+
+Be honest about the caveat, which is on the slide: these faults are designed after seeing trial 1, so they are exploratory, not pre-registered. We will label them that way. We tuned the subtlety band on a development circuit specifically so held-out stays clean.</aside>
+</section>

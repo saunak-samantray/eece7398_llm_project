@@ -1,0 +1,36 @@
+<section id="circuit-filter" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">ANATOMY · THE FILTERS</p>
+  <h2 class="title-sm">Where the specs are set by passive values, not by a feedback loop.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/9e7536003f125378ac4f81121aab01ad" alt="Schematic of filter_F2_tow_thomas: a Tow-Thomas biquad active filter built from three operational amplifier blocks with resistor and capacitor networks." style="width: 940px; height: 540px; object-fit: contain;">
+      </div>
+      <p class="shot-cap">filter_F2_tow_thomas — a Tow–Thomas biquad, 34 devices across three op-amp blocks.</p>
+    </div>
+    <div class="col" style="width: 660px;">
+      <div class="card">
+        <h3>Why these are in the set</h3>
+        <p>In an amplifier a wrong device width shifts a gain. In an RC filter a wrong capacitor moves the corner frequency <b>directly</b> — there is no loop to absorb it. That makes a different class of task from the same operators.</p>
+      </div>
+      <div class="card">
+        <h3>Two kinds</h3>
+        <p><b>F1</b> is a fourth-order Sallen–Key low-pass with a 1 MHz corner, two identical sections in series. <b>F2</b> is resonant, so it has a <b>Q</b> to get wrong as well as a frequency — four specs rather than three.</p>
+      </div>
+      <div class="card-dark">
+        <h3>Hierarchy, and what it forces</h3>
+        <p>F2 wraps <code>lb_opamp_43_9</code> as its amplifier block. A fault inside that block is literally the same netlist edit as the standalone op-amp task — which is why the two are pinned to the same side of the split.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Project-authored, with limits derived from the filter design equations rather than from one simulation declared correct.</p>
+  <aside>About 60 seconds.
+
+Why bother including filters at all, when the set is already amplifier-heavy? Because they fail differently. In an op-amp a wrong width shifts a gain that a feedback loop partly absorbs. In an RC filter the corner frequency and the stopband are properties of the passive values directly — change a capacitor and the response moves immediately, with nothing to compensate. Same fault operators, genuinely different task.
+
+F1 is a fourth-order Sallen-Key low-pass, two identical sections, judged on three specs. F2 is a Tow-Thomas biquad, which is resonant, so it has a Q to get wrong as well as a corner — four specs.
+
+The dark card is a methodology point worth making. F2 contains lb_opamp_43_9 as its amplifier block. So a fault injected inside that block is the identical netlist edit to the standalone op-amp task. If one were in development and the other held out, the agent would effectively have seen the answer. That is why they are pinned to the same side of the split — and it is the kind of leak that only shows up if you look for ancestry rather than treating circuits as independent.
+
+Both filters are ours, and their spec limits come from the design equations, not from running them once and calling the result correct.</aside>
+</section>

@@ -1,0 +1,36 @@
+<section id="fault-structural" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">CATEGORY 1 OF 4 · STRUCTURAL · 30 INSTANCES</p>
+  <h2 class="title-sm">A device is deleted, or its channel type is flipped.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/2fc8e80da70a2f6328ee8c2bb9423c4c" alt="Schematic of the bias reference with its diode-connected load device removed, shown greyed and dashed with a cross where it used to sit." style="width: 900px; height: 520px; object-fit: contain;">
+      </div>
+      <p class="shot-cap">bias_B1 · rb4-struct-remove-diode-load — the most used recipe in the set, 10 instances</p>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="card">
+        <h3>What the device did</h3>
+        <p>The diode-connected device is what turns a current into the gate voltage a mirror needs. It is the reference half of the mirror pair.</p>
+      </div>
+      <div class="card">
+        <h3>What its loss does</h3>
+        <p>With nothing setting that gate voltage, every branch downstream loses its operating point. The failure is not subtle and it is not local — it propagates to everything the mirror feeds.</p>
+      </div>
+      <div class="card-dark">
+        <h3>How to read the mark</h3>
+        <p>A deleted device stays <b>in place</b>, grey and dashed with a ✗, rather than leaving a gap. You can see what is missing instead of inferring it from empty space.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">The mark comes from diffing the faulty netlist against the reference, not from the fault's label. The build fails if the diff disagrees with the recorded target.</p>
+  <aside>About 45 seconds each for these four slides. Point at the mark, say what the device did, say what breaks.
+
+Here: the diode-connected device is the reference half of a current mirror. Its job is to turn a current into the gate voltage that the mirror's output devices copy. Delete it and there is nothing setting that voltage, so every branch the mirror feeds loses its operating point.
+
+Note this is not a local failure. The break is in one device; the symptom is everywhere downstream. That is characteristic of analog faults and it is why localisation is a real task rather than a lookup.
+
+On the drawing convention, which applies to all four: the deleted device stays in place, greyed and dashed with a cross, instead of vanishing. If it simply disappeared you would have to infer what was missing from a gap in the layout. This way you can see it.
+
+And the provenance point, on the footer: the marks come from diffing the faulty netlist against the reference, not from reading the fault's label. If the diff disagreed with what the instance record claims was targeted, the release build fails. So the picture cannot lie about what the fault did.</aside>
+</section>

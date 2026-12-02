@@ -1,0 +1,41 @@
+<section id="contributions" data-transition="fade">
+  <p class="eyebrow">WHAT THIS PROJECT CONTRIBUTES</p>
+  <h2 class="title">Four things, three of which outlive the experiment's result.</h2>
+  <div class="body">
+    <div class="steps">
+      <div class="step">
+        <p class="step-n">01</p>
+        <h3>A reversible-fault benchmark</h3>
+        <p>10 qualified analog circuits, 84 fault instances, each a hash-checked patch that restores the reference byte-for-byte. Usable by anyone, with or without our agent.</p>
+      </div>
+      <div class="step">
+        <p class="step-n">02</p>
+        <h3>A grading protocol that separates repair from overfitting</h3>
+        <p>Disclosed specs at nine corners, plus a hidden suite the agent never sees. A netlist that games the visible numbers is caught and counted separately.</p>
+      </div>
+      <div class="step">
+        <p class="step-n">03</p>
+        <h3>A solvability proof per task</h3>
+        <p>The oracle applies the exact inverse patch and must verify. All 52 held-out instances pass, so a failure is the agent's, never the task's.</p>
+      </div>
+      <div class="step">
+        <p class="step-n">04</p>
+        <h3>The experimental result</h3>
+        <p>Simulator access does not change the verified repair rate on this fault set — with a measured mechanism for why, and a demonstrated construction that would test it properly.</p>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 38px;">
+    <div class="card-dark grow">
+      <h3>Why the ordering matters</h3>
+      <p>Contribution 4 is a null. Contributions 1–3 are the reason it is a <b>trustworthy</b> null rather than an uninformative one: the tasks are provably solvable, the grader provably discriminates, and we can say exactly which property of the fault set produced the outcome.</p>
+    </div>
+  </div>
+  <aside>This slide exists to stop the whole project being judged on the null result alone.
+
+Four contributions. The first three are artefacts and methods that stand on their own: a reusable benchmark, a grading protocol that distinguishes a real repair from one that games the visible numbers, and a per-task solvability proof.
+
+The fourth is the experimental finding, which is a null.
+
+The ordering is the argument, and the dark card says it: the first three are what make the fourth trustworthy rather than uninformative. Anyone can report "no difference". Reporting "no difference, on tasks we proved are all solvable, with a grader we proved discriminates, for this measured reason" is a different claim.</aside>
+</section>

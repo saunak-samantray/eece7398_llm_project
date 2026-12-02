@@ -1,0 +1,46 @@
+<section id="conditions" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">THE PROTOCOL · THREE CONDITIONS</p>
+  <h2 class="title">Identical task set, identical budget, identical grader. Only the feedback differs.</h2>
+  <div class="body">
+    <table>
+      <tr><th width="10%">&nbsp;</th><th width="34%">tools the agent is given</th><th width="56%">what it learns from a call</th></tr>
+      <tr>
+        <td class="num">A</td>
+        <td><code>Read</code> <code>Edit</code> <code>Write</code></td>
+        <td>Nothing. No Bash tool at all, so it <b>cannot</b> reach a simulator — a stronger guarantee than instructing it not to.</td>
+      </tr>
+      <tr>
+        <td class="num">B</td>
+        <td>+ <code>Bash(python3 simulate.py)</code></td>
+        <td>Raw ngspice status and the measured values, as the simulator prints them. No targets, no verdict.</td>
+      </tr>
+      <tr>
+        <td class="num">C</td>
+        <td>+ <code>Bash(python3 simulate.py)</code></td>
+        <td>The same measurements as a table: metric, value, target, signed deviation, PASS or FAIL per spec.</td>
+      </tr>
+    </table>
+  </div>
+  <div class="row" style="margin-top: 36px;">
+    <div class="card grow">
+      <h3>Held constant across all three</h3>
+      <p>Same 52 instances · same prompt · same model · 5 candidate netlists · 900 s wall cap · 120,000-token monitored threshold · <code>WebFetch</code>, <code>WebSearch</code> and sub-agents disallowed, so every task is offline and comparable</p>
+    </div>
+    <div class="card-dark" style="width: 640px;">
+      <h3>B versus C isolates <i>format</i></h3>
+      <p>Both get one simulator call per candidate and the same underlying numbers. The only difference is whether the agent must interpret raw output or is handed the comparison.</p>
+    </div>
+  </div>
+  <p class="footnote">Condition A's agent runs with no Bash tool in its allowlist — isolation by capability, not by instruction.</p>
+  <aside>About 75 seconds.
+
+Three conditions. Everything is held constant except what the agent can observe.
+
+Condition A is the important design detail. It does not have a Bash tool at all — the tool allowlist is Read, Edit, Write. So it is not instructed to avoid the simulator, it is incapable of reaching one. That is a much stronger guarantee, and it is worth saying because "we told it not to" would be a reasonable thing for someone to doubt.
+
+B and C both get exactly one simulator call per candidate and the same underlying measurements. The only difference between them is presentation: B gets raw ngspice output with no targets and no verdict; C gets a table with the metric, the value, the target, the signed deviation and a PASS or FAIL.
+
+So A versus B isolates access, and B versus C isolates format. That is the whole design.
+
+Everything else is pinned: same instances, same prompt, same model, five candidates, 900 seconds, a 120,000-token monitored threshold. Web search, web fetch and sub-agents are disallowed, so every task runs offline and no run can be helped by something another run found.</aside>
+</section>

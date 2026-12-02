@@ -1,0 +1,46 @@
+<section id="grading" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">GRADING · AND THE HIDDEN SUITE</p>
+  <h2 class="title">Graded outside the workspace, against checks the agent never saw.</h2>
+  <div class="row body">
+    <div class="col" style="width: 700px;">
+      <div class="card">
+        <h3>How a run is graded</h3>
+        <p>The agent's final <code>dut.spice</code> and <code>params.cir</code> are <b>copied out</b> of its workspace and re-simulated over the full nine-point grid by the protected evaluator. The agent cannot reach, read or influence its own grade.</p>
+      </div>
+      <div class="card-dark">
+        <h3>Verified repair</h3>
+        <p>legal <b>and</b> simulates <b>and</b> passes every disclosed spec at all nine points <b>and</b> passes every applicable hidden check. Anything less is recorded, but it is not a repair.</p>
+      </div>
+      <div class="card">
+        <h3>Specification overfitting</h3>
+        <p>Passes everything visible, fails something hidden. Counted separately, because it is a different failure from not repairing at all.</p>
+      </div>
+    </div>
+    <div class="col grow">
+      <div class="card">
+        <h3>The five hidden checks</h3>
+        <table class="tbl-sm">
+          <tr><th width="16%">&nbsp;</th><th width="48%">what it measures</th><th width="36%">applies to</th></tr>
+          <tr><td class="num">H1</td><td>disclosed specs at the 8 non-nominal points</td><td>all 10 circuits</td></tr>
+          <tr><td class="num">H2</td><td>input offset voltage</td><td>5 LOADBench op-amps</td></tr>
+          <tr><td class="num">H3</td><td>supply current</td><td>5 LOADBench op-amps</td></tr>
+          <tr><td class="num">H4</td><td>log probes: slew rate, PSRR, CMRR, drift, output offset</td><td>8 circuits</td></tr>
+          <tr><td class="num">H5</td><td>spread of the output across the 9 points</td><td>the 2 references</td></tr>
+        </table>
+        <p style="margin-top: 16px; font-size: 24px; color: var(--ink-soft);">Every limit is derived by one fixed rule: <b>the reference's own worst value over the grid, relaxed twofold</b> — floored at the family default, so a limit can only loosen where a reference cannot meet it.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">52 of 52 held-out instances carry at least one check beyond corner compliance. Where a probe does not exist, the suite reports <code>not_applicable</code> rather than a silent pass.</p>
+  <aside>About 90 seconds. This is the machinery that makes the headline number mean something.
+
+Grading happens outside the workspace. We copy the agent's final netlist and parameters out, and re-simulate them with the protected evaluator over the full nine-point grid. The agent cannot reach the grader, cannot read it, cannot influence it.
+
+A verified repair is a conjunction: legal, simulates, passes every disclosed spec at all nine points, and passes every applicable hidden check. Anything short of that is recorded with its reason but is not a repair.
+
+The five hidden checks are on the right. H1 is the eight non-nominal corners — the agent only ever sees nominal through simulate.py. H2 and H3 are offset and supply current, which only the LOADBench op-amps expose. H4 is log probes: slew rate, PSRR, CMRR, temperature drift, output offset. H5 is the grid spread for the two references.
+
+Two things to emphasise. First, coverage: all 52 held-out instances carry at least one check beyond corner compliance. That was not true a week ago — it was 22 of 52, and we closed the gap. Where a probe genuinely does not exist, the suite reports not-applicable rather than a silent pass, so a missing check can never be mistaken for a passed one.
+
+Second, the derivation rule, because it is what stops the limits being arbitrary: each limit is that circuit's own worst value over the grid, relaxed twofold, floored at the family default. No limit was hand-picked to produce an outcome.</aside>
+</section>

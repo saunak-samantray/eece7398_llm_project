@@ -1,0 +1,51 @@
+<section id="pipeline" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">HOW THE BENCHMARK WAS BUILT</p>
+  <h2 class="title">Five stages. Nothing downstream trusts anything upstream.</h2>
+  <div class="body">
+    <div class="steps">
+      <div class="step">
+        <p class="step-n">STAGE 1</p>
+        <h3>Screen</h3>
+        <p>Run every candidate's checked-in default in a disposable copy. A suite entry that does not even run its own example is discarded before any effort goes into it.</p>
+      </div>
+      <div class="step">
+        <p class="step-n">STAGE 2</p>
+        <h3>Select</h3>
+        <p>Record each survivor's source, revision and licence — every field read from a repository file, never from memory.</p>
+      </div>
+      <div class="step">
+        <p class="step-n">STAGE 3</p>
+        <h3>Qualify</h3>
+        <p>Sweep nine supply/temperature points. A circuit must pass every disclosed spec at all nine before it can host a fault.</p>
+      </div>
+      <div class="step">
+        <p class="step-n">STAGE 4</p>
+        <h3>Inject</h3>
+        <p>Generate candidate faults, put each through four gates, and freeze what survives with per-circuit checksums.</p>
+      </div>
+      <div class="step">
+        <p class="step-n">STAGE 5</p>
+        <h3>Evaluate</h3>
+        <p>Build an isolated workspace per task, run the agent, grade a clean copy outside that workspace.</p>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 36px;">
+    <div class="card grow">
+      <h3>Four circuits are ours, six are upstream</h3>
+      <p>Five two-stage op-amps and a multi-stage amplifier come from LOADBench and AnalogGym. The two active filters, the bias reference and the bandgap are project-authored, with their limits derived from design equations rather than from a simulation we then declared correct.</p>
+    </div>
+    <div class="card-dark grow">
+      <h3>Each stage re-derives what it needs</h3>
+      <p>Stage 4 refuses to emit anything if the reference does not pass stage 3's grid when it re-runs it. The audit scripts recompute every published number rather than reading the manifest. A single stale file cannot propagate.</p>
+    </div>
+  </div>
+  <p class="footnote">10 circuits qualified · 131 fault candidates generated · 84 accepted and frozen</p>
+  <aside>Walk the five stages quickly — about fifteen seconds each.
+
+The design principle is in the dark card and it is worth stating explicitly: nothing downstream trusts anything upstream. Stage 4 does not take stage 3's word that a circuit qualifies; it re-runs the grid and aborts if the reference fails. The audit scripts recompute every number in the manifest rather than reading it.
+
+That matters because this is a dataset whose value is entirely its trustworthiness. If a reference silently stopped passing after a PDK change, every fault built on it would be meaningless, and nothing in the files would say so.
+
+On provenance: six circuits are upstream — five LOADBench op-amps and the AnalogGym multi-stage amplifier. Four are ours: two filters, the bias reference, the bandgap. For the project-authored ones the spec limits come from design equations, not from running the circuit once and declaring whatever it did to be correct.</aside>
+</section>

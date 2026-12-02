@@ -1,0 +1,57 @@
+<section id="results-break" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">THE SAME RESULT, CUT FOUR WAYS</p>
+  <h2 class="title">Nothing separates. Including the dimensions designed to.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>By difficulty tier</h3>
+        <table class="tbl-sm">
+          <tr><th width="34%">&nbsp;</th><th width="22%">A</th><th width="22%">B</th><th width="22%">C</th></tr>
+          <tr><td>easy (29)</td><td class="num">27/29</td><td class="num">28/29</td><td class="num">27/29</td></tr>
+          <tr><td>medium (13)</td><td class="num">13/13</td><td class="num">13/13</td><td class="num">13/13</td></tr>
+          <tr><td>hard (10)</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>By fault category</h3>
+        <table class="tbl-sm">
+          <tr><th width="34%">&nbsp;</th><th width="22%">A</th><th width="22%">B</th><th width="22%">C</th></tr>
+          <tr><td>structural</td><td class="num">20/20</td><td class="num">20/20</td><td class="num">20/20</td></tr>
+          <tr><td>parameter</td><td class="num">13/14</td><td class="num">13/14</td><td class="num">14/14</td></tr>
+          <tr><td>connectivity</td><td class="num">8/8</td><td class="num">8/8</td><td class="num">7/8</td></tr>
+          <tr><td>combined</td><td class="num">9/10</td><td class="num">10/10</td><td class="num">9/10</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="col" style="width: 720px;">
+      <div class="card">
+        <h3>By circuit</h3>
+        <table class="tbl-sm">
+          <tr><th width="46%">&nbsp;</th><th width="18%">A</th><th width="18%">B</th><th width="18%">C</th></tr>
+          <tr><td>bias_B1</td><td class="num">8/8</td><td class="num">8/8</td><td class="num">8/8</td></tr>
+          <tr><td>ref_R1_bandgap</td><td class="num">5/5</td><td class="num">5/5</td><td class="num">5/5</td></tr>
+          <tr><td>filter_F2</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
+          <tr><td>lb_opamp_43_9</td><td class="num">11/11</td><td class="num">11/11</td><td class="num">10/11</td></tr>
+          <tr><td>lb_opamp_47_9</td><td class="num">10/11</td><td class="num">11/11</td><td class="num">10/11</td></tr>
+          <tr><td>fan_smc</td><td class="num">6/7</td><td class="num">6/7</td><td class="num">7/7</td></tr>
+        </table>
+      </div>
+      <div class="card-dark">
+        <h3>The tier labels are not wrong — they are measuring the wrong thing</h3>
+        <p><b>Hard is 10/10 and medium is 13/13</b>; the only misses are in <i>easy</i>. Our labels encode how heavily a fault perturbs the circuit, which turns out not to predict whether an agent can repair it.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">Every cell in every cut is at or near ceiling. A design cannot separate conditions when every condition solves nearly everything.</p>
+  <aside>About 90 seconds. The point of this slide is that the flatness is not an artefact of how we aggregated.
+
+Cut the same 156 runs four ways — by difficulty, by category, by circuit, by condition — and every cell is at or near ceiling.
+
+Spend the time on the dark card, because it is a genuine finding about our own dataset. Our difficulty labels are inverted against the outcome: hard is ten out of ten, medium is thirteen out of thirteen, and every single miss is in the easy tier.
+
+That is not the labels being wrong so much as them measuring the wrong thing. They encode how heavily a fault perturbs the circuit — how far off spec it pushes it, at how many corners. That is a reasonable definition of severity, and it turns out to be unrelated to whether an agent can localise and repair the fault. A fault can wreck the circuit completely and still be trivially findable; that is in fact the typical case here.
+
+Worth reporting as a Part 1 result in its own right: severity is not difficulty, and a benchmark that labels tiers by perturbation magnitude is not labelling agent difficulty.
+
+If asked about the category cut: structural is twenty out of twenty in all three conditions, and connectivity — the category you would most expect to need measurement — is eight of eight in A and B.</aside>
+</section>

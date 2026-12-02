@@ -1,0 +1,32 @@
+<section id="circuits-table" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">THE TEN CIRCUITS</p>
+  <h2 class="title">Four families, 9 to 39 devices, two orders of magnitude in simulation cost.</h2>
+  <div class="body">
+    <table>
+      <tr>
+        <th width="28%">circuit</th><th width="22%">family</th><th width="12%">devices</th>
+        <th width="16%">split</th><th width="10%">faults</th><th width="12%">specs</th>
+      </tr>
+      <tr><td class="num">lb_opamp_1_1</td><td>two-stage op-amp</td><td class="num">9</td><td>development</td><td class="num">9</td><td class="num">4</td></tr>
+      <tr><td class="num">lb_opamp_8_7</td><td>two-stage op-amp</td><td class="num">9</td><td>development</td><td class="num">9</td><td class="num">4</td></tr>
+      <tr><td class="num">lb_opamp_33_7</td><td>two-stage op-amp</td><td class="num">17</td><td>development</td><td class="num">7</td><td class="num">4</td></tr>
+      <tr><td class="num">filter_F1_sallen_key_lp4</td><td>active filter</td><td class="num">21</td><td>development</td><td class="num">7</td><td class="num">3</td></tr>
+      <tr><td class="num">lb_opamp_43_9</td><td>two-stage op-amp</td><td class="num">20</td><td>held out</td><td class="num">11</td><td class="num">4</td></tr>
+      <tr><td class="num">lb_opamp_47_9</td><td>two-stage op-amp</td><td class="num">24</td><td>held out</td><td class="num">11</td><td class="num">4</td></tr>
+      <tr><td class="num">fan_smc</td><td>multi-stage amplifier</td><td class="num">26</td><td>held out</td><td class="num">7</td><td class="num">3</td></tr>
+      <tr><td class="num">filter_F2_tow_thomas</td><td>active filter</td><td class="num">34</td><td>held out</td><td class="num">10</td><td class="num">4</td></tr>
+      <tr><td class="num">bias_B1_beta_multiplier</td><td>bias reference</td><td class="num">10</td><td>held out</td><td class="num">8</td><td class="num">2</td></tr>
+      <tr><td class="num">ref_R1_bandgap</td><td>voltage reference</td><td class="num">39</td><td>held out</td><td class="num">5</td><td class="num">2</td></tr>
+    </table>
+  </div>
+  <p class="footnote">32 instances across 4 development designs · 52 instances across 6 held-out designs · 84 total</p>
+  <aside>Do not read this table out. Point at three things and move on.
+
+One: the four families. Five two-stage op-amps, one multi-stage amplifier, two active filters, two reference circuits. Amplifiers dominate because that is what the public benchmarks contain, but the references and filters break in genuinely different ways — a filter's response is set by its passive values directly, with no feedback loop to absorb an error.
+
+Two: the device counts run from 9 to 39, a four-fold spread. Remember that, because later we show it does not predict difficulty at all.
+
+Three: the split. Four designs for development, six held back, carrying 52 of the 84 instances.
+
+Two details if asked. The fault counts differ because they are what survived the four acceptance gates — the bandgap yields only five because it is so tightly balanced that most mutations stop it converging rather than shifting it off spec, and a circuit that will not converge is not a debugging task. And the spec counts differ by family: op-amps are judged on gain, unity-gain frequency, phase margin and output swing; the references on an output value and a quiescent current.</aside>
+</section>

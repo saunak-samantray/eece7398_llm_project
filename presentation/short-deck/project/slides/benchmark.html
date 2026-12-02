@@ -1,0 +1,44 @@
+<section id="benchmark" data-transition="fade">
+  <p class="eyebrow">PART 1 · THE BENCHMARK</p>
+  <h2 class="title">84 faults that are guaranteed reversible and guaranteed to break something</h2>
+  <div class="row body">
+    <div class="col" style="width: 700px;">
+      <div class="card">
+        <h3>How a candidate is accepted</h3>
+        <p>1 &nbsp;the reference passes every spec at all nine supply/temperature points<br>
+           2 &nbsp;the faulty netlist still simulates but measurably fails a spec<br>
+           3 &nbsp;reversing the patch restores the reference byte&#8209;for&#8209;byte<br>
+           4 &nbsp;it is distinct from everything already kept</p>
+      </div>
+      <div class="card">
+        <h3>Rejections are kept, not discarded</h3>
+        <p>131 candidates generated, 84 accepted. 17 still passed every spec, 25 would not simulate, 4 were duplicates.</p>
+      </div>
+    </div>
+    <div class="col grow">
+      <div class="card">
+        <h3>What is broken</h3>
+        <table>
+          <tr><th width="56%">fault type</th><th width="44%">instances</th></tr>
+          <tr><td>structural — device deleted or type flipped</td><td class="num">30</td></tr>
+          <tr><td>parameter — a width, length or value changed</td><td class="num">23</td></tr>
+          <tr><td>connectivity — a terminal rewired</td><td class="num">15</td></tr>
+          <tr><td>combined — two of the above, chained</td><td class="num">16</td></tr>
+        </table>
+      </div>
+      <div class="card-dark">
+        <h3>Design&#8209;level split, drawn before any held&#8209;out run</h3>
+        <p>4 circuits / 32 instances for tuning budgets and debugging. 6 circuits / 52 instances held back for the experiment itself.</p>
+      </div>
+    </div>
+  </div>
+  <aside>About 90 seconds.
+
+The key claim: every fault is guaranteed reversible and guaranteed to break something. That is what makes it a benchmark rather than a pile of broken files.
+
+Walk the four acceptance criteria quickly. Emphasise criterion 3 — byte-for-byte reversal — because it is what lets us prove a task is solvable.
+
+Mention that we keep rejections with their reasons: 131 generated, 84 kept. That is honest reporting and someone usually asks.
+
+The split: four circuits to tune on, six held back. Drawn before any held-out run. If asked why only 52 of 84 were tested, this is the answer — the other 32 are the development split and testing on them would be circular, since the time and token budgets were derived from one of them.</aside>
+</section>

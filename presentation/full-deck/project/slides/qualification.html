@@ -1,0 +1,49 @@
+<section id="qualification" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">STAGE 3 · QUALIFICATION</p>
+  <h2 class="title">A circuit earns the right to host a fault.</h2>
+  <div class="row body">
+    <div class="col" style="width: 760px;">
+      <div class="card">
+        <h3>The nine-point grid</h3>
+        <table class="tbl-sm">
+          <tr><th width="42%">&nbsp;</th><th width="58%">values</th></tr>
+          <tr><td>supply</td><td class="num">nominal, ±5% or ±10%</td></tr>
+          <tr><td>temperature</td><td class="num">−40 °C · 27 °C · 125 °C</td></tr>
+          <tr><td>process corner</td><td class="num">tt</td></tr>
+          <tr><td>simulator</td><td class="num">ngspice 45.2, KLU</td></tr>
+        </table>
+        <p style="margin-top: 18px; font-size: 24px; color: var(--ink-soft);">Three supplies × three temperatures. The reference must pass every disclosed spec at <b>all nine</b>.</p>
+      </div>
+      <div class="card-dark">
+        <h3>Two PDKs, named per circuit</h3>
+        <p>Five op-amps need LOADBench's continuous (unbinned) SKY130 models; the rest use pinned open_pdks <span class="num">54435919</span>. Mixing them silently would change every measurement, so each circuit names which it requires, in its testbench and its spec file.</p>
+      </div>
+    </div>
+    <div class="col grow">
+      <div class="card">
+        <h3>What qualification costs</h3>
+        <table class="tbl-sm">
+          <tr><th width="62%">circuit</th><th width="38%">one sweep</th></tr>
+          <tr><td>fan_smc</td><td class="num">46 min</td></tr>
+          <tr><td>bias_B1_beta_multiplier</td><td class="num">18 min</td></tr>
+          <tr><td>ref_R1_bandgap</td><td class="num">9 min</td></tr>
+          <tr><td>lb_opamp_47_9</td><td class="num">2.7 min</td></tr>
+          <tr><td>lb_opamp_43_9</td><td class="num">2.1 min</td></tr>
+          <tr><td>filter_F2_tow_thomas</td><td class="num">6 s</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Why this number governs everything after it</h3>
+        <p>ngspice is single-threaded, so grading one repaired <code>fan_smc</code> costs 46 minutes of one core. The evaluation's worker count, its timeouts and its scheduling are all consequences of this table.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">A reference that stops passing its grid aborts fault generation rather than producing tasks built on a broken circuit.</p>
+  <aside>Two things to land here.
+
+First, the grid. Three supplies by three temperatures at the typical process corner, under ngspice 45.2. A circuit has to pass every disclosed spec at all nine points before it can host a fault. If a reference ever stops passing, generation aborts rather than quietly producing tasks built on a broken circuit.
+
+Second, the cost table, which matters more than it looks. ngspice is single-threaded, so one nine-point sweep of fan_smc is 46 minutes of one CPU core. Everything in the evaluation harness — how many workers we run, how long a grading may take before we call it stuck, which jobs we start first — falls out of this table. It is also why three of our five non-verifications are timeouts on exactly these slow circuits.
+
+On the two PDKs: five op-amps need LOADBench's continuous models, the rest use a pinned open_pdks revision. These are not interchangeable, so each circuit names which it needs in both its testbench and its spec file. Mixing them would silently change every measurement in the dataset.</aside>
+</section>

@@ -1,0 +1,41 @@
+<section id="isolation" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">ISOLATION · WHAT THE AGENT CANNOT SEE</p>
+  <h2 class="title">The leak check looks for the answer itself, not for keywords.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>The workspace, in full</h3>
+        <p class="code"><span class="code-dim">dut.spice</span> &nbsp;&nbsp;&nbsp;&nbsp;the faulty netlist<br>
+        <span class="code-dim">params.cir</span> &nbsp;&nbsp;&nbsp;its parameters<br>
+        <span class="code-dim">spec.json</span> &nbsp;&nbsp;&nbsp;&nbsp;the disclosed specs only<br>
+        <span class="code-dim">TASK.md</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rules and edit budget<br>
+        <span class="code-dim">simulate.py</span> &nbsp;&nbsp;B and C only<br>
+        <span class="code-dim">diagnosis.jsonl</span> &nbsp;empty, to append to</p>
+      </div>
+      <div class="card-dark">
+        <h3>Checked on every workspace built</h3>
+        <p>Not once at design time — on all 156 workspaces, every run, before the agent starts and again after.</p>
+      </div>
+    </div>
+    <div class="col" style="width: 760px;">
+      <div class="card">
+        <h3>What it asserts</h3>
+        <p>No testbench, evaluator, grader, hidden-test module, task config or instance record is present.<br><br>The <b>pre-fault line</b> — the literal answer — appears nowhere as a line in any readable file.<br><br>No reference hash, no reference netlist content, no hidden-test field name.</p>
+      </div>
+      <div class="card">
+        <h3>A whole-line comparison, deliberately</h3>
+        <p>A substring test false-positives on every parameter fault: <code>…Pmos6=1</code> is a prefix of the faulty <code>…Pmos6=10</code>. Comparing whole stripped lines is what makes the check usable.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">A leak aborts the entire run rather than being recorded as one failed task — it is systematic by construction, so one leak is all of that circuit's.</p>
+  <aside>About 75 seconds.
+
+The workspace holds six things and nothing else: the faulty netlist, its parameters, the disclosed specs, the task rules, the simulator wrapper in B and C only, and an empty diagnosis file to append to.
+
+The leak check is the interesting part, and the design choice worth explaining is that it looks for the actual secrets rather than for keywords. It asserts that no testbench, evaluator, grader, hidden-test module or instance record is present. It asserts that the pre-fault line — the literal answer — does not appear as a line in any file the agent can read. And it asserts no reference hash, no reference netlist content, no hidden-test field name.
+
+The whole-line comparison is a detail we got wrong first and had to fix. A naive substring test false-positives on every single parameter fault, because the reference line ending in Pmos6=1 is a prefix of the faulty line ending Pmos6=10. Comparing whole stripped lines is what makes the check usable at all.
+
+And the footer is a design decision we made late and deliberately. A leak aborts the entire run. It does not get recorded as one failed task, because a leak is systematic — the workspace is built identically for every instance, so a leak in one is a leak in all of that circuit's. Filing it as an ordinary failure would have quietly removed the contaminated circuit from the results with nothing left to say why.</aside>
+</section>

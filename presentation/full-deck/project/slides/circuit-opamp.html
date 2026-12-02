@@ -1,0 +1,36 @@
+<section id="circuit-opamp" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">ANATOMY · THE DOMINANT FAMILY</p>
+  <h2 class="title-sm">Five of the ten are two-stage op-amps sharing one skeleton.</h2>
+  <div class="row body">
+    <div class="col" style="width: 660px;">
+      <div class="card">
+        <h3>The skeleton</h3>
+        <p>A current into <code>ibias</code> becomes a gate voltage at a diode-connected device. That voltage biases a tail current source. The tail feeds a differential pair whose signal current lands in a mirror load. A second common-source stage drives the output, with a Miller capacitor across it setting the dominant pole.</p>
+      </div>
+      <div class="card-dark">
+        <h3>Why that matters for fault injection</h3>
+        <p>Those roles — tail, mirror, diode load, compensation — are where the circuit is fragile, and they are what the hand-written fault recipes target. The same recipe applied to five different implementations gives five genuinely different tasks.</p>
+      </div>
+      <div class="card">
+        <h3>How they differ</h3>
+        <p><code>1_1</code> PMOS pair, Miller · <code>8_7</code> the NMOS dual · <code>33_7</code> cascoded tail and load · <code>43_9</code> folded cascode, highest gain · <code>47_9</code> folded cascode plus cascoded load, deepest stack</p>
+      </div>
+    </div>
+    <div class="col grow">
+      <div class="shot">
+        <img src="/_blob/a42308910195dc11018d8b0e9b645160" alt="Schematic of lb_opamp_43_9: a two-stage CMOS operational amplifier with a folded-cascode first stage, PMOS differential input pair, and a common-source output stage." style="width: 940px; height: 560px; object-fit: contain;">
+      </div>
+      <p class="shot-cap">lb_opamp_43_9 — 20 devices, 75 dB gain. Drawn from the netlist, then read back and checked against it.</p>
+    </div>
+  </div>
+  <p class="footnote">Rounded tags are named nets: two tags with the same name are the same wire, which keeps a twenty-device amplifier free of crossing lines.</p>
+  <aside>About 90 seconds. This is where a circuits person in the room decides whether to take the work seriously, so be precise.
+
+Walk the signal path on the schematic: bias current in at the left, diode-connected device turns it into a gate voltage, that voltage sets the tail, the tail feeds the differential pair, the pair's signal current goes into the mirror load, the second stage drives the output, and the compensation capacitor sits across that second stage.
+
+The point of the dark card: those four roles — tail, mirror, diode load, compensation — are exactly where an analog circuit is fragile, and they are what our hand-written recipes target. Applying one recipe across five different implementations of the same architecture gives five genuinely different tasks, not five copies.
+
+On the drawing itself: only the placement of devices was chosen by hand. Every pin, every net and every wire is read out of the netlist when the image is built, and a checker then reads the finished drawing back and refuses it unless it matches device for device and net for net. So the schematics are exactly as trustworthy as the netlists.
+
+If asked about the tags: rounded boxes are named nets. Two tags with the same name are the same wire. That is how a twenty-device amplifier stays readable without crossing lines everywhere.</aside>
+</section>

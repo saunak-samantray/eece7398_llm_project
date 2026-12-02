@@ -1,0 +1,48 @@
+<section id="design-next" class="pad-footnote" data-transition="fade">
+  <p class="eyebrow">THE EXPERIMENT THIS POINTS TO</p>
+  <h2 class="title">Cross subtlety with multiplicity, on circuits already qualified.</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card">
+        <h3>The design</h3>
+        <table class="tbl-sm">
+          <tr><th width="34%">factor</th><th width="66%">levels</th></tr>
+          <tr><td>subtlety</td><td>blatant (4–10×) · subtle (1.5×, harmless alone)</td></tr>
+          <tr><td>fault count</td><td>1 · 2 · 3</td></tr>
+          <tr><td>composition</td><td>same category · mixed category</td></tr>
+        </table>
+        <p style="margin-top: 18px; font-size: 24px; color: var(--ink-soft);">Crossed with conditions A, B and C. The subtle × 1 cell is empty <b>by construction</b>, and reporting that is part of the result.</p>
+      </div>
+      <div class="card-dark">
+        <h3>The prediction it tests</h3>
+        <p>Condition A should degrade <b>fastest</b> as faults become subtle, because reading stops working first. If A falls and B and C hold, the conditions separate — and we learn <i>why</i> rather than merely <i>whether</i>.</p>
+      </div>
+    </div>
+    <div class="col" style="width: 700px;">
+      <div class="card">
+        <h3>What it reuses</h3>
+        <p>Circuits already qualified · the frozen patch engine · the same grader and hidden suite · the same budgets. <b>No new pipeline work</b> — the generator needs one new acceptance check and a composition control.</p>
+      </div>
+      <div class="card">
+        <h3>The one new check</h3>
+        <p>Each part of a chain must be verified <b>harmless on its own</b>, which costs n+1 simulations per candidate instead of one.</p>
+      </div>
+      <div class="card">
+        <h3>Stated as exploratory</h3>
+        <p>These faults are designed after seeing trial 1, so they are not pre-registered. We will label them that way rather than present them as if the hypothesis had always been this one.</p>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">156 further runs — the same size as trial 1, on the same circuits, with the same grader.</p>
+  <aside>About 90 seconds.
+
+The design is a factorial: subtlety by fault count by composition, crossed with the three conditions.
+
+Two details that make it honest. The subtle-by-one-fault cell is empty by construction — we showed on the previous slide that a single subtle change cannot break these circuits — and reporting that empty cell is part of the result, not a gap to hide. And the whole thing is exploratory: these faults are designed after seeing trial 1, so they are not pre-registered, and we will say so rather than presenting them as though the hypothesis had always been this one.
+
+The prediction is in the dark card, and it is falsifiable, which is the point. Condition A should degrade fastest as faults become subtle, because reading stops working before measuring does. If A falls while B and C hold, the conditions separate — and we would have learned why simulator feedback matters, not merely whether.
+
+If they do not separate even there, that is a much stronger null than the one we have now, because it would survive the obvious objection.
+
+Practically it is cheap: same circuits, same patch engine, same grader, same budgets. The generator needs a composition control and one new acceptance check — each part of a chain verified harmless on its own, which costs n+1 simulations per candidate rather than one. 156 runs, the same size as trial 1.</aside>
+</section>

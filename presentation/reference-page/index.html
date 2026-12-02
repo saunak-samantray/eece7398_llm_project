@@ -1,0 +1,673 @@
+<title>Analog Fault Benchmark</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: a single reading column with full-bleed schematic plates and a sticky section rail. */
+:root {
+  --bg: #FAFAF7;
+  --surface: #FFFFFF;
+  --band: #F0F1EC;
+  --fg: #16202B;
+  --fg-dim: #53616F;
+  --accent: #1F6B7D;
+  --accent-soft: #D9E8EC;
+  --fault: #A8422A;
+  --fault-soft: #F2DFD9;
+  --line: #DBDED6;
+  --sans: "IBM Plex Sans", "Segoe UI", Verdana, sans-serif;
+  --mono: "IBM Plex Mono", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171D;
+    --surface: #18202A;
+    --band: #141B23;
+    --fg: #DEE5EA;
+    --fg-dim: #94A3B1;
+    --accent: #6FB8CA;
+    --accent-soft: #1E323B;
+    --fault: #E08763;
+    --fault-soft: #3A251E;
+    --line: #27323D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171D;
+  --surface: #18202A;
+  --band: #141B23;
+  --fg: #DEE5EA;
+  --fg-dim: #94A3B1;
+  --accent: #6FB8CA;
+  --accent-soft: #1E323B;
+  --fault: #E08763;
+  --fault-soft: #3A251E;
+  --line: #27323D;
+  color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); line-height: 1.6; }
+.wrap {
+  max-width: 980px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+h1, h2, h3, h4 { font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.22; }
+p { margin: 0; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--mono); font-size: 0.92em; }
+
+/* ---------- masthead ---------- */
+.hero {
+  background: var(--band);
+  border-bottom: 1px solid var(--line);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+}
+.hero .wrap { padding-block: calc(env(safe-area-inset-top, 0px) + 3.2rem) 2.6rem; }
+.kicker {
+  font-family: var(--mono); font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.14em; color: var(--accent); margin-bottom: 1rem;
+}
+h1 { font-size: clamp(2rem, 5.2vw, 3.1rem); letter-spacing: -0.02em; }
+.standfirst { font-size: clamp(1rem, 2.1vw, 1.18rem); color: var(--fg-dim); max-width: 60ch; margin-top: 1.1rem; }
+.counts { display: flex; flex-wrap: wrap; gap: 1.6rem 2.6rem; margin-top: 2.2rem; }
+.count-n { font-family: var(--mono); font-weight: 600; font-size: 1.85rem; font-variant-numeric: tabular-nums; }
+.count-l { font-size: 0.82rem; color: var(--fg-dim); letter-spacing: 0.04em; }
+
+/* ---------- section rail ---------- */
+nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg);
+}
+nav .wrap { display: flex; gap: 1.5rem; overflow-x: auto; padding-block: 0.85rem; }
+nav a {
+  font-family: var(--mono); font-size: 0.8rem; text-decoration: none;
+  color: var(--fg-dim); white-space: nowrap;
+}
+nav a:hover { color: var(--accent); }
+
+section { padding-block: 3.4rem; border-bottom: 1px solid var(--line); }
+.sec-head { margin-bottom: 2rem; }
+.sec-head h2 { font-size: clamp(1.4rem, 3.4vw, 1.9rem); letter-spacing: -0.01em; }
+.sec-head p { color: var(--fg-dim); margin-top: 0.7rem; max-width: 62ch; }
+
+/* ---------- circuits ---------- */
+.circuit { display: grid; gap: 1.4rem; padding-block: 2.2rem; border-top: 1px solid var(--line); }
+.circuit:first-of-type { border-top: none; padding-top: 0; }
+.circuit-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.7rem 1rem; }
+.circuit-head h3 { font-family: var(--mono); font-size: 1.12rem; }
+.tag {
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.05em;
+  padding: 0.2rem 0.55rem; border-radius: 3px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.tag-held { background: var(--fault-soft); color: var(--fault); }
+.circuit-grid { display: grid; grid-template-columns: 1fr; gap: 1.4rem; }
+@media (min-width: 760px) { .circuit-grid { grid-template-columns: 1.05fr 1fr; align-items: start; } }
+.circuit-text { min-width: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+.circuit-text p { font-size: 0.95rem; }
+.what { color: var(--fg); }
+.how { color: var(--fg-dim); }
+.specs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.spec {
+  font-family: var(--mono); font-size: 0.74rem;
+  padding: 0.18rem 0.5rem; border: 1px solid var(--line); border-radius: 3px;
+  color: var(--fg-dim);
+}
+
+/* Schematics carry a baked-in white ground, so they sit on their own light plate in both
+   themes rather than appearing as a bright rectangle floating on a dark page. */
+.plate {
+  background: #FFFFFF; border: 1px solid var(--line); border-radius: 6px;
+  padding: 0.7rem; min-width: 0; overflow-x: auto;
+}
+.plate img { display: block; width: 100%; height: auto; max-width: 100%; }
+.plate-cap {
+  font-family: var(--mono); font-size: 0.72rem; color: var(--fg-dim);
+  margin-top: 0.6rem; padding-inline: 0.1rem;
+}
+
+/* ---------- fault types ---------- */
+.fault { display: grid; gap: 1.3rem; padding-block: 2.2rem; border-top: 1px solid var(--line); }
+.fault:first-of-type { border-top: none; padding-top: 0; }
+.fault-grid { display: grid; grid-template-columns: 1fr; gap: 1.3rem; }
+@media (min-width: 760px) { .fault-grid { grid-template-columns: 1fr 1.15fr; align-items: start; } }
+.fault-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.8rem; }
+.fault-head h3 { font-size: 1.1rem; }
+.fault-n { font-family: var(--mono); font-size: 0.78rem; color: var(--fault); }
+
+.legend { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.4rem; }
+.legend-row { display: flex; gap: 0.75rem; align-items: flex-start; font-size: 0.88rem; color: var(--fg-dim); }
+.swatch { flex: none; width: 1.1rem; height: 1.1rem; border-radius: 3px; margin-top: 0.22rem; }
+
+/* ---------- tables ---------- */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th {
+  text-align: left; font-weight: 600; font-size: 0.74rem; letter-spacing: 0.06em;
+  color: var(--fg-dim); padding: 0.55rem 0.8rem 0.55rem 0;
+  border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+td { padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.mono { white-space: nowrap; }
+tbody tr:last-child td { border-bottom: none; }
+.dim { color: var(--fg-dim); }
+
+/* ---------- code map ---------- */
+.stage { padding-block: 1.8rem; border-top: 1px solid var(--line); }
+.stage:first-of-type { border-top: none; padding-top: 0; }
+.stage-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.8rem; margin-bottom: 1rem; }
+.stage-head h3 { font-size: 1.05rem; }
+.stage-head .dim { font-size: 0.82rem; }
+
+.note {
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 4px; padding: 1.1rem 1.3rem; margin-top: 1.6rem;
+}
+.note p { font-size: 0.9rem; color: var(--fg-dim); }
+.note strong { color: var(--fg); font-weight: 600; }
+
+footer { padding-block: 2.6rem 3.4rem; }
+footer p { font-size: 0.82rem; color: var(--fg-dim); }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">EECE 7398 · TOPIC 3 · DATASET REFERENCE</p>
+    <h1>Analog Fault Benchmark</h1>
+    <p class="standfirst">Ten verified analog circuits, each broken in documented ways that can be
+      undone byte&#8209;for&#8209;byte. This page is the whole dataset in one place: what each circuit
+      does, what every kind of fault looks like on a schematic, and which code built it.</p>
+    <div class="counts">
+      <div><p class="count-n">10</p><p class="count-l">circuits</p></div>
+      <div><p class="count-n">84</p><p class="count-l">fault instances</p></div>
+      <div><p class="count-n">131</p><p class="count-l">candidates generated</p></div>
+      <div><p class="count-n">9</p><p class="count-l">supply/temperature points</p></div>
+      <div><p class="count-n">53</p><p class="count-l">modules written</p></div>
+      <div><p class="count-n">7.4k</p><p class="count-l">lines of code</p></div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#circuits">The ten circuits</a>
+    <a href="#faults">Kinds of fault</a>
+    <a href="#making">How faults are made</a>
+    <a href="#code">The code</a>
+    <a href="#verify">Verifying it</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="circuits">
+  <div class="sec-head">
+    <h2>The ten circuits</h2>
+    <p>Four families. Every one passes all its specs at nine supply and temperature points before
+      any fault is injected — if the reference fails, generation aborts rather than producing tasks
+      built on a broken circuit. Each schematic below is read out of the netlist, not drawn by hand:
+      a checker reads the finished drawing back and rejects it unless every device, pin and net
+      matches.</p>
+  </div>
+
+  <article class="circuit">
+    <div class="circuit-head">
+      <h3>lb_opamp_1_1</h3>
+      <span class="tag">two-stage op-amp</span>
+      <span class="tag">development</span>
+      <span class="tag">9 faults</span>
+    </div>
+    <div class="circuit-grid">
+      <div class="circuit-text">
+        <p class="what">A two-stage CMOS operational amplifier. A differential input pair drives a
+          first gain stage, a second common-source stage drives the output, and a compensation
+          capacitor between them sets the dominant pole so the loop stays stable.</p>
+        <p class="how">Two-stage Miller-compensated op-amp with a PMOS input pair. The simplest of
+          the five, and the one the time and token budgets were measured on.</p>
+        <div class="specs"><span class="spec">gain_dB</span><span class="spec">ugf_Hz</span><span class="spec">pm_deg</span><span class="spec">swing_V</span></div>
+      </div>
+      <div><div class="plate"><img src="img/lb_opamp_1_1.svg" alt="Schematic of lb_opamp_1_1, a two-stage Miller-compensated CMOS operational amplifier with a PMOS input pair."></div></div>
+    </div>
+  </article>
+
+  <article class="circuit">
+    <div class="circuit-head">
+      <h3>lb_opamp_8_7</h3>
+      <span class="tag">two-stage op-amp</span>
+      <span class="tag">development</span>
+      <span class="tag">9 faults</span>
+    </div>
+    <div class="circuit-grid">
+      <div class="circuit-text">
+        <p class="what">The same two-stage architecture built the other way up.</p>
+        <p class="how">NMOS input pair with a PMOS mirror load — the complementary dual of
+          <code>lb_opamp_1_1</code>. The two are pinned to the same side of the split because a
+          fault in one has an exact counterpart in the other.</p>
+        <div class="specs"><span class="spec">gain_dB</span><span class="spec">ugf_Hz</span><span class="spec">pm_deg</span><span class="spec">swing_V</span></div>
+      </div>
+      <div><div class="plate"><img src="img/lb_opamp_8_7.svg" alt="Schematic of lb_opamp_8_7, a two-stage operational amplifier with an NMOS input pair and PMOS mirror load."></div></div>
+    </div>
+  </article>
+
+  <article class="circuit">
+    <div class="circuit-head">
+      <h3>lb_opamp_33_7</h3>
+      <span class="tag">two-stage op-amp</span>
+      <span class="tag">development</span>
+      <span class="tag">7 faults</span>
+    </div>
+    <div class="circuit-grid">
+      <div class="circuit-text">
+        <p class="what">A two-stage amplifier that spends headroom on cascoding to buy output
+          resistance, and therefore gain.</p>
+        <p class="how">NMOS pair with a cascoded tail and a cascoded load. It draws about 40&#8239;mA —
+          by far the thirstiest circuit here, which is why a single supply-current limit shared
+          across the family could never have fitted it.</p>
+        <div class="specs"><span class="spec">gain_dB</span><span class="spec">ugf_Hz</span><span class="spec">pm_deg</span><span class="spec">swing_V</span></div>
+      </div>
+      <div><div class="plate"><img src="img/lb_opamp_33_7.svg" alt="Schematic of lb_opamp_33_7, a two-stage operational amplifier with an NMOS pair, cascoded tail and cascoded load."></div></div>
+    </div>
+  </article>
+
+  <article class="circuit">
+    <div class="circuit-head">
+      <h3>lb_opamp_43_9</h3>
+      <span class="tag">two-stage op-amp</span>
+      <span class="tag tag-held">held out</span>
+      <span class="tag">11 faults</span>
+    </div>
+    <div class="circuit-grid">
+      <div class="circuit-text">
+        <p class="what">A two-stage op-amp whose first stage is a folded cascode — the
+          highest-gain circuit in the set at about 75&#8239;dB.</p>
+        <p class="how">Folding puts a cascode in series with the signal path without spending the
+          input pair's headroom, so the first-stage output resistance, and with it the gain, is far
+          higher than a plain mirror-loaded stage would give.</p>
+        <div class="specs"><span class="spec">gain_dB</span><span class="spec">ugf_Hz</span><span class="spec">pm_deg</span><span class="spec">swing_V</span></div>
+      </div>
+      <div><div class="plate"><img src="img/lb_opamp_43_9.svg" alt="Schematic of lb_opamp_43_9, a two-stage operational amplifier with a folded-cascode first stage."></div></div>
+    </div>
+  </article>
+
+  <article class="circuit">
+    <div class="circuit-head">
+      <h3>lb_opamp_47_9</h3>
+      <span class="tag">two-stage op-amp</span>
+      <span class="tag tag-held">held out</span>
+      <span class="tag">11 faults</span>
+    </div>
+    <div class="circuit-grid">
+      <div class="circuit-text">
+        <p class="what">The deepest device stack in the set.</p>
+        <p class="how">A folded-cascode first stage with a cascoded PMOS load as well. More stacked
+          devices means less headroom and more ways for a single wrong width to push something out
+          of saturation.</p>
+        <div class="specs"><span class="spec">gain_dB</span><span class="spec">ugf_Hz</span><span class="spec">pm_deg</span><span class="spec">swing_V</span></div>
+      </div>
+      <div><div class="plate"><img src="img/lb_opamp_47_9.svg" alt="Schematic of lb_opamp_47_9, a two-stage operational amplifier with a folded-cascode first stage and cascoded PMOS load."></div></div>
+    </div>
+  </article>
+
+  <article class="circuit">
+    <div class="circuit-head">
+      <h3>fan_smc</h3>
+      <span class="tag">multi-stage amplifier</span>
+      <span class="tag tag-held">held out</span>
+      <span class="tag">7 faults</span>
+    </div>
+    <div class="circuit-grid">
+      <div class="circuit-text">
+        <p class="what">A three-stage operational transconductance amplifier with split-capacitor
+          Miller compensation.</p>
+        <p class="how">More gain stages buy more gain but add poles, so the compensation network is
+          doing more work than in a two-stage design and is correspondingly easier to break. It is
+          also the slowest circuit to simulate here — about 46 minutes for one nine-point sweep.</p>
+        <div class="specs"><span class="spec">gain_dB</span><span class="spec">ugf_Hz</span><span class="spec">pm_deg</span><span class="spec">swing_V</span></div>
+      </div>
+      <div><div class="plate"><img src="img/fan_smc.svg" alt="Schematic of fan_smc, a three-stage operational transconductance amplifier with split-capacitor Miller compensation."></div></div>
+    </div>
+  </article>
+
+  <article class="circuit">
+    <div class="circuit-head">
+      <h3>filter_F1_sallen_key_lp4</h3>
+      <span class="tag">active filter</span>
+      <span class="tag">development</span>
+      <span class="tag">7 faults</span>
+    </div>
+    <div class="circuit-grid">
+      <div class="circuit-text">
+        <p class="what">A fourth-order Sallen–Key low-pass filter with a 1&#8239;MHz corner, built from
+          two identical second-order sections.</p>
+        <p class="how">The corner frequency and stopband attenuation are properties of the resistor
+          and capacitor values directly, so a passive that is wrong moves the response immediately —
+          there is no feedback loop to absorb it.</p>
+        <div class="specs"><span class="spec">gain_10k_dB</span><span class="spec">f3dB_Hz</span></div>
+      </div>
+      <div><div class="plate"><img src="img/filter_F1_sallen_key_lp4.svg" alt="Schematic of filter_F1_sallen_key_lp4, a fourth-order Sallen-Key low-pass active filter built from two identical sections."></div></div>
+    </div>
+  </article>
+
+  <article class="circuit">
+    <div class="circuit-head">
+      <h3>filter_F2_tow_thomas</h3>
+      <span class="tag">active filter</span>
+      <span class="tag tag-held">held out</span>
+      <span class="tag">10 faults</span>
+    </div>
+    <div class="circuit-grid">
+      <div class="circuit-text">
+        <p class="what">A Tow–Thomas biquad: a resonant second-order section built from three
+          op-amps.</p>
+        <p class="how">Resonant rather than merely roll-off, so it has a Q to get wrong as well as a
+          corner frequency. It wraps <code>lb_opamp_43_9</code> as its amplifier block, which is why
+          the two sit on the same side of the split.</p>
+        <div class="specs"><span class="spec">peak_gain_dB</span><span class="spec">f0_Hz</span><span class="spec">q</span><span class="spec">lp_dc_gain_dB</span></div>
+      </div>
+      <div><div class="plate"><img src="img/filter_F2_tow_thomas.svg" alt="Schematic of filter_F2_tow_thomas, a Tow-Thomas biquad active filter built from three operational amplifiers."></div></div>
+    </div>
+  </article>
+
+  <article class="circuit">
+    <div class="circuit-head">
+      <h3>bias_B1_beta_multiplier</h3>
+      <span class="tag">bias reference</span>
+      <span class="tag tag-held">held out</span>
+      <span class="tag">8 faults</span>
+    </div>
+    <div class="circuit-grid">
+      <div class="circuit-text">
+        <p class="what">A self-biased beta-multiplier current reference. It makes a current set by a
+          resistor and a device ratio rather than by the supply voltage, and mirrors copies of it
+          out.</p>
+        <p class="how">Its whole job is to stay put: the output current must hold its band across
+          supply and temperature, and the mirror ratio must survive both. A resistor kick-start
+          keeps it out of the degenerate zero-current state.</p>
+        <div class="specs"><span class="spec">iout1_A</span><span class="spec">mirror_ratio</span></div>
+      </div>
+      <div><div class="plate"><img src="img/bias_B1_beta_multiplier.svg" alt="Schematic of bias_B1_beta_multiplier, a self-biased beta-multiplier current reference with resistor kick-start and mirrored outputs."></div></div>
+    </div>
+  </article>
+
+  <article class="circuit">
+    <div class="circuit-head">
+      <h3>ref_R1_bandgap</h3>
+      <span class="tag">voltage reference</span>
+      <span class="tag tag-held">held out</span>
+      <span class="tag">5 faults</span>
+    </div>
+    <div class="circuit-grid">
+      <div class="circuit-text">
+        <p class="what">A bandgap voltage reference holding about 1.16&#8239;V steady from −40 to
+          125&#8239;°C.</p>
+        <p class="how">A PTAT current is summed against a base-emitter voltage so their opposite
+          temperature coefficients cancel. It is the most tightly balanced circuit here, which is
+          why stacking two faults on it usually stops it converging rather than merely shifting it
+          off spec — and why it yields only five instances.</p>
+        <div class="specs"><span class="spec">vref_V</span><span class="spec">iq_A</span></div>
+      </div>
+      <div><div class="plate"><img src="img/ref_R1_bandgap.svg" alt="Schematic of ref_R1_bandgap, a bandgap voltage reference summing a PTAT current against a base-emitter voltage."></div></div>
+    </div>
+  </article>
+</section>
+
+<section id="faults">
+  <div class="sec-head">
+    <h2>What the four kinds of fault look like</h2>
+    <p>Every fault is one edit, or two chained, to a SPICE netlist. The marks on these schematics
+      come from diffing the faulty netlist against the reference — not from reading the fault's
+      label — and the build fails if that diff disagrees with the targets recorded for the
+      instance.</p>
+    <div class="legend">
+      <div class="legend-row"><span class="swatch" style="background:#d32f2f"></span>
+        <span>Red marks what changed: a device, a value, or a terminal that moved.</span></div>
+      <div class="legend-row"><span class="swatch" style="background:#9e9e9e"></span>
+        <span>A deleted device stays in place, grey and dashed with a ✗, so you can see what is
+          missing rather than guess from a gap.</span></div>
+      <div class="legend-row"><span class="swatch" style="background:#D9E8EC"></span>
+        <span>A moved terminal shows the net it is on now, with the net it left printed
+          beneath.</span></div>
+    </div>
+  </div>
+
+  <article class="fault">
+    <div class="fault-head">
+      <h3>Structural</h3>
+      <span class="fault-n">30 instances · the largest group</span>
+    </div>
+    <div class="fault-grid">
+      <div class="circuit-text">
+        <p class="what">A device is deleted outright, or its channel type is flipped from NMOS to
+          PMOS.</p>
+        <p class="how">The example removes a diode-connected load from the bias reference. The
+          diode-connected device is what turns a current into the gate voltage the mirror needs;
+          without it there is nothing to set that voltage, and every branch downstream loses its
+          operating point. This is the most common single recipe in the set.</p>
+      </div>
+      <div><div class="plate"><img src="img/fault-structural.svg" alt="Schematic of the bias reference with a diode-connected load device removed, shown greyed and dashed with a cross."><p class="plate-cap">bias_B1 · rb4-struct-remove-diode-load</p></div></div>
+    </div>
+  </article>
+
+  <article class="fault">
+    <div class="fault-head">
+      <h3>Parameter</h3>
+      <span class="fault-n">23 instances</span>
+    </div>
+    <div class="fault-grid">
+      <div class="circuit-text">
+        <p class="what">A number changes: a transistor's width, length or multiplier, or a resistor
+          or capacitor value.</p>
+        <p class="how">The example rescales a device width in the bias reference. Because the
+          reference current is set by a device <em>ratio</em>, changing one width of a matched pair
+          changes the current it defines — and the mirror ratio with it. Every parameter fault in
+          the set scales by 0.1, 0.25, 4 or 10 times, which is large enough to be conspicuous in the
+          netlist.</p>
+      </div>
+      <div><div class="plate"><img src="img/fault-parameter.svg" alt="Schematic of the bias reference with one transistor width rescaled, the changed device marked in red."><p class="plate-cap">bias_B1 · rb1-param-device-width</p></div></div>
+    </div>
+  </article>
+
+  <article class="fault">
+    <div class="fault-head">
+      <h3>Connectivity</h3>
+      <span class="fault-n">15 instances</span>
+    </div>
+    <div class="fault-grid">
+      <div class="circuit-text">
+        <p class="what">One terminal is rewired to a different net. The device count is unchanged;
+          only the topology moves.</p>
+        <p class="how">The example rewires a terminal in the multi-stage amplifier. These are the
+          hardest faults to see in a text diff, because the line still names the same device with
+          the same dimensions — only one net name in the middle of it differs.</p>
+      </div>
+      <div><div class="plate"><img src="img/fault-connectivity.svg" alt="Schematic of the multi-stage amplifier with one device terminal rewired to a different net, the moved connection marked in red."><p class="plate-cap">fan_smc · fz6-connectivity</p></div></div>
+    </div>
+  </article>
+
+  <article class="fault">
+    <div class="fault-head">
+      <h3>Combined</h3>
+      <span class="fault-n">16 instances · two faults in one circuit</span>
+    </div>
+    <div class="fault-grid">
+      <div class="circuit-text">
+        <p class="what">Two of the above, chained as a pair of hash-linked patches that reverse in
+          order.</p>
+        <p class="how">Both edits must be found and fixed for the instance to count as repaired. The
+          measurement recorded for a combined instance is of the pair together — the dataset does
+          not claim to attribute halves of it to one edit or the other.</p>
+      </div>
+      <div><div class="plate"><img src="img/fault-combined.svg" alt="Schematic of the bias reference carrying two separate chained faults, both marked in red."><p class="plate-cap">bias_B1 · cb1-combined</p></div></div>
+    </div>
+  </article>
+
+  <div class="note">
+    <p><strong>What this taxonomy leaves out.</strong> Every operator above is a large
+      perturbation — ten times, a tenth, deleted, flipped. None is subtle. That turns out to matter:
+      in the held-out evaluation an agent with no simulator at all repaired 96% of these faults,
+      because a device ten times wider than its matched siblings is visible by reading the netlist.
+      A fault small enough to need measurement to find is the category this dataset does not yet
+      contain.</p>
+  </div>
+</section>
+
+<section id="making">
+  <div class="sec-head">
+    <h2>How a fault gets made, and what it has to survive</h2>
+    <p>Half the instances come from ten hand-written recipes that target known-fragile structures.
+      The rest come from a seeded fuzzer that picks a device and an operator at random. Either way a
+      candidate has to clear four gates before it is kept.</p>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Gate</th><th>What it requires</th><th>Rejected here</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">1</td><td>The reference passes every visible spec at all nine supply/temperature points before anything is injected.</td><td class="dim">generation aborts</td></tr>
+        <tr><td class="mono">2</td><td>The faulty netlist still simulates, but measurably fails at least one spec. A circuit that merely refuses to converge is not a debugging task.</td><td class="dim">25 candidates</td></tr>
+        <tr><td class="mono">3</td><td>Reversing the patch restores the reference byte-for-byte, and the restored circuit passes again.</td><td class="dim">0 candidates</td></tr>
+        <tr><td class="mono">4</td><td>The instance is distinct from everything already kept.</td><td class="dim">4 candidates</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <p><strong>17 candidates were rejected for still passing every spec</strong> after the fault was
+      injected. Those are the near-misses — mutations the circuit absorbed. They are kept in the
+      record with their reasons rather than thrown away, because which faults a circuit shrugs off
+      is itself a measurement of its design margin.</p>
+  </div>
+</section>
+
+<section id="code">
+  <div class="sec-head">
+    <h2>The code, by what it does</h2>
+    <p>53 modules, about 7,400 lines, in five groups that run in order. Nothing downstream trusts
+      anything upstream: each stage re-derives what it needs and refuses to proceed on a circuit
+      that has not passed the one before it.</p>
+  </div>
+
+  <div class="stage">
+    <div class="stage-head"><h3>Choosing and qualifying the circuits</h3><span class="dim">stages 1–3</span></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Module</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">screen_all.py</td><td>Runs each candidate circuit's checked-in default in a disposable copy, so a broken suite entry is found before any effort goes into it.</td></tr>
+        <tr><td class="mono">build_selection.py</td><td>Emits the selection record. Every licence and revision in it was read from a repository file, never typed from memory.</td></tr>
+        <tr><td class="mono">qualify.py</td><td>The nine-point qualification sweep — three supplies by three temperatures, corner <code>tt</code>.</td></tr>
+        <tr><td class="mono">judge.py</td><td>Applies the visible spec limits to parsed runs. Reads logs from disk, so a partial re-run is safe.</td></tr>
+        <tr><td class="mono">bgr.py</td><td>The bandgap reference design itself, derived from the Sizing Suite topology.</td></tr>
+        <tr><td class="mono">bias_bm.py</td><td>The beta-multiplier current reference, with resistor kick-start and two mirrored outputs.</td></tr>
+        <tr><td class="mono">filters.py</td><td>The two active filters, built around op-amps that had already qualified.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-head"><h3>Making the faults</h3><span class="dim">stage 4</span></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Module</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">patches.py</td><td>The patch engine: reversible, SHA-256-checked netlist edits. Knows nothing about circuits or simulation, which is what makes it testable on its own.</td></tr>
+        <tr><td class="mono">circuits.py</td><td>The per-circuit registry. The development/held-out split lives here, with a comment recording what moved and why.</td></tr>
+        <tr><td class="mono">build_reference.py</td><td>Assembles a fault-injection-ready package per circuit: netlist, parameters, testbench, spec, evaluator.</td></tr>
+        <tr><td class="mono">fault_ops.py</td><td>The operators themselves, scoped to the device under test so a mutation cannot escape into the testbench.</td></tr>
+        <tr><td class="mono">generate.py</td><td>Generates candidates and puts each through the four gates. Refuses to emit anything if the reference does not pass first.</td></tr>
+        <tr><td class="mono">characterize.py</td><td>Runs every retained instance over the full nine-point grid, so the record says <em>where</em> it fails, not just that it does.</td></tr>
+        <tr><td class="mono">freeze.py</td><td>Assigns difficulty labels and writes the manifest with per-circuit checksums.</td></tr>
+        <tr><td class="mono">evaluator_*.py</td><td>Four protected evaluator templates, one per deck shape. These never enter an agent workspace.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-head"><h3>Running the experiment</h3><span class="dim">stage 5</span></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Module</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">task_ctx.py</td><td>Per-circuit configuration for the harness: visible specs, hidden probes, calibrated limits.</td></tr>
+        <tr><td class="mono">task_builder.py</td><td>Builds an isolated workspace per task, then asserts no leak — including that the pre-fault line never appears in any file the agent can read.</td></tr>
+        <tr><td class="mono">agents.py</td><td>The agent implementations, including the real CLI. Stub agents prove the loop without model access and are never reported as the experiment.</td></tr>
+        <tr><td class="mono">simulate.py</td><td>The only simulator the agent can reach, in conditions B and C. Enforces the call budget and reveals nothing about the reference or the hidden tests.</td></tr>
+        <tr><td class="mono">grader.py</td><td>Re-simulates a clean copy of the agent's final netlist outside its workspace. The agent cannot influence its own grade.</td></tr>
+        <tr><td class="mono">hidden_tests.py</td><td>The hidden suite: corner compliance, offset, supply current, log probes, grid spread. Never present in a workspace, never used as feedback.</td></tr>
+        <tr><td class="mono">calibrate_hidden.py</td><td>Derives each hidden limit from that circuit's own stored reference run, gated by a hash check that the stored run matches today's netlist.</td></tr>
+        <tr><td class="mono">runner.py</td><td>Orchestrates everything: job ordering, worker pools, incremental result writing, and the rule that a leak stops the run while a bad job does not.</td></tr>
+        <tr><td class="mono">budget.py</td><td>Measures what a task actually costs, so the time and token budgets are measured rather than guessed.</td></tr>
+        <tr><td class="mono">diagnosis.py</td><td>Scores the agent's written diagnosis: fault localisation, category, and whether the stated intent matches the edit made.</td></tr>
+        <tr><td class="mono">proc.py</td><td>Runs children in their own process group so a timeout kills the whole tree — without it, timed-out agents orphaned simulators that kept a core busy.</td></tr>
+        <tr><td class="mono">regrade.py</td><td>Re-grades finished runs when a limit is corrected, reusing netlists already on disk instead of paying for the agents again.</td></tr>
+        <tr><td class="mono">rerun.py</td><td>Re-runs only the runs lost to infrastructure, chosen by what the record says about the harness and never by what the agent scored.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-head"><h3>Drawing and publishing</h3><span class="dim">schematic-build, release-build</span></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Module</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">netlist.py</td><td>Parses a SPICE netlist well enough to draw it.</td></tr>
+        <tr><td class="mono">symbols.py</td><td>Schematic symbols as SVG, each in a canonical orientation with named pins.</td></tr>
+        <tr><td class="mono">layouts.py</td><td>The one hand-authored part of a drawing: where devices sit. One entry per circuit.</td></tr>
+        <tr><td class="mono">draw.py</td><td>Turns a parsed netlist plus that placement into a schematic. Every pin, net and wire comes from the netlist.</td></tr>
+        <tr><td class="mono">roles.py</td><td>What each device does in its circuit, and what the circuit loses when it stops.</td></tr>
+        <tr><td class="mono">explain.py</td><td>What each circuit does, written against its netlist rather than from memory.</td></tr>
+        <tr><td class="mono">faults.py</td><td>Works out what a fault did by diffing the two netlists, not by reading its label.</td></tr>
+        <tr><td class="mono">why.py</td><td>Composes each per-fault explanation from three parts that are each separately checkable.</td></tr>
+        <tr><td class="mono">check.py</td><td>Reads a finished drawing back and proves it is the netlist — same devices, same nets, same terminals.</td></tr>
+        <tr><td class="mono">check_text.py</td><td>Checks every hand-written explanation against the netlist it describes. 242 assertions.</td></tr>
+        <tr><td class="mono">check_roles.py</td><td>Tests each role claim against the measured data: does the spec it predicts actually fail? 376 assertions.</td></tr>
+        <tr><td class="mono">build.py</td><td>Assembles the shareable release. Reads only what is already on disk — nothing is re-simulated to publish.</td></tr>
+        <tr><td class="mono">plots.py</td><td>Response plots built only from simulation output already captured, so every curve matches the frozen data.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-head"><h3>Checking our own work</h3><span class="dim">audit, report</span></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Module</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">verify_dataset.py</td><td>Independent re-verification of the frozen dataset. Recomputes everything and trusts nothing — 84/84 reversible, zero problems.</td></tr>
+        <tr><td class="mono">verify_circuits.py</td><td>Recomputes the per-circuit audit numbers rather than reading them from the manifest.</td></tr>
+        <tr><td class="mono">report.py</td><td>Produces the audit report from the evidence files, so its numbers cannot drift from the artefact.</td></tr>
+        <tr><td class="mono">check_docs.py</td><td>Fails if any document states a dataset number the manifest contradicts.</td></tr>
+        <tr><td class="mono">refresh.py</td><td>Regenerates the paper's numeric macros from the dataset, so the written text cannot disagree with it either.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="verify">
+  <div class="sec-head">
+    <h2>Checking it yourself</h2>
+    <p>The release needs no simulator and no PDK to verify. <code>verify.py</code> re-applies all 84
+      patches to the references shipped with it in pure Python, confirms both SHA-256 hashes,
+      reverses each one, and confirms the reference comes back identical.</p>
+  </div>
+  <div class="note">
+    <p><strong>Three checkers keep the drawings and the prose honest</strong>, and the release build
+      fails if any of them does: every finished schematic is read back and matched to its netlist
+      device for device; every device named in prose is confirmed to exist; and every claim about
+      what a device does is tested against which specs actually failed when it was broken. That last
+      one is deliberately a weak test and reported as such — the role tags name 82% of a circuit's
+      specs on average, so the number worth reading is that 50 of 75 instances fail <em>only</em>
+      specs their role predicts.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Built from the frozen dataset on 1 December 2026. Circuit provenance is recorded per circuit:
+    LOADBench designs are CC&#8209;BY&#8209;4.0 (doi 10.5281/zenodo.21759759); the two filters, the bias
+    reference and the bandgap are project-authored with limits derived from design equations. Two
+    SKY130 PDK variants are used across the set and each circuit names which it needs.</p>
+</footer>
+
+</main>

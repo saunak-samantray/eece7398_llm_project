@@ -1,0 +1,31 @@
+<section id="question" data-transition="fade">
+  <p class="eyebrow">THE RESEARCH QUESTION</p>
+  <h2 class="title">Does simulator feedback — and its format — change how often an agent produces a <i>verified</i> repair?</h2>
+  <div class="row body">
+    <div class="col grow">
+      <div class="card-dark">
+        <h3>The distinction the question turns on</h3>
+        <p>A netlist that parses and simulates is not a repair. A <b>verified repair</b> passes every disclosed spec at all nine supply and temperature points <b>and</b> a hidden suite the agent never sees. The gap between those two is specification overfitting, and measuring it is the point of the design.</p>
+      </div>
+      <div class="card">
+        <h3>Two sub-questions</h3>
+        <p>Does <b>access</b> to a simulator matter? And given access, does the <b>format</b> of the feedback — raw simulator output versus structured pass/fail with deviations — matter separately?</p>
+      </div>
+    </div>
+    <div class="col" style="width: 680px;">
+      <div class="card">
+        <h3>Prior expectation</h3>
+        <p>Measurement should help. An agent that can observe the circuit ought to localise a fault more reliably than one reasoning from the netlist alone, and structured feedback ought to help more than raw output.</p>
+      </div>
+      <div class="card">
+        <h3>What we actually found</h3>
+        <p>Neither. All three conditions sit at 96–98%, and the reason is a property of the fault set rather than of the agent.</p>
+      </div>
+    </div>
+  </div>
+  <aside>State the question exactly as the proposal does, because the whole design follows from it.
+
+The key definitional point is the one in the dark card: parsing and simulating is not repairing. A verified repair has to pass every visible spec at all nine corners AND a hidden suite the agent never sees. The gap between "passes what it can see" and "passes what it cannot" is specification overfitting — gaming the numbers. The hidden suite exists to measure that gap.
+
+Say the prior expectation plainly before giving the result. We expected measurement to help. It did not, and the interesting part is why.</aside>
+</section>
