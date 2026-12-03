@@ -65,7 +65,9 @@ def _part_names(q):
         for t in toks[1:5]:                    # its terminals, for connectivity faults
             if '=' in t or t.startswith('sky130'): break
             out.add(t)
-    return {o for o in out if o and not o.startswith('sky130')
+    # _norm(o) drops '+' (a SPICE continuation marker, the first token of a continued .param line)
+    # and anything else that normalizes to '' - an empty name would match a punctuation-only guess
+    return {o for o in out if _norm(o) and not o.startswith('sky130')
             and o.lower() not in TRIVIAL and not o.startswith('.')}
 
 def affected(inst):
@@ -73,7 +75,7 @@ def affected(inst):
     A combined fault contributes every part."""
     out=set()
     head=re.split(r'[.:\s]',inst['target'])[0]
-    if head and head.lower() not in TRIVIAL and not head.startswith('.'): out.add(head)
+    if _norm(head) and head.lower() not in TRIVIAL and not head.startswith('.'): out.add(head)
     m=PARAM_DEVICE.match(head)
     if m: out.add(m.group(1)); out.add('X'+m.group(1))
     for q in _parts(inst): out|=_part_names(q)
