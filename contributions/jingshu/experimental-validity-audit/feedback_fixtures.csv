@@ -1,0 +1,43 @@
+fixture,evaluator_json,checked,B,C
+precision_and_extra,"{""conditions"": {""1.8_27"": {""ok"": true, ""metrics"": {""gain_dB"": 10.0000412345, ""swing_V"": 0.8, ""iq_A"": 0.005, ""extra_Hz"": 37.5}, ""reason"": """"}}}",1,"[call 1/5]
+ngspice status: completed
+ gain_dB = 10.0000412345
+ swing_V = 0.8
+ iq_A = 0.005
+ extra_Hz = 37.5","[call 1/5]
+metric                  value                     target    deviation  result
+gain_dB                    10                       > 10        +0.0%   PASS
+swing_V                   0.8        between 0.8 and 1.2       -20.0%   PASS
+iq_A                    0.005                    < 0.005        +0.0%   FAIL"
+edges_and_missing,"{""conditions"": {""1.8_27"": {""ok"": true, ""metrics"": {""gain_dB"": 10, ""swing_V"": 1.2, ""iq_A"": null}, ""reason"": """"}}}",1,"[call 1/5]
+ngspice status: completed
+ gain_dB = 10
+ swing_V = 1.2
+ iq_A = (no value)","[call 1/5]
+metric                  value                     target    deviation  result
+gain_dB                    10                       > 10        +0.0%   FAIL
+swing_V                   1.2        between 0.8 and 1.2       +20.0%   PASS
+iq_A           not measurable                    < 0.005          n/a  FAIL"
+out_of_range,"{""conditions"": {""1.8_27"": {""ok"": true, ""metrics"": {""gain_dB"": 9, ""swing_V"": 1.5}, ""reason"": """"}}}",1,"[call 1/5]
+ngspice status: completed
+ gain_dB = 9
+ swing_V = 1.5","[call 1/5]
+metric                  value                     target    deviation  result
+gain_dB                     9                       > 10       -10.0%   FAIL
+swing_V                   1.5        between 0.8 and 1.2       +25.0%   FAIL
+iq_A           not measurable                    < 0.005          n/a  FAIL"
+failed_with_partial,"{""conditions"": {""1.8_27"": {""ok"": false, ""metrics"": {""gain_dB"": 12}, ""reason"": ""fixture convergence failure""}}}",1,"[call 1/5]
+ngspice status: FAILED
+note: fixture convergence failure
+ gain_dB = 12","[call 1/5]
+metric                  value                     target    deviation  result
+gain_dB                    12                       > 10       +20.0%   PASS
+swing_V        not measurable        between 0.8 and 1.2          n/a  FAIL
+iq_A           not measurable                    < 0.005          n/a  FAIL"
+no_result_file,null,1,"[call 1/5]
+ngspice status: FAILED","[call 1/5]
+metric                  value                     target    deviation  result
+gain_dB        not measurable                       > 10          n/a  FAIL
+swing_V        not measurable        between 0.8 and 1.2          n/a  FAIL
+iq_A           not measurable                    < 0.005          n/a  FAIL"
+budget_exhausted,"{""conditions"": {""1.8_27"": {""ok"": false, ""metrics"": {}, ""reason"": """"}}}",1,BUDGET EXHAUSTED: 5/5 simulator calls used.,BUDGET EXHAUSTED: 5/5 simulator calls used.

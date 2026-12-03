@@ -1,0 +1,53 @@
+circuit,tasks,actual_quick_key,wrapper_key,key_match,recorded_B_calls,recorded_C_calls,evaluator_source,wrapper_source,final_verified_A,final_verified_B,final_verified_C,reference_keys,visible_spec_keys,B,C
+bias_B1_beta_multiplier,8,1.8_27,1.8_27,1,12,10,dataset-build/stage4-faults/references/bias_B1_beta_multiplier/evaluator.py:52,dataset-build/stage5-eval/simulate.py:36-55,8,8,8,iout1_A | mirror_ratio,iout1_A | mirror_ratio,"[call 1/5]
+ngspice status: completed
+ iout1_A = 9.86817e-06
+ mirror_ratio = 2.0","[call 1/5]
+metric                  value                     target    deviation  result
+iout1_A             9.868e-06    between 5e-06 and 2e-05       -21.1%   PASS
+mirror_ratio                2        between 1.8 and 2.2        +0.0%   PASS"
+fan_smc,7,1.89_27,1.89_27,1,10,10,dataset-build/stage4-faults/references/fan_smc/evaluator.py:52,dataset-build/stage5-eval/simulate.py:36-55,6,6,7,gain_dB | ugf_Hz | pm_deg,gain_dB | ugf_Hz | pm_deg,"[call 1/5]
+ngspice status: completed
+ gain_dB = 78.9603646834249
+ ugf_Hz = 2439915.5061336616
+ pm_deg = 79.91370392273217","[call 1/5]
+metric                  value                     target    deviation  result
+gain_dB                 78.96                   > 57.976       +36.2%   PASS
+ugf_Hz               2.44e+06              > 1.26298e+06       +93.2%   PASS
+pm_deg                  79.91                   > 68.315       +17.0%   PASS"
+filter_F2_tow_thomas,10,1.8_27,1.8_27,1,14,13,dataset-build/stage4-faults/references/filter_F2_tow_thomas/evaluator.py:63,dataset-build/stage5-eval/simulate.py:36-55,10,10,10,peak_gain_dB | f0_Hz | q | lp_dc_gain_dB,peak_gain_dB | f0_Hz | q | lp_dc_gain_dB,"[call 1/5]
+ngspice status: completed
+ peak_gain_dB = 6.128401465157367
+ f0_Hz = 50118.7234
+ q = 5.091929176331149
+ lp_dc_gain_dB = -7.958031687156493","[call 1/5]
+metric                  value                     target    deviation  result
+peak_gain_dB            6.128            between 5 and 7        +2.1%   PASS
+f0_Hz               5.012e+04    between 47500 and 52500        +0.2%   PASS
+q                       5.092            between 4 and 6        +1.8%   PASS
+lp_dc_gain_dB           -7.958          between -9 and -7        +0.5%   PASS"
+lb_opamp_43_9,11,1.8_27,1.8_27,1,13,13,dataset-build/stage4-faults/references/lb_opamp_43_9/evaluator.py:61,dataset-build/stage5-eval/simulate.py:36-55,11,11,10,gain_dB | ugf_Hz | pm_deg | swing_V,gain_dB | ugf_Hz | pm_deg | swing_V,"[call 1/5]
+ngspice status: completed
+ gain_dB = 86.84620622386348
+ ugf_Hz = 32400659.998973668
+ pm_deg = 56.35788253087741
+ swing_V = 1.1941667999999999","[call 1/5]
+metric                  value                     target    deviation  result
+gain_dB                 86.85                   > 75.106       +15.6%   PASS
+ugf_Hz               3.24e+07              > 1.47529e+07      +119.6%   PASS
+pm_deg                  56.36                   > 50.283       +12.1%   PASS
+swing_V                 1.194                    > 0.734       +62.7%   PASS"
+lb_opamp_47_9,11,1.8_27,1.89_27,0,18,15,dataset-build/stage4-faults/references/lb_opamp_47_9/evaluator.py:61,dataset-build/stage5-eval/simulate.py:36-55,10,11,10,gain_dB | ugf_Hz | pm_deg | swing_V,gain_dB | ugf_Hz | pm_deg | swing_V,"[call 1/5]
+ngspice status: FAILED","[call 1/5]
+metric                  value                     target    deviation  result
+gain_dB        not measurable                    > 47.82          n/a  FAIL
+ugf_Hz         not measurable              > 2.90349e+08          n/a  FAIL
+pm_deg         not measurable                   > 47.053          n/a  FAIL
+swing_V        not measurable                    > 0.375          n/a  FAIL"
+ref_R1_bandgap,5,1.89_27,1.89_27,1,5,7,dataset-build/stage4-faults/references/ref_R1_bandgap/evaluator.py:52,dataset-build/stage5-eval/simulate.py:36-55,5,5,5,vref_V | iq_A,vref_V | iq_A,"[call 1/5]
+ngspice status: completed
+ vref_V = 1.161773
+ iq_A = 4.10852e-05","[call 1/5]
+metric                  value                     target    deviation  result
+vref_V                  1.162       between 1.1 and 1.22        +0.2%   PASS
+iq_A                4.109e-05    between 2e-05 and 8e-05       -17.8%   PASS"

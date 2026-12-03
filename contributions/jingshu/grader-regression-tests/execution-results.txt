@@ -1,0 +1,168 @@
+test_combined_label_coverage (test_archive.Archive.test_combined_label_coverage) ... ok
+test_matched_denominators_and_timeouts (test_archive.Archive.test_matched_denominators_and_timeouts) ... ok
+test_recorded_edit_and_call_counts (test_archive.Archive.test_recorded_edit_and_call_counts) ... ok
+test_recorded_grids_and_verdict_schema (test_archive.Archive.test_recorded_grids_and_verdict_schema) ... ok
+test_recorded_token_coverage_and_excess (test_archive.Archive.test_recorded_token_coverage_and_excess) ... ok
+test_a_has_no_simulator_interface (test_budgets.Budgets.test_a_has_no_simulator_interface) ... ok
+test_b_c_normal_interfaces (test_budgets.Budgets.test_b_c_normal_interfaces) ... ok
+test_five_sequential_calls_then_denial (test_budgets.Budgets.test_five_sequential_calls_then_denial) ... ok
+test_one_simulation_per_unchanged_candidate (test_budgets.Budgets.test_one_simulation_per_unchanged_candidate) ... FAIL
+test_process_timeout_requests_cleanup (test_budgets.Budgets.test_process_timeout_requests_cleanup) ... ok
+test_sixth_distinct_candidate_cannot_be_credited (test_budgets.Budgets.test_sixth_distinct_candidate_cannot_be_credited) ... FAIL
+test_token_threshold_monitored_without_termination (test_budgets.Budgets.test_token_threshold_monitored_without_termination) ... ok
+test_unparseable_agent_stdout_does_not_fabricate_tokens (test_budgets.Budgets.test_unparseable_agent_stdout_does_not_fabricate_tokens) ... ok
+test_cli_exact_repair_is_edit_consistent (test_diagnosis.Diagnosis.test_cli_exact_repair_is_edit_consistent) ... FAIL
+test_combined_category_available_in_task_schema (test_diagnosis.Diagnosis.test_combined_category_available_in_task_schema) ... FAIL
+test_combined_second_part_and_category (test_diagnosis.Diagnosis.test_combined_second_part_and_category) ... ok
+test_consistency_on_faulty_to_final_diff (test_diagnosis.Diagnosis.test_consistency_on_faulty_to_final_diff) ... ok
+test_parameter_change_survives_following_param_line (test_diagnosis.Diagnosis.test_parameter_change_survives_following_param_line) ... FAIL
+test_constant_single_label_kappa_is_undefined (test_diagnosis.Kappa.test_constant_single_label_kappa_is_undefined) ... FAIL
+test_empty_and_unpaired_ratings (test_diagnosis.Kappa.test_empty_and_unpaired_ratings) ... ok
+test_perfect_agreement_multiple_labels (test_diagnosis.Kappa.test_perfect_agreement_multiple_labels) ... ok
+test_regular_agreement_with_incomplete_pair (test_diagnosis.Kappa.test_regular_agreement_with_incomplete_pair) ... ok
+test_agent_timeout_grades_latest_candidate (test_grading.Grading.test_agent_timeout_grades_latest_candidate) ... ok
+test_all_scheduled_slots_denominator (test_grading.Grading.test_all_scheduled_slots_denominator) ... FAIL
+test_applicable_but_missing_probe (test_grading.Grading.test_applicable_but_missing_probe) ... ok
+test_empty_diagnosis_log (test_grading.Grading.test_empty_diagnosis_log) ... ok
+test_grader_timeout_is_unresolved_and_recorded (test_grading.Grading.test_grader_timeout_is_unresolved_and_recorded) ... ok
+test_h3_family_default_without_override (test_grading.Grading.test_h3_family_default_without_override) ... ok
+test_h3_strict_boundary_in_amperes (test_grading.Grading.test_h3_strict_boundary_in_amperes) ... ok
+test_incomplete_grid_cannot_verify (test_grading.Grading.test_incomplete_grid_cannot_verify) ... FAIL
+test_inconsistent_positive_grade_missing_hidden_pass (test_grading.Grading.test_inconsistent_positive_grade_missing_hidden_pass) ... ok
+test_infrastructure_exception_is_persisted (test_grading.Grading.test_infrastructure_exception_is_persisted) ... ok
+test_invalid_evaluator_json_is_infrastructure_failure (test_grading.Grading.test_invalid_evaluator_json_is_infrastructure_failure) ... ok
+test_legal_visible_hidden_pass (test_grading.Grading.test_legal_visible_hidden_pass) ... ok
+test_malformed_diagnosis_preserves_electrical_score (test_grading.Grading.test_malformed_diagnosis_preserves_electrical_score) ... FAIL
+test_missing_diagnosis_preserves_electrical_score (test_grading.Grading.test_missing_diagnosis_preserves_electrical_score) ... FAIL
+test_missing_dut_is_scored_failure (test_grading.Grading.test_missing_dut_is_scored_failure) ... FAIL
+test_missing_params_is_scored_failure (test_grading.Grading.test_missing_params_is_scored_failure) ... FAIL
+test_no_result_file_keeps_evaluator_reason (test_grading.Grading.test_no_result_file_keeps_evaluator_reason) ... FAIL
+test_not_applicable_is_excluded (test_grading.Grading.test_not_applicable_is_excluded) ... ok
+test_task_ctx_numeric_comparators (test_grading.Grading.test_task_ctx_numeric_comparators) ... ok
+test_unsimulatable_submission (test_grading.Grading.test_unsimulatable_submission) ... ok
+test_visible_failure_on_one_corner (test_grading.Grading.test_visible_failure_on_one_corner) ... ok
+test_visible_pass_hidden_fail (test_grading.Grading.test_visible_pass_hidden_fail) ... ok
+
+======================================================================
+FAIL: test_one_simulation_per_unchanged_candidate (test_budgets.Budgets.test_one_simulation_per_unchanged_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contributions/jingshu/grader-regression-tests/test_budgets.py", line 43, in test_one_simulation_per_unchanged_candidate
+    self.assertEqual(wrapper.subprocess.run.call_count, 1, "two evaluations of identical candidate files")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : two evaluations of identical candidate files
+
+======================================================================
+FAIL: test_sixth_distinct_candidate_cannot_be_credited (test_budgets.Budgets.test_sixth_distinct_candidate_cannot_be_credited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contributions/jingshu/grader-regression-tests/test_budgets.py", line 62, in test_sixth_distinct_candidate_cannot_be_credited
+    self.assertIsNot(row["verified_repair"], True, f"credited candidate six with {row['edits']} logged edits")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly identical: True : credited candidate six with 6 logged edits
+
+======================================================================
+FAIL: test_cli_exact_repair_is_edit_consistent (test_diagnosis.Diagnosis.test_cli_exact_repair_is_edit_consistent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contributions/jingshu/grader-regression-tests/test_diagnosis.py", line 58, in test_cli_exact_repair_is_edit_consistent
+    self.assertTrue(saved["scores"][0]["edit_consistent"], "CLI compared an exact repair to the good reference")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : CLI compared an exact repair to the good reference
+
+======================================================================
+FAIL: test_combined_category_available_in_task_schema (test_diagnosis.Diagnosis.test_combined_category_available_in_task_schema)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contributions/jingshu/grader-regression-tests/test_diagnosis.py", line 34, in test_combined_category_available_in_task_schema
+    self.assertIn("combined", schema)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'combined' not found in '{"suspected": ["<element or node>"], "category": "connectivity|structural|parameter",'
+
+======================================================================
+FAIL: test_parameter_change_survives_following_param_line (test_diagnosis.Diagnosis.test_parameter_change_survives_following_param_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contributions/jingshu/grader-regression-tests/test_diagnosis.py", line 44, in test_parameter_change_survives_following_param_line
+    self.assertTrue({"M1", "wM1"} & changed, f"changed elements = {sorted(changed)}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: set() is not true : changed elements = []
+
+======================================================================
+FAIL: test_constant_single_label_kappa_is_undefined (test_diagnosis.Kappa.test_constant_single_label_kappa_is_undefined)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contributions/jingshu/grader-regression-tests/test_diagnosis.py", line 86, in test_constant_single_label_kappa_is_undefined
+    self.assertIsNone(result.get("cohens_kappa"), "expected agreement = 1 makes kappa undefined")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1.0 is not None : expected agreement = 1 makes kappa undefined
+
+======================================================================
+FAIL: test_all_scheduled_slots_denominator (test_grading.Grading.test_all_scheduled_slots_denominator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contributions/jingshu/grader-regression-tests/test_grading.py", line 108, in test_all_scheduled_slots_denominator
+    self.assertEqual(self.totals([passed, unresolved])["tasks"], 2,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "all-scheduled denominator requested; runner.aggregate excludes infra_error")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : all-scheduled denominator requested; runner.aggregate excludes infra_error
+
+======================================================================
+FAIL: test_incomplete_grid_cannot_verify (test_grading.Grading.test_incomplete_grid_cannot_verify)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contributions/jingshu/grader-regression-tests/test_grading.py", line 93, in test_incomplete_grid_cannot_verify
+    self.assertIsNot(row["verified_repair"], True, "only one non-nominal point supplied out of nine")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly identical: True : only one non-nominal point supplied out of nine
+
+======================================================================
+FAIL: test_malformed_diagnosis_preserves_electrical_score (test_grading.Grading.test_malformed_diagnosis_preserves_electrical_score)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contributions/jingshu/grader-regression-tests/test_grading.py", line 75, in test_malformed_diagnosis_preserves_electrical_score
+    self.assertIs(row["verified_repair"], True, row["infra_error"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not True : JSONDecodeError: Expecting value: line 1 column 14 (char 13)
+
+======================================================================
+FAIL: test_missing_diagnosis_preserves_electrical_score (test_grading.Grading.test_missing_diagnosis_preserves_electrical_score)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contributions/jingshu/grader-regression-tests/test_grading.py", line 69, in test_missing_diagnosis_preserves_electrical_score
+    self.assertIs(row["verified_repair"], True, row["infra_error"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not True : FileNotFoundError: [Errno 2] No such file or directory: '<temporary workspace>/runs/lb_opamp_47_9__fixture__A__fixture/workspace/diagnosis.jsonl'
+
+======================================================================
+FAIL: test_missing_dut_is_scored_failure (test_grading.Grading.test_missing_dut_is_scored_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contributions/jingshu/grader-regression-tests/test_grading.py", line 44, in test_missing_dut_is_scored_failure
+    self.assertIs(row["verified_repair"], False, row["infra_error"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not False : KeyError: 'hidden_pass'
+
+======================================================================
+FAIL: test_missing_params_is_scored_failure (test_grading.Grading.test_missing_params_is_scored_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contributions/jingshu/grader-regression-tests/test_grading.py", line 50, in test_missing_params_is_scored_failure
+    self.assertIs(row["verified_repair"], False, row["infra_error"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not False : KeyError: 'hidden_pass'
+
+======================================================================
+FAIL: test_no_result_file_keeps_evaluator_reason (test_grading.Grading.test_no_result_file_keeps_evaluator_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contributions/jingshu/grader-regression-tests/test_grading.py", line 57, in test_no_result_file_keeps_evaluator_reason
+    self.assertIn("evaluator produced no result", str(row["infra_error"] or row.get("reason")))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'evaluator produced no result' not found in "KeyError: 'hidden_pass'"
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.071s
+
+FAILED (failures=13)
