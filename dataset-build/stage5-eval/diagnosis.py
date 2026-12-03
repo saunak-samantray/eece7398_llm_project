@@ -33,7 +33,7 @@ Edit consistency compares the agent's final files with the FAULTY files it start
 instance's case folder, the same files task_builder copies into the workspace). Comparing with the
 good reference made an exact repair look like no edit at all.
 """
-import json,re,sys,argparse,random,collections
+import json,re,sys,argparse,random,collections,hashlib
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
@@ -173,8 +173,11 @@ def _summary(scored,inst,union):
     """Run-level measures over a list of scored records. `union` also scores what the records
     say together (complete localization / category coverage across records)."""
     if not scored:
-        return dict(localization_hit=False,localization_best='none',localization_complete=False,
-                    category_correct=False,category_any_part=False,edit_consistent=None)
+        # no diagnosis at all: nothing was localized or categorised, so every measure is a miss
+        out=dict(localization_hit=False,localization_best='none',localization_complete=False,
+                 category_correct=False,category_any_part=False,edit_consistent=None)
+        if union: out['category_complete']=False
+        return out
     best=('exact' if any(s['localization']=='exact' for s in scored)
           else 'equivalent' if any(s['localization']=='equivalent' for s in scored) else 'miss')
     ec=[s.get('edit_consistent') for s in scored if 'edit_consistent' in s]
@@ -192,15 +195,58 @@ def _summary(scored,inst,union):
         out['category_complete']=part_categories(inst)<=stated or inst['category'] in stated
     return out
 
+RELEASE=ROOT/'dataset-release'/'circuits'
+
+def _sha(path):
+    """SHA-256 of a file's bytes with CRLF folded to LF, as the dataset hashes were taken on Linux."""
+    return hashlib.sha256(Path(path).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+
+def start_files(inst):
+    """The FAULTY dut.spice and params.cir text the agent began from, and where they came from.
+
+    First choice is the instance's case folder - the files task_builder copied into the workspace.
+    For the frozen dataset that folder (stage4-faults/instances/<id>/cand-NNN) is gitignored build
+    scratch, so it exists only on the build machine. The fallback is dataset-release: each fault
+    folder carries exactly one faulty_<file>, the other file is the unchanged reference copy. The
+    faulty file is accepted only if its SHA-256 matches the instance record's faulty_sha256
+    (hashed with LF line endings, since git on Windows may check files out as CRLF).
+
+    Returns (dut_text, params_text, source); the texts are None when no verified copy exists.
+    source is one of: case | release-verified | release-hash-mismatch | missing
+    """
+    case=Path(inst['case'])
+    if not case.is_absolute(): case=ROOT/case
+    try: return (case/'dut.spice').read_text(),(case/'params.cir').read_text(),'case'
+    except OSError: pass
+    rel=RELEASE/inst['circuit_id']; fault=rel/'faults'/inst['name']
+    faulty=sorted(fault.glob('faulty_*')) if fault.is_dir() else []
+    if len(faulty)!=1: return None,None,'missing'
+    pat=inst['patch']
+    expect=pat.get('faulty_sha256') or (pat.get('parts') or [{}])[-1].get('faulty_sha256')
+    try:
+        text=faulty[0].read_text()
+        files={'dut.spice':None,'params.cir':None}
+        changed=faulty[0].name[len('faulty_'):]
+        if changed not in files: return None,None,'missing'
+        files[changed]=text
+        for k in files:
+            if files[k] is None: files[k]=(rel/'reference'/k).read_text()
+    except OSError: return None,None,'missing'
+    if not expect or _sha(faulty[0])!=expect: return None,None,'release-hash-mismatch'
+    return files['dut.spice'],files['params.cir'],'release-verified'
+
 def score_run(row,inst,workspace=None,start=None):
-    """`start` is the folder holding the FAULTY dut.spice and params.cir the agent began from."""
+    """`start` is either the folder holding the FAULTY dut.spice and params.cir the agent began
+    from, or a (dut_text, params_text) pair of those files."""
     recs=row.get('diagnosis_records') or []
     diff=None
     if workspace and start:
-        w,r=Path(workspace),Path(start)
+        w=Path(workspace)
         try:
-            diff=changed_elements((r/'dut.spice').read_text(),(w/'dut.spice').read_text(),
-                                  (r/'params.cir').read_text(),(w/'params.cir').read_text())
+            if isinstance(start,tuple): bd,bp=start
+            else: r=Path(start); bd,bp=(r/'dut.spice').read_text(),(r/'params.cir').read_text()
+            if bd is not None and bp is not None:
+                diff=changed_elements(bd,(w/'dut.spice').read_text(),bp,(w/'params.cir').read_text())
         except OSError: diff=None
     scored=[score_record(x,inst,diff) for x in recs]
     primary=_summary(scored[:1],inst,union=False)
@@ -272,16 +318,18 @@ def main():
     # every source, so the subtle and three-fault extension rows can be scored too
     index={(i['circuit_id'],i['name']):i for c in res['circuits']
            for i in task_ctx.Circuit(c).instances(source='all')}
-    scores=[]; unknown=0
+    scores=[]; unknown=0; sources=collections.Counter(); ws_found=0
     for row in res['rows']:
         inst=index.get((row['circuit'],row['instance']))
         if not inst: unknown+=1; continue
         trial=row.get('trial',1)
         suffix='' if trial==1 else f'__t{trial}'       # the same tag runner.py uses
         tag=f"{row['circuit']}__{row['instance']}__{row['condition']}__{row['agent']}{suffix}"
-        start=Path(inst['case'])
-        if not start.is_absolute(): start=ROOT/start   # records store a project-relative path
-        scores.append(score_run(row,inst,runs/tag/'workspace',start))
+        bd,bp,src=start_files(inst); sources[src]+=1
+        ws=runs/tag/'workspace'
+        ws_found+=(ws/'dut.spice').is_file() and (ws/'params.cir').is_file()
+        s=score_run(row,inst,ws,(bd,bp)); s['start_source']=src
+        scores.append(s)
     if a.cmd=='sample':
         s=sample_for_rating(scores,a.n); print(f'wrote rating sheet with {len(s)} items'); return
     out=Path(a.path).with_name(Path(a.path).stem+'-diagnosis.json')
@@ -304,10 +352,13 @@ def main():
                 category_complete=_frac(s['any_record']['category_complete'] for s in v),
                 edit_consistency=_frac(s['any_record']['edit_consistent'] for s in v)))
     missing=sum(not s['workspace_found'] for s in scores)
+    start_ok=sources['case']+sources['release-verified']
     out.write_text(json.dumps(dict(
         note='Primary = first diagnosis per run; any_record = all records (secondary). '
-             'edit_consistency counts only runs whose final workspace was found.',
-        workspaces_missing=missing,rows_without_instance=unknown,
+             'edit_consistency counts only runs with both a verified starting netlist and a '
+             'final workspace.',
+        start_sources=dict(sources),workspaces_found=ws_found,
+        diffed=len(scores)-missing,rows_without_instance=unknown,
         summary=summary,scores=scores),indent=1))
     cols=('localization','localization_complete','category','category_any_part','edit_consistency')
     print('PRIMARY (first diagnosis)')
@@ -318,8 +369,12 @@ def main():
     print(f"{'agent/cond':16s}"+''.join(f'{c:>24s}' for c in cols2))
     for k,v in summary.items():
         print(f'{k:16s}'+''.join(f"{v['any_record'][c]:>24s}" for c in cols2))
-    print(f'\nworkspaces found: {len(scores)-missing}/{len(scores)} under {runs}')
-    if missing: print(f'{missing} runs have no saved workspace there: edit consistency is n/a for them.')
+    n=len(scores)
+    print(f'\nstart files found/verified: {start_ok}/{n}  '+
+          ', '.join(f'{k} {v}' for k,v in sorted(sources.items())))
+    print(f'workspaces found:           {ws_found}/{n} under {runs}')
+    print(f'runs diffed:                {n-missing}/{n}')
+    if missing: print(f'{missing} runs could not be diffed: edit consistency is n/a for them.')
     if unknown: print(f'{unknown} rows matched no dataset instance and were skipped.')
     print(f'\nwrote {out}')
 if __name__=='__main__': main()
