@@ -57,6 +57,8 @@ def _one(job):
     # same job it was before --trials existed and the pilot stays comparable.
     suffix='' if trial==1 else f'__t{trial}'
     tag=f"{inst['circuit_id']}__{inst['name']}__{cond}__{agent_name}{suffix}"
+    if STOPPED.is_set():
+        raise UsageLimited('the run was already stopped on a usage limit; not attempted')
     w=HERE/'runs'/tag/'workspace'
     task_builder.build(inst,cond,w,circ)              # calls leak_check itself
     task_builder.leak_check(w,inst,circ)              # re-check after build
@@ -71,6 +73,7 @@ def _one(job):
         with LIMIT_LOCK:
             LIMIT_RUN[0]+=1; n=LIMIT_RUN[0]
         if n>=LIMIT_ABORT:
+            STOPPED.set()
             raise FatalRunError(
                 f'the CLI refused {n} runs in a row on a usage limit. Stopping: every further '
                 f'run would be recorded as a failure the agent never got to attempt. Rows '
@@ -117,6 +120,12 @@ class UsageLimited(Exception):
     """The CLI refused this run on an account usage limit. Infrastructure, not a result."""
 
 ROWLOCK=threading.Lock(); ROWFILE=[None]; DONE=[0]; NJOBS=[0]
+# Set once the account is out. The executor consumes results lazily, so the FatalRunError that
+# ends the run is not seen by the main thread until it reaches that job's result - meanwhile the
+# pool happily starts the rest. On 2 Dec that let 92 jobs be attempted after the 5th refusal.
+# They cost nothing (a refusal is not billed) and none was scored, but they muddy the log and
+# delay the stop, so queued jobs now bail out before touching the CLI.
+STOPPED=threading.Event()
 
 def _record(r):
     """Append one finished row to disk the moment it exists. The whole 156-run result set used
@@ -168,6 +177,15 @@ def aggregate(rows,keys=('family','fault_category','generation_method','difficul
                          for c,v in sorted(vv.items())} for kk,vv in sorted(d.items(),key=lambda x:str(x[0]))}
     return out
 
+def _compromised(r):
+    """True when the harness or the account, not the agent, is why this row looks the way it
+    does. Such a row is not a measurement and must be re-run, never reported."""
+    m=r.get('agent_meta') or {}
+    if r.get('infra_error'): return True
+    res=str(m.get('result') or '').lower()
+    if m.get('exit_code')==1 and ('limit' in res or 'rate limit' in res): return True
+    return bool(r.get('agent_error'))
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--agents',default='oracle,noop,masking')
@@ -197,6 +215,12 @@ def main():
                          'one nine-point grading of fan_smc is ~46 min of CPU, so letting all '
                          'the workers grade at once makes every one of them miss its cap.')
     ap.add_argument('--out',default='results.json')
+    ap.add_argument('--resume',action='store_true',
+                    help='keep the rows already in <out>.jsonl and run only the jobs that have '
+                         'no row yet, plus any whose row is compromised (an infrastructure '
+                         'failure, or a usage-limit refusal the agent never got to attempt). '
+                         'A finished, uncompromised run is never repeated: it is the same '
+                         'measurement and re-running it would only cost money.')
     ap.add_argument('--time-budget',type=float,default=None,
                     help='hard per-task wall cap in seconds (enforced)')
     ap.add_argument('--token-budget',type=int,default=None,
@@ -229,12 +253,31 @@ def main():
     print(f'{len(jobs)} runs\n')
     global GRADE_SEM
     GRADE_SEM=threading.Semaphore(a.grade_workers or min(8,a.workers))
+    ROWFILE[0]=HERE/(a.out+'.jsonl')
+    carried=[]
+    if a.resume and ROWFILE[0].exists():
+        for line in ROWFILE[0].read_text().splitlines():
+            if line.strip(): carried.append(json.loads(line))
+        bad=[r for r in carried if _compromised(r)]
+        keep={(r['circuit'],r['instance'],r['condition'],r['agent'],r.get('trial',1))
+              for r in carried if not _compromised(r)}
+        before=len(jobs)
+        jobs=[j for j in jobs
+              if (j[0]['circuit_id'],j[0]['name'],j[1],j[2],j[3]) not in keep]
+        # the compromised rows stay in the file but are dropped from the result set, so the
+        # re-run's row is the only one for that job
+        carried=[r for r in carried if not _compromised(r)]
+        ROWFILE[0].write_text(''.join(json.dumps(r,default=str)+'\n' for r in carried))
+        print(f'resuming: {len(carried)} finished runs kept, {len(bad)} compromised rows '
+              f'discarded, {len(jobs)} of {before} runs still to do')
+        if not jobs: sys.exit('nothing left to run')
+    else:
+        ROWFILE[0].write_text('')
     NJOBS[0]=len(jobs)
-    ROWFILE[0]=HERE/(a.out+'.jsonl'); ROWFILE[0].write_text('')
     print(f'workers {a.workers}, of which at most '
           f'{a.grade_workers or min(8,a.workers)} grading at once')
     print(f'rows are appended to {ROWFILE[0].name} as they finish\n',flush=True)
-    with ThreadPoolExecutor(a.workers) as ex: rows=list(ex.map(one,jobs))
+    with ThreadPoolExecutor(a.workers) as ex: rows=carried+list(ex.map(one,jobs))
     env=environment(agl)
     # B19 says the model is logged. Each run records what served it; the summary field was
     # left null unless --model was passed, so fill it from what actually ran. A list here
