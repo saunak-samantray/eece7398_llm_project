@@ -2,8 +2,10 @@
 """Failure analysis (proposal III.D): what happened in runs that did not end in a clean repair.
 
 For EVERY run it measures facts from the files (no judgement):
-  part status    per fault part, is the final netlist back on the reference (restored), still on
-                 the faulty version (still faulty), or on something else (changed otherwise)
+  part status    per fault part, is the final netlist back on the reference (restored), the same
+                 circuit written differently (equivalent: a two-terminal R/C/L with its terminals
+                 swapped, or values within 0.01%), still on the faulty version (still faulty), or
+                 on something else (changed otherwise)
   other edits    elements the agent changed that are not part of the fault (final vs faulty)
   spec change    specs the faulty circuit failed at nominal (instance record) against the specs the
                  final circuit fails at nominal, and how many of the nine points still fail
@@ -62,9 +64,41 @@ def _num_eq(a,b):
     try: return abs(float(a)-float(b))<=1e-9*max(abs(float(a)),abs(float(b)),1e-30)
     except ValueError: return False
 
+# A repair is EQUIVALENT (not restored byte-for-byte, but the same circuit) when it differs from
+# the reference only by (a) the terminal order of a two-terminal R/C/L, which is electrically
+# symmetric, or (b) numeric values within EQUIV_RTOL of the reference value.
+EQUIV_RTOL=1e-4
+_SUFFIX={'t':1e12,'g':1e9,'meg':1e6,'k':1e3,'m':1e-3,'u':1e-6,'n':1e-9,'p':1e-12,'f':1e-15}
+
+def spice_num(tok):
+    """A SPICE number ('3Meg', '5p', '1591550.0', "'5p'") as a float, or None."""
+    t=tok.strip().strip("'\"{}").lower()
+    m=re.match(r'^([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)(meg|[tgkmunpf])?[a-z]*$',t)
+    if not m: return None
+    return float(m.group(1))*_SUFFIX.get(m.group(2) or '',1.0)
+
+def _tok_eq(a,b):
+    if a==b: return True
+    if '=' in a and '=' in b:
+        ka,va=a.split('=',1); kb,vb=b.split('=',1)
+        return ka==kb and _tok_eq(va,vb)
+    x,y=spice_num(a),spice_num(b)
+    return x is not None and y is not None and abs(x-y)<=EQUIV_RTOL*max(abs(x),abs(y),1e-30)
+
+def card_equivalent(final,ref):
+    """final and ref are whitespace-normalized lowercase cards."""
+    if final is None or ref is None: return False
+    f,r=final.split(),ref.split()
+    if len(f)!=len(r) or f[0]!=r[0]: return False
+    if all(_tok_eq(a,b) for a,b in zip(f,r)): return True
+    if r[0][0] in 'rcl' and len(r)>=3:                    # two-terminal passive: n1 n2 swappable
+        g=[f[0],f[2],f[1]]+f[3:]
+        return all(_tok_eq(a,b) for a,b in zip(g,r))
+    return False
+
 def part_status(q,ref,fau,fin):
-    """restored | still faulty | changed otherwise, for one patch part. ref/fau/fin are the
-    (cards, params) of the reference, faulty and final netlists (both files merged)."""
+    """restored | equivalent | still faulty | changed otherwise, for one patch part. ref/fau/fin
+    are the (cards, params) of the reference, faulty and final netlists (both files merged)."""
     old,new=q.get('old_line',''),q.get('new_line','')
     head=re.split(r'[.:\s]',q.get('target',''))[0].lower()
     po,pn=_params_of(old),_params_of(new)
@@ -72,13 +106,17 @@ def part_status(q,ref,fau,fin):
         rv,fv,xv=ref[1].get(head),fau[1].get(head),fin[1].get(head)
         if _num_eq(xv,rv): return 'restored'
         if _num_eq(xv,fv): return 'still faulty'
+        if xv is not None and rv is not None and _tok_eq(xv,rv): return 'equivalent'
         return 'changed otherwise'
     toks=(old.split() or new.split())
     dev=toks[0].lower() if toks else head
     rc,fc,xc=ref[0].get(dev),fau[0].get(dev),fin[0].get(dev)
     if xc==rc: return 'restored'
     if xc==fc: return 'still faulty'
+    if card_equivalent(xc,rc): return 'equivalent'
     return 'changed otherwise'
+
+FIXED=('restored','equivalent')
 
 def merged(dut,par):
     a,b=_cards(dut),_cards(par)
@@ -121,7 +159,7 @@ def analyse(row,inst,circ,joined,runs_dir):
                  if diagnosis._norm(e) not in fault_names)
     out.update(part_status='; '.join(f"{(q.get('category') or inst['category'])}:{s}"
                                     for q,s in zip(parts,st)),
-               other_edits=' '.join(other),all_restored=all(s=='restored' for s in st))
+               other_edits=' '.join(other),all_restored=all(s in FIXED for s in st))
     return out,(parts,st,fail0,failn)
 
 def labels(r,ev,inst):
@@ -138,7 +176,7 @@ def labels(r,ev,inst):
     if any(c=='connectivity' and s=='changed otherwise' for c,s in zip(cats,st)):
         L.append('invalid connectivity')
     if not r['verified']:
-        some=any(s=='restored' for s in st) and not all(s=='restored' for s in st)
+        some=any(s in FIXED for s in st) and not all(s in FIXED for s in st)
         if some or len(failn)<len(fail0): L.append('partial recovery')
         else: L.append('no recovery / made worse')
     return L
@@ -189,7 +227,7 @@ def main():
          '\n## Labels per condition (cases only; a case may carry several)\n',
          diagnosis_tables.md(lab_rows,['label']+conds+['rule']),
          '\n## Cases\n',diagnosis_tables.md(cases,cols),
-         '\n## Alternative repairs (verified, fault not fully restored)\n',
+         '\n## Alternative repairs (verified, fault not restored or equivalent)\n',
          diagnosis_tables.md(alt,acols)]
     (out/'SUMMARY.md').write_text(''.join(doc),encoding='utf-8')
 
