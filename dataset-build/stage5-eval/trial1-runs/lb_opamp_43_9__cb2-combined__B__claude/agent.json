@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 412.5,
+ "diagnoses": 2,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 16,
+ "cost_usd": 1.5996355000000004,
+ "duration_ms": 411917,
+ "tokens_in": 49800,
+ "tokens_out": 29377,
+ "tokens_total": 79177,
+ "tokens_cache_read": 734681,
+ "result": "Done. Two faults, both in `dut.spice`; `params.cir` needed no change (its Pmos15 sizing was still intact, which is what gave the first fault away).\n\n**Fault 1 \u2014 structural: the first stage's mirror load was deleted.**\nLine 16 was the stub `* removed XNormalTransistorPmos15`. `Pmos15` is the mirror half of diode-connected `Pmos6` (identical sizing, l=7.87 w=65.16), and without it `outFirstStage` ha"
+}

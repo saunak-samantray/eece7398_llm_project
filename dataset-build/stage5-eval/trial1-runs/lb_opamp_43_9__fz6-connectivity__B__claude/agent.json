@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 153.8,
+ "diagnoses": 1,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 16,
+ "cost_usd": 0.8823315,
+ "duration_ms": 153097,
+ "tokens_in": 31961,
+ "tokens_out": 11194,
+ "tokens_total": 43155,
+ "tokens_cache_read": 565983,
+ "result": "Repair complete. Stopping here.\n\n**Fault** (connectivity): `XNormalTransistorPmos15` \u2014 the mirror half of the first stage's PMOS active load \u2014 had its gate tied to `out` instead of to its diode reference `FirstStageYout1`.\n\n**Repair** (one line in `dut.spice`, `params.cir` untouched):\n\n```\n- XNormalTransistorPmos15 outFirstStage out            sourcePmos sourcePmos ...\n+ XNormalTransistorPmos15 ou"
+}

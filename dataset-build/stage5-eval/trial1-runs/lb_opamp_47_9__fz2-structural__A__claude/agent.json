@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 74.8,
+ "diagnoses": 1,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 11,
+ "cost_usd": 0.5647595,
+ "duration_ms": 73868,
+ "tokens_in": 25765,
+ "tokens_out": 5758,
+ "tokens_total": 31523,
+ "tokens_cache_read": 326479,
+ "result": "Done. Fault found and repaired with one candidate netlist (budget was 5), no simulator used.\n\n**The fault:** `XNormalTransistorPmos20` in `dut.spice` was instantiated with `sky130_fd_pr__nfet_01v8_lvt`.\n\nEverything else about that device says PMOS:\n- its name, `...Pmos20`;\n- its sizing, `l=3.19 / w=484.45` \u2014 byte-identical to its mirror twin `XNormalTransistorPmos19`, which is a `pfet`;\n- its sour"
+}

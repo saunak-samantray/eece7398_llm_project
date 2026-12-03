@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 91.1,
+ "diagnoses": 1,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 11,
+ "cost_usd": 0.5131659999999999,
+ "duration_ms": 90069,
+ "tokens_in": 19952,
+ "tokens_out": 6678,
+ "tokens_total": 26630,
+ "tokens_cache_read": 293552,
+ "result": "Done \u2014 one edit, one candidate netlist used of the five allowed.\n\n**The fault:** the diode-connected PMOS `xmp2` was deleted from the self-biased core (line 3 held only the stub comment `* removed xmp2`).\n\n**Why it breaks the spec:** `net2` is the PMOS mirror's gate rail. `xmp1` and `xmp3` are slaves off it, and `xmp2` was the master that both set that rail and carried the mirror's reference leg. "
+}

@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 105.7,
+ "diagnoses": 1,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 12,
+ "cost_usd": 0.5700745,
+ "duration_ms": 104745,
+ "tokens_in": 21042,
+ "tokens_out": 7552,
+ "tokens_total": 28594,
+ "tokens_cache_read": 341889,
+ "result": "Repair complete \u2014 one candidate netlist used of the five allowed.\n\n**Fault:** a structural open in the R_B ladder. `Xrb6` had been deleted, leaving `rb5` (output of `Xrb5`) and `rb6` (input of `Xrb7`) as dead-end stubs. Because each stub still hung off one resistor the MNA matrix stayed non-singular, so the netlist simulated cleanly \u2014 it just had no DC path from `vref` through R_B to Q3's emitter."
+}

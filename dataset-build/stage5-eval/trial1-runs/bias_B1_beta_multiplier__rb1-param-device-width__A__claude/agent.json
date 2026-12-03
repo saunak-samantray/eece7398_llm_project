@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 118.2,
+ "diagnoses": 1,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 11,
+ "cost_usd": 0.5626595,
+ "duration_ms": 117049,
+ "tokens_in": 20069,
+ "tokens_out": 8605,
+ "tokens_total": 28674,
+ "tokens_cache_read": 293849,
+ "result": "**Fault found and repaired \u2014 one edit, one candidate netlist used (of 5 allowed).**\n\n| | |\n|---|---|\n| Fault | `XM1` width `w=0.8` (10\u00d7 too narrow) |\n| Repair | `XM1 ... w=8 l=1 m=1` |\n| Files touched | `dut.spice` (+ the required `diagnosis.jsonl` line). `params.cir` is a stub and was left alone. |\n\n**Reasoning.** The netlist is a self-biased beta-multiplier. XM2 (`w=8 l=1 m=4`) is meant to be an"
+}

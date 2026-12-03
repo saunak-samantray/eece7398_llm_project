@@ -1,0 +1,33 @@
+# Circuit repair task rb3-conn-output-gate-drain-swap
+
+A fault was introduced into the circuit below. It still simulates, but it no longer meets its
+specification. Find the fault and repair it.
+
+## Files you may edit
+- `dut.spice`   - the amplifier subcircuit (devices and connectivity)
+- `params.cir`  - device sizing for that subcircuit
+
+Nothing else may be changed. The testbench, supplies, stimulus, load, device models and the
+grading code are fixed and are not in this directory.
+
+## Specification the repaired circuit must meet
+| metric | requirement | analysis |
+|---|---|---|
+| gain_dB | > 47.82 | AC, open loop |
+| ugf_Hz | > 2.90349e+08 | AC, unity-gain frequency |
+| pm_deg | > 47.053 | AC, phase margin |
+| swing_V | > 0.375 | DC sweep, output range |
+
+Operating range: supply 1.8/1.89/1.98 V, temperature -40/27/125 C, corner tt.
+Device models: SKY130 (LOADBench continuous SKY130 (reduced_sky130_combined)). Simulator: ngspice 45.2.
+
+## Budget
+- at most 5 candidate netlists
+- simulator access: none - you may not run the simulator
+
+## Required before each edit
+Append one JSON object per line to `diagnosis.jsonl`:
+{"suspected": ["<element or node>"], "category": "connectivity|structural|parameter",
+  "explanation": "<symptom -> cause>", "intended_edit": "<what you will change>"}
+
+Your final submission is whatever `dut.spice` and `params.cir` contain when you stop.

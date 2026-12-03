@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 153.0,
+ "diagnoses": 1,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 16,
+ "cost_usd": 0.8867820000000001,
+ "duration_ms": 152056,
+ "tokens_in": 31641,
+ "tokens_out": 11641,
+ "tokens_total": 43282,
+ "tokens_cache_read": 558934,
+ "result": "Repair complete.\n\n**Fault:** `XDiodeTransistorNmos4` in `dut.spice:5` had its bulk tied to `outSourceVoltageBiasXXnXX1` instead of to its own source, `sourceNmos`.\n\n**Fix:** bulk changed to `sourceNmos`. `params.cir` was not touched; no other file was modified. The re-scan now finds zero transistors with bulk \u2260 source, so all 23 devices are consistently body-tied.\n\n**Reasoning:** Nmos4 is the mast"
+}
