@@ -260,7 +260,12 @@ def main():
     ap.add_argument('cmd',choices=['score','sample','kappa'])
     ap.add_argument('path',nargs='?',default='results.json')
     ap.add_argument('--n',type=int,default=30)
+    ap.add_argument('--runs',default='runs',
+                    help='folder holding one <circuit>__<instance>__<cond>__<agent>[__tN]/workspace '
+                         'per run, relative to this script (default: runs; trial 1: trial1-runs)')
     a=ap.parse_args()
+    runs=Path(a.runs)
+    if not runs.is_absolute(): runs=HERE/runs
     if a.cmd=='kappa': print(json.dumps(cohens_kappa(a.path),indent=1)); return
     import task_ctx
     res=json.loads(Path(a.path).read_text())
@@ -276,7 +281,7 @@ def main():
         tag=f"{row['circuit']}__{row['instance']}__{row['condition']}__{row['agent']}{suffix}"
         start=Path(inst['case'])
         if not start.is_absolute(): start=ROOT/start   # records store a project-relative path
-        scores.append(score_run(row,inst,HERE/'runs'/tag/'workspace',start))
+        scores.append(score_run(row,inst,runs/tag/'workspace',start))
     if a.cmd=='sample':
         s=sample_for_rating(scores,a.n); print(f'wrote rating sheet with {len(s)} items'); return
     out=Path(a.path).with_name(Path(a.path).stem+'-diagnosis.json')
@@ -313,8 +318,8 @@ def main():
     print(f"{'agent/cond':16s}"+''.join(f'{c:>24s}' for c in cols2))
     for k,v in summary.items():
         print(f'{k:16s}'+''.join(f"{v['any_record'][c]:>24s}" for c in cols2))
-    if missing: print(f'\n{missing} of {len(scores)} runs have no saved workspace under runs/: '
-                      'edit consistency is n/a for them.')
+    print(f'\nworkspaces found: {len(scores)-missing}/{len(scores)} under {runs}')
+    if missing: print(f'{missing} runs have no saved workspace there: edit consistency is n/a for them.')
     if unknown: print(f'{unknown} rows matched no dataset instance and were skipped.')
     print(f'\nwrote {out}')
 if __name__=='__main__': main()
