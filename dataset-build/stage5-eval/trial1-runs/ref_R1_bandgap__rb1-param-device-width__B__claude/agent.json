@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 237.1,
+ "diagnoses": 1,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 12,
+ "cost_usd": 0.6642024999999999,
+ "duration_ms": 235853,
+ "tokens_in": 24639,
+ "tokens_out": 10350,
+ "tokens_total": 34989,
+ "tokens_cache_read": 318285,
+ "result": "Both metrics pass at the nominal condition, and they land essentially on the reference design point:\n\n| metric | value | requirement | stage-3 verified band |\n|---|---|---|---|\n| `vref_V` | 1.161773 | 1.1 \u2013 1.22 | 1.1513 \u2013 1.1664 \u2713 |\n| `iq_A` | 4.109e-05 | 2e-05 \u2013 8e-05 \u2713 | 40.5 \u2013 41.6 \u00b5A \u2713 |\n\n**Fault:** `dut.spice:2` \u2014 `xmp1` in the core PMOS mirror was sized `w=4` instead of `w=40`, a 1:10 misma"
+}

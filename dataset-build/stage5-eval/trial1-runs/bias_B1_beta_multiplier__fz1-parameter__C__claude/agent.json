@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 191.9,
+ "diagnoses": 1,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 16,
+ "cost_usd": 0.6584795,
+ "duration_ms": 191028,
+ "tokens_in": 21686,
+ "tokens_out": 8249,
+ "tokens_total": 29935,
+ "tokens_cache_read": 471029,
+ "result": "Done. Only `dut.spice` and `diagnosis.jsonl` were touched; `params.cir` is untouched (unchanged mtime), and nothing else in the directory was modified.\n\n## The fault\n\n`XM3`, the diode-connected PMOS reference of the beta-multiplier's mirror, had `w=1.6` where every other PMOS in that mirror (`XM4`, `XMo1`, `XMo2`) is `w=16` \u2014 a decimal-point shift on a single parameter.\n\nIt broke the cell in two p"
+}

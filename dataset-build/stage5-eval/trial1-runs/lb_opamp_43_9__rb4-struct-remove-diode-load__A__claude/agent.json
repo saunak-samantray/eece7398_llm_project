@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 181.3,
+ "diagnoses": 1,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 12,
+ "cost_usd": 0.9131595,
+ "duration_ms": 180628,
+ "tokens_in": 33916,
+ "tokens_out": 14773,
+ "tokens_total": 48689,
+ "tokens_cache_read": 409529,
+ "result": "Done. The repair is complete.\n\n**Fault:** `XDiodeTransistorNmos1`, the cascode-bias diode of the folded-cascode branch, had been deleted (the netlist even carried a `* removed XDiodeTransistorNmos1` marker, and `params.cir` still held its untouched sizing).\n\n**Repair** \u2014 one line restored in `dut.spice`, nothing else changed:\n\n```\nXDiodeTransistorNmos1 inputVoltageBiasXXnXX2 inputVoltageBiasXXnXX2"
+}

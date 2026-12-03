@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 110.2,
+ "diagnoses": 1,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 11,
+ "cost_usd": 0.654004,
+ "duration_ms": 109383,
+ "tokens_in": 27468,
+ "tokens_out": 8520,
+ "tokens_total": 35988,
+ "tokens_cache_read": 332808,
+ "result": "Repair complete \u2014 one edit, one diagnosis line, nothing else touched.\n\n**Fault (connectivity):** `XNormalTransistorPmos15`'s gate was wired to `out` instead of `FirstStageYout1`.\n\n**Fix:** `dut.spice:16` \u2014 gate changed `out` \u2192 `FirstStageYout1`.\n\n**Why this is the fault, not sizing:**\n- M6 (`w=65.16 l=7.87`, diode on `FirstStageYout1`) and M15 (`w=65.16 l=7.87`, drain `outFirstStage`) are an exact"
+}

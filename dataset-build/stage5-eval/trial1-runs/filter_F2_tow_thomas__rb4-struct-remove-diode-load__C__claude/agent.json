@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 249.9,
+ "diagnoses": 2,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 26,
+ "cost_usd": 1.5121805,
+ "duration_ms": 249112,
+ "tokens_in": 44540,
+ "tokens_out": 20020,
+ "tokens_total": 64560,
+ "tokens_cache_read": 1132981,
+ "result": "All four specs pass. Stopping here.\n\n## Fault\n\n`dut.spice` had `XDiodeTransistorNmos1` deleted (leaving the stub comment `* removed XDiodeTransistorNmos1`), while `params.cir` still carried its orphaned sizing `param_{w,l,m}DiodeTransistorNmos1` (l=1.66, w=681.35).\n\nThat device was the upper half of a two-high diode bias string inside the opamp: **PMOS13 (mirror leg off `ibias`) \u2192 NMOS1 \u2192 NMOS4 \u2192 "
+}

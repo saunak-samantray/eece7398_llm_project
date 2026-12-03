@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 128.7,
+ "diagnoses": 1,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 11,
+ "cost_usd": 0.6238385,
+ "duration_ms": 127787,
+ "tokens_in": 23226,
+ "tokens_out": 9467,
+ "tokens_total": 32693,
+ "tokens_cache_read": 309967,
+ "result": "Repair complete, one edit, one candidate netlist of the five allowed.\n\n**The fault:** `dut.spice` had the second-stage transconductor `xm10` deleted, leaving the marker `* removed xm10` at line 4.\n\n**How I localized it without a simulator** (the budget forbids running one):\n\n- `params.cir` still defines `MOSFET_10_1_L/W/M_gm2_PMOS` = 1/1/8 \u2014 sizing for a device nothing instantiates. Orphaned param"
+}

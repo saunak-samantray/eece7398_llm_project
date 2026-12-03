@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 85.7,
+ "diagnoses": 1,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 11,
+ "cost_usd": 0.5878665,
+ "duration_ms": 84872,
+ "tokens_in": 25657,
+ "tokens_out": 6696,
+ "tokens_total": 32353,
+ "tokens_cache_read": 327953,
+ "result": "Done \u2014 one edit, one candidate netlist, well inside the budget of 5.\n\n**Fault:** `Rin` in `dut.spice` was 198943.8 \u03a9, exactly one quarter of its design value.\n\n**Repair:** `Rin in n1 795775.0`\n\nPredicted metrics after the fix (no simulator was run, per the budget \u2014 these are from the biquad transfer functions):\n\n| metric | before | after | requirement |\n|---|---|---|---|\n| peak_gain_dB | 18.06 | *"
+}

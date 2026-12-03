@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 65.5,
+ "diagnoses": 1,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 12,
+ "cost_usd": 0.4356805000000001,
+ "duration_ms": 64538,
+ "tokens_in": 16324,
+ "tokens_out": 4533,
+ "tokens_total": 20857,
+ "tokens_cache_read": 318411,
+ "result": "Done \u2014 one fault, one edit, one candidate netlist used of the five allowed.\n\n**What was wrong:** `dut.spice` line 8 was the comment `* removed XMo1`. The 1\u00d7 output mirror leg had been deleted outright, leaving node `o1` undriven. Both visible specs depend on it: `iout1_A` goes to ~0 (far below the 5 \u00b5A floor) and `mirror_ratio` = iout2/iout1 has no denominator.\n\n**Repair:** restored the device as "
+}

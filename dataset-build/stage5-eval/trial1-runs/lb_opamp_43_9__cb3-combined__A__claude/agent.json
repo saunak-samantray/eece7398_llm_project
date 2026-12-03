@@ -1,0 +1,22 @@
+{
+ "edits": null,
+ "sim_calls": 0,
+ "wall_s": 207.8,
+ "diagnoses": 2,
+ "exit_code": 0,
+ "timed_out": false,
+ "time_budget_s": 900,
+ "token_budget": 120000,
+ "over_token_budget": false,
+ "models": [
+  "claude-opus-5"
+ ],
+ "turns": 11,
+ "cost_usd": 0.9304709999999999,
+ "duration_ms": 207134,
+ "tokens_in": 34773,
+ "tokens_out": 16105,
+ "tokens_total": 50878,
+ "tokens_cache_read": 360392,
+ "result": "Done. Two edits, both in `dut.spice`; `params.cir` needed no change.\n\n**Fault 1 \u2014 `XNormalTransistorNmos11` (line 12), gate and bulk swapped**\n\n```\n- FirstStageYsourceGCC2 sourceNmos sourceNmos outSourceVoltageBiasXXnXX2\n+ FirstStageYsourceGCC2 outSourceVoltageBiasXXnXX2 sourceNmos sourceNmos\n```\nIt is the twin of `Nmos10` (same 203.46/0.43, same mirror reference `Nmos4`), but its gate sat at 0 V,"
+}
