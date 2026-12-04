@@ -49,7 +49,8 @@ Built by `release-build/build.py` from the frozen dataset. `release-build/BUILD-
 
 ## The dataset
 
-10 circuits, 84 verified fault instances.
+10 circuits, 84 verified fault instances, frozen 28 November. A further 69 instances were added
+on 2 December and are **not** part of the frozen set — see "The subtlety extension" below.
 
 | | |
 |---|---|
@@ -127,17 +128,46 @@ pre-fault line never appears as a line in any file the agent can read.
 Grading re-simulates a clean copy outside the agent's workspace. Verified repair requires
 legal + every visible spec + every hidden test.
 
+## The subtlety extension
+
+Trial 1 put all three conditions at the ceiling, and the explanation is that the damage was
+visible by reading: every fault in the frozen set is a 4–10x scaling, a deletion, a type swap or
+a rewiring. 69 instances were added on 2 December to test that explanation.
+
+| | |
+|---|---|
+| **45 subtle** | gentle 1.5x scalings only. For a chain, every part is simulated alone first and must pass every visible spec, so no single line reads as wrong. No edit touches a value another part shared, so none breaks a matched pair. |
+| **24 three-fault** | blatant damage, three faults at once, so "number of faults" is not confounded with subtlety |
+
+Built by `stage4-faults/subtle.py` and `stage4-faults/combine.py`. Every one was oracle-verified
+before being scored: the exact inverse patch verified 69/69, the unchanged netlist 0/69.
+
+These are **not** in `dataset-release/`, which remains the frozen 84.
+
 ## Honest status
 
-**Part 1 is complete and frozen.** Part 2 is not run. What is missing is recorded in
-`audit/` rather than left for a reader to discover:
+**Part 1 is complete and frozen. Part 2 has been run once, and its result is a ceiling.**
+What is still missing or wrong is recorded in `audit/` rather than left for a reader to discover:
 
-- **The held-out evaluation has not been run.** A 12-task development pilot ran all
-  three conditions end to end with the real agent and graded every run, but the
-  experiment itself is still ahead.
-- **The pilot hit a ceiling: 4/4 verified in every condition.** Those instances cannot
-  tell the conditions apart. The held-out run needs the hard tier and more tasks per
-  condition. See `stage5-eval/BUDGET.md`.
+- **Trial 1 is complete: 52 held-out instances x 3 conditions = 156 runs.** Verified repairs:
+  A 50/52, B 51/52, C 50/52. One task apart across three conditions, which is noise. Zero
+  infrastructure failures, zero specification-overfitting cases.
+- **A defect in the agent-facing feedback affected 22 of those 156 rows.** On three circuits the
+  wrapper requested a measurement key the evaluator never emitted, so conditions B and C returned
+  nothing and were effectively condition A. Dropping those rows leaves A 50/52, B 40/41, C 40/41 —
+  still a ceiling, so the headline survives. Found by an independent audit, not by us. The fix is
+  open as PR #3 and has been verified on hardware; `stage5-eval/oracle-check-2026-12-04/` is the
+  evidence. It is **not merged**.
+- **The task tells the agent to find "the fault", singular**, while 45 of the 69 new instances
+  carry two or three. The category list it is shown has no word for a combined fault. Both are
+  fixed in PR #3 and in the decisions draft; neither is merged.
+- **The subtlety experiment has not produced a usable result.** A run was started on 2 December
+  and stopped on an account limit after 60 rows; 27 of those sit on the circuit with the broken
+  feedback. It needs restarting once the fixes land.
+- **Task titles and netlist comments leak the fault.** 129 of 153 instance names disclose the
+  kind of damage, and 55 instances carry a literal `* removed <component>` comment. This partly
+  explains the ceiling.
+- **The pilot also hit a ceiling: 4/4 verified in every condition.** See `stage5-eval/BUDGET.md`.
 - Budgets are measured, not guessed: 900 s hard cap, 120,000-token monitored threshold,
   frozen in `agents.py` from the pilot.
 - Diagnosis explanation validity needs two human raters; only the automatic scores

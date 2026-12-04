@@ -4,7 +4,8 @@ Everything outstanding before **Dec 15**. Sources: `audit/AUDIT-REPORT.md`
 (10 items still PARTIAL or FAIL), `audit/PROPOSAL-FIT.md`, and the proposal's
 own deliverables list.
 
-Last refreshed 30 November 2026.
+Last refreshed 4 December 2026. Rows marked ✅ or 🟡 were updated then; the rest date from
+30 November and may themselves be stale — this list has been wrong by omission before.
 
 ## Done
 
@@ -31,9 +32,9 @@ Last refreshed 30 November 2026.
 
 | | item | cost |
 |---|---|---|
-| ☐ | **1. Run the held-out evaluation** (`B20`). 52 instances x 3 conditions x 3 trials = **468 runs**, roughly **$420** at pilot rate, about a day wall-clock in parallel. The long pole. If budget forces a cut, cut trials before instances. | large |
+| 🟡 | **1. Run the held-out evaluation** (`B20`). **Trial 1 is done** — 156 runs, A 50/52 B 51/52 C 50/52, $139.29. Trials 2 and 3 are not run; the proposal allows skipping them if usage does not permit. The subtlety restart (135 runs, ~$205) is the open piece. | partly done |
 | ☐ | **2. Write the IEEE report** (`C5`). Not started. Needs item 1 first. | large |
-| ☐ | **3. Push to GitHub** (`C1`). Repository is local; the proposal promises a public repo. | minutes |
+| ✅ | **3. Push to GitHub** (`C1`). Done 3 Dec: `saunak-samantray/eece7398_llm_project`, **private** for now. The proposal promises a public repo, so this is not closed until it is made public — and 886 tracked files carry an absolute home path, which is in the committed history and would need a rewrite first. | done, with a caveat |
 | ☐ | **4. Correct three proposal sentences in the report.** Sources (only LOADBench of the four named delivered; AnalogGym added, unnamed). Budgets (10 min / 20,000 tokens → 900 s / 120,000; the 20k figure would have killed every pilot task). Split (say it was redrawn on 30 Nov and why). | one page |
 
 ## Should fix — real weaknesses, or disclose them
