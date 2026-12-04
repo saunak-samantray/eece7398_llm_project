@@ -36,7 +36,7 @@
       </div>
     </div>
   </div>
-  <p class="footnote">Six harness defects found and fixed this week. All 79 compromised runs were re&#8209;run; the 77 valid ones were carried over untouched.</p>
+  <p class="footnote">Six harness defects found and fixed this week; all 79 compromised runs re&#8209;run. <b>And one the oracle could not catch</b> — it runs in condition&nbsp;A, which has no simulator, so a dead feedback path is invisible to it. A teammate's independent audit found that one.</p>
   <aside>About 2 minutes. This is the slide that earns trust — spend the time.
 
 The argument: a null result is only worth anything if you can show your instrument works. So we built the oracle test — apply the exact inverse patch, which is a perfect repair by construction, and check it verifies. If a perfect repair fails, the task is impossible and any agent score on it is noise.
@@ -49,5 +49,9 @@ All three apparent findings came from those two bugs. We re-ran the 79 compromis
 
 If asked what else broke: a grading timeout that killed a whole two-hour run, leaks being swallowed as ordinary failures, and timed-out agents orphaning simulator processes that then stole CPU. Six in total.
 
-The honest framing: we would have presented three false findings today if we had not built this check.</aside>
+The honest framing: we would have presented three false findings today if we had not built this check.
+
+And then the part that makes this credible rather than self-congratulatory, in the footnote. There was a seventh defect, and our own check could not have found it. The oracle runs in condition A, which has no simulator at all — so if the feedback path is dead, the oracle passes anyway and tells you nothing. A teammate's independent audit found that one, by replaying the feedback interface rather than the grader.
+
+If someone asks why that matters: it is the argument for independent review. We built a good instrument and it still had a blind spot exactly where we were not looking.</aside>
 </section>
