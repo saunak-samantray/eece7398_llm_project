@@ -226,6 +226,26 @@ I disagree with none of it.
 
 ---
 
+### Added 2026-12-04 — two of those gaps have since been closed
+
+The audit ran across midnight, so its findings are dated 3 December and this note the 4th. Every
+number in sections 1 to 3 was re-verified on 4 December and all 25 of them reproduced.
+
+- **The two pull requests have now been tested here.** Both branches merge cleanly. PR #3's own
+  suite passes 61/61. The older regression suite leaves 12 failures with both merged, not the 9
+  its changelog states; one is a stale expectation about the tool list, and one about a hidden
+  check needs its author.
+- **The held-out instances have now been re-simulated** under the fixed harness, which closes the
+  "not re-simulated" gap for the 45 held-out subtle and three-fault tasks: the perfect repairer
+  verified 45/45 and the do-nothing 0/45, with no infrastructure errors. The 52 original held-out
+  tasks and all 56 development tasks remain un-re-simulated.
+- **A new finding, from that run:** the healthy `filter_F2_tow_thomas` reference measures
+  0.019755 V on its hidden output-offset check against a 0.02 V limit — 1.2% of margin. The stated
+  derivation rule (the reference's own worst value, doubled) would have given about 0.04 V, so that
+  limit needs explaining before it is relied on.
+
+The other four gaps stand as written.
+
 ## 5. What the pattern in my errors looks like
 
 Three of the four mistakes share one shape: **a number or a trend asserted before the thing that
