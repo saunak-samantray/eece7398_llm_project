@@ -159,7 +159,7 @@ What is still missing or wrong is recorded in `audit/` rather than left for a re
   open as PR #3 and has been verified on hardware; `stage5-eval/oracle-check-2026-12-04/` is the
   evidence — all 97 held-out and extension tasks, perfect repairer 97/97, do-nothing 0/97, zero
   infrastructure errors. It is **not merged**.
-- **The task tells the agent to find "the fault", singular**, while 45 of the 69 new instances
+- **The task tells the agent to find "the fault", singular**, while 53 of the 69 new instances
   carry two or three. The category list it is shown has no word for a combined fault. Both are
   fixed in PR #3 and in the decisions draft; neither is merged.
 - **The subtlety experiment has not produced a usable result.** A run was started on 2 December

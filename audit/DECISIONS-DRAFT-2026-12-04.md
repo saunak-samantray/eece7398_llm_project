@@ -21,12 +21,16 @@ Current text, in `task_builder.py`:
 > A fault was introduced into the circuit below. It still simulates, but it no longer meets its
 > specification. **Find the fault and repair it.**
 
-**Why this is not cosmetic.** 45 of the 69 new instances carry two or three faults. The task tells
+**Why this is not cosmetic.** 53 of the 69 new instances carry two or three faults (17 carry two,
+36 carry three); 36 of them are held out. The task tells
 the agent there is one. An agent that finds one fault and stops has followed its instructions and
 still fails.
 
-**The evidence, stated at its real strength.** Across 45 multi-fault runs the agent made **one edit
-or fewer in 32 of them**, against a budget of five. That is consistent with the singular wording,
+**The evidence, stated at its real strength.** Across the stopped run's **45 rows on multi-fault
+instances** the agent made **one edit or fewer in 32 of them**, against a budget of five. (45 rows,
+not 45 instances — an earlier draft of this file confused the two.) Recounted from
+`dataset-build/stage5-eval/trial-subtle-2026-12-02.json.jsonl`: 6 rows with no edit, 26 with one,
+12 with three, 1 with four. That is consistent with the singular wording,
 but it is **not proof** — those runs are also the subtle ones, so difficulty and wording are
 confounded. The restart with corrected wording is what separates them.
 
@@ -48,7 +52,7 @@ The agent is currently given:
 "category": "connectivity|structural|parameter"
 ```
 
-`combined` is missing, yet 16 of the original 84 instances and 45 of the 69 new ones are combined
+`combined` is missing, yet 16 of the original 84 instances and 53 of the 69 new ones are combined
 faults. The agent cannot label them correctly because the vocabulary does not contain the right
 word. This is the task-side half of the scorer bug Pratosh found, where combined faults always
 scored zero on category.
