@@ -1,0 +1,118 @@
+% Limitations and disclosures.
+% Drafted 4 December 2026 from audit/SELF-AUDIT-2026-12-03.md, audit/AUDIT-REPORT.md,
+% audit/WHATS-LEFT.md and contributions/jingshu/experimental-validity-audit/REPORT.md.
+% Every number here is traceable to a file in the repository. Wire in with \input{disclosures}.
+
+% NOTE for whoever edits main.tex: two bullets in the existing \section{Limitations} itemize are
+% superseded in more detail below -- "Hidden suite independence" and "Freeze dates before version
+% control". Delete those two bullets when this section is kept, or this reads as repetition.
+
+\section{Disclosures}
+
+We record what is wrong with this study as part of the study. Several items below were found by
+an independent audit carried out by a team member, not by the authors of the code concerned.
+
+\subsection{Departures from the proposal}
+
+Three statements in our proposal do not describe what was built.
+
+\textbf{Sources.} The proposal named four open datasets. One, LOADBench, supplies five of the ten
+circuits. A sixth comes from the Open-Source Analog Circuit Sizing Benchmark Suite (AnalogGym),
+which the proposal did not name. The remaining four circuits are our own, written from design
+equations rather than adapted from a published deck.
+
+\textbf{Budgets.} The proposal specified ten minutes and 20{,}000 tokens per task. The measured
+budgets are 900\,s and a monitored threshold of 120{,}000 tokens, frozen from a twelve-task pilot.
+The original token figure would have terminated every pilot task before completion.
+
+\textbf{Split.} The development and held-out split was redrawn on 30 November, before any held-out
+run, because the original split separated instances but not design ancestry: each active filter
+embeds a LOADBench amplifier as a subcircuit, so a filter and its amplifier must share a split.
+The redrawn assignment is four designs development and six held out, 32 and 52 instances.
+
+\subsection{Information that reached the agent}
+
+\textbf{Task titles disclose the fault category.} The workspace builder writes the instance name
+into the first line of the task file. Of 153 retained instances, 129 carry a name that discloses
+the kind of damage, for example \texttt{rb4-struct-remove-diode-load}. The subtle instances added
+in December are worse: a name such as \texttt{sb4-subtle-2} discloses both that the fault is subtle
+and that it has two parts.
+
+\textbf{Deleted components are announced in the netlist.} Structural faults are injected by
+replacing a device card with a comment of the form \texttt{* removed C0}, so the edit stays a
+single reversible line. That comment reaches the agent. 55 of 153 instances carry one; 24 of the
+52 held-out instances used in trial~1 do.
+
+Both cues are available under all three conditions, so they compress differences between
+conditions rather than favouring one. They are nonetheless a plausible part of the ceiling we
+report, and the corrected harness removes them.
+
+\subsection{A defect in the agent-facing feedback}
+
+On three circuits the agent-facing simulator requested a measurement key that the evaluator never
+emitted: the wrapper derived the nominal point from the specification as 1.89\,V, while those
+evaluators' single-point path was fixed at 1.8\,V. Conditions B and C therefore returned a failure
+with no values, making them equivalent to condition~A on those circuits.
+
+This affects 22 of trial~1's 156 runs. Excluding them leaves A 50/52, B 40/41, C 40/41, so the
+reported ceiling is unchanged. The grader was never affected: it re-simulates the full nine-point
+grid. The defect was found by an independent audit after the results were produced.
+
+\subsection{A hidden limit was corrected after results existed}
+
+One hidden check, supply current, was initially set from a family default rather than from the
+circuit's own measured behaviour. On \texttt{lb\_opamp\_47\_9} the working reference draws
+9.2\,mA against a 5\,mA default, so 11 instances were unpassable for any agent. The limit was
+recalibrated to twice the reference's own worst value across the nine conditions, and 22 verdicts
+changed from fail to pass on re-grading the same submitted netlists.
+
+Changing a limit after seeing results is a serious methodological hazard. We disclose it rather
+than present the corrected numbers alone. The rule now used --- the reference's own worst value,
+relaxed by a factor of two --- is applied uniformly and is in version control.
+
+A second instance of the same hazard is open at the time of writing: the Tow-Thomas filter's
+working reference passes its own hidden output-offset check by about one percent
+(0.019755\,V against a 0.02\,V limit), on all 14 of its instances. That limit does not follow the
+stated rule, which would give 0.0395\,V.
+
+\subsection{Scope of the evaluation}
+
+\textbf{One model, one trial.} All runs use a single model at a single reasoning setting. The
+proposal allows repeating each task three times if usage permits; trial~1 is a single pass.
+Variation between repeated attempts is therefore unmeasured.
+
+\textbf{Incomplete usage data.} Token counts are missing for a small number of runs: coverage is
+51/52 in conditions A and B and 50/52 in condition C. Reported medians are over the rows that have
+data.
+
+\textbf{No process corners or Monte Carlo.} Verification covers three supply voltages and three
+temperatures at the typical process corner only. Slow, fast and skewed corners and statistical
+mismatch are not simulated.
+
+\subsection{Independence of the hidden suite}
+
+\textbf{The hidden checks share a simulation with the visible evaluator.} The quantities extracted
+and the limits applied are separate, but the underlying ngspice run is the same. A defect in that
+run affects both.
+
+\textbf{The freeze date cannot be evidenced retroactively.} The hidden suite was written before any
+agent run, but it predates version control for this project and the original timestamps were
+overwritten. The claim is provable from the first commit onward and not before.
+
+\textbf{Authorship separation is a claim about people.} The proposal assigns the hidden suite and
+the visible specifications to different team members. No inspection of files can confirm or refute
+that.
+
+\subsection{Generator fidelity}
+
+The fuzzer departs from its description in the proposal: it has no duplicate operator, it stacks at
+most two mutations by design, it draws scale factors from four fixed values rather than a
+log-uniform distribution, and it does not perturb model card parameters. Four designs fall outside
+the stated per-design fault count, and the bandgap reference carries no combined fault.
+
+\subsection{Reproducibility}
+
+Reproducing the dataset requires ngspice 45.2 built with KLU and two SKY130 process kits totalling
+about 2.2\,GB, neither of which is vendored. The setup script reports and verifies what is missing
+but does not fetch the process kits. Verifying the \emph{released} dataset needs none of this: the
+release carries a pure-Python checker that re-applies every patch.
