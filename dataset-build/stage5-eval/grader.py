@@ -22,34 +22,71 @@ def _timeout(circ):
     return max(3600,int(ref*6))
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import hidden_tests
+import candidates
 from proc import run_contained
 from task_ctx import Circuit
-def grade(workdir,outdir,circuit):
-    circ=circuit if isinstance(circuit,Circuit) else Circuit(circuit)
-    REF,VIS=circ.ref,circ.vis
-    w,o=Path(workdir),Path(outdir)
-    if o.exists(): shutil.rmtree(o)
-    o.mkdir(parents=True)
-    for f in ('dut.spice','params.cir'):
-        if not (w/f).exists(): return dict(legal=False,reason=f'missing {f}',verified_repair=False,visible_pass=False)
-        shutil.copy2(w/f,o/f)                      # clean copy, outside the agent's reach
-    res=o/'visible.json'
-    # the evaluator spawns ngspice; on a timeout both must go, or the next grading inherits
-    # a core that is already busy
-    run_contained([sys.executable,str(REF/'evaluator.py'),str(o/'dut.spice'),str(res),str(o/'vis'),
-                   str(o/'params.cir')],capture_output=True,text=True,timeout=_timeout(circ))
-    if not res.exists(): return dict(legal=False,reason='evaluator produced no result',verified_repair=False,visible_pass=False)
-    d=json.loads(res.read_text())
-    per={}
-    for cond,v in d['conditions'].items():
-        if not v['ok']: per[cond]=['<did not simulate>']; continue
-        m=v.get('metrics',{})
-        per[cond]=[k for k,s in VIS.items() if hidden_tests._fails(m.get(k),s)]
-    legal=d['simulation_ok']
-    visible_pass=legal and not any(per.values())
-    # share the single 9-point run already performed above; checks remain separate
-    hid=hidden_tests.run(o/'dut.spice',o/'params.cir',o/'hidden',circ,precomputed=d,case_dir=o/'vis') if legal else dict(all_passed=False)
-    return dict(legal=legal,visible_pass=visible_pass,hidden_pass=bool(hid.get('all_passed')),
-                verified_repair=bool(legal and visible_pass and hid.get('all_passed')),
-                visible_detail=per,hidden_detail=hid,
-                circuit=circ.cid,nominal_metrics=d['conditions'].get(circ.nominal,{}).get('metrics'))
+from grade_io import read_result, validate_grid, save_json
+def failure(status, reason):
+    verdict = False if status == 'invalid_submission' else None
+    return dict(status=status, reason=reason, legal=verdict, visible_pass=verdict,
+                hidden_pass=verdict, verified_repair=verdict, visible_detail=None,
+                hidden_detail=None, nominal_metrics=None)
+
+
+def grade(workdir, outdir, circuit):
+    out = Path(outdir)
+    try:
+        result = _evaluate(Path(workdir), out, circuit)
+    except subprocess.TimeoutExpired as exc:
+        result = failure('grader_timeout', f'TimeoutExpired: {exc}')
+        for name, log in [('stdout', exc.stdout), ('stderr', exc.stderr)]:
+            if log:
+                (out / f'evaluator.{name}').write_bytes(log if isinstance(log, bytes) else log.encode())
+    except (ValueError, TypeError, KeyError, OSError, OverflowError) as exc:
+        result = failure('infrastructure_failure', f'{type(exc).__name__}: {exc}')
+    result['circuit'] = circuit.cid if isinstance(circuit, Circuit) else circuit
+    save_json(out / 'electrical-grade.json', result)
+    return result
+
+
+def _evaluate(work, out, circuit):
+    circ = circuit if isinstance(circuit, Circuit) else Circuit(circuit)
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    for name in ('dut.spice', 'params.cir'):
+        source = work / name
+        if source.is_symlink() or not source.is_file() or not source.stat().st_size:
+            return failure('invalid_submission', f'missing or invalid {name}')
+        shutil.copy2(source, out / name)
+    try:
+        candidates.validate(candidates.files(out))
+    except (candidates.Denied, UnicodeError) as exc:
+        return failure('invalid_submission', str(exc))
+    path = out / 'visible.json'
+    proc = run_contained([sys.executable, str(circ.evaluator), str(out/'dut.spice'), str(path),
+                          str(out/'vis'), str(out/'params.cir')], capture_output=True,
+                         text=True, timeout=_timeout(circ))
+    if proc is not None:
+        for name, log in [('stdout', proc.stdout), ('stderr', proc.stderr)]:
+            if log:
+                (out / f'evaluator.{name}').write_text(log)
+    if not path.exists():
+        return failure('infrastructure_failure', 'evaluator produced no result')
+    payload = read_result(path)
+    validate_grid(circ, payload)
+    if any(p.get('reason') == 'timeout' for p in payload['conditions'].values() if not p['ok']):
+        return failure('grader_timeout', 'evaluator reported a simulator point timeout')
+    legal = payload['simulation_ok']
+    if proc is None or proc.returncode != int(not legal):
+        return failure('infrastructure_failure', 'evaluator exit status disagrees with measurements')
+    per = {key: ([k for k, spec in circ.vis.items() if hidden_tests._fails(point['metrics'][k], spec)]
+                 if point['ok'] else ['<did not simulate>']) for key, point in payload['conditions'].items()}
+    visible = legal and not any(per.values())
+    hidden = hidden_tests.run(out/'dut.spice', out/'params.cir', out/'hidden', circ,
+                              precomputed=payload, case_dir=out/'vis') if legal else dict(all_passed=False)
+    passed = visible and hidden['all_passed'] is True
+    return dict(status='verified' if passed else 'electrical_failure', reason=None, legal=legal,
+                visible_pass=visible, hidden_pass=hidden['all_passed'] is True, verified_repair=passed,
+                visible_detail=per, hidden_detail=hidden, circuit=circ.cid,
+                nominal_metrics=payload['conditions'][circ.nominal].get('metrics'))

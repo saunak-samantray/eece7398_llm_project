@@ -10,12 +10,12 @@ and replace the verdict, leaving every agent-side field byte-identical.
 
 Writes a new file; the original is never modified, so the before and after can be compared.
 """
-import json,sys,argparse,threading
+import json,sys,argparse,threading,sqlite3
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-import grader,runner
+import grader,runner,candidates
 from task_ctx import Circuit
 
 GRADED=('legal','visible_pass','hidden_pass','verified_repair','visible_detail','hidden_detail')
@@ -31,17 +31,33 @@ def main():
     a=ap.parse_args()
     d=json.loads((HERE/a.results).read_text())
     cids=set(a.circuit.split(','))
+    run_root = Path(d.get('run_root', HERE/'runs'))
+    output_root = HERE/(a.out+'.grades')
+    if (HERE/a.out).exists() or output_root.exists():
+        raise ValueError('regrade requires unused output and evidence paths')
     todo=[r for r in d['rows'] if r['circuit'] in cids]
     print(f'{len(todo)} of {len(d["rows"])} rows to re-grade ({", ".join(sorted(cids))})')
     lock=threading.Lock(); done=[0]
     def work(r):
-        w=HERE/'runs'/tag_of(r)/'workspace'
-        if not (w/'dut.spice').exists():
-            with lock: done[0]+=1
-            print(f'  [{done[0]}/{len(todo)}] {r["instance"][:22]:23s} {r["condition"]} '
-                  f'SKIPPED: workspace gone',flush=True)
-            return r,None
-        g=grader.grade(w,HERE/'runs'/tag_of(r)/'graded',Circuit(r['circuit']))
+        w = run_root/tag_of(r)/'workspace'
+        out = output_root/tag_of(r)
+        if (r.get('status') in ('agent_failure','unresolved') or r.get('agent_status')=='not_completed'
+                or (r.get('agent_status')=='agent_failure' and not r.get('candidate_id'))):
+            return r, None
+        if r.get('failure_stage') in ('configuration','broker','launch','service') or r.get('status') == 'invalid_submission':
+            return r, None
+        if 'candidate_sha256' in r:
+            try:
+                _, key, saved, _ = candidates.snapshot(w)
+                if key != r['candidate_sha256'] or any(candidates.digest(p)!=key for p in (saved,candidates.files(w))):
+                    raise candidates.Denied('ineligible final submission')
+            except (OSError, sqlite3.Error) as exc:
+                return r, grader.failure('infrastructure_failure',str(exc))
+            except ValueError as exc:
+                return r, grader.failure('infrastructure_failure', str(exc))
+        if not w.is_dir():
+            return r, grader.failure('infrastructure_failure','archived workspace unavailable')
+        g=grader.grade(w,out,Circuit(r['circuit']))
         with lock: done[0]+=1
         print(f'  [{done[0]}/{len(todo)}] {r["instance"][:22]:23s} {r["condition"]} '
               f'{r["verified_repair"]} -> {g["verified_repair"]}',flush=True)
@@ -52,9 +68,14 @@ def main():
         if g is None: continue
         if bool(r['verified_repair'])!=bool(g['verified_repair']): changed+=1
         for k in GRADED: r[k]=g.get(k)
+        r.update(status=g['status'], reason=g.get('reason'),
+                 infra_error=g.get('reason') if g['status'] in ('grader_timeout','infrastructure_failure') else None)
         r['regraded']=True
-    d['rows']=d['rows']                      # rows were mutated in place
+    d['accounting']=runner.accounting(d['rows'])
+    d['accounting_by_condition']={c:runner.accounting([r for r in d['rows'] if r['condition']==c]) for c in d['conditions']}
     d['aggregate']=runner.aggregate(d['rows'])
+    d['infra_failures']=[{k:r.get(k) for k in ('circuit','instance','condition','trial','infra_error')}
+                         for r in d['rows'] if r.get('infra_error')]
     d['regrade_note']=(f'Rows for {", ".join(sorted(cids))} were re-graded against corrected '
                        f'hidden limits. Agent outputs are unchanged: the same final netlists '
                        f'were re-simulated. {changed} verdicts changed.')

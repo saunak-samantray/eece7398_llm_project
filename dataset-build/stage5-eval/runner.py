@@ -10,20 +10,27 @@ Selection:  --circuit a,b   explicit circuits
             (default: development, so held-out is never touched by accident)
 """
 import json,sys,argparse,platform,subprocess,time,collections,threading
+from tempfile import TemporaryDirectory, NamedTemporaryFile, mkdtemp
+from contextlib import ExitStack
+import fcntl
+import shutil
+import traceback
+from contextlib import contextmanager
+import experiment
 from datetime import datetime,timezone
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-import task_builder,grader,agents,task_ctx
+import task_builder,grader,agents,task_ctx,candidates
+from grade_io import save_json
 
 class FatalRunError(Exception):
-    """Invalidates the experiment rather than one job, so one() never swallows it.
+    """Stop dispatch and record remaining scheduled rows when the batch cannot proceed."""
 
-    A leak is systematic: the workspace is built the same way for every instance, so a leak in
-    one is a leak in all of that circuit's. Recorded as an ordinary job failure it would be
-    excluded from the rates like any other, and the contaminated circuit would simply vanish
-    from the results with nothing to show it had ever been there."""
+RUN_ROOT = None
+LIVE_ROOT = None
+EXPERIMENT = None
 
 from task_ctx import Circuit
 
@@ -42,13 +49,57 @@ def environment(agent_names):
         env['ngspice']=next((l.strip() for l in out.splitlines() if 'ngspice-' in l),None)
     except Exception: pass
     if set(agent_names) & agents.REAL_AGENTS:
-        try:
-            env['claude_code']=subprocess.run([agents.CLAUDE,'--version'],capture_output=True,
-                                              text=True,timeout=60).stdout.strip() or None
-        except Exception: pass
-        env['model']=getattr(agents,'MODEL',None)     # set only when --model was passed
+        if EXPERIMENT:
+            env.update(cli_preflight=EXPERIMENT, model=EXPERIMENT['pins']['model'],
+                       claude_code=EXPERIMENT['cli_version'])
         env['prompt']=agents.AGENT_PROMPT             # B19: the exact prompt every agent received
     return env
+
+def diagnoses(path):
+    records, errors = [], []
+    try:
+        if path.is_symlink() or not path.is_file():
+            raise OSError('diagnosis log missing or not a regular file')
+        with path.open('rb') as stream:
+            for line_no, line in enumerate(stream, 1):
+                if not line.strip():
+                    continue
+                try:
+                    record = json.loads(line)
+                    json.dumps(record, allow_nan=False)
+                    if (not isinstance(record, dict) or not isinstance(record.get('suspected'), list)
+                            or not all(isinstance(item, str) for item in record['suspected'])
+                            or record.get('category') not in ('parameter','connectivity','structural','combined')
+                            or any(k in record and not isinstance(record[k], str)
+                                   for k in ('explanation','intended_edit'))):
+                        raise ValueError('invalid diagnosis object')
+                    if not {'explanation','intended_edit'} <= record.keys():
+                        errors.append(f'line {line_no}: incomplete explanation or intended edit')
+                    records.append(record)
+                except (ValueError, RecursionError) as exc:
+                    errors.append(f'line {line_no}: {exc}')
+    except OSError as exc:
+        errors.append(str(exc))
+    return records, errors
+
+
+@contextmanager
+def evidence_workspace(active, archive):
+    active.mkdir(mode=0o700, parents=True, exist_ok=True)
+    tmp = Path(mkdtemp(prefix='task-', dir=active))
+    try:
+        yield tmp
+    except BaseException:
+        # Leave the original intact if even the archive transfer fails.
+        error = traceback.format_exc()
+        archive.mkdir(parents=True, exist_ok=True)
+        dest = archive/('failed-'+tmp.name)
+        save_json(archive/('failure-'+tmp.name+'.json'), dict(error=error,spool=str(tmp),archive=str(dest)))
+        shutil.move(str(tmp), str(dest))
+        raise
+    else:
+        shutil.rmtree(tmp)
+
 
 def _one(job):
     inst,cond,agent_name,trial=job
@@ -58,14 +109,63 @@ def _one(job):
     suffix='' if trial==1 else f'__t{trial}'
     tag=f"{inst['circuit_id']}__{inst['name']}__{cond}__{agent_name}{suffix}"
     if STOPPED.is_set():
-        raise UsageLimited('the run was already stopped on a usage limit; not attempted')
-    w=HERE/'runs'/tag/'workspace'
-    task_builder.build(inst,cond,w,circ)              # calls leak_check itself
-    task_builder.leak_check(w,inst,circ)              # re-check after build
-    t0=time.time()
-    try: res=agents.AGENTS[agent_name](w,cond,inst)
-    except Exception as e: res=dict(edits=0,sim_calls=0,error=str(e))
-    wall=round(time.time()-t0,2)
+        raise RunStopped('not attempted after batch stop')
+    w=(RUN_ROOT or HERE/'runs')/tag/'workspace'
+    # Keep the actual cwd opaque. Only the protected archive uses the scorer's
+    # historical run key, after the agent process and its tools have exited.
+    active = LIVE_ROOT if agent_name in agents.REAL_AGENTS else HERE / '.local' / 'workspaces'
+    if agent_name in agents.REAL_AGENTS and (not EXPERIMENT or not active):
+        raise FatalRunError('real agent requires a preflighted experiment configuration')
+    if agent_name in agents.REAL_AGENTS and (w.parent/'model-attempt.started').exists():
+        raise FatalRunError('incomplete model attempt already recorded; preserve and adjudicate offline')
+    active.mkdir(parents=True, exist_ok=True)
+    invalid = None
+    with evidence_workspace(active,w.parent) as tmp:
+        live = Path(tmp) / 'workspace'
+        task_builder.build(inst, cond, live, circ)
+        w.parent.mkdir(parents=True, exist_ok=True)
+        artifacts = [w, candidates.db_path(w), *(w.parent/name for name in
+                     ('graded','agent.json','candidate-history.json','broker-errors.log'))]
+        if any(path.exists() for path in artifacts):
+            previous = Path(mkdtemp(prefix='previous-', dir=w.parent))
+            for artifact in artifacts:
+                if artifact.exists():
+                    artifact.rename(previous/artifact.name)
+        t0 = time.time()
+        try:
+            if agent_name in agents.REAL_AGENTS:
+                # Exclusive durable marker also covers a crash before the journal append.
+                with (w.parent/'model-attempt.started').open('x') as marker:
+                    marker.write(str(tmp))
+                pins = EXPERIMENT['pins']
+                (tmp/'cli-home').mkdir(mode=0o700)
+                res = agents.AGENTS[agent_name](live, cond, inst, model=pins['model'], pins=pins)
+            else:
+                res = agents.AGENTS[agent_name](live, cond, inst)
+        except Exception as exc:
+            res = dict(edits=0, sim_calls=0, error=f'{type(exc).__name__}: {exc}', launch_failure=isinstance(exc,OSError), service_failure=agent_name in agents.REAL_AGENTS)
+        wall = round(time.time() - t0, 2)
+        save_json(w.parent/'agent.json', res)
+        try:
+            if agent_name in ('oracle','masking','sabotage','noop'):
+                pair = candidates.files(live)
+                if candidates.digest(pair) != candidates.snapshot(live)[1]:
+                    candidates.submit(live, pair)
+        except candidates.Denied as exc:
+            invalid = str(exc)
+        candidates.close_task(live)
+        try:
+            candidates.final_submission(live)
+        except candidates.Denied as exc:
+            invalid = str(exc)
+        number, key, pair, calls = candidates.snapshot(live)
+        history = candidates.history(live)
+        save_json(w.parent/'candidate-history.json', history)
+        broker_error = (tmp/'broker-errors.log').exists()
+        if broker_error:
+            shutil.move(str(tmp/'broker-errors.log'), str(w.parent/'broker-errors.log'))
+        shutil.move(str(candidates.db_path(live)), str(candidates.db_path(w)))
+        shutil.move(str(live), str(w))
     if res.get('usage_limited'):
         # Count them as they arrive. One is bad luck; a run of them means the account is out
         # for the next few hours, and continuing just fills the result file with null rows -
@@ -74,50 +174,76 @@ def _one(job):
             LIMIT_RUN[0]+=1; n=LIMIT_RUN[0]
         if n>=LIMIT_ABORT:
             STOPPED.set()
-            raise FatalRunError(
-                f'the CLI refused {n} runs in a row on a usage limit. Stopping: every further '
-                f'run would be recorded as a failure the agent never got to attempt. Rows '
-                f'already finished are on disk and are unaffected. Last message: '
-                f'{res.get("error")}')
-        raise UsageLimited(res.get('error') or 'usage limit')
-    with LIMIT_LOCK: LIMIT_RUN[0]=0
+    else:
+        with LIMIT_LOCK: LIMIT_RUN[0]=0
     # The agent's own record - tokens, cost, turns - used to live only in this variable, so
     # when the run of 30 Nov died every completed run lost it. Write it beside the workspace
     # before anything slow happens.
-    (HERE/'runs'/tag/'agent.json').write_text(json.dumps(res,indent=1,default=str))
+
     # Grading re-simulates nine points of a circuit that can need 46 min of CPU. Agent calls
     # wait on the network and may run wide; simulators may not, or they all overrun their cap
     # together - which is exactly how the first held-out attempt died.
-    with GRADE_SEM:
-        g=grader.grade(w,HERE/'runs'/tag/'graded',circ)
-    b=json.loads((w/'.budget.json').read_text()) if (w/'.budget.json').exists() else {'calls':0}
-    diag=[json.loads(l) for l in (w/'diagnosis.jsonl').read_text().splitlines() if l.strip()]
-    return dict(circuit=inst['circuit_id'],family=inst['family'],split=inst['split'],
+    out = w.parent / 'graded'
+    if invalid:
+        g = grader.failure('invalid_submission', invalid)
+    else:
+        with TemporaryDirectory(dir=w.parent) as tmp:
+            source = Path(tmp)
+            for name, data in zip(candidates.FILES, pair):
+                (source/name).write_bytes(data)
+            with GRADE_SEM:
+                g = grader.grade(source, out, circ)
+    for field in ('legal','visible_pass','hidden_pass','verified_repair'):
+        if field not in g:
+            g = grader.failure('infrastructure_failure', f'grader omitted {field}')
+            break
+    if g['verified_repair'] is True and not all(g[k] is True for k in ('legal','visible_pass','hidden_pass')):
+        g = grader.failure('infrastructure_failure', 'inconsistent positive grade')
+    g['circuit'] = circ.cid
+    g['candidate_id'], g['candidate_sha256'] = number, key
+    save_json(out/'electrical-grade.json', g)
+    diag, diagnosis_errors = diagnoses(w/'diagnosis.jsonl')
+    status = g.get('status', 'verified' if g['verified_repair'] else 'electrical_failure')
+    agent_status = ('agent_timeout' if res.get('timed_out') else 'agent_failure'
+                    if res.get('error') or res.get('exit_code') else 'completed')
+    infra = res.get('launch_failure') or res.get('usage_limited') or res.get('configuration_failure') or res.get('service_failure') or broker_error
+    if infra or (agent_status == 'agent_failure' and number == 0):
+        # Preserve the electrical checkpoint even if this scheduled agent never ran.
+        g = grader.failure('infrastructure_failure' if infra else 'agent_failure',
+                           res.get('error') or ('broker request failed' if broker_error else None) or f"agent exit {res.get('exit_code')} before first submission")
+        status = g['status']
+    failure_stage = ('configuration' if res.get('configuration_failure') else 'broker' if broker_error else
+                     'service' if res.get('usage_limited') or res.get('service_failure') else
+                     'launch' if res.get('launch_failure') else 'grader' if status in ('grader_timeout','infrastructure_failure')
+                     else 'submission' if status=='invalid_submission' else 'agent' if status=='agent_failure' else None)
+    return dict(failure_stage=failure_stage,circuit=inst['circuit_id'],family=inst['family'],split=inst['split'],
                 instance=inst['name'],fault_category=inst['category'],
                 generation_method=inst['generation_method'],difficulty=inst.get('difficulty'),
                 subtlety=inst.get('subtlety'),subtlety_grade=inst.get('subtlety_grade'),
                 n_faults=inst.get('n_faults'),
                 composition=inst.get('composition'),cell=inst.get('cell'),
-                condition=cond,agent=agent_name,trial=trial,infra_error=None,agent_error=res.get('error'),
+                condition=cond,agent=agent_name,trial=trial,infra_error=g.get('reason') if status in ('infrastructure_failure','grader_timeout') else None,
+                status=status, agent_status=agent_status,
+                agent_outcome=(failure_stage+'_failure' if failure_stage in ('service','launch','configuration') else agent_status),
+                usage_limited=bool(res.get('usage_limited')),
+                sim_infra_failures=sum(call['state']=='infra_failed' or
+                    (call.get('result') or {}).get('failure_kind')=='infrastructure' for call in history['calls']),
+                sim_interrupted=sum(call['state']=='interrupted' for call in history['calls']),reason=g.get('reason'),agent_error=res.get('error'),
                 agent_meta={k:v for k,v in res.items()
                     if k in ('turns','cost_usd','duration_ms','wall_s','exit_code','result','applied','note',
-                             'tokens_in','tokens_out','tokens_total','tokens_cache_read','models',
-                             'timed_out','timeout_s','diagnoses')},
+                             'tokens_in','tokens_out','tokens_total','tokens_cache_read','models','over_token_budget',
+                             'timed_out','timeout_s','diagnoses','subtype','is_error','api_error_status')},
                 wall_seconds=wall,
-                edits=res.get('edits') if res.get('edits') is not None else len(diag),
-                edits_source=('agent' if res.get('edits') is not None else
-                              'diagnosis records; TASK.md requires one per candidate edit'),
-                sim_calls=b.get('calls',0),
-                budget_max=b.get('max',0),diagnoses=len(diag),diagnosis_records=diag,
+                edits=number, edits_source='harness candidate ledger',
+                submission_source='invalid' if invalid else ('candidate' if number else 'initial_fallback'),candidate_id=number,candidate_sha256=key,
+                sim_calls=calls,budget_max=0 if cond=='A' else 5, diagnoses=len(diag),
+                diagnosis_records=diag,diagnosis_errors=diagnosis_errors,
                 **{k:g[k] for k in ('legal','visible_pass','hidden_pass','verified_repair')},
                 visible_detail=g.get('visible_detail'),hidden_detail=g.get('hidden_detail'))
 
 GRADE_SEM=threading.Semaphore(8)      # replaced in main() once --grade-workers is known
 LIMIT_LOCK=threading.Lock(); LIMIT_RUN=[0]
 LIMIT_ABORT=5                         # consecutive refusals before the run is called off
-
-class UsageLimited(Exception):
-    """The CLI refused this run on an account usage limit. Infrastructure, not a result."""
 
 ROWLOCK=threading.Lock(); ROWFILE=[None]; DONE=[0]; NJOBS=[0]
 # Set once the account is out. The executor consumes results lazily, so the FatalRunError that
@@ -141,26 +267,55 @@ def _record(r):
         print(f"[{DONE[0]}/{NJOBS[0]}] {str(r['circuit'])[:18]:19s} "
               f"{str(r['instance'])[:22]:23s} {r['condition']} {flag}",flush=True)
 
+class RunStopped(Exception):
+    pass
+
+
+def unresolved(job, status, reason):
+    inst,cond,agent,trial = job
+    return dict(circuit=inst['circuit_id'], family=inst['family'], split=inst['split'],
+                instance=inst['name'], fault_category=inst['category'], trial=trial,
+                condition=cond, agent=agent, generation_method=inst['generation_method'],
+                difficulty=inst.get('difficulty'), agent_meta={}, agent_error=None,
+                agent_status='not_completed', infra_error=reason if status=='infrastructure_failure' else None,
+                edits=None, edits_source=None, sim_calls=0, budget_max=0 if cond=='A' else 5,
+                wall_seconds=None, diagnoses=None, diagnosis_records=[], diagnosis_errors=[],
+                **grader.failure(status, reason))
+
+
 def one(job):
-    """Never raises. A job that dies records itself as an infrastructure failure and the other
-    155 carry on; previously one grading timeout propagated out of ex.map and destroyed a
-    two-hour run that had nothing written to disk."""
-    inst,cond,agent_name,trial=job
     try:
-        r=_one(job)
-    except (FatalRunError,task_builder.LeakError):
-        raise                                  # stop everything; rows already on disk survive
-    except Exception as e:
-        r=dict(circuit=inst['circuit_id'],family=inst['family'],split=inst['split'],
-               instance=inst['name'],fault_category=inst['category'],
-               generation_method=inst['generation_method'],difficulty=inst.get('difficulty'),
-               condition=cond,agent=agent_name,trial=trial,
-               infra_error=f'{type(e).__name__}: {e}'[:600],agent_error=None,agent_meta={},
-               wall_seconds=None,edits=None,edits_source=None,sim_calls=0,budget_max=0,
-               diagnoses=0,diagnosis_records=[],legal=None,visible_pass=None,hidden_pass=None,
-               verified_repair=None,visible_detail=None,hidden_detail=None)
-    _record(r)
-    return r
+        row = _one(job)
+    except RunStopped as exc:
+        row = unresolved(job, 'unresolved', str(exc))
+    except (FatalRunError, task_builder.LeakError) as exc:
+        STOPPED.set()
+        row = unresolved(job, 'infrastructure_failure', f'{type(exc).__name__}: {exc}')
+    except (Exception, SystemExit) as exc:
+        row = unresolved(job, 'infrastructure_failure', f'{type(exc).__name__}: {exc}')
+    _record(row)
+    return row
+
+
+def accounting(rows):
+    scheduled = len(rows)
+    evaluable = sum(type(r.get('verified_repair')) is bool for r in rows)
+    verified = sum(r.get('verified_repair') is True for r in rows)
+    return dict(scheduled=scheduled, evaluable=evaluable, verified_repair=verified,
+                infrastructure_failure=sum(bool(r.get('infra_error')) for r in rows),
+                infrastructure_failure_excluding_grader_timeout=sum(r.get('status')=='infrastructure_failure' for r in rows),
+                unresolved=scheduled-evaluable, agent_failure=sum(
+                    r.get('agent_outcome',r.get('agent_status'))=='agent_failure' for r in rows),
+                agent_timeout=sum(r.get('agent_status')=='agent_timeout' for r in rows),
+                grader_timeout=sum(r.get('status')=='grader_timeout' for r in rows),
+                invalid_submission=sum(r.get('status')=='invalid_submission' for r in rows),
+                rate_scheduled=verified/scheduled if scheduled else None,
+                rate_evaluable=verified/evaluable if evaluable else None)
+
+
+def row_key(row):
+    return (row['circuit'], row['instance'], row['condition'], row['agent'], row.get('trial', 1))
+
 
 def aggregate(rows,keys=('family','fault_category','generation_method','difficulty',
                          'subtlety','subtlety_grade','n_faults','composition','cell')):
@@ -169,7 +324,7 @@ def aggregate(rows,keys=('family','fault_category','generation_method','difficul
     for k in keys:
         d=collections.defaultdict(lambda:collections.defaultdict(lambda:[0,0]))
         for r in rows:
-            if r.get('infra_error'): continue    # harness failure, not an agent result
+            if type(r.get('verified_repair')) is not bool: continue    # harness failure, not an agent result
             cell=d[r.get(k)][r['condition']]
             cell[0]+=bool(r['verified_repair']); cell[1]+=1
         out[k]={str(kk):{c:{'verified':v[0],'tasks':v[1],
@@ -178,13 +333,39 @@ def aggregate(rows,keys=('family','fault_category','generation_method','difficul
     return out
 
 def _compromised(r):
-    """True when the harness or the account, not the agent, is why this row looks the way it
-    does. Such a row is not a measurement and must be re-run, never reported."""
-    m=r.get('agent_meta') or {}
-    if r.get('infra_error'): return True
-    res=str(m.get('result') or '').lower()
-    if m.get('exit_code')==1 and ('limit' in res or 'rate limit' in res): return True
-    return bool(r.get('agent_error'))
+    """Eligibility for another agent invocation. Grader recovery uses archived bytes."""
+    status = r.get('status')
+    if status == 'unresolved' and r.get('agent_status') == 'not_completed':
+        return True
+    if r.get('agent') in agents.REAL_AGENTS or r.get('agent_status') in ('agent_failure','agent_timeout'):
+        return False
+    return status == 'infrastructure_failure'
+
+
+def read_journal(path):
+    """Preserve a torn final append for inspection and resume from complete records."""
+    rows = []
+    with path.open('rb+') as stream:
+        while True:
+            offset = stream.tell()
+            line = stream.readline()
+            if not line:
+                break
+            if not line.strip():
+                continue
+            try:
+                rows.append(json.loads(line))
+            except ValueError:
+                if line.endswith(b'\n'):
+                    raise
+                with NamedTemporaryFile(dir=path.parent, prefix=path.name+'.partial-',delete=False) as partial:
+                    partial.write(line)
+                stream.truncate(offset)
+                break
+            if not line.endswith(b'\n'):
+                stream.write(b'\n')
+    return rows
+
 
 def main():
     ap=argparse.ArgumentParser()
@@ -215,6 +396,7 @@ def main():
                          'one nine-point grading of fan_smc is ~46 min of CPU, so letting all '
                          'the workers grade at once makes every one of them miss its cap.')
     ap.add_argument('--out',default='results.json')
+    ap.add_argument('--run-root',type=Path,help='per-job evidence directory (default: stage5-eval/runs)')
     ap.add_argument('--resume',action='store_true',
                     help='keep the rows already in <out>.jsonl and run only the jobs that have '
                          'no row yet, plus any whose row is compromised (an infrastructure '
@@ -225,14 +407,64 @@ def main():
                     help='hard per-task wall cap in seconds (enforced)')
     ap.add_argument('--token-budget',type=int,default=None,
                     help='per-task token threshold (monitored and reported, NOT enforced)')
+    ap.add_argument('--experiment-config',type=Path,help='approved CLI version, exact model, effort and thinking JSON')
+    ap.add_argument('--model',help='optional cross-check against the pinned model')
+    ap.add_argument('--live-root',type=Path,help='clean, external, non-Git directory for model sessions')
     a=ap.parse_args()
-    if a.time_budget: agents.TIME_BUDGET_S=a.time_budget
-    if a.token_budget: agents.TOKEN_BUDGET=a.token_budget
+    out = HERE/a.out
+    run_root = a.run_root.resolve() if a.run_root else HERE/'runs'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    run_root.mkdir(parents=True, exist_ok=True)
+    with ExitStack() as locks:
+        for path in (out.with_name(out.name+'.lock'), run_root/'.batch.lock'):
+            lock = locks.enter_context(path.open('a'))
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise SystemExit(f'another batch owns {path}')
+        if not a.resume and (out.exists() or Path(str(out)+'.jsonl').exists() or
+                             any(p.name!='.batch.lock' for p in run_root.iterdir())):
+            raise ValueError('fresh batch requires unused output and archive paths')
+        owner = run_root/'.batch-owner.json'
+        if a.resume:
+            if (not Path(str(out)+'.schedule.json').is_file() or not Path(str(out)+'.jsonl').is_file()
+                    or not owner.is_file() or json.loads(owner.read_text()) != str(out.resolve())):
+                raise ValueError('resume requires the original owned archive, schedule and journal')
+        run_batch(a)
+
+
+def run_batch(a):
+    global RUN_ROOT, LIVE_ROOT, EXPERIMENT
+    EXPERIMENT = LIVE_ROOT = None
+    RUN_ROOT = a.run_root.resolve() if a.run_root else None
+    if a.time_budget is not None and not 0 < a.time_budget <= 900:
+        raise ValueError('time budget must be positive and at most 900 seconds')
+    agents.TIME_BUDGET_S = a.time_budget or 900
+    if a.token_budget not in (None,120000):
+        raise ValueError('the frozen monitored token threshold is 120000')
+    agents.TOKEN_BUDGET = 120000
     cids=(a.circuit.split(',') if a.circuit else
           task_ctx.all_circuits() if a.split=='all' else task_ctx.circuits_for(a.split))
     sel=[i for c in cids for i in Circuit(c).instances(source=a.faults)]
     if a.instances: sel=[i for i in sel if i['name'] in a.instances.split(',')]
     agl=a.agents.split(','); cnd=a.conditions.split(',')
+    if set(agl) & agents.REAL_AGENTS:
+        if not a.live_root or not a.run_root:
+            raise ValueError('real-agent experiments require --live-root and --run-root')
+        pins = experiment.config(a.experiment_config)
+        if a.model and a.model != pins['model']:
+            raise ValueError('--model conflicts with experiment config')
+        LIVE_ROOT = experiment.outside_project(a.live_root)
+        EXPERIMENT = experiment.preflight(agents.CLAUDE,pins,LIVE_ROOT)
+        record = HERE/(a.out+'.experiment.json')
+        identity = dict(preflight=EXPERIMENT,run_root=str(RUN_ROOT),time_budget=agents.TIME_BUDGET_S,
+                        token_threshold=agents.TOKEN_BUDGET,faults=a.faults,split=a.split,
+                        max_turns=30, prompt=agents.AGENT_PROMPT)
+        if a.resume:
+            if not record.exists() or json.loads(record.read_text()) != identity:
+                raise ValueError('resume requires the identical recorded experiment configuration')
+        else:
+            save_json(record,identity)
     jobs=[(i,c,g,tr) for tr in range(a.trial_start,a.trials+1)
           for g in agl for c in cnd for i in sel]
     if not jobs: sys.exit(f'nothing to do: --trial-start {a.trial_start} > --trials {a.trials}')
@@ -254,40 +486,56 @@ def main():
     global GRADE_SEM
     GRADE_SEM=threading.Semaphore(a.grade_workers or min(8,a.workers))
     ROWFILE[0]=HERE/(a.out+'.jsonl')
-    carried=[]
+    STOPPED.clear()
+    LIMIT_RUN[0] = DONE[0] = 0
+    schedule = {row_key(row): row for row in
+                (unresolved(job, 'unresolved', 'scheduled; no final row yet') for job in jobs)}
+    if len(schedule) != len(jobs):
+        raise ValueError('duplicate scheduled job identifiers')
+    manifest = HERE/(a.out+'.schedule.json')
+    if a.resume and manifest.exists() and set(schedule) != {row_key(r) for r in json.loads(manifest.read_text())}:
+        raise ValueError('resume schedule differs from the original manifest')
+    carried = {}
     if a.resume and ROWFILE[0].exists():
-        for line in ROWFILE[0].read_text().splitlines():
-            if line.strip(): carried.append(json.loads(line))
-        bad=[r for r in carried if _compromised(r)]
-        keep={(r['circuit'],r['instance'],r['condition'],r['agent'],r.get('trial',1))
-              for r in carried if not _compromised(r)}
-        before=len(jobs)
-        jobs=[j for j in jobs
-              if (j[0]['circuit_id'],j[0]['name'],j[1],j[2],j[3]) not in keep]
-        # the compromised rows stay in the file but are dropped from the result set, so the
-        # re-run's row is the only one for that job
-        carried=[r for r in carried if not _compromised(r)]
-        ROWFILE[0].write_text(''.join(json.dumps(r,default=str)+'\n' for r in carried))
-        print(f'resuming: {len(carried)} finished runs kept, {len(bad)} compromised rows '
-              f'discarded, {len(jobs)} of {before} runs still to do')
-        if not jobs: sys.exit('nothing left to run')
-    else:
+        for row in read_journal(ROWFILE[0]):
+            if row_key(row) not in schedule:
+                raise ValueError('resume output belongs to a different schedule')
+            carried[row_key(row)] = row
+        carried = {key: row for key,row in carried.items() if not _compromised(row)}
+    # On resume the journal stays append-only, with the last record per key authoritative.
+    if not a.resume:
+        save_json((RUN_ROOT or HERE/'runs')/'.batch-owner.json',str((HERE/a.out).resolve()))
+    save_json(manifest, list(schedule.values()))
+    if not a.resume:
         ROWFILE[0].write_text('')
-    NJOBS[0]=len(jobs)
-    print(f'workers {a.workers}, of which at most '
-          f'{a.grade_workers or min(8,a.workers)} grading at once')
-    print(f'rows are appended to {ROWFILE[0].name} as they finish\n',flush=True)
-    with ThreadPoolExecutor(a.workers) as ex: rows=carried+list(ex.map(one,jobs))
+    jobs = [job for job,key in zip(jobs,schedule) if key not in carried]
+    NJOBS[0] = len(jobs)
+    schedule.update(carried)
+    interrupted = False
+    executor = ThreadPoolExecutor(a.workers)
+    try:
+        for row in executor.map(one, jobs):
+            schedule[row_key(row)] = row
+    except KeyboardInterrupt:
+        STOPPED.set()
+        interrupted = True
+    finally:
+        executor.shutdown(wait=True, cancel_futures=True)
+    if interrupted and ROWFILE[0].exists():
+        for row in read_journal(ROWFILE[0]):
+            schedule[row_key(row)] = row
+    rows = list(schedule.values())
     env=environment(agl)
     # B19 says the model is logged. Each run records what served it; the summary field was
     # left null unless --model was passed, so fill it from what actually ran. A list here
     # means the runs did not all use one model, which the report must say rather than hide.
     seen=sorted({m for r in rows for m in (r.get('agent_meta',{}).get('models') or [])})
-    if seen: env['model']=seen[0] if len(seen)==1 else seen
+    env['observed_models']=seen or None
+    if not env.get('model') and seen: env['model']=seen[0] if len(seen)==1 else seen
     note=('Contains STUB agents, which prove the loop (isolation, feedback, budget, grader, '
           'metrics) and are NOT the experiment.') if stub else 'Agent evaluation run.'
-    (HERE/a.out).write_text(json.dumps(dict(
-        note=note,environment=env,
+    save_json(HERE/a.out, dict(
+        note=note,environment=env,faults=a.faults,split=a.split,run_root=str(RUN_ROOT or HERE/'runs'),
         budgets=dict(candidate_edits=5,
                      time_budget_s=getattr(agents,'TIME_BUDGET_S',None),
                      token_budget=getattr(agents,'TOKEN_BUDGET',None),
@@ -296,7 +544,8 @@ def main():
         infra_failures=[{k:r.get(k) for k in ('circuit','instance','condition','trial','infra_error')}
                         for r in rows if r.get('infra_error')],
         circuits=cids,instances=len(sel),
-        conditions=cnd,agents=agl,aggregate=aggregate(rows),rows=rows),indent=1))
+        conditions=cnd,agents=agl,aggregate=aggregate(rows),accounting=accounting(rows),
+        accounting_by_condition={c:accounting([r for r in rows if r['condition']==c]) for c in cnd},rows=rows))
     print(f"{'agent':9s} {'cond':5s} {'circuit':20s} {'instance':24s} "
           f"{'legal':6s} {'vis':6s} {'hid':6s} {'VERIFIED':9s} calls")
     for r in sorted(rows,key=lambda x:(x['agent'],x['condition'],x['circuit'],x['instance'])):
@@ -306,7 +555,7 @@ def main():
     print()
     for g in agl:
         for c in cnd:
-            s=[r for r in rows if r['agent']==g and r['condition']==c and not r.get('infra_error')]
+            s=[r for r in rows if r['agent']==g and r['condition']==c and type(r.get('verified_repair')) is bool]
             infra=[r for r in rows if r['agent']==g and r['condition']==c and r.get('infra_error')]
             if not s:
                 if infra: print(f'  {g:11s} cond {c}: ALL {len(infra)} runs failed in the harness')
@@ -320,5 +569,7 @@ def main():
             if err: line+=f"   [{err}/{len(s)} AGENT DID NOT RUN: {s[0]['agent_error']}]"
             if infra: line+=f"   [{len(infra)} HARNESS FAILURES, excluded from the rates above]"
             print(line)
-    print(f"\nwrote {HERE/a.out}  (per-dimension breakdown under 'aggregate')")
+    print(f"\nwrote {HERE/a.out}: {accounting(rows)}")
+    if STOPPED.is_set():
+        raise SystemExit('batch stopped; scheduled and completed rows saved')
 if __name__=='__main__': main()

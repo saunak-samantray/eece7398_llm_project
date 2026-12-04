@@ -1,5 +1,7 @@
 # Stage 5 — Part 2 evaluation loop (three feedback conditions)
 
+For the current submission protocol, accounting fields and validation results, see the [Task 7 changelog](../../docs/harness-fixes/TASK7-CHANGELOG.md). The Trial 1 descriptions below document the earlier harness.
+
 Proves the agent-evaluation machinery end-to-end: task isolation, the three feedback conditions,
 budget enforcement, an independent grader and the metrics. **The agent itself is a pluggable
 component**; stub agents stand in for the model so everything around the model call is verified.
@@ -8,32 +10,17 @@ Run: `python3 runner.py --agents oracle,noop,masking --conditions A,B,C`
 
 ## Agent runner status
 
-Claude Code CLI **v2.1.326 is installed** at `~/.local/bin/claude` (official checksum-verified
-installer, user-local, no sudo). The real agent is wired in as `agents.claude_code` and the runner
-invokes it headlessly with `cwd` set to the task workspace.
-
-**Remaining step, which only you can do: authenticate.** `claude -p` currently returns
-`Not logged in - Please run /login`. Run `claude` and `/login`, or set `ANTHROPIC_API_KEY` in the
-environment. This code never handles, stores or prints credentials. The runner already fails
-cleanly on this: the run completes, `agent_error` records the reason, and the task is graded as an
-unrepaired submission rather than crashing or hanging.
-
-`~/.local/bin` is not on your PATH. The runner uses the absolute path so it works regardless; for
-interactive use: `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc`
-
-**No experimental result about any model exists yet, and none is reported here.**
+Model runs require an approved JSON pinning model ID, CLI version, effort and thinking, plus an external live root and fresh output/archive paths. The runner checks the CLI and broker offline before scheduling an inference. Agent failures remain terminal. Recover grader timeouts from the submitted bytes. See the host procedure and policy table under `docs/harness-fixes/`.
 
 ### How the conditions are enforced
 
-| | condition A | conditions B / C |
+| Capability | Condition A | Conditions B and C |
 |---|---|---|
-| `--allowedTools` | `Read Edit Write` | `Read Edit Write Bash(python3 simulate.py)` |
-| simulator reachable | **no — the Bash tool is absent** | yes, via `simulate.py` only |
+| Public task and candidate tools | `read_task`, `submit_candidate` | Same |
+| Nominal feedback | No simulation tool. The broker also rejects the operation. | `simulate` on the latest snapshot, once per ID, five calls total |
+| Accepted edits | Five distinct complete pairs after starting ID 0 | Same |
 
-Condition A's zero simulator access is enforced by the harness, not by an instruction the model
-could ignore. All conditions also run with `--disallowedTools "WebFetch WebSearch Task"` to keep
-the task offline and comparable, `--permission-mode acceptEdits`, `--max-turns 30` and
-`--output-format json` (which yields turns, duration and cost for the secondary metrics).
+The CLI command requests an empty built-in tool set, restricted operation, strict project MCP configuration and `dontAsk`. The stdio server exposes only the operations above. The runner enforces 900 seconds and records the 120,000-token monitoring threshold. See the final handoff for deployment checks.
 
 ## Components
 
@@ -48,14 +35,7 @@ the task offline and comparable, `--permission-mode acceptEdits`, `--max-turns 3
 
 ## What the agent sees, and what it does not
 
-Workspace: `dut.spice` and `params.cir` (both editable), `TASK.md` (contract, limits, operating
-ranges, budget, diagnosis requirement), `spec.json`, `diagnosis.jsonl`, and in B/C `simulate.py`.
-
-Withheld: the reference netlist, the injected patch, the testbench, the evaluator, the grader and
-the hidden tests. `leak_check()` runs after every build and asserts that **the pre-fault line — the
-literal answer — never appears as a line in any workspace file**, that reference content and the
-reference hash are absent, that protected filenames are absent, and that hidden-test field names do
-not appear outside `simulate.py`.
+The broker's read operation returns the latest two netlists, TASK.md and public spec.json. Each submit sends a complete pair and a diagnosis. The trusted workspace also holds compatibility files for offline adapters. The post-build leak check verifies protected filenames, original fault lines, reference hashes, known removal comments, the task title and hidden field names. The runner archives the identified task outside the live directory after the agent exits.
 
 ## The three conditions
 
@@ -119,9 +99,7 @@ six would have been scored as successful repairs.
 
 - **Stub agents are not the experiment.** They prove the harness. No claim about any model follows
   from them.
-- **Isolation is by convention, not enforcement.** `simulate.py` holds an absolute path to the
-  protected evaluator, so a determined agent could read the testbench. A real run needs the
-  sandboxing/tool restriction Claude Code provides; `leak_check` covers only workspace contents.
+- **Host isolation needs deployment verification.** The MCP broker returns selected public files. The ledger, grades, reference and labels reside outside that interface. The runner and tool server use the calling OS account. A raw same-account process can have filesystem permissions beyond the broker. Verify the installed CLI tool surface and the deployment boundary before model experiments.
 - **The hidden suite shares the testbench deck** with the visible evaluator and now shares one
   simulation run; the checks and extracted quantities are separate, but a genuinely independent
   suite would use its own deck, and per the proposal should be written by a different team member.

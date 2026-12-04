@@ -4,6 +4,7 @@
 Every module that used to hardcode `references/lb_opamp_1_1` now takes a Circuit. Nothing in
 here is agent-visible; it is imported only by the harness, grader and hidden suite.
 """
+from grade_io import finite
 import json
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -209,7 +210,31 @@ class Circuit:
         self.vis=self.spec['visible_specs']
         self.evaluator=self.ref/'evaluator.py'
         self.probes=HIDDEN_PROBES.get(cid,())
-        self.nominal=f"{self.spec['conditions']['supply_V'][len(self.spec['conditions']['supply_V'])//2]}_27"
+        for field, spec in self.vis.items():
+            if spec.get('op') not in ('>','<','between'):
+                raise ValueError(f'{cid}: unknown visible comparison for {field}')
+        for field in self.probes:
+            spec = HIDDEN_LIMITS_PER_CIRCUIT.get(cid,{}).get(field) or HIDDEN_LIMITS.get(field)
+            if not spec or spec.get('op') not in ('>','<') or not finite(spec.get('limit')):
+                raise ValueError(f'{cid}: invalid calibrated limit for {field}')
+        if cid in HIDDEN_SPREAD:
+            spread = HIDDEN_SPREAD[cid]
+            if spread['kind'] not in ('ratio','relrange') or spread['metric'] not in self.vis or not finite(spread['limit']):
+                raise ValueError(f'{cid}: invalid spread definition')
+        conditions = self.spec['conditions']
+        supplies = conditions['supply_V']
+        temperatures = conditions['temperature_C']
+        if not all(finite(x) for x in [*supplies, *temperatures]) or not supplies:
+            raise ValueError(f'{cid}: invalid grid axes')
+        if len(set(supplies)) != len(supplies) or len(set(temperatures)) != len(temperatures):
+            raise ValueError(f'{cid}: duplicate configured operating point')
+        self.grid = {f'{v}_{t}' for v in supplies for t in temperatures}
+        if 27 not in temperatures:
+            raise ValueError(f'{cid}: nominal temperature 27 C is outside the configured grid')
+        if supplies != sorted(supplies) or len(supplies) % 2 == 0:
+            raise ValueError(f'{cid}: ambiguous nominal supply axis')
+        self.nominal_point = (supplies[len(supplies) // 2], temperatures[temperatures.index(27)])
+        self.nominal = '{}_{}'.format(*self.nominal_point)
     def instances(self,retained_only=True,source='blatant'):
         """source: 'blatant' (the frozen dataset), 'subtle' (the distributed-subtle extension),
         or 'all'. Kept as separate files on purpose - trial 1 ran against the frozen set, and
@@ -249,7 +274,7 @@ def fmt_req(s):
     return f"{s['op']} {s['limit']:g}"
 
 def spec_ok(v,s):
-    if v is None: return False
+    if not finite(v): return False
     if s['op']=='between': return s['lo']<=v<=s['hi']
     return v>s['limit'] if s['op']=='>' else v<s['limit']
 
