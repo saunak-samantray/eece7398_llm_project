@@ -62,10 +62,17 @@ editing it out.
    start until it's frozen.
 3. **The other seven decisions** in that same file (C1–C4, C6–C8). They're drafted with the
    reasoning; they need agreement, not authorship.
-4. **The two pull requests.** Both merge cleanly and the merged code has been run here and passed.
-   Both are additive — zero files deleted — so one `git revert` undoes either.
+4. **PR #3.** PR #2 is merged — thanks Pratosh, `results.tex` and the stats/failure-analysis code
+   are on `main` now. PR #3 (the harness fixes) is the one still open; it merges cleanly and the
+   merged code has been run here and passed. It is additive — zero files deleted — so one
+   `git revert` undoes it.
 5. **Pratosh:** `combined` still needs adding to the task diagnosis schema before the subtle run.
    The category list shown to the agent has no word for a combined fault.
+
+**Pratosh — `results.tex` is not wired into `main.tex` yet.** The macros and the seven tables are
+all there, but nothing `\input`s them, so none of it reaches the PDF. I left that alone rather than
+guess where the tables belong and what prose goes around them. Say the word and I'll wire it, or
+take it yourself.
 
 **One thing we should decide together:** trial 1 ran with the leaky task titles and the
 `* removed <component>` markers still in the netlists. After the merge those are gone, so post-fix
