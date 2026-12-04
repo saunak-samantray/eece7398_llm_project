@@ -1,0 +1,121 @@
+:root {
+  --ink: #14202E;
+  --ink-soft: #4A5568;
+  --paper: #F7F8F6;
+  --paper-2: #ECEEE8;
+  --accent: #216C88;
+  --accent-light: #7FB4C8;
+  --warn: #B35A2E;
+  --on-dark: #C9D6DF;
+  --rule: #D3D8D2;
+}
+
+section {
+  padding: 128px;
+  background: var(--paper);
+  font-family: "Public Sans", Verdana, sans-serif;
+  color: var(--ink);
+}
+
+h1, h2, h3 { font-family: "Rubik", Arial, sans-serif; margin: 0; }
+p { margin: 0; }
+
+/* ---------- shared headings ---------- */
+.eyebrow {
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.title { font-size: 68px; font-weight: 600; line-height: 1.1; }
+.sub { font-size: 32px; color: var(--ink-soft); margin-top: 22px; line-height: 1.35; }
+
+/* ---------- cover ---------- */
+.cover { background: var(--ink); color: var(--paper); }
+.cover-title { font-size: 104px; font-weight: 600; line-height: 1.06; letter-spacing: -1px; }
+.cover-sub { font-size: 36px; color: var(--on-dark); margin-top: 28px; line-height: 1.3; }
+.cover-rule { height: 6px; background: var(--accent-light); width: 180px; margin: 40px 0; }
+.cover-meta {
+  position: absolute; left: 128px; bottom: 112px; width: 1664px;
+  display: flex; justify-content: space-between;
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 26px; color: var(--accent-light);
+}
+
+/* ---------- layout ---------- */
+.body { margin-top: 44px; }
+.row { display: flex; gap: 32px; }
+.col { display: flex; flex-direction: column; gap: 26px; }
+.grow { flex: 1; }
+
+.card {
+  background: var(--paper-2);
+  border-radius: 16px;
+  padding: 34px 36px;
+  box-sizing: border-box;
+}
+.card h3 { font-size: 36px; font-weight: 600; margin-bottom: 14px; }
+.card p { font-size: 28px; color: var(--ink-soft); line-height: 1.38; }
+
+.card-dark { background: var(--ink); color: var(--paper); border-radius: 16px; padding: 34px 36px; box-sizing: border-box; }
+.card-dark h3 { font-size: 36px; font-weight: 600; margin-bottom: 14px; color: var(--paper); }
+.card-dark p { font-size: 28px; color: var(--on-dark); line-height: 1.38; }
+
+/* ---------- the four kinds ---------- */
+.kind {
+  background: var(--paper-2);
+  border-radius: 16px;
+  padding: 32px 30px;
+  box-sizing: border-box;
+  flex: 1;
+}
+.kind .num {
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 26px; font-weight: 700; color: var(--accent); margin-bottom: 16px;
+}
+.kind h3 { font-size: 38px; font-weight: 600; line-height: 1.12; margin-bottom: 16px; }
+.kind p { font-size: 26px; color: var(--ink-soft); line-height: 1.4; }
+
+/* ---------- code ---------- */
+.code {
+  background: var(--ink);
+  border-radius: 16px;
+  padding: 34px 38px;
+  box-sizing: border-box;
+}
+.code p {
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 30px; line-height: 1.62; color: var(--on-dark);
+}
+.code .del { color: #E59A78; }
+.code .add { color: #8FD3B0; }
+.caption { font-size: 28px; color: var(--ink-soft); margin-top: 26px; line-height: 1.4; }
+.lede { font-size: 40px; line-height: 1.32; }
+
+/* ---------- table ---------- */
+table { width: 100%; font-size: 32px; color: var(--ink); }
+th { font-weight: 600; text-align: left; color: var(--ink); padding: 14px 16px; }
+td { padding: 14px 16px; color: var(--ink-soft); }
+.tnum { text-align: right; }
+.thead-row { background: var(--paper-2); }
+
+/* ---------- statement ---------- */
+.statement { background: var(--accent); color: #FFFFFF; }
+.statement .title { font-size: 76px; color: #FFFFFF; }
+.statement .sub { color: #E4F1F6; font-size: 34px; }
+
+.big {
+  font-family: "Rubik", Arial, sans-serif;
+  font-size: 92px; font-weight: 600; color: var(--accent); line-height: 1;
+}
+.big-label { font-size: 26px; color: var(--ink-soft); margin-top: 12px; line-height: 1.35; }
+
+.note {
+  border-left: 6px solid var(--warn);
+  padding-left: 28px;
+  font-size: 28px;
+  color: var(--ink-soft);
+  line-height: 1.42;
+}
