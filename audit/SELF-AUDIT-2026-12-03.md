@@ -243,6 +243,13 @@ number in sections 1 to 3 was re-verified on 4 December and all 25 of them repro
   0.019755 V on its hidden output-offset check against a 0.02 V limit — 1.2% of margin. The stated
   derivation rule (the reference's own worst value, doubled) would have given about 0.04 V, so that
   limit needs explaining before it is relied on.
+  > **Retracted 4 December.** This finding was wrong in both halves, and it is a fifth instance of
+  > the pattern named in section 5 below. 0.019755 is the *margin* printed by the acceptance log,
+  > not the measurement; the reference measures **0.000245 V** and clears the limit by a factor of
+  > 80. And the limit does follow a stated rule — `hidden_tests.FLOOR` sets an absolute 20 mV floor
+  > for this quantity, with the reasoning written beside it, because doubling a near-zero worst
+  > value gives a hair trigger. I asserted a number read off a log without opening the measurement
+  > it summarised, which is exactly the shape the audit says to stop doing.
 
 The other four gaps stand as written.
 

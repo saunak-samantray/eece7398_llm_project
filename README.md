@@ -157,7 +157,8 @@ What is still missing or wrong is recorded in `audit/` rather than left for a re
   nothing and were effectively condition A. Dropping those rows leaves A 50/52, B 40/41, C 40/41 —
   still a ceiling, so the headline survives. Found by an independent audit, not by us. The fix is
   open as PR #3 and has been verified on hardware; `stage5-eval/oracle-check-2026-12-04/` is the
-  evidence. It is **not merged**.
+  evidence — all 97 held-out and extension tasks, perfect repairer 97/97, do-nothing 0/97, zero
+  infrastructure errors. It is **not merged**.
 - **The task tells the agent to find "the fault", singular**, while 45 of the 69 new instances
   carry two or three. The category list it is shown has no word for a combined fault. Both are
   fixed in PR #3 and in the decisions draft; neither is merged.

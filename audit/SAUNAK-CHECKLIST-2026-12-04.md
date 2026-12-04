@@ -32,10 +32,15 @@ Both are additive — **zero files deleted** between them. Reversible with one `
 The merged code has been run on your machine and passed. The twelve remaining test failures are
 documented and none is a defect.
 
-### A3. Run the remaining 52-task oracle cohort
+### A3. ~~Run the remaining 52-task oracle cohort~~ — DONE overnight, 4 December
 
-The `original` cohort was not covered — it is dominated by `fan_smc` at roughly 19 hours of
-simulation. Needs your machine. Free, no model calls. Run it overnight.
+Ran 01:37–03:45 at 12 gradings at once, about 2 h 8 min rather than the 19 hours estimated
+serially. **Perfect repairer 52/52, do-nothing 0/52, 104/104 rows accepted, zero infrastructure
+errors.** All 97 catalogued tasks are now covered. Evidence committed under
+`dataset-build/stage5-eval/oracle-check-2026-12-04/original/`. No model calls were made.
+
+The circuit that was unpassable, `lb_opamp_47_9`, verifies 11 of 11 — its supply current reads
+0.00920212 A against the recalibrated 0.0184 A limit.
 
 ### A4. Restart the subtlety experiment — **the long pole**
 
@@ -81,12 +86,21 @@ contrast against or is re-run.
 Two remain: add `combined` to the task diagnosis schema before the subtle run (Jingshu's area),
 and who rates R1/R2 — the same as B1.
 
-### B4. Check the thin hidden margin on `filter_F2`
+### B4. ~~Check the thin hidden margin on `filter_F2`~~ — CLOSED 4 December, it was my error
 
-The healthy filter passes its own hidden output-offset check by about 1% — 0.019755 V against
-0.02 V, on all 14 of its instances. The stated rule (worst value, doubled) would give 0.0395.
-Someone should find where 0.02 came from. Same shape as the defect that made `lb_opamp_47_9`
-unpassable for weeks.
+There is no thin margin. The healthy filter measures **0.000245 V** against a 0.02 V limit and
+clears it by a factor of 80. I had read the *margin* figure (0.019755) out of the acceptance log
+as if it were the measurement.
+
+The limit also does follow a stated rule. `hidden_tests.FLOOR` sets an absolute 20 mV floor for
+`vo_dc_offset_V`, with the reasoning written beside it: doubling is meaningless for a quantity
+whose ideal value is zero, so twice this reference's worst value would be a 0.49 mV hair trigger
+that a sound repair trips on simulator noise. 20 mV is about 1% of a 1.8 V rail — and that "1%"
+is almost certainly where my figure came from.
+
+The real, much smaller point: this check is **lenient**, not tight. It will probably never catch a
+repair that the visible specifications do not already reject. Disclosed in `report/disclosures.tex`.
+Nobody needs to chase this.
 
 ---
 
@@ -166,7 +180,6 @@ embarrassment.
 
 ## F. Not covered by anything so far
 
-- The `original` 52-task oracle cohort (A3)
 - Any live agent run on the fixed harness (A4's pilot)
 - The optional masking and sabotage edit controls
 - CLI and deployment acceptance, which needs an approved model configuration

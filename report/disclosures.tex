@@ -70,10 +70,14 @@ Changing a limit after seeing results is a serious methodological hazard. We dis
 than present the corrected numbers alone. The rule now used --- the reference's own worst value,
 relaxed by a factor of two --- is applied uniformly and is in version control.
 
-A second instance of the same hazard is open at the time of writing: the Tow-Thomas filter's
-working reference passes its own hidden output-offset check by about one percent
-(0.019755\,V against a 0.02\,V limit), on all 14 of its instances. That limit does not follow the
-stated rule, which would give 0.0395\,V.
+One hidden limit does not follow the doubling rule, by design. The two active filters' output
+offset is checked against a fixed floor of 20\,mV rather than twice the reference's own worst
+value, because a multiplicative margin is meaningless for a quantity whose ideal value is zero:
+the Tow-Thomas reference measures 0.000245\,V, and doubling that would give a 0.49\,mV limit that
+an electrically sound repair could trip on simulator noise alone. The floor is stated in the code
+with that reasoning. The consequence is that this particular check is lenient --- the reference
+clears it by a factor of 80 --- so it is unlikely to catch any repair the visible specifications
+do not already reject.
 
 \subsection{Scope of the evaluation}
 
@@ -112,7 +116,7 @@ the stated per-design fault count, and the bandgap reference carries no combined
 
 \subsection{Reproducibility}
 
-Reproducing the dataset requires ngspice 45.2 built with KLU and two SKY130 process kits totalling
+Reproducing the dataset requires ngspice 45.2 built with KLU and two SKY130~\cite{sky130} process kits totalling
 about 2.2\,GB, neither of which is vendored. The setup script reports and verifies what is missing
 but does not fetch the process kits. Verifying the \emph{released} dataset needs none of this: the
 release carries a pure-Python checker that re-applies every patch.
