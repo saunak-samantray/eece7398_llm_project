@@ -96,7 +96,7 @@ def main():
     W=int(a[a.index('--workers')+1]) if '--workers' in a else 8
     CAP=int(a[a.index('--cap')+1]) if '--cap' in a else 48
     ctx=E.Ctx(cid); (ctx.out/'expand').mkdir(parents=True,exist_ok=True)
-    t0=time.time(); cands=candidates(ctx,CAP)
+    t0=time.time(); E.calibrate(ctx); cands=candidates(ctx,CAP)
     print(f'[{cid}] {len(cands)} wire candidates, {W} workers',flush=True)
     with ThreadPoolExecutor(W) as ex:
         recs=list(ex.map(lambda t:E.screen(ctx,t[1],t[0]),enumerate(cands,8001)))

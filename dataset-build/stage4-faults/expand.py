@@ -28,6 +28,39 @@ from patches import apply_any, sha, PatchError
 from generate import Ctx, nominal
 
 MIN_DEV=0.05   # a value shape that moves the number by less than this can never break a spec
+SCREEN_T=[None] # screening time limit, set at startup from the reference's own runtime
+
+def timed_evaluate(ctx,dut,params,case,quick=True,limit=None):
+    """ctx.evaluate with a time limit, so a candidate that will not converge is dropped in
+    seconds instead of burning the simulator's full 300s-per-point timeout.
+
+    The limit is NOT a judgement that the circuit is broken, and is never reported as one. A
+    candidate that exceeds it is rejected with its own reason, which names the limit and the
+    reference's own runtime, so the rejection table never claims more than was measured."""
+    import subprocess
+    res=case/'result.json'; case.mkdir(parents=True,exist_ok=True)
+    cmd=[sys.executable,str(ctx.ref/'evaluator.py'),str(dut),str(res),str(case),str(params)]
+    if quick: cmd.append('--quick')
+    try: subprocess.run(cmd,capture_output=True,text=True,timeout=limit or 3600)
+    except subprocess.TimeoutExpired:
+        return dict(simulation_ok=False,conditions={},timed_out=True,
+                    diagnostics=[f'exceeded the {limit:.0f}s screening limit'])
+    return json.loads(res.read_text()) if res.exists() else dict(
+        simulation_ok=False,conditions={},diagnostics=['evaluator produced no result'])
+
+def calibrate(ctx):
+    """Set the screening time limit from how long ONE nominal point takes on THIS circuit.
+
+    The circuits differ by two orders of magnitude - a Sallen-Key point is under half a second,
+    a fan_smc point is minutes - so a fixed limit would either be useless on one or unfair on
+    the other. Five times the reference's own runtime, never under 90s."""
+    import time as _t
+    _s=_t.time()
+    timed_evaluate(ctx,ctx.ref/'dut.spice',ctx.ref/'params.cir',ctx.out/'expand'/'calib',limit=900)
+    base=_t.time()-_s
+    SCREEN_T[0]=max(90.0,5*base)
+    print(f'[{ctx.cid}] one nominal point takes {base:.0f}s; screening limit {SCREEN_T[0]:.0f}s',flush=True)
+    return SCREEN_T[0]
 
 def reduced_pdk(ctx):
     """True when this circuit's library carries only the low-threshold models."""
@@ -123,7 +156,9 @@ def screen(ctx,cand,idx):
     dp,pp=case/'dut.spice',case/'params.cir'
     dp.write_text(faulty.decode() if fname=='dut.spice' else ctx.dut)
     pp.write_text(faulty.decode() if fname=='params.cir' else ctx.params)
-    r=ctx.evaluate(dp,pp,case/'faulty'); n=nominal(r)
+    r=timed_evaluate(ctx,dp,pp,case/'faulty',limit=SCREEN_T[0]); n=nominal(r)
+    if r.get('timed_out'):
+        return {**rec,'status':'rejected','reason':r['diagnostics'][0],'timed_out':True}
     if not r['simulation_ok']:
         return {**rec,'status':'rejected',
                 'reason':'does not simulate: '+((n.get('reason') or ';'.join(r['diagnostics']))[:110])}
@@ -151,12 +186,26 @@ def main():
     CAP=int(a[a.index('--cap-value')+1]) if '--cap-value' in a else 24
     ctx=Ctx(cid); (ctx.out/'expand').mkdir(parents=True,exist_ok=True)
     t0=time.time()
+    # The reference check is nine full simulations of a circuit that has not changed. Where the
+    # frozen build already ran it on BYTE-IDENTICAL files, re-running it can only reproduce the
+    # same answer - on fan_smc it costs over an hour. Reuse it, but only when the recorded
+    # fingerprints still match what is on disk; otherwise run it.
     g=ctx.out/'expand'/'reference-check'
-    if g.exists(): shutil.rmtree(g)
-    r0=ctx.evaluate(ctx.ref/'dut.spice',ctx.ref/'params.cir',g,quick=False)
+    prev=ctx.out/'reference-check'/'result.json'; frozen=ctx.out/'instances.json'
+    r0=None
+    if prev.exists() and frozen.exists():
+        rec=json.loads(frozen.read_text()).get('reference_sha256') or {}
+        cur=dict(dut=sha(ctx.dut.encode()),params=sha(ctx.params.encode()))
+        cand=json.loads(prev.read_text())
+        if rec==cur and cand.get('simulation_ok') and len(cand.get('conditions',{}))==9:
+            r0=cand; print(f'[{cid}] reference check reused: identical bytes, nine points already verified',flush=True)
+    if r0 is None:
+        if g.exists(): shutil.rmtree(g)
+        r0=ctx.evaluate(ctx.ref/'dut.spice',ctx.ref/'params.cir',g,quick=False)
     per={c:ctx.check(v.get('metrics',{})) for c,v in r0['conditions'].items()}
     if not (r0['simulation_ok'] and not any(per.values())):
         print(f'[{cid}] ABORT: reference does not pass every point',{k:v for k,v in per.items() if v}); return 1
+    calibrate(ctx)
     cands=candidates(ctx,CAP)
     print(f'[{cid}] reference ok; {len(cands)} candidates, {W} workers',flush=True)
     with ThreadPoolExecutor(W) as ex:
