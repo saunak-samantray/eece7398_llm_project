@@ -1,0 +1,5419 @@
+{
+ "circuit_id": "filter_F1_sallen_key_lp4",
+ "family": "active_filter",
+ "split": "development",
+ "provenance": {
+  "dataset": "project-authored",
+  "embeds": "SimpleTwoStageOpAmp_SimpleOpAmp1_1 (LOADBench, CC-BY-4.0)",
+  "design_basis": "textbook filter topology, component values from design equations"
+ },
+ "simulator": "ngspice 45.2",
+ "pdk": "LOADBench continuous SKY130 (reduced_sky130_combined)",
+ "visible_specs": {
+  "gain_10k_dB": {
+   "op": "between",
+   "lo": -0.3,
+   "hi": 0.3,
+   "analysis": "AC",
+   "provenance": "project-defined",
+   "basis": "design-equation band; the verified reference sits well inside it"
+  },
+  "f3dB_Hz": {
+   "op": "between",
+   "lo": 950000.0,
+   "hi": 1050000.0,
+   "analysis": "AC",
+   "provenance": "project-defined",
+   "basis": "design-equation band; the verified reference sits well inside it"
+  },
+  "att_5M_dB": {
+   "op": "<",
+   "limit": -45,
+   "analysis": "AC",
+   "provenance": "project-defined",
+   "basis": "design-equation limit"
+  }
+ },
+ "conditions": {
+  "supply_V": [
+   1.62,
+   1.8,
+   1.98
+  ],
+  "temperature_C": [
+   -40,
+   27,
+   125
+  ],
+  "corner": "tt"
+ },
+ "cohort": "expanded-2026-12-05",
+ "reference_sha256": {
+  "dut": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+  "params": "316259d4b890e3ea2a72efa883f805ab67518fd58d94a1f7cfbb923313f61845"
+ },
+ "instances": [
+  {
+   "name": "po-hdr-simpletwostage-01",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "simpletwostageopamp_simpleopamp1_1:header ports 0<->1 (ibias/in1)",
+   "status": "rejected",
+   "reason": "does not simulate: Warning: singular matrix:  check node nib_a1; Warning: singular matrix:  check node nib_a1; Warning: singular"
+  },
+  {
+   "name": "po-hdr-simpletwostage-02",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "simpletwostageopamp_simpleopamp1_1:header ports 0<->2 (ibias/in2)",
+   "status": "rejected",
+   "reason": "does not simulate: Warning: singular matrix:  check node nib_a1; Warning: singular matrix:  check node nib_a2; Warning: singular"
+  },
+  {
+   "name": "po-hdr-simpletwostage-03",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "simpletwostageopamp_simpleopamp1_1:header ports 0<->3 (ibias/out)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -5.744294792548709,
+    "att_5M_dB": -13.285587031469879,
+    "f3dB_Hz": 503279.27726610954
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 902,
+    "target": "simpletwostageopamp_simpleopamp1_1:header ports 0<->3 (ibias/out)",
+    "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 in2 out sourceNmos sourcePmos\n",
+    "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 out in1 in2 ibias sourceNmos sourcePmos\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "182b646dc13bfc892093e81c74d71d64e8575cd56c9389480e9fa687835ef4e3"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0003",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-hdr-simpletwostage-04",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "simpletwostageopamp_simpleopamp1_1:header ports 0<->4 (ibias/sourceNmos)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -186.64574064204868,
+    "att_5M_dB": 69.78026404425246,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 903,
+    "target": "simpletwostageopamp_simpleopamp1_1:header ports 0<->4 (ibias/sourceNmos)",
+    "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 in2 out sourceNmos sourcePmos\n",
+    "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 sourceNmos in1 in2 out ibias sourcePmos\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "effa09eaa5574f3cc4192abc0f4e12d9663a394bfa1e9310a4e5aa713a26bbed"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0004",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-hdr-simpletwostage-05",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "simpletwostageopamp_simpleopamp1_1:header ports 0<->5 (ibias/sourcePmos)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -4.262173950392167,
+    "att_5M_dB": -11.71086386444072,
+    "f3dB_Hz": 534387.0408825278
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 904,
+    "target": "simpletwostageopamp_simpleopamp1_1:header ports 0<->5 (ibias/sourcePmos)",
+    "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 in2 out sourceNmos sourcePmos\n",
+    "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 sourcePmos in1 in2 out sourceNmos ibias\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "9aa397864215d648ab79353bdb739be17d5a08d84c06630a0fd321b24a8e0ced"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0005",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-hdr-simpletwostage-12",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "simpletwostageopamp_simpleopamp1_1:header ports 1<->2 (in1/in2)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -183.0247142719199,
+    "att_5M_dB": 69.50380224793288,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 905,
+    "target": "simpletwostageopamp_simpleopamp1_1:header ports 1<->2 (in1/in2)",
+    "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 in2 out sourceNmos sourcePmos\n",
+    "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in2 in1 out sourceNmos sourcePmos\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "eec8cbc9b0861826600fbc457639486cfca47d3bdbd5d2dc52f4cc862cd40d94"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0006",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-hdr-simpletwostage-13",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "simpletwostageopamp_simpleopamp1_1:header ports 1<->3 (in1/out)",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": -0.00576375464549376,
+    "att_5M_dB": -56.014997846472724,
+    "f3dB_Hz": 994916.8172576107
+   }
+  },
+  {
+   "name": "po-hdr-simpletwostage-14",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "simpletwostageopamp_simpleopamp1_1:header ports 1<->4 (in1/sourceNmos)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -152.4967842025905,
+    "att_5M_dB": 69.3945423457568,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 907,
+    "target": "simpletwostageopamp_simpleopamp1_1:header ports 1<->4 (in1/sourceNmos)",
+    "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 in2 out sourceNmos sourcePmos\n",
+    "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias sourceNmos in2 out in1 sourcePmos\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "5b71eed343f9a2443f8c2eb6ed40b5dc4ef9f28857a6097d55fc4ee73f15984c"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0008",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-hdr-simpletwostage-15",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "simpletwostageopamp_simpleopamp1_1:header ports 1<->5 (in1/sourcePmos)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -57.47314639244868,
+    "att_5M_dB": 29.73153962375712,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 908,
+    "target": "simpletwostageopamp_simpleopamp1_1:header ports 1<->5 (in1/sourcePmos)",
+    "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 in2 out sourceNmos sourcePmos\n",
+    "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias sourcePmos in2 out sourceNmos in1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "3e9f7c3f1a5b4f9f3567624d8ae749314434bb8bccb4b2eeed00e6a00f9280ed"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0009",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-hdr-simpletwostage-23",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "simpletwostageopamp_simpleopamp1_1:header ports 2<->3 (in2/out)",
+   "status": "rejected",
+   "reason": "does not simulate: Warning: singular matrix:  check node o2; Warning: singular matrix:  check node o2; Warning: singular matrix:"
+  },
+  {
+   "name": "po-hdr-simpletwostage-24",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "simpletwostageopamp_simpleopamp1_1:header ports 2<->4 (in2/sourceNmos)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -119.7318787202275,
+    "att_5M_dB": 36.44043353637481,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 910,
+    "target": "simpletwostageopamp_simpleopamp1_1:header ports 2<->4 (in2/sourceNmos)",
+    "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 in2 out sourceNmos sourcePmos\n",
+    "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 sourceNmos out in2 sourcePmos\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "04c36cd1c327e3b49185209d16ac1c5fda90c84f36c35de6ec5a76adbb0bb0fa"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0011",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-hdr-simpletwostage-25",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "simpletwostageopamp_simpleopamp1_1:header ports 2<->5 (in2/sourcePmos)",
+   "status": "retained",
+   "failing_specs": [
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -0.009713415470595243,
+    "att_5M_dB": -25.274769991179816,
+    "f3dB_Hz": 233298.94275112398
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 911,
+    "target": "simpletwostageopamp_simpleopamp1_1:header ports 2<->5 (in2/sourcePmos)",
+    "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 in2 out sourceNmos sourcePmos\n",
+    "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 sourcePmos out sourceNmos in2\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "6ae4e2f6a3747d64e6ce54ea8d14778a4419a69ddb2d8aaf7afb5f51013d2ad1"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0012",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-hdr-simpletwostage-34",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "simpletwostageopamp_simpleopamp1_1:header ports 3<->4 (out/sourceNmos)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -55.69724359870314,
+    "att_5M_dB": -21.22141371792341,
+    "f3dB_Hz": 1348493.6033298508
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 912,
+    "target": "simpletwostageopamp_simpleopamp1_1:header ports 3<->4 (out/sourceNmos)",
+    "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 in2 out sourceNmos sourcePmos\n",
+    "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 in2 sourceNmos out sourcePmos\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "2ed51c927cbb0b2416195e676f3349fbf028b91f73862dccc70418dee736df2a"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0013",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-hdr-simpletwostage-35",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "simpletwostageopamp_simpleopamp1_1:header ports 3<->5 (out/sourcePmos)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -152.26556767421886,
+    "att_5M_dB": 69.1741340778729,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 913,
+    "target": "simpletwostageopamp_simpleopamp1_1:header ports 3<->5 (out/sourcePmos)",
+    "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 in2 out sourceNmos sourcePmos\n",
+    "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 in2 sourcePmos sourceNmos out\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "ed1d7d98d86363fa9cc0aa6356a50c777829471d82e6a91a9938262fa2d751e8"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0014",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-hdr-simpletwostage-45",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "simpletwostageopamp_simpleopamp1_1:header ports 4<->5 (sourceNmos/sourcePmos)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -78.100821626535,
+    "att_5M_dB": -51.334486066235584,
+    "f3dB_Hz": 224752.44762046396
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 914,
+    "target": "simpletwostageopamp_simpleopamp1_1:header ports 4<->5 (sourceNmos/sourcePmos)",
+    "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 in2 out sourceNmos sourcePmos\n",
+    "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp1_1 ibias in1 in2 out sourcePmos sourceNmos\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "ca5e6cde7ad62c39d9d2400617fab1f2d79424cb17f40d321c7e9e256c60cc07"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0015",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA1-01",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA1:call ports 0<->1 (nib_A1/o1)",
+   "status": "rejected",
+   "reason": "does not simulate: Warning: singular matrix:  check node nib_a1; Warning: singular matrix:  check node nib_a1; Warning: singular"
+  },
+  {
+   "name": "po-call-XA1-02",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA1:call ports 0<->2 (nib_A1/s1b)",
+   "status": "rejected",
+   "reason": "does not simulate: Warning: singular matrix:  check node nib_a1; Warning: singular matrix:  check node nib_a1; Warning: singular"
+  },
+  {
+   "name": "po-call-XA1-03",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA1:call ports 0<->3 (nib_A1/o1)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -84.5966440826669,
+    "att_5M_dB": 32.451664499811315,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 917,
+    "target": "XA1:call ports 0<->3 (nib_A1/o1)",
+    "old_line": "XA1 nib_A1 o1 s1b o1 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA1 o1 o1 s1b nib_A1 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "1bfddb242b69423ae87b49d81d14134281939f95f18fe8d6ef31dfaf4d43dc58"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0018",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA1-04",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA1:call ports 0<->4 (nib_A1/0)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -169.81397605033635,
+    "att_5M_dB": 69.89612710400212,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 918,
+    "target": "XA1:call ports 0<->4 (nib_A1/0)",
+    "old_line": "XA1 nib_A1 o1 s1b o1 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA1 0 o1 s1b o1 nib_A1 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "c30cc34b97134a1db8557bf7d9e3c795c5f2ecc8bab3575bd2a781c88e886ce5"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0019",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA1-05",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA1:call ports 0<->5 (nib_A1/vdd)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -19.726819495387858,
+    "att_5M_dB": -31.434272628064022,
+    "f3dB_Hz": 396659.22513285826
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 919,
+    "target": "XA1:call ports 0<->5 (nib_A1/vdd)",
+    "old_line": "XA1 nib_A1 o1 s1b o1 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA1 vdd o1 s1b o1 0 nib_A1 SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "664cfaa9ac4df643cb7640c17b275b50baee7966588dbed8cf2b37ac52393fa2"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0020",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA1-12",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA1:call ports 1<->2 (o1/s1b)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -152.6342766108233,
+    "att_5M_dB": 69.59762197766544,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 920,
+    "target": "XA1:call ports 1<->2 (o1/s1b)",
+    "old_line": "XA1 nib_A1 o1 s1b o1 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA1 nib_A1 s1b o1 o1 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "1c087f74c93fab52c5c62f3d3470ddb825991b839b0308fb2348a2712c16b14b"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0021",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA1-14",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA1:call ports 1<->4 (o1/0)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -152.7232114228219,
+    "att_5M_dB": 69.65301274791305,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 922,
+    "target": "XA1:call ports 1<->4 (o1/0)",
+    "old_line": "XA1 nib_A1 o1 s1b o1 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA1 nib_A1 0 s1b o1 o1 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "da9936226b1002995c09ed1a83bb787426d13ba5da2d3c1138345a4060e48495"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0022",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA1-15",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA1:call ports 1<->5 (o1/vdd)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -76.66396039479076,
+    "att_5M_dB": 5.509986098662921,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 923,
+    "target": "XA1:call ports 1<->5 (o1/vdd)",
+    "old_line": "XA1 nib_A1 o1 s1b o1 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA1 nib_A1 vdd s1b o1 0 o1 SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "7775cba0bddc87c84776605a54f3b8802142d88ead4f3eb359bf92beb725bcee"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0023",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA1-23",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA1:call ports 2<->3 (s1b/o1)",
+   "status": "rejected",
+   "reason": "does not simulate: Warning: singular matrix:  check node s2b; Warning: singular matrix:  check node s2b; Warning: singular matrix"
+  },
+  {
+   "name": "po-call-XA1-24",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA1:call ports 2<->4 (s1b/0)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -121.3854359585655,
+    "att_5M_dB": 38.04272534725884,
+    "f3dB_Hz": 2043.3277056891677
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 925,
+    "target": "XA1:call ports 2<->4 (s1b/0)",
+    "old_line": "XA1 nib_A1 o1 s1b o1 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA1 nib_A1 o1 0 o1 s1b vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "c56767a81fa2df82e623392dffb02e2bb3759465e6cb6fd895019623bc3331bd"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0025",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA1-25",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA1:call ports 2<->5 (s1b/vdd)",
+   "status": "retained",
+   "failing_specs": [
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -0.017739725169496783,
+    "att_5M_dB": -43.365655033327116,
+    "f3dB_Hz": 401827.007508157
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 926,
+    "target": "XA1:call ports 2<->5 (s1b/vdd)",
+    "old_line": "XA1 nib_A1 o1 s1b o1 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA1 nib_A1 o1 vdd o1 0 s1b SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "7440affc4087025b9afdb16a5d3037688b09b22e90fbc4bd50029f5a3112cc9e"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0026",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA1-34",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA1:call ports 3<->4 (o1/0)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -50.680176764038976,
+    "att_5M_dB": -17.232542107695608,
+    "f3dB_Hz": 2032185.979671809
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 927,
+    "target": "XA1:call ports 3<->4 (o1/0)",
+    "old_line": "XA1 nib_A1 o1 s1b o1 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA1 nib_A1 o1 s1b 0 o1 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "9230fcb1f703d48a28f0585dcd7a58b97d7c26a90a161a6f73bc3e2bef35eaf8"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0027",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA1-35",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA1:call ports 3<->5 (o1/vdd)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -152.6957556635896,
+    "att_5M_dB": 69.63406121780234,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 928,
+    "target": "XA1:call ports 3<->5 (o1/vdd)",
+    "old_line": "XA1 nib_A1 o1 s1b o1 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA1 nib_A1 o1 s1b vdd 0 o1 SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "c925403edacf9f5d855c9f65d0bb0c41826aeb63d99ca00627b4cc43b7dd09b2"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0028",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA1-45",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA1:call ports 4<->5 (0/vdd)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -48.36785929879139,
+    "att_5M_dB": -42.093844353814845,
+    "f3dB_Hz": 466470.7343532665
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 929,
+    "target": "XA1:call ports 4<->5 (0/vdd)",
+    "old_line": "XA1 nib_A1 o1 s1b o1 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA1 nib_A1 o1 s1b o1 vdd 0 SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "ed1e446b14dc32d0594da8e430b7c3d0801c47ca6366b79401b94849483c57f2"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0029",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA2-01",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA2:call ports 0<->1 (nib_A2/o2)",
+   "status": "rejected",
+   "reason": "does not simulate: Warning: singular matrix:  check node nib_a2; Warning: singular matrix:  check node nib_a2; Warning: singular"
+  },
+  {
+   "name": "po-call-XA2-02",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA2:call ports 0<->2 (nib_A2/s2b)",
+   "status": "rejected",
+   "reason": "does not simulate: Warning: singular matrix:  check node nib_a2; Warning: singular matrix:  check node nib_a2; Warning: singular"
+  },
+  {
+   "name": "po-call-XA2-03",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA2:call ports 0<->3 (nib_A2/o2)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -0.8425086666610736,
+    "att_5M_dB": -35.88569036359967,
+    "f3dB_Hz": 584084.5758985706
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 932,
+    "target": "XA2:call ports 0<->3 (nib_A2/o2)",
+    "old_line": "XA2 nib_A2 o2 s2b o2 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA2 o2 o2 s2b nib_A2 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "bab29b92eeb693396be494effe86701e6903a3c8b8eb4fdea1e6a340f64bb2fa"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0032",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA2-04",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA2:call ports 0<->4 (nib_A2/0)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -89.49667792905635,
+    "att_5M_dB": 3.0722322033613665,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 933,
+    "target": "XA2:call ports 0<->4 (nib_A2/0)",
+    "old_line": "XA2 nib_A2 o2 s2b o2 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA2 0 o2 s2b o2 nib_A2 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "0716314996a1d587d009408c40286108136ad3772b6c1e20411a9475e567adde"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0033",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA2-05",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA2:call ports 0<->5 (nib_A2/vdd)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -0.452291466471059,
+    "att_5M_dB": -34.581067813805504,
+    "f3dB_Hz": 607236.8306992438
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 934,
+    "target": "XA2:call ports 0<->5 (nib_A2/vdd)",
+    "old_line": "XA2 nib_A2 o2 s2b o2 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA2 vdd o2 s2b o2 0 nib_A2 SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "6c0880d5e5f24fee9ce88accedf4d53bdee054ff01aa553da2f8a57b8dc5b4a5"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0034",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA2-12",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA2:call ports 1<->2 (o2/s2b)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -72.38877489991197,
+    "att_5M_dB": 2.9105092869832845,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 935,
+    "target": "XA2:call ports 1<->2 (o2/s2b)",
+    "old_line": "XA2 nib_A2 o2 s2b o2 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA2 nib_A2 s2b o2 o2 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "2184c875dba58ee85570beabfbdaaa207c35991ae2968ac6c85314d68a12569a"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0035",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA2-14",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA2:call ports 1<->4 (o2/0)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -72.42549623717919,
+    "att_5M_dB": 2.913319967082174,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 937,
+    "target": "XA2:call ports 1<->4 (o2/0)",
+    "old_line": "XA2 nib_A2 o2 s2b o2 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA2 nib_A2 0 s2b o2 o2 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "e06b54caea5c64636e3595da805ee54300a43cf409773468ee7284296018af8e"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0036",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA2-15",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA2:call ports 1<->5 (o2/vdd)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -38.09134810259047,
+    "att_5M_dB": -2.5139484823142766,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 938,
+    "target": "XA2:call ports 1<->5 (o2/vdd)",
+    "old_line": "XA2 nib_A2 o2 s2b o2 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA2 nib_A2 vdd s2b o2 0 o2 SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "8a6a09dd3525b02550953bcb0c29608ae7d3572b0f8642ac3fd73c7d9513ffad"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0037",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA2-23",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA2:call ports 2<->3 (s2b/o2)",
+   "status": "rejected",
+   "reason": "does not simulate: Warning: singular matrix:  check node o2; Warning: singular matrix:  check node o2; Warning: singular matrix:"
+  },
+  {
+   "name": "po-call-XA2-24",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA2:call ports 2<->4 (s2b/0)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -47.3803913154464,
+    "att_5M_dB": -21.928802842769414,
+    "f3dB_Hz": 1374997.0191524262
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 940,
+    "target": "XA2:call ports 2<->4 (s2b/0)",
+    "old_line": "XA2 nib_A2 o2 s2b o2 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA2 nib_A2 o2 0 o2 s2b vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "3176713736dbdca890fa0312db457aebccf6b9b58c1933212a6cf10d1e6d6fec"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0039",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA2-25",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA2:call ports 2<->5 (s2b/vdd)",
+   "status": "retained",
+   "failing_specs": [
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -0.0059100149026144,
+    "att_5M_dB": -37.52884498675653,
+    "f3dB_Hz": 503037.81502387946
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 941,
+    "target": "XA2:call ports 2<->5 (s2b/vdd)",
+    "old_line": "XA2 nib_A2 o2 s2b o2 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA2 nib_A2 o2 vdd o2 0 s2b SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "fefade91d4d99644d24dc91b61269be7528212c9c591eb35c20806e86809b1bd"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0040",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA2-34",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA2:call ports 3<->4 (o2/0)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -51.28972177916843,
+    "att_5M_dB": -16.376507842811918,
+    "f3dB_Hz": 2082056.9520021223
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 942,
+    "target": "XA2:call ports 3<->4 (o2/0)",
+    "old_line": "XA2 nib_A2 o2 s2b o2 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA2 nib_A2 o2 s2b 0 o2 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "7372d6de010f33cd469d9f33fcd08db079c092ec7944e7615cdb28807efe98c7"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0041",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA2-35",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA2:call ports 3<->5 (o2/vdd)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -72.35448164487772,
+    "att_5M_dB": 2.864198372596931,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 943,
+    "target": "XA2:call ports 3<->5 (o2/vdd)",
+    "old_line": "XA2 nib_A2 o2 s2b o2 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA2 nib_A2 o2 s2b vdd 0 o2 SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "140032f77b8357a32847d0a864daba6f89fccae13d2eebe8212a07cf20e0c415"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0042",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "po-call-XA2-45",
+   "category": "connectivity",
+   "generation_method": "port_order",
+   "target_file": "dut.spice",
+   "target": "XA2:call ports 4<->5 (0/vdd)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -48.71269566240716,
+    "att_5M_dB": -41.235307034344785,
+    "f3dB_Hz": 281601.91262740706
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 944,
+    "target": "XA2:call ports 4<->5 (0/vdd)",
+    "old_line": "XA2 nib_A2 o2 s2b o2 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "new_line": "XA2 nib_A2 o2 s2b o2 vdd 0 SimpleTwoStageOpAmp_SimpleOpAmp1_1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "26bdee3cb0b501c0d73207bf8550e3dd62aee7653e93a6ef6a9fde94107e86e8"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0043",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-diode-XNormalTransistorNmos3",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "XNormalTransistorNmos3:gate outFirstStage->own drain out (diode-connected)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -172.10436697345258,
+    "att_5M_dB": 72.1564475103444,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 945,
+    "target": "XNormalTransistorNmos3:gate outFirstStage->own drain out (diode-connected)",
+    "old_line": "XNormalTransistorNmos3 out outFirstStage sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos3} l={param_lNormalTransistorNmos3} m={param_mNormalTransistorNmos3} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "new_line": "XNormalTransistorNmos3 out out sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos3} l={param_lNormalTransistorNmos3} m={param_mNormalTransistorNmos3} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "a1a63d2bd578ed1a46af15e7c834f5dfdcd772ff81a3040fc7967624819f4297"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0044",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-diode-XNormalTransistorNmos4",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "XNormalTransistorNmos4:gate FirstStageYout1->own drain outFirstStage (diode-connected)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -94.24788069868585,
+    "att_5M_dB": 10.78782639759244,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 946,
+    "target": "XNormalTransistorNmos4:gate FirstStageYout1->own drain outFirstStage (diode-connected)",
+    "old_line": "XNormalTransistorNmos4 outFirstStage FirstStageYout1 sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos4} l={param_lNormalTransistorNmos4} m={param_mNormalTransistorNmos4} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "new_line": "XNormalTransistorNmos4 outFirstStage outFirstStage sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos4} l={param_lNormalTransistorNmos4} m={param_mNormalTransistorNmos4} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "dc5e76ae1d17fd4330491bf245820fc42543802826aa0c60ed47e2a1014002ea"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0045",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-diode-XNormalTransistorPmos5",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "XNormalTransistorPmos5:gate ibias->own drain out (diode-connected)",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": -0.26927378024997606,
+    "att_5M_dB": -56.07843946228975,
+    "f3dB_Hz": 964673.5895521702
+   }
+  },
+  {
+   "name": "mr-diode-XNormalTransistorPmos6",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "XNormalTransistorPmos6:gate in2->own drain outFirstStage (diode-connected)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -169.03676632766133,
+    "att_5M_dB": 69.63690889002615,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 948,
+    "target": "XNormalTransistorPmos6:gate in2->own drain outFirstStage (diode-connected)",
+    "old_line": "XNormalTransistorPmos6 outFirstStage in2 FirstStageYsourceTransconductance FirstStageYsourceTransconductance sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos6} l={param_lNormalTransistorPmos6} m={param_mNormalTransistorPmos6} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "new_line": "XNormalTransistorPmos6 outFirstStage outFirstStage FirstStageYsourceTransconductance FirstStageYsourceTransconductance sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos6} l={param_lNormalTransistorPmos6} m={param_mNormalTransistorPmos6} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "584b7f046542875ce9404a362c882c5d1299276a29bd40ef801484fa3134e12f"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0047",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-diode-XNormalTransistorPmos7",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "XNormalTransistorPmos7:gate in1->own drain FirstStageYout1 (diode-connected)",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -152.50113782038855,
+    "att_5M_dB": 69.46052806258555,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 949,
+    "target": "XNormalTransistorPmos7:gate in1->own drain FirstStageYout1 (diode-connected)",
+    "old_line": "XNormalTransistorPmos7 FirstStageYout1 in1 FirstStageYsourceTransconductance FirstStageYsourceTransconductance sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos7} l={param_lNormalTransistorPmos7} m={param_mNormalTransistorPmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "new_line": "XNormalTransistorPmos7 FirstStageYout1 FirstStageYout1 FirstStageYsourceTransconductance FirstStageYsourceTransconductance sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos7} l={param_lNormalTransistorPmos7} m={param_mNormalTransistorPmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "72791449a21690a13966911d5b881853e6d7a63dade0990f96bca9b4be883144"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0048",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-diode-XNormalTransistorPmos8",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "XNormalTransistorPmos8:gate ibias->own drain FirstStageYsourceTransconductance (diode-connected)",
+   "status": "retained",
+   "failing_specs": [
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": 0.21955476549488262,
+    "att_5M_dB": -40.886753810476165,
+    "f3dB_Hz": 982935.8157108218
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 950,
+    "target": "XNormalTransistorPmos8:gate ibias->own drain FirstStageYsourceTransconductance (diode-connected)",
+    "old_line": "XNormalTransistorPmos8 FirstStageYsourceTransconductance ibias sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos8} l={param_lNormalTransistorPmos8} m={param_mNormalTransistorPmos8} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "new_line": "XNormalTransistorPmos8 FirstStageYsourceTransconductance FirstStageYsourceTransconductance sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos8} l={param_lNormalTransistorPmos8} m={param_mNormalTransistorPmos8} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "cfe4923bb087f921bd1302ad6f60bd64a04c90522ae36bdcceb458be63e348ca"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0049",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": []
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": []
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": []
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": []
+     }
+    }
+   },
+   "conditions_failing": 5,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-XDiodeTransistorNmos1-FirstStage",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "XDiodeTransistorNmos1:diode tie broken, gate->FirstStageYsourceTransconductance",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -107.54611932289203,
+    "att_5M_dB": 8.130554081396,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 951,
+    "target": "XDiodeTransistorNmos1:diode tie broken, gate->FirstStageYsourceTransconductance",
+    "old_line": "XDiodeTransistorNmos1 FirstStageYout1 FirstStageYout1 sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "new_line": "XDiodeTransistorNmos1 FirstStageYout1 FirstStageYsourceTransconductance sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "290f018e9eea1ed4955091a8ecce21ede1421cdbc8619aae4860ae7d40fd9c70"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0050",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-XDiodeTransistorNmos1-ibias",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "XDiodeTransistorNmos1:diode tie broken, gate->ibias",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -109.41941303367756,
+    "att_5M_dB": 9.576946711964226,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 952,
+    "target": "XDiodeTransistorNmos1:diode tie broken, gate->ibias",
+    "old_line": "XDiodeTransistorNmos1 FirstStageYout1 FirstStageYout1 sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "new_line": "XDiodeTransistorNmos1 FirstStageYout1 ibias sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "e6f0fe0d36ba6995aed205fb554bb7b6a2f7ea96930a7d34e95b016a59031afc"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0051",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-XDiodeTransistorNmos1-in1",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "XDiodeTransistorNmos1:diode tie broken, gate->in1",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -50.941567839522335,
+    "att_5M_dB": -53.87930340426547,
+    "f3dB_Hz": 252922.0961237726
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 953,
+    "target": "XDiodeTransistorNmos1:diode tie broken, gate->in1",
+    "old_line": "XDiodeTransistorNmos1 FirstStageYout1 FirstStageYout1 sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "new_line": "XDiodeTransistorNmos1 FirstStageYout1 in1 sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "6eb82c8b31f0671a38afa5b82b8dbd2d1d3ae6a7432b67e5de74cd6d6a38bd3b"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0052",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-XDiodeTransistorNmos1-in2",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "XDiodeTransistorNmos1:diode tie broken, gate->in2",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -28.258192934540247,
+    "att_5M_dB": -38.17497351906616,
+    "f3dB_Hz": 15270.668003049344
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 954,
+    "target": "XDiodeTransistorNmos1:diode tie broken, gate->in2",
+    "old_line": "XDiodeTransistorNmos1 FirstStageYout1 FirstStageYout1 sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "new_line": "XDiodeTransistorNmos1 FirstStageYout1 in2 sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "363ab4ed5d9f852578d6570d88c9555a8b43c37b0fdf422cf9f5e36109a1ba84"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0053",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-XDiodeTransistorPmos2-FirstStage",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "XDiodeTransistorPmos2:diode tie broken, gate->FirstStageYout1",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -4.093910540657441,
+    "att_5M_dB": -11.463046696577493,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 955,
+    "target": "XDiodeTransistorPmos2:diode tie broken, gate->FirstStageYout1",
+    "old_line": "XDiodeTransistorPmos2 ibias ibias sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wDiodeTransistorPmos2} l={param_lDiodeTransistorPmos2} m={param_mDiodeTransistorPmos2} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "new_line": "XDiodeTransistorPmos2 ibias FirstStageYout1 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wDiodeTransistorPmos2} l={param_lDiodeTransistorPmos2} m={param_mDiodeTransistorPmos2} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "81bb5067952b109c1d7f7bbca931c7963b58801e65e8ef2ff1d2022d13000781"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0054",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-XDiodeTransistorPmos2-FirstStage",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "XDiodeTransistorPmos2:diode tie broken, gate->FirstStageYsourceTransconductance",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": 5.42886411101313,
+    "att_5M_dB": -40.03484847677049,
+    "f3dB_Hz": null
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 956,
+    "target": "XDiodeTransistorPmos2:diode tie broken, gate->FirstStageYsourceTransconductance",
+    "old_line": "XDiodeTransistorPmos2 ibias ibias sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wDiodeTransistorPmos2} l={param_lDiodeTransistorPmos2} m={param_mDiodeTransistorPmos2} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "new_line": "XDiodeTransistorPmos2 ibias FirstStageYsourceTransconductance sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wDiodeTransistorPmos2} l={param_lDiodeTransistorPmos2} m={param_mDiodeTransistorPmos2} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "c2963be61cb8375a4c77b30ba2dd06448c8faaa205243b840a0e021353da91f3"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0055",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": []
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": []
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": []
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 6,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-XDiodeTransistorPmos2-in1",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "XDiodeTransistorPmos2:diode tie broken, gate->in1",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -2.331878943531766,
+    "att_5M_dB": -13.333855903497982,
+    "f3dB_Hz": 3181.5281913670688
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 957,
+    "target": "XDiodeTransistorPmos2:diode tie broken, gate->in1",
+    "old_line": "XDiodeTransistorPmos2 ibias ibias sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wDiodeTransistorPmos2} l={param_lDiodeTransistorPmos2} m={param_mDiodeTransistorPmos2} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "new_line": "XDiodeTransistorPmos2 ibias in1 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wDiodeTransistorPmos2} l={param_lDiodeTransistorPmos2} m={param_mDiodeTransistorPmos2} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "914f170a9b369b8fc5db0014f65a8834e1597b84af3cd0ef3ebacaace021f48f"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0056",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-XDiodeTransistorPmos2-in2",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "XDiodeTransistorPmos2:diode tie broken, gate->in2",
+   "status": "retained",
+   "failing_specs": [
+    "gain_10k_dB",
+    "f3dB_Hz",
+    "att_5M_dB"
+   ],
+   "metrics_nominal": {
+    "gain_10k_dB": -2.164877231661106,
+    "att_5M_dB": -13.403830043443541,
+    "f3dB_Hz": 2561.2082826556
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 958,
+    "target": "XDiodeTransistorPmos2:diode tie broken, gate->in2",
+    "old_line": "XDiodeTransistorPmos2 ibias ibias sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wDiodeTransistorPmos2} l={param_lDiodeTransistorPmos2} m={param_mDiodeTransistorPmos2} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "new_line": "XDiodeTransistorPmos2 ibias in2 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wDiodeTransistorPmos2} l={param_lDiodeTransistorPmos2} m={param_mDiodeTransistorPmos2} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+    "reference_sha256": "5afcf9619162e56a7b5382e393c3fdf359cf31f2b9d0439b6973135b42af4386",
+    "faulty_sha256": "439d4536a6fb224c572096802bfbd868ad105e7b1b41ae98562c4d2fa593dd9c"
+   },
+   "case": "dataset-build/stage4-faults/instances/filter_F1_sallen_key_lp4/expand/c-0057",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.62_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz"
+      ]
+     },
+     "1.62_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.62_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "gain_10k_dB",
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "f3dB_Hz",
+       "att_5M_dB"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "vs-decade_up-odeTransistorNmos1",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_lDiodeTransistorNmos1 x10.0",
+   "status": "rejected",
+   "reason": "does not simulate: no AC data: /home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/f"
+  },
+  {
+   "name": "vs-transpose_0-odeTransistorNmos1",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_lDiodeTransistorNmos1 x0.7230769230769231",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": -0.007781185072324191,
+    "att_5M_dB": -56.06938290883727,
+    "f3dB_Hz": 994558.1849650632
+   }
+  },
+  {
+   "name": "vs-decade_up-odeTransistorNmos1",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_wDiodeTransistorNmos1 x10.0",
+   "status": "rejected",
+   "reason": "does not simulate: no AC data: /home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/f"
+  },
+  {
+   "name": "vs-transpose_0-odeTransistorNmos1",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_wDiodeTransistorNmos1 x0.10458155769645314",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": 0.03712748235417076,
+    "att_5M_dB": -56.08952857663833,
+    "f3dB_Hz": 1000198.8825269483
+   }
+  },
+  {
+   "name": "vs-decade_up-odeTransistorNmos1",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_mDiodeTransistorNmos1 x10.0",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": -0.0263881470073804,
+    "att_5M_dB": -54.97648681780356,
+    "f3dB_Hz": 996443.6792487341
+   }
+  },
+  {
+   "name": "vs-decade_down-odeTransistorNmos1",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_lDiodeTransistorNmos1 x0.1",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": -0.020785252683416758,
+    "att_5M_dB": -56.18987796110907,
+    "f3dB_Hz": 992497.87164285
+   }
+  },
+  {
+   "name": "vs-transpose_1-odeTransistorNmos1",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_lDiodeTransistorNmos1 x1.083076923076923",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": -0.0051887630762100555,
+    "att_5M_dB": -55.997631861716826,
+    "f3dB_Hz": 995019.2188584263
+   }
+  },
+  {
+   "name": "vs-decade_down-odeTransistorNmos1",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_wDiodeTransistorNmos1 x0.1",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": 0.03876679943788186,
+    "att_5M_dB": -56.08988440286232,
+    "f3dB_Hz": 1000373.6517054985
+   }
+  },
+  {
+   "name": "vs-transpose_0-odeTransistorPmos2",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_wDiodeTransistorPmos2 x0.4212218649517685",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": 0.04720455138220823,
+    "att_5M_dB": -55.95176274531228,
+    "f3dB_Hz": 993333.2890721164
+   }
+  },
+  {
+   "name": "vs-decade_up-odeTransistorPmos2",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_lDiodeTransistorPmos2 x10.0",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": 0.03777078597439784,
+    "att_5M_dB": -55.957119885411544,
+    "f3dB_Hz": 995945.270229
+   }
+  },
+  {
+   "name": "vs-transpose_1-odeTransistorPmos2",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_lDiodeTransistorPmos2 x1.4615384615384617",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": 0.0017853183587903825,
+    "att_5M_dB": -55.99400410138207,
+    "f3dB_Hz": 995254.3711228673
+   }
+  },
+  {
+   "name": "vs-decade_up-odeTransistorPmos2",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_wDiodeTransistorPmos2 x10.0",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": -0.03482806177630319,
+    "att_5M_dB": -55.83386239338048,
+    "f3dB_Hz": 996672.541497732
+   }
+  },
+  {
+   "name": "vs-transpose_0-malTransistorNmos3",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_wNormalTransistorNmos3 x1.3908794788273615",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": -0.003792188998500378,
+    "att_5M_dB": -56.016369764012396,
+    "f3dB_Hz": 995242.6229370898
+   }
+  },
+  {
+   "name": "vs-decade_up-odeTransistorPmos2",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_mDiodeTransistorPmos2 x10.0",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": -0.03521962013022464,
+    "att_5M_dB": -55.77091464270641,
+    "f3dB_Hz": 996940.0792782196
+   }
+  },
+  {
+   "name": "vs-decade_down-odeTransistorPmos2",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_lDiodeTransistorPmos2 x0.1",
+   "status": "rejected",
+   "reason": "does not simulate: no AC data: /home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/f"
+  },
+  {
+   "name": "vs-transpose_0-malTransistorNmos3",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_lNormalTransistorNmos3 x7.666666666666665",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": -0.0130221066490104,
+    "att_5M_dB": -56.18485117312175,
+    "f3dB_Hz": 993750.6055266869
+   }
+  },
+  {
+   "name": "vs-decade_down-odeTransistorPmos2",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_wDiodeTransistorPmos2 x0.1",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": 0.10659818173340206,
+    "att_5M_dB": -56.090690804265144,
+    "f3dB_Hz": 982330.5650803626
+   }
+  },
+  {
+   "name": "vs-transpose_1-malTransistorNmos3",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_wNormalTransistorNmos3 x0.8827361563517915",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": -0.006595321879385559,
+    "att_5M_dB": -56.015347841610556,
+    "f3dB_Hz": 994782.2201088584
+   }
+  },
+  {
+   "name": "vs-decade_up-malTransistorNmos3",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_lNormalTransistorNmos3 x10.0",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": -0.016595006105605926,
+    "att_5M_dB": -56.244823273770166,
+    "f3dB_Hz": 993335.5530281294
+   }
+  },
+  {
+   "name": "vs-transpose_1-malTransistorNmos3",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "params.cir",
+   "target": "param_lNormalTransistorNmos3 x2.6666666666666665",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "gain_10k_dB": -0.004412685224044858,
+    "att_5M_dB": -56.055680608735415,
+    "f3dB_Hz": 994961.0292542966
+   }
+  }
+ ]
+}

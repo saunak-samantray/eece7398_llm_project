@@ -21,7 +21,7 @@ def main():
     new=collections.Counter(); rej=collections.Counter(); rejwhy=collections.Counter()
     percirc=collections.Counter(); fails=collections.Counter(); diff=collections.Counter()
     grid=collections.Counter(); cand=collections.Counter()
-    for f in sorted(glob.glob(str(HERE/'instances/*/expanded-instances.json'))):
+    for f in sorted(glob.glob(str(HERE/'instances/*/expanded-*.json'))):
         cid=f.split('/')[-2]
         for i in json.load(open(f))['instances']:
             m=i['generation_method']; cand[m]+=1
@@ -60,14 +60,27 @@ def main():
     for k,v in old.items(): combo[k]+=v
     label={'port_order':'cross wires at a block boundary','mirror':'reverse a current mirror',
            'flavour':'wrong threshold flavour','family':'wrong passive family',
-           'polarity':'swap transistor type','value_shape':'change a number'}
+           'polarity':'swap transistor type','value_shape':'change a number',
+           'gate':'gate on the wrong signal','rail':'source or bulk on the wrong rail',
+           'short':'two nodes shorted together','mismatch':'matched pair broken'}
     for k,v in new.items(): combo[label.get(k,k)]+=v
     print(f"   {'edit kind':34s} {'old':>6} {'new':>6} {'total':>6}   {'old %':>6} {'tot %':>6}")
     for k,v in combo.most_common():
         o=old.get(k,0); n=v-o
         print(f'   {k:34s} {o:6d} {n:6d} {v:6d}   {100*o/O:5.1f}% {100*v/(O+N):5.1f}%')
-    wire_old=old.get('move one terminal',0)
-    wire_new=wire_old+new.get('port_order',0)+new.get('mirror',0)
-    print(f'\n   wire errors: {wire_old} of {O} = {100*wire_old/O:.1f}%  ->  '
-          f'{wire_new} of {O+N} = {100*wire_new/(O+N):.1f}%   (literature: 25-30%)')
+    # Two different claims, kept apart on purpose.
+    # "wrong signal source" is the literature's own category (25-30% of real design errors,
+    # Van Campenhout et al. 1998): a terminal moved to a node it does not belong on. Only
+    # op_rewire's gate/short shapes and the original move-one-terminal edits are that.
+    # "connectivity" is the broader class, which also covers port order, mirror reversal and
+    # terminal swaps. Reporting the broad number against the literature's narrow one would
+    # overstate the match.
+    wss_old=old.get('move one terminal',0)
+    wss_new=new.get('gate',0)+new.get('short',0)+new.get('rail',0)
+    conn_old=wss_old+old.get('swap two terminals',0)
+    conn_new=wss_new+new.get('port_order',0)+new.get('mirror',0)
+    print(f'\n   wrong signal source (the literature\'s own category, 25-30% of real errors)')
+    print(f'      {wss_old} of {O} = {100*wss_old/O:.1f}%   ->   {wss_old+wss_new} of {O+N} = {100*(wss_old+wss_new)/(O+N):.1f}%')
+    print(f'   all connectivity faults (broader: also port order, mirror, terminal swaps)')
+    print(f'      {conn_old} of {O} = {100*conn_old/O:.1f}%   ->   {conn_old+conn_new} of {O+N} = {100*(conn_old+conn_new)/(O+N):.1f}%')
 if __name__=='__main__': main()

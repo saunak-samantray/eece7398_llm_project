@@ -44,3 +44,13 @@ dataset-build/stage5-eval/*.json.jsonl
 
 # LibreOffice lock files, created while a deck is open
 .~lock.*#
+
+# the 5 December widening leaves its whole search behind under expand/. Same rule as the other
+# generators: only the netlists of RETAINED candidates are kept, because task_builder copies
+# dut.spice and params.cir from them. Rejected candidates are pruned after the run; their
+# reason is recorded in the cohort JSON, which is what the rejection table is built from.
+dataset-build/stage4-faults/instances/*/expand/*
+!dataset-build/stage4-faults/instances/*/expand/c-*/
+dataset-build/stage4-faults/instances/*/expand/c-*/*
+!dataset-build/stage4-faults/instances/*/expand/c-*/dut.spice
+!dataset-build/stage4-faults/instances/*/expand/c-*/params.cir

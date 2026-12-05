@@ -214,11 +214,20 @@ class Circuit:
         """source: 'blatant' (the frozen dataset), 'subtle' (the distributed-subtle extension),
         or 'all'. Kept as separate files on purpose - trial 1 ran against the frozen set, and
         merging the extension into it would silently change what a rerun of trial 1 means."""
-        want=set(('blatant','subtle','blatant3') if source=='all' else source.split(','))
+        want=set(('blatant','subtle','blatant3','expanded') if source=='all' else source.split(','))
         files=[]
         if 'blatant'  in want: files.append(('blatant','instances.json'))
         if 'blatant3' in want: files.append(('blatant','combined3-instances.json'))
         if 'subtle'   in want: files.append(('subtle','subtle-instances.json'))
+        # the 5 December widening: operators the first five could not reach (port order at a
+        # hierarchy boundary, reversed mirror, wrong model flavour or family), plus a systematic
+        # walk of the wire moves and matched-pair breaks that already existed and were never
+        # enumerated. Kept in their own files for the same reason the subtle set is: merging
+        # them would silently change what a rerun of an earlier trial means.
+        if 'expanded' in want:
+            files += [('blatant','expanded-instances.json'),
+                      ('blatant','expanded-wires.json'),
+                      ('blatant','expanded-values.json')]
         out=[]
         for tag,fn in files:
             f=S4/'instances'/self.cid/fn
