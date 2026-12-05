@@ -9,7 +9,7 @@ operators refuse any line that is not a device card inside the DUT .subckt.
 import re,sys,random
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-from patches import make_patch, apply, sha, PatchError
+from patches import make_patch, make_deletion, apply, sha, PatchError
 
 TERMS=['drain','gate','source','bulk']
 
@@ -91,10 +91,15 @@ def op_rewire(dut:str,instance:str,i:int,new_net:str,seed:int):
                       seed=seed,target=f'{instance}:{TERMS[i]}->{new_net}')
 
 def op_remove(dut:str,instance:str,seed:int):
-    """Structural fault: remove a device (commented out so the patch stays one-line reversible)."""
+    """Structural fault: delete a device outright.
+
+    This used to leave `* removed XM3` in the netlist, because reversing a deletion needs a
+    unique anchor to insert back at and an empty string is not one. The marker named the fault
+    outright - an agent could repair it without any electrical reasoning. make_deletion anchors
+    on the neighbouring line instead, so the faulty netlist simply does not contain the device.
+    """
     line=_find(dut,instance)
-    return make_patch(dut.encode(),line.encode(),f'* removed {instance}\n'.encode(),
-                      category='structural',seed=seed,target=f'{instance}:removed')
+    return make_deletion(dut.encode(),line.encode(),seed=seed,target=f'{instance}:removed')
 
 def op_swap_type(dut:str,instance:str,seed:int):
     """Structural fault: replace the device model with its complementary type."""
@@ -190,10 +195,9 @@ def op_scale_passive(dut:str,name:str,factor:float,seed:int):
     return make_patch(dut.encode(),line.encode(),new.encode(),category='parameter',seed=seed,
                       target=f'{name} value x{factor}')
 def op_remove_passive(dut:str,name:str,seed:int):
-    """Structural fault: remove a passive (commented out, so the patch stays one-line reversible)."""
+    """Structural fault: delete a passive outright, anchored on its neighbour (see op_remove)."""
     line=_find_passive(dut,name)
-    return make_patch(dut.encode(),line.encode(),f'* removed {name}\n'.encode(),
-                      category='structural',seed=seed,target=f'{name}:removed')
+    return make_deletion(dut.encode(),line.encode(),seed=seed,target=f'{name}:removed')
 def op_rewire_passive(dut:str,name:str,term:int,new_net:str,seed:int):
     """Connectivity fault: move one terminal of a passive to another existing DUT net."""
     line=_find_passive(dut,name); t=line.split()
@@ -210,8 +214,10 @@ def remake(text:str,patch:dict)->dict:
     itself is unchanged; only the hashes are recomputed. Raises PatchError if the line part 2
     targets no longer exists uniquely, which is exactly when the two faults overlap."""
     if patch.get('kind')=='chain': raise PatchError('cannot rechain a chain')
+    blk='\n' in patch['old_line'].rstrip('\n') or '\n' in patch['new_line'].rstrip('\n')
     return make_patch(text.encode(),patch['old_line'].encode(),patch['new_line'].encode(),
-                      category=patch['category'],seed=patch.get('seed',0),target=patch['target'])
+                      category=patch['category'],seed=patch.get('seed',0),target=patch['target'],
+                      block=blk)
 
 # ===================================================================================
 # Operators added 5 December 2026, from audit/FAULT-TAXONOMY-2026-12-05.md.

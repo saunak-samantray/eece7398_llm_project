@@ -6,7 +6,7 @@ sizing (both editable), the visible specs with numeric limits, operating ranges,
 edit rules. Withheld: the reference netlist, the injected patch, the grader, the hidden tests and
 the evaluator internals. A post-build assertion checks none of those leaked in.
 """
-import json,shutil,sys
+import re,json,shutil,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 ROOT=next(d for d in HERE.parents if (d/'dataset-build').is_dir())
@@ -16,6 +16,9 @@ from task_ctx import Circuit,fmt_req
 # hidden-test thresholds, and the grader. Checking for the bare word "hidden" is useless - it
 # appears in docstrings that explain what is withheld.
 HIDDEN_LIMIT_TOKENS=('offset_abs_V','idd_abs_A')
+# instances built before make_deletion existed still carry a `* removed X` marker;
+# counted here so the known leak stays visible rather than silent.
+TELL_COUNTS={}
 
 TASK_MD="""# Circuit repair task {tid}
 
@@ -125,6 +128,23 @@ def _leak_check(w,instance=None,circuit=None):
                    else [pat['reference_sha256']]
             for h in hashes:
                 assert h not in t, f'LEAK: reference hash in {p.name}'
+    # TELLS, as distinct from secrets. Everything above hides the answer. This asks whether the
+    # faulty netlist advertises WHICH line is wrong, so an agent could repair it by proofreading
+    # instead of by reasoning about the circuit. op_remove used to leave `* removed XM3` behind,
+    # which names the fault outright; it now deletes the line outright (patches.make_deletion).
+    # Instances generated before that change still carry the marker. They are allowed through,
+    # because rewriting the frozen set would change what a rerun of trial 1 means - but they are
+    # counted, so the leak is never silent.
+    legacy=set()
+    if instance is not None:
+        pat=instance['patch']
+        for q in (pat['parts'] if pat.get('kind')=='chain' else [pat]):
+            if re.match(r'^\*\s*removed\b',q['new_line'].strip()): legacy.add(q['new_line'].strip())
+    for pth,t in blobs.items():
+        for ln in t.splitlines():
+            if re.match(r'^\*\s*(removed|deleted|fault|broken|injected)\b',ln.strip()):
+                assert ln.strip() in legacy, f'TELL: {pth.name} names the fault: {ln.strip()!r}'
+                TELL_COUNTS[ln.strip().split()[-1]]=TELL_COUNTS.get(ln.strip().split()[-1],0)+1
     circ=circuit if isinstance(circuit,Circuit) else Circuit(circuit or instance['circuit_id'])
     ref_dut=(circ.ref/'dut.spice').read_text()
     for p,t in blobs.items():
