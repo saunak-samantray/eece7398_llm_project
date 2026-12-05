@@ -212,3 +212,183 @@ def remake(text:str,patch:dict)->dict:
     if patch.get('kind')=='chain': raise PatchError('cannot rechain a chain')
     return make_patch(text.encode(),patch['old_line'].encode(),patch['new_line'].encode(),
                       category=patch['category'],seed=patch.get('seed',0),target=patch['target'])
+
+# ===================================================================================
+# Operators added 5 December 2026, from audit/FAULT-TAXONOMY-2026-12-05.md.
+# Each one fills a part of the fault space the first five could not reach.
+# ===================================================================================
+
+MODEL_TOKEN=re.compile(r'sky130_fd_pr__\w+')
+
+def _model_of(line:str):
+    """The PDK model token on a device card, or None."""
+    m=MODEL_TOKEN.search(line)
+    return m.group(0) if m else None
+
+def _swap_model(line:str,old:str,new:str):
+    """Replace a whole model token, never a prefix of a longer one."""
+    pat=re.compile(rf'(?<![\w]){re.escape(old)}(?![\w])')
+    if len(pat.findall(line))!=1: raise PatchError(f'{old}: not a unique whole token on this line')
+    return pat.sub(new,line,count=1)
+
+# ---- 1. hierarchy: subcircuit port order -------------------------------------------
+# Subcircuit terminals bind by POSITION, not by name. Transposing two of them leaves a line
+# that parses, simulates, and references only real nets - so it cannot be seen by reading the
+# line. Finding it needs a cross-reference to the definition, or a comparison against a sibling
+# call. No other operator in this set requires that step.
+
+def subckt_defs(dut:str):
+    """subcircuit name (lowercased) -> (header line, port list)."""
+    out={}
+    for ln in dut.splitlines(keepends=True):
+        m=re.match(r'(?i)^\.subckt\s+(\S+)\s+(.*?)\s*$',ln)
+        if m and m.group(2).split(): out[m.group(1).lower()]=(ln,m.group(2).split())
+    return out
+
+def subckt_calls(dut:str):
+    """Instance lines whose last token names a subcircuit defined in this same file."""
+    defs=subckt_defs(dut)
+    return [ln for ln in device_lines(dut)
+            if len(ln.split())>2 and ln.split()[-1].lower() in defs]
+
+def op_port_order(dut:str,target:str,i:int,j:int,seed:int):
+    """Connectivity fault: transpose two positional terminals at a hierarchy boundary.
+
+    `target` is either a subcircuit name (its .subckt header is edited, so every caller binds
+    differently) or an instance name (that one call is edited, leaving any sibling calls right).
+    """
+    defs=subckt_defs(dut)
+    key=target.lower()
+    if key in defs:
+        line,slots=defs[key]; base=2; what='header'
+    else:
+        c=[l for l in subckt_calls(dut) if l.split()[0].lower()==key]
+        if len(c)!=1: raise PatchError(f'{target}: not a unique subcircuit header or call')
+        line=c[0]; t=line.split(); slots=t[1:-1]; base=1; what='call'
+    if not (0<=i<len(slots) and 0<=j<len(slots) and i!=j):
+        raise PatchError(f'port indices {i},{j} out of range for {len(slots)} terminals')
+    if slots[i]==slots[j]: raise PatchError('those two terminals already carry the same net')
+    t=line.split(); n=t[:]
+    n[base+i],n[base+j]=n[base+j],n[base+i]
+    return make_patch(dut.encode(),line.encode(),(' '.join(n)+'\n').encode(),
+                      category='connectivity',seed=seed,
+                      target=f'{target}:{what} ports {i}<->{j} ({slots[i]}/{slots[j]})')
+
+# ---- 2. reversed current mirror ----------------------------------------------------
+# A mirror's reference device is diode-connected: drain tied to gate. Diode-connecting the
+# OUTPUT device instead is the classic reversed-mirror error. op_pin_swap structurally cannot
+# produce it - it refuses a device whose two terminals are already identical - so every
+# diode-connected device in these circuits was out of reach.
+
+def diode_connected(dut:str):
+    """Instance names whose drain and gate are the same net."""
+    out=[]
+    for ln in device_lines(dut):
+        t=ln.split()
+        if len(t)>=6 and _model_of(ln) and t[1]==t[2]: out.append(t[0])
+    return out
+
+def op_mirror_reverse(dut:str,instance:str,seed:int):
+    """Connectivity fault: tie a device's gate to its own drain, making it a second diode."""
+    line=_find(dut,instance); t=_tokens(line)
+    if len(t)<6 or not _model_of(line): raise PatchError('not a 4-terminal device card')
+    if t[1]==t[2]: raise PatchError('already diode-connected')
+    n=t[:]; was=n[2]; n[2]=n[1]
+    return make_patch(dut.encode(),line.encode(),(' '.join(n)+'\n').encode(),
+                      category='connectivity',seed=seed,
+                      target=f'{instance}:gate {was}->own drain {t[1]} (diode-connected)')
+
+def op_mirror_release(dut:str,instance:str,new_net:str,seed:int):
+    """Connectivity fault: break a reference device's diode tie by moving its gate away."""
+    line=_find(dut,instance); t=_tokens(line)
+    if len(t)<6 or not _model_of(line): raise PatchError('not a 4-terminal device card')
+    if t[1]!=t[2]: raise PatchError('not diode-connected, nothing to release')
+    if new_net==t[2]: raise PatchError('gate already on that net')
+    if new_net not in nets(dut): raise PatchError('target net not in DUT')
+    n=t[:]; n[2]=new_net
+    return make_patch(dut.encode(),line.encode(),(' '.join(n)+'\n').encode(),
+                      category='connectivity',seed=seed,
+                      target=f'{instance}:diode tie broken, gate->{new_net}')
+
+# ---- 3. wrong threshold flavour ----------------------------------------------------
+# Right polarity, right geometry, wrong device from the library. The agent cannot resolve it by
+# arithmetic on W/L - it has to reason about what the model library contains.
+
+FLAVOURS={
+    'sky130_fd_pr__nfet_01v8'    :['sky130_fd_pr__nfet_01v8_lvt'],
+    'sky130_fd_pr__nfet_01v8_lvt':['sky130_fd_pr__nfet_01v8'],
+    'sky130_fd_pr__pfet_01v8'    :['sky130_fd_pr__pfet_01v8_lvt','sky130_fd_pr__pfet_01v8_hvt'],
+    'sky130_fd_pr__pfet_01v8_lvt':['sky130_fd_pr__pfet_01v8','sky130_fd_pr__pfet_01v8_hvt'],
+    'sky130_fd_pr__pfet_01v8_hvt':['sky130_fd_pr__pfet_01v8','sky130_fd_pr__pfet_01v8_lvt'],
+}
+
+def op_model_flavour(dut:str,instance:str,to_model:str,seed:int):
+    """Structural fault: change a transistor's threshold flavour, polarity unchanged."""
+    line=_find(dut,instance); cur=_model_of(line)
+    if cur not in FLAVOURS: raise PatchError(f'{cur}: no flavour family')
+    if to_model not in FLAVOURS[cur]: raise PatchError(f'{to_model} is not a flavour of {cur}')
+    new=_swap_model(line,cur,to_model)
+    return make_patch(dut.encode(),line.encode(),new.encode(),category='structural',seed=seed,
+                      target=f'{instance}:{cur.split("__")[1]}->{to_model.split("__")[1]}')
+
+# ---- 4. wrong passive family -------------------------------------------------------
+# Same footprint, same drawn width, different material - so a different sheet resistance.
+
+FAMILIES={'res_high_po':'res_xhigh_po','res_xhigh_po':'res_high_po'}
+
+def op_device_family(dut:str,instance:str,seed:int):
+    """Structural fault: swap a passive's model family, keeping its footprint suffix."""
+    line=_find(dut,instance); cur=_model_of(line)
+    if not cur: raise PatchError('no PDK model on this line')
+    body=cur.split('__',1)[1]
+    for a,b in FAMILIES.items():
+        if body.startswith(a+'_') or body==a:
+            new_model=cur.replace(a,b,1)
+            new=_swap_model(line,cur,new_model)
+            return make_patch(dut.encode(),line.encode(),new.encode(),category='structural',
+                              seed=seed,target=f'{instance}:{a}->{b}')
+    raise PatchError(f'{cur}: no sibling family')
+
+# ---- 5. n/p swap, for any flavour --------------------------------------------------
+# The original op_swap_type hard-coded the two low-threshold model names, so it could not fire
+# on the three circuits that use the standard-threshold library.
+
+def op_swap_polarity(dut:str,instance:str,seed:int):
+    """Structural fault: replace the model with its complementary type, flavour preserved."""
+    line=_find(dut,instance); cur=_model_of(line)
+    if not cur: raise PatchError('no PDK model on this line')
+    if '__nfet' in cur:   new_model=cur.replace('__nfet','__pfet',1); lab='nfet->pfet'
+    elif '__pfet' in cur: new_model=cur.replace('__pfet','__nfet',1); lab='pfet->nfet'
+    else: raise PatchError('not a MOS model')
+    if new_model not in FLAVOURS: raise PatchError(f'{new_model} is not a known model')
+    new=_swap_model(line,cur,new_model)
+    return make_patch(dut.encode(),line.encode(),new.encode(),category='structural',seed=seed,
+                      target=f'{instance}:{lab}')
+
+# ---- 6. named value shapes ---------------------------------------------------------
+# Three different human mistakes currently share one bucket. A decade slip announces itself; a
+# transposed digit does not, and can only be caught by comparison against an invariant.
+
+def value_shapes(original:str):
+    """[(label, factor)] for the ways a human mis-types THIS particular number.
+
+    A decade slip announces itself. A transposed digit does not: the only reading-level handle
+    on it is that the value no longer matches an invariant it ought to satisfy."""
+    try: v=float(original)
+    except ValueError: return []
+    if v<=0: return []
+    out=[('decade_up',10.0),('decade_down',0.1)]
+    m=re.fullmatch(r'([^eE]+)([eE].*)?',original)
+    mant,exp=m.group(1),(m.group(2) or '')
+    pos=[i for i,ch in enumerate(mant) if ch.isdigit()]
+    seen={original}
+    for k in range(len(pos)-1):
+        a,b=pos[k],pos[k+1]
+        if mant[a]==mant[b]: continue
+        cand=list(mant); cand[a],cand[b]=cand[b],cand[a]; cand=''.join(cand)+exp
+        if cand in seen: continue
+        seen.add(cand)
+        try: nv=float(cand)
+        except ValueError: continue
+        if nv>0: out.append((f'transpose_{k}',nv/v))
+    return out
