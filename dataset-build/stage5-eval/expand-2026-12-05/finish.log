@@ -1,0 +1,111 @@
+======== finish-dataset started 01:25:29
+======== finish-dataset started 01:56:52
+======== finish-dataset armed (will push on a clean audit) 02:32:16
+======== build queue clear; freezing 08:10:00
+circuits          : 10
+instances         : 780
+by split          : {'held_out': 505, 'development': 275}
+by category       : {'parameter': 87, 'structural': 116, 'combined': 69, 'connectivity': 508}
+by method         : {'rule_based': 30, 'fuzzed': 38, 'combined': 16, 'mirror': 183, 'flavour': 38, 'polarity': 31, 'family': 17, 'gate': 41, 'rail': 56, 'short': 64, 'value_shape': 44, 'port_order': 149, 'combined_3': 24, 'subtle_single': 16, 'subtle_chain': 29, 'mismatch': 4}
+by difficulty     : {'hard': 182, 'medium': 232, 'easy': 366}
+by fault count    : {'1': 711, '2': 33, '3': 36}
+rejection reasons : {'still passes every spec': 305, 'does not simulate': 107, 'duplicate': 15}
+acceptance combined   : 16/30 = 53%
+acceptance combined_3 : 24/24 = 100%
+acceptance family     : 17/17 = 100%
+acceptance flavour    : 38/62 = 61%
+acceptance fuzzed     : 38/64 = 59%
+acceptance gate       : 41/74 = 55%
+acceptance mirror     : 183/258 = 71%
+acceptance mismatch   : 4/56 = 7%
+acceptance polarity   : 31/40 = 78%
+acceptance port_order : 149/188 = 79%
+acceptance rail       : 56/71 = 79%
+acceptance rule_based : 30/37 = 81%
+acceptance short      : 64/71 = 90%
+acceptance subtle_chain: 29/29 = 100%
+acceptance subtle_single: 16/16 = 100%
+acceptance value_shape: 44/170 = 26%
+held-out families : ['active_filter', 'bias_reference', 'multi_stage_opamp', 'two_stage_opamp', 'voltage_reference']
+======== release build 08:10:01
+/home/saunak/Coursework/EECE7398/circuit-debugging-project/release-build/plots.py:151: RuntimeWarning: All-NaN slice encountered
+  im=ax.imshow(M,cmap='Reds',vmin=0,vmax=max(1,np.nanmax(M)))
+  bias_B1_beta_multiplier       55 faults
+  fan_smc                       95 faults
+  filter_F1_sallen_key_lp4      71 faults
+  filter_F2_tow_thomas         108 faults
+  lb_opamp_1_1                  66 faults
+  lb_opamp_33_7                 60 faults
+  lb_opamp_43_9                 92 faults
+  lb_opamp_47_9                 88 faults
+  lb_opamp_8_7                  78 faults
+  ref_R1_bandgap                67 faults
+  rendering schematics ...
+  792 schematics written
+  every schematic verified against its netlist and its instance record
+
+780 instances written to /home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-release
+
+  EXPLANATION GAPS
+  68 device(s) have no written role, so their paragraph was left out:
+      fan_smc: xm13, xm14, xm16, xm17, xm20, xm21, xm22, xm8, xm9
+      filter_F1_sallen_key_lp4: XA1, XA2
+      filter_F2_tow_thomas: XA1, XA2, XA3, XDiodeTransistorNmos2, XDiodeTransistorNmos3, XDiodeTransistorNmos4, XDiodeTransistorPmos5, XDiodeTransistorPmos6, XNormalTransistorNmos12, XNormalTransistorNmos8, XNormalTransistorNmos9, XNormalTransistorPmos13, XNormalTransistorPmos19
+      lb_opamp_33_7: XDiodeTransistorNmos1, XDiodeTransistorNmos2, XDiodeTransistorPmos4, XNormalTransistorNmos6, XNormalTransistorNmos9, XNormalTransistorPmos16
+      lb_opamp_43_9: XDiodeTransistorNmos2, XDiodeTransistorNmos3, XDiodeTransistorNmos4, XDiodeTransistorPmos5, XDiodeTransistorPmos6, XNormalTransistorNmos12, XNormalTransistorNmos8, XNormalTransistorNmos9, XNormalTransistorPmos13, XNormalTransistorPmos19
+      lb_opamp_47_9: XDiodeTransistorNmos2, XDiodeTransistorNmos3, XDiodeTransistorPmos5, XDiodeTransistorPmos6, XNormalTransistorNmos10, XNormalTransistorNmos12, XNormalTransistorNmos13, XNormalTransistorNmos7, XNormalTransistorNmos9, XNormalTransistorPmos14, XNormalTransistorPmos17, XNormalTransistorPmos23
+      ref_R1_bandgap: Xrb0, Xrb1, Xrb10, Xrb11, Xrb3, Xrb4, Xrb5, Xrb7, Xrb8, Xrb9, xmn1, xmn2, xmn3, xmp4, xmp5, xmp6
+  Add them to schematic-build/roles.py, or run with --strict to refuse the build.
+======== audit 08:23:03
+========================================================================
+DATA - re-derived, not trusted
+========================================================================
+  auditable with a grid               : 711
+  reduced schema, grid cannot be read : 69  (from combined3-instances.json, subtle-instances.json)
+  nominal point present in grid       : 711/711   (5 legitimately dead at nominal)
+  failing_specs name real specs       : 711/711
+  instance names unique per circuit   : yes
+  every retained instance fails a spec: yes
+  patch re-apply / reverse / re-grade : no problems found
+
+  release-build/build.py hard-subscripts: inst['case', 'category', 'failing_specs', 'generation_method', 'name', 'patch', 'target_file'] g[]
+    every subscripted field is present, or guarded with .get()
+  usable from a fresh clone            : 763/780
+  handed-out sample still present     : 76/76
+
+========================================================================
+CODE - the bug shapes that actually occurred here
+========================================================================
+
+  hardcoded nominal condition key: 0 hit(s)
+    why it matters: generate.py and simulate.py both hardcoded 1.8_27; five circuits run at 1.89.
+
+  cohort JSON iterated as a list: 0 hit(s)
+    why it matters: cohort files are dicts; iterating one yields key strings and silently finds nothing.
+
+  instances() left on its default source: 9 hit(s)
+    why it matters: default is source='blatant' - the frozen 84 - so five of six cohorts are skipped.
+      dataset-build/stage5-eval/tests/test_cross_review.py:38: self.inst=self.circuit.instances()[0]
+      dataset-build/stage5-eval/tests/test_task7.py:35: self.inst = self.circ.instances()[0]
+      dataset-build/stage5-eval/tests/test_delivery_qa.py:36: self.instance = self.circuit.instances()[0]
+      dataset-build/stage5-eval/tests/test_harness_inputs.py:111: inst = next(i for i in circ.instances() if i['category'] == 'combined')
+      dataset-build/stage5-eval/tests/test_harness_inputs.py:144: inst = next(i for i in circ.instances() if i['name'] == name)
+      dataset-build/stage5-eval/tests/test_harness_inputs.py:177: inst = circ.instances()[0]
+      (review each: inside tests this is often deliberate)
+
+  bare except that hides a failure: 0 hit(s)
+    why it matters: a swallowed error reads as a pass; this is how the leak guard sat switched off.
+
+  pgrep -f matching its own command line: 0 hit(s)
+    why it matters: pgrep -f matches the grep itself, which made a dead build look alive.
+
+  every python file parses: 81/81
+
+========================================================================
+1 accepted note(s) - recorded, not blocking:
+  [SCHEMA] 69 retained instances in ['combined3-instances.json', 'subtle-instances.json'] declare no grid or visible_specs; grid-level auditing cannot cover them
+
+1 PROBLEM(S) - these block an automatic push
+  [PORTABILITY] 34 file(s) exist only on this machine, e.g. fan_smc/wr-short-xm9-DM_1: dataset-build/stage4-faults/instances/fan_smc/expand/c-8003/dut.spice not in git - a fresh clone gets an incomplete dataset
+========================================================================
+======== AUDIT FOUND BLOCKING PROBLEMS - NOTHING PUSHED. Fix them, then push by hand. 08:23:08
