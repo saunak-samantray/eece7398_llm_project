@@ -1,1411 +1,1439 @@
 {
- "circuit_id": "bias_B1_beta_multiplier",
- "family": "bias_reference",
- "split": "held_out",
- "provenance": {
-  "dataset": "project-authored",
-  "design_basis": "self-biased beta-multiplier current reference"
- },
- "simulator": "ngspice 45.2",
- "pdk": "pinned SKY130 open_pdks 54435919",
- "visible_specs": {
-  "iout1_A": {
-   "op": "between",
-   "lo": 5e-06,
-   "hi": 2e-05,
-   "analysis": "DC operating point",
-   "provenance": "project-defined",
-   "basis": "stage-3 verified 8.016-12.341 uA across the grid"
+  "circuit_id": "bias_B1_beta_multiplier",
+  "family": "bias_reference",
+  "split": "held_out",
+  "provenance": {
+    "dataset": "project-authored",
+    "design_basis": "self-biased beta-multiplier current reference"
   },
-  "mirror_ratio": {
-   "op": "between",
-   "lo": 1.8,
-   "hi": 2.2,
-   "analysis": "DC operating point",
-   "provenance": "project-defined",
-   "basis": "1x/2x output devices; stage-3 verified ratio 2.000"
-  }
- },
- "conditions": {
-  "supply_V": [
-   1.62,
-   1.8,
-   1.98
-  ],
-  "temperature_C": [
-   -40,
-   27,
-   125
-  ],
-  "corner": "tt"
- },
- "cohort": "expanded-wires-2026-12-05",
- "reference_sha256": {
-  "dut": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-  "params": "30a8c41f4914cafa46767ee36463d742f2751ed7d8d7be8e42464f21685b9738"
- },
- "instances": [
-  {
-   "name": "wr-gate-XM3-sR",
-   "candidate": "c-8001",
-   "category": "connectivity",
-   "generation_method": "gate",
-   "target_file": "dut.spice",
-   "target": "XM3:gate->sR",
-   "status": "retained",
-   "failing_specs": [
-    "iout1_A"
-   ],
-   "metrics_nominal": {
-    "iout1_A": 1.210125e-12,
-    "mirror_ratio": 2.0000008263609135
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 2915,
-    "target": "XM3:gate->sR",
-    "old_line": "XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
-    "new_line": "XM3 vbp sR vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
-    "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-    "faulty_sha256": "15cfc01b95c35a9c4b6e011f3b6722a241d23f09f70b60406c6748270c88e1bf"
-   },
-   "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8001",
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
-   },
-   "grid": {
-    "conditions": {
-     "1.62_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.62_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.62_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.8_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.8_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.8_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.98_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.98_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.98_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     }
+  "simulator": "ngspice 45.2",
+  "pdk": "pinned SKY130 open_pdks 54435919",
+  "visible_specs": {
+    "iout1_A": {
+      "op": "between",
+      "lo": 5e-06,
+      "hi": 2e-05,
+      "analysis": "DC operating point",
+      "provenance": "project-defined",
+      "basis": "stage-3 verified 8.016-12.341 uA across the grid"
+    },
+    "mirror_ratio": {
+      "op": "between",
+      "lo": 1.8,
+      "hi": 2.2,
+      "analysis": "DC operating point",
+      "provenance": "project-defined",
+      "basis": "1x/2x output devices; stage-3 verified ratio 2.000"
     }
-   },
-   "conditions_failing": 9,
-   "conditions_simulating": 9
   },
-  {
-   "name": "wr-rail-bulk-XMo2-0",
-   "candidate": "c-8002",
-   "category": "connectivity",
-   "generation_method": "rail",
-   "target_file": "dut.spice",
-   "target": "XMo2:bulk->0",
-   "status": "retained",
-   "failing_specs": [
-    "mirror_ratio"
-   ],
-   "metrics_nominal": {
-    "iout1_A": 9.86817e-06,
-    "mirror_ratio": 16.401379384424875
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 2940,
-    "target": "XMo2:bulk->0",
-    "old_line": "XMo2 o2 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
-    "new_line": "XMo2 o2 vbp vdd 0 sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
-    "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-    "faulty_sha256": "3d6507578004355a7b67bbe310097aea657a26524ce713357d5cb4543ad19c30"
-   },
-   "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8002",
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
-   },
-   "grid": {
-    "conditions": {
-     "1.62_-40": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.62_27": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.62_125": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.8_-40": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.8_27": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.8_125": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.98_-40": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.98_27": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.98_125": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     }
+  "conditions": {
+    "supply_V": [
+      1.62,
+      1.8,
+      1.98
+    ],
+    "temperature_C": [
+      -40,
+      27,
+      125
+    ],
+    "corner": "tt"
+  },
+  "cohort": "expanded-wires-2026-12-05",
+  "reference_sha256": {
+    "dut": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+    "params": "30a8c41f4914cafa46767ee36463d742f2751ed7d8d7be8e42464f21685b9738"
+  },
+  "instances": [
+    {
+      "name": "wr-gate-XM3-sR",
+      "candidate": "c-8001",
+      "category": "connectivity",
+      "generation_method": "gate",
+      "target_file": "dut.spice",
+      "target": "XM3:gate->sR",
+      "status": "retained",
+      "failing_specs": [
+        "iout1_A"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 1.210125e-12,
+        "mirror_ratio": 2.0000008263609135
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 2915,
+        "target": "XM3:gate->sR",
+        "old_line": "XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
+        "new_line": "XM3 vbp sR vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "15cfc01b95c35a9c4b6e011f3b6722a241d23f09f70b60406c6748270c88e1bf"
+      },
+      "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8001",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.62_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.62_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.62_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "hard",
+      "n_faults": 1
+    },
+    {
+      "name": "wr-rail-bulk-XMo2-0",
+      "candidate": "c-8002",
+      "category": "connectivity",
+      "generation_method": "rail",
+      "target_file": "dut.spice",
+      "target": "XMo2:bulk->0",
+      "status": "retained",
+      "failing_specs": [
+        "mirror_ratio"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 9.86817e-06,
+        "mirror_ratio": 16.401379384424875
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 2940,
+        "target": "XMo2:bulk->0",
+        "old_line": "XMo2 o2 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
+        "new_line": "XMo2 o2 vbp vdd 0 sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "3d6507578004355a7b67bbe310097aea657a26524ce713357d5cb4543ad19c30"
+      },
+      "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8002",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.62_-40": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.62_27": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.62_125": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "hard",
+      "n_faults": 1
+    },
+    {
+      "name": "wr-short-XM2-o2",
+      "candidate": "c-8003",
+      "category": "connectivity",
+      "generation_method": "short",
+      "target_file": "dut.spice",
+      "target": "XM2:drain->o2",
+      "status": "retained",
+      "failing_specs": [
+        "iout1_A",
+        "mirror_ratio"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 1.210129e-12,
+        "mirror_ratio": 1121293.6802605342
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 2914,
+        "target": "XM2:drain->o2",
+        "old_line": "XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
+        "new_line": "XM2 o2 vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "1e09d6a2ae7d57ef37a06541ea26c0548d8f4dea8f548e8c927f8eb9de4f30bf"
+      },
+      "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8003",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.62_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.62_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.62_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "medium",
+      "n_faults": 1
+    },
+    {
+      "name": "wr-gate-XM1-vbp",
+      "candidate": "c-8004",
+      "category": "connectivity",
+      "generation_method": "gate",
+      "target_file": "dut.spice",
+      "target": "XM1:gate->vbp",
+      "status": "rejected",
+      "reason": "simulates and still passes every visible spec",
+      "metrics_nominal": {
+        "iout1_A": 1.039818e-05,
+        "mirror_ratio": 1.9999990382932398
+      }
+    },
+    {
+      "name": "wr-rail-src-XM2-0",
+      "candidate": "c-8005",
+      "category": "connectivity",
+      "generation_method": "rail",
+      "target_file": "dut.spice",
+      "target": "XM2:source->0",
+      "status": "retained",
+      "failing_specs": [
+        "iout1_A"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 0.0002735208,
+        "mirror_ratio": 2.0
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 2910,
+        "target": "XM2:source->0",
+        "old_line": "XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
+        "new_line": "XM2 vbp vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "290d1a17feee74277355815559a030df1121798a4dd7045da8e3bb3cb43817a1"
+      },
+      "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8005",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.62_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.62_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.62_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "hard",
+      "n_faults": 1
+    },
+    {
+      "name": "wr-short-XMo2-o1",
+      "candidate": "c-8006",
+      "category": "connectivity",
+      "generation_method": "short",
+      "target_file": "dut.spice",
+      "target": "XMo2:drain->o1",
+      "status": "retained",
+      "failing_specs": [
+        "iout1_A",
+        "mirror_ratio"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 2.960451e-05,
+        "mirror_ratio": null
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 2941,
+        "target": "XMo2:drain->o1",
+        "old_line": "XMo2 o2 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
+        "new_line": "XMo2 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "b6681bba2ab12ae6772d64bc0e9237d8238adbf9ba8649ea363cc345a68d05b7"
+      },
+      "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8006",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.62_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.62_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.62_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "medium",
+      "n_faults": 1
+    },
+    {
+      "name": "wr-gate-XMo2-r2",
+      "candidate": "c-8007",
+      "category": "connectivity",
+      "generation_method": "gate",
+      "target_file": "dut.spice",
+      "target": "XMo2:gate->r2",
+      "status": "retained",
+      "failing_specs": [
+        "mirror_ratio"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 9.86817e-06,
+        "mirror_ratio": 62.580417645824916
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 2938,
+        "target": "XMo2:gate->r2",
+        "old_line": "XMo2 o2 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
+        "new_line": "XMo2 o2 r2 vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "72e6f35120bb3d49f27a80d0830ba24ede1afc24e384b31c687dd0529d3100bd"
+      },
+      "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8007",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.62_-40": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.62_27": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.62_125": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "hard",
+      "n_faults": 1
+    },
+    {
+      "name": "wr-rail-bulk-XMo1-0",
+      "candidate": "c-8008",
+      "category": "connectivity",
+      "generation_method": "rail",
+      "target_file": "dut.spice",
+      "target": "XMo1:bulk->0",
+      "status": "retained",
+      "failing_specs": [
+        "iout1_A",
+        "mirror_ratio"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 8.092578e-05,
+        "mirror_ratio": 0.24388198667964645
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 2933,
+        "target": "XMo1:bulk->0",
+        "old_line": "XMo1 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
+        "new_line": "XMo1 o1 vbp vdd 0 sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "dd5296163b381dfdb3c214d4e9a08e22652fac2f45831eab8cc016951e4e670a"
+      },
+      "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8008",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.62_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.62_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.62_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "medium",
+      "n_faults": 1
+    },
+    {
+      "name": "wr-short-XM2-o1",
+      "candidate": "c-8009",
+      "category": "connectivity",
+      "generation_method": "short",
+      "target_file": "dut.spice",
+      "target": "XM2:drain->o1",
+      "status": "retained",
+      "failing_specs": [
+        "iout1_A",
+        "mirror_ratio"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 1.35691e-06,
+        "mirror_ratio": 1.783653300513667e-06
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 2913,
+        "target": "XM2:drain->o1",
+        "old_line": "XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
+        "new_line": "XM2 o1 vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "0dd9785afccdb8d4f8581eea910b8237edba1e201f24d80494d97c0aabc61ee1"
+      },
+      "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8009",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.62_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.62_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.62_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "medium",
+      "n_faults": 1
+    },
+    {
+      "name": "wr-pas-Rkick-o1",
+      "candidate": "c-8010",
+      "category": "connectivity",
+      "generation_method": "gate",
+      "target_file": "dut.spice",
+      "target": "Rkick:terminal0->o1",
+      "status": "rejected",
+      "reason": "simulates and still passes every visible spec",
+      "metrics_nominal": {
+        "iout1_A": 9.510074e-06,
+        "mirror_ratio": 1.9957899381224584
+      }
+    },
+    {
+      "name": "wr-rail-src-XM2-vdd",
+      "candidate": "c-8011",
+      "category": "connectivity",
+      "generation_method": "rail",
+      "target_file": "dut.spice",
+      "target": "XM2:source->vdd",
+      "status": "retained",
+      "failing_specs": [
+        "iout1_A"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 6.266868e-12,
+        "mirror_ratio": 2.0000006382773656
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 2911,
+        "target": "XM2:source->vdd",
+        "old_line": "XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
+        "new_line": "XM2 vbp vbn vdd 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "ab568022f79f813a662fbae66f377591920acc7c45d171964146b7b9e859d3e9"
+      },
+      "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8011",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.62_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.62_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.62_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "hard",
+      "n_faults": 1
+    },
+    {
+      "name": "wr-short-XM3-o1",
+      "candidate": "c-8012",
+      "category": "connectivity",
+      "generation_method": "short",
+      "target_file": "dut.spice",
+      "target": "XM3:drain->o1",
+      "status": "retained",
+      "failing_specs": [
+        "iout1_A",
+        "mirror_ratio"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 0.0006482039,
+        "mirror_ratio": 1.0
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 2920,
+        "target": "XM3:drain->o1",
+        "old_line": "XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
+        "new_line": "XM3 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "860cbed70ec046558e998b65e0b2468b8a2f2ca5258341f321e84b9c4754d4c3"
+      },
+      "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8012",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.62_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.62_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.62_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "medium",
+      "n_faults": 1
+    },
+    {
+      "name": "wr-gate-XMo2-sR",
+      "candidate": "c-8013",
+      "category": "connectivity",
+      "generation_method": "gate",
+      "target_file": "dut.spice",
+      "target": "XMo2:gate->sR",
+      "status": "retained",
+      "failing_specs": [
+        "mirror_ratio"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 9.86817e-06,
+        "mirror_ratio": 56.5526029648861
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 2936,
+        "target": "XMo2:gate->sR",
+        "old_line": "XMo2 o2 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
+        "new_line": "XMo2 o2 sR vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "61ea374e7f3f94c9cc843484a054860f4b083424867defd68ba638c9f447e460"
+      },
+      "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8013",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.62_-40": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.62_27": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.62_125": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "hard",
+      "n_faults": 1
+    },
+    {
+      "name": "wr-rail-bulk-XM2-vdd",
+      "candidate": "c-8014",
+      "category": "connectivity",
+      "generation_method": "rail",
+      "target_file": "dut.spice",
+      "target": "XM2:bulk->vdd",
+      "status": "retained",
+      "failing_specs": [
+        "iout1_A"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 1.210173e-12,
+        "mirror_ratio": 2.0
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 2912,
+        "target": "XM2:bulk->vdd",
+        "old_line": "XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
+        "new_line": "XM2 vbp vbn sR vdd sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "4d8431c994a0437b49a434f2a079f04b473673e6c1f40116c957cfdf8fb0b876"
+      },
+      "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8014",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.62_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.62_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.62_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "hard",
+      "n_faults": 1
+    },
+    {
+      "name": "wr-short-XMo1-r1",
+      "candidate": "c-8015",
+      "category": "connectivity",
+      "generation_method": "short",
+      "target_file": "dut.spice",
+      "target": "XMo1:drain->r1",
+      "status": "retained",
+      "failing_specs": [
+        "iout1_A",
+        "mirror_ratio"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 0.0,
+        "mirror_ratio": null
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 2935,
+        "target": "XMo1:drain->r1",
+        "old_line": "XMo1 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
+        "new_line": "XMo1 r1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "c0c59d4579937ba1516a1e233e52ccad2a9b6c4d8a398d1dc4546a2398dffa14"
+      },
+      "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8015",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.62_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.62_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.62_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "iout1_A",
+              "mirror_ratio"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "medium",
+      "n_faults": 1
+    },
+    {
+      "name": "wr-gate-XMo2-o1",
+      "candidate": "c-8016",
+      "category": "connectivity",
+      "generation_method": "gate",
+      "target_file": "dut.spice",
+      "target": "XMo2:gate->o1",
+      "status": "retained",
+      "failing_specs": [
+        "mirror_ratio"
+      ],
+      "metrics_nominal": {
+        "iout1_A": 9.86817e-06,
+        "mirror_ratio": 4.3831845215475616
+      },
+      "patch": {
+        "version": 1,
+        "category": "connectivity",
+        "seed": 2937,
+        "target": "XMo2:gate->o1",
+        "old_line": "XMo2 o2 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
+        "new_line": "XMo2 o2 o1 vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
+        "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
+        "faulty_sha256": "f1d5ef1d08ee483701752651e3ff820c224d538b700191eff3ee112ea2b30c33"
+      },
+      "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8016",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.62_-40": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.62_27": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.62_125": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "mirror_ratio"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "hard",
+      "n_faults": 1
     }
-   },
-   "conditions_failing": 9,
-   "conditions_simulating": 9
-  },
-  {
-   "name": "wr-short-XM2-o2",
-   "candidate": "c-8003",
-   "category": "connectivity",
-   "generation_method": "short",
-   "target_file": "dut.spice",
-   "target": "XM2:drain->o2",
-   "status": "retained",
-   "failing_specs": [
-    "iout1_A",
-    "mirror_ratio"
-   ],
-   "metrics_nominal": {
-    "iout1_A": 1.210129e-12,
-    "mirror_ratio": 1121293.6802605342
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 2914,
-    "target": "XM2:drain->o2",
-    "old_line": "XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
-    "new_line": "XM2 o2 vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
-    "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-    "faulty_sha256": "1e09d6a2ae7d57ef37a06541ea26c0548d8f4dea8f548e8c927f8eb9de4f30bf"
-   },
-   "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8003",
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
-   },
-   "grid": {
-    "conditions": {
-     "1.62_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.62_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.62_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     }
-    }
-   },
-   "conditions_failing": 9,
-   "conditions_simulating": 9
-  },
-  {
-   "name": "wr-gate-XM1-vbp",
-   "candidate": "c-8004",
-   "category": "connectivity",
-   "generation_method": "gate",
-   "target_file": "dut.spice",
-   "target": "XM1:gate->vbp",
-   "status": "rejected",
-   "reason": "simulates and still passes every visible spec",
-   "metrics_nominal": {
-    "iout1_A": 1.039818e-05,
-    "mirror_ratio": 1.9999990382932398
-   }
-  },
-  {
-   "name": "wr-rail-src-XM2-0",
-   "candidate": "c-8005",
-   "category": "connectivity",
-   "generation_method": "rail",
-   "target_file": "dut.spice",
-   "target": "XM2:source->0",
-   "status": "retained",
-   "failing_specs": [
-    "iout1_A"
-   ],
-   "metrics_nominal": {
-    "iout1_A": 0.0002735208,
-    "mirror_ratio": 2.0
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 2910,
-    "target": "XM2:source->0",
-    "old_line": "XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
-    "new_line": "XM2 vbp vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
-    "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-    "faulty_sha256": "290d1a17feee74277355815559a030df1121798a4dd7045da8e3bb3cb43817a1"
-   },
-   "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8005",
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
-   },
-   "grid": {
-    "conditions": {
-     "1.62_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.62_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.62_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.8_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.8_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.8_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.98_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.98_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.98_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     }
-    }
-   },
-   "conditions_failing": 9,
-   "conditions_simulating": 9
-  },
-  {
-   "name": "wr-short-XMo2-o1",
-   "candidate": "c-8006",
-   "category": "connectivity",
-   "generation_method": "short",
-   "target_file": "dut.spice",
-   "target": "XMo2:drain->o1",
-   "status": "retained",
-   "failing_specs": [
-    "iout1_A",
-    "mirror_ratio"
-   ],
-   "metrics_nominal": {
-    "iout1_A": 2.960451e-05,
-    "mirror_ratio": null
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 2941,
-    "target": "XMo2:drain->o1",
-    "old_line": "XMo2 o2 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
-    "new_line": "XMo2 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
-    "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-    "faulty_sha256": "b6681bba2ab12ae6772d64bc0e9237d8238adbf9ba8649ea363cc345a68d05b7"
-   },
-   "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8006",
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
-   },
-   "grid": {
-    "conditions": {
-     "1.62_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.62_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.62_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     }
-    }
-   },
-   "conditions_failing": 9,
-   "conditions_simulating": 9
-  },
-  {
-   "name": "wr-gate-XMo2-r2",
-   "candidate": "c-8007",
-   "category": "connectivity",
-   "generation_method": "gate",
-   "target_file": "dut.spice",
-   "target": "XMo2:gate->r2",
-   "status": "retained",
-   "failing_specs": [
-    "mirror_ratio"
-   ],
-   "metrics_nominal": {
-    "iout1_A": 9.86817e-06,
-    "mirror_ratio": 62.580417645824916
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 2938,
-    "target": "XMo2:gate->r2",
-    "old_line": "XMo2 o2 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
-    "new_line": "XMo2 o2 r2 vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
-    "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-    "faulty_sha256": "72e6f35120bb3d49f27a80d0830ba24ede1afc24e384b31c687dd0529d3100bd"
-   },
-   "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8007",
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
-   },
-   "grid": {
-    "conditions": {
-     "1.62_-40": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.62_27": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.62_125": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.8_-40": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.8_27": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.8_125": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.98_-40": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.98_27": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.98_125": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     }
-    }
-   },
-   "conditions_failing": 9,
-   "conditions_simulating": 9
-  },
-  {
-   "name": "wr-rail-bulk-XMo1-0",
-   "candidate": "c-8008",
-   "category": "connectivity",
-   "generation_method": "rail",
-   "target_file": "dut.spice",
-   "target": "XMo1:bulk->0",
-   "status": "retained",
-   "failing_specs": [
-    "iout1_A",
-    "mirror_ratio"
-   ],
-   "metrics_nominal": {
-    "iout1_A": 8.092578e-05,
-    "mirror_ratio": 0.24388198667964645
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 2933,
-    "target": "XMo1:bulk->0",
-    "old_line": "XMo1 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
-    "new_line": "XMo1 o1 vbp vdd 0 sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
-    "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-    "faulty_sha256": "dd5296163b381dfdb3c214d4e9a08e22652fac2f45831eab8cc016951e4e670a"
-   },
-   "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8008",
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
-   },
-   "grid": {
-    "conditions": {
-     "1.62_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.62_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.62_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     }
-    }
-   },
-   "conditions_failing": 9,
-   "conditions_simulating": 9
-  },
-  {
-   "name": "wr-short-XM2-o1",
-   "candidate": "c-8009",
-   "category": "connectivity",
-   "generation_method": "short",
-   "target_file": "dut.spice",
-   "target": "XM2:drain->o1",
-   "status": "retained",
-   "failing_specs": [
-    "iout1_A",
-    "mirror_ratio"
-   ],
-   "metrics_nominal": {
-    "iout1_A": 1.35691e-06,
-    "mirror_ratio": 1.783653300513667e-06
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 2913,
-    "target": "XM2:drain->o1",
-    "old_line": "XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
-    "new_line": "XM2 o1 vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
-    "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-    "faulty_sha256": "0dd9785afccdb8d4f8581eea910b8237edba1e201f24d80494d97c0aabc61ee1"
-   },
-   "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8009",
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
-   },
-   "grid": {
-    "conditions": {
-     "1.62_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.62_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.62_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     }
-    }
-   },
-   "conditions_failing": 9,
-   "conditions_simulating": 9
-  },
-  {
-   "name": "wr-pas-Rkick-o1",
-   "candidate": "c-8010",
-   "category": "connectivity",
-   "generation_method": "gate",
-   "target_file": "dut.spice",
-   "target": "Rkick:terminal0->o1",
-   "status": "rejected",
-   "reason": "simulates and still passes every visible spec",
-   "metrics_nominal": {
-    "iout1_A": 9.510074e-06,
-    "mirror_ratio": 1.9957899381224584
-   }
-  },
-  {
-   "name": "wr-rail-src-XM2-vdd",
-   "candidate": "c-8011",
-   "category": "connectivity",
-   "generation_method": "rail",
-   "target_file": "dut.spice",
-   "target": "XM2:source->vdd",
-   "status": "retained",
-   "failing_specs": [
-    "iout1_A"
-   ],
-   "metrics_nominal": {
-    "iout1_A": 6.266868e-12,
-    "mirror_ratio": 2.0000006382773656
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 2911,
-    "target": "XM2:source->vdd",
-    "old_line": "XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
-    "new_line": "XM2 vbp vbn vdd 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
-    "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-    "faulty_sha256": "ab568022f79f813a662fbae66f377591920acc7c45d171964146b7b9e859d3e9"
-   },
-   "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8011",
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
-   },
-   "grid": {
-    "conditions": {
-     "1.62_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.62_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.62_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.8_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.8_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.8_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.98_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.98_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.98_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     }
-    }
-   },
-   "conditions_failing": 9,
-   "conditions_simulating": 9
-  },
-  {
-   "name": "wr-short-XM3-o1",
-   "candidate": "c-8012",
-   "category": "connectivity",
-   "generation_method": "short",
-   "target_file": "dut.spice",
-   "target": "XM3:drain->o1",
-   "status": "retained",
-   "failing_specs": [
-    "iout1_A",
-    "mirror_ratio"
-   ],
-   "metrics_nominal": {
-    "iout1_A": 0.0006482039,
-    "mirror_ratio": 1.0
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 2920,
-    "target": "XM3:drain->o1",
-    "old_line": "XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
-    "new_line": "XM3 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
-    "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-    "faulty_sha256": "860cbed70ec046558e998b65e0b2468b8a2f2ca5258341f321e84b9c4754d4c3"
-   },
-   "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8012",
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
-   },
-   "grid": {
-    "conditions": {
-     "1.62_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.62_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.62_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     }
-    }
-   },
-   "conditions_failing": 9,
-   "conditions_simulating": 9
-  },
-  {
-   "name": "wr-gate-XMo2-sR",
-   "candidate": "c-8013",
-   "category": "connectivity",
-   "generation_method": "gate",
-   "target_file": "dut.spice",
-   "target": "XMo2:gate->sR",
-   "status": "retained",
-   "failing_specs": [
-    "mirror_ratio"
-   ],
-   "metrics_nominal": {
-    "iout1_A": 9.86817e-06,
-    "mirror_ratio": 56.5526029648861
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 2936,
-    "target": "XMo2:gate->sR",
-    "old_line": "XMo2 o2 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
-    "new_line": "XMo2 o2 sR vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
-    "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-    "faulty_sha256": "61ea374e7f3f94c9cc843484a054860f4b083424867defd68ba638c9f447e460"
-   },
-   "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8013",
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
-   },
-   "grid": {
-    "conditions": {
-     "1.62_-40": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.62_27": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.62_125": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.8_-40": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.8_27": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.8_125": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.98_-40": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.98_27": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.98_125": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     }
-    }
-   },
-   "conditions_failing": 9,
-   "conditions_simulating": 9
-  },
-  {
-   "name": "wr-rail-bulk-XM2-vdd",
-   "candidate": "c-8014",
-   "category": "connectivity",
-   "generation_method": "rail",
-   "target_file": "dut.spice",
-   "target": "XM2:bulk->vdd",
-   "status": "retained",
-   "failing_specs": [
-    "iout1_A"
-   ],
-   "metrics_nominal": {
-    "iout1_A": 1.210173e-12,
-    "mirror_ratio": 2.0
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 2912,
-    "target": "XM2:bulk->vdd",
-    "old_line": "XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
-    "new_line": "XM2 vbp vbn sR vdd sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
-    "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-    "faulty_sha256": "4d8431c994a0437b49a434f2a079f04b473673e6c1f40116c957cfdf8fb0b876"
-   },
-   "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8014",
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
-   },
-   "grid": {
-    "conditions": {
-     "1.62_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.62_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.62_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.8_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.8_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.8_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.98_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.98_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     },
-     "1.98_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A"
-      ]
-     }
-    }
-   },
-   "conditions_failing": 9,
-   "conditions_simulating": 9
-  },
-  {
-   "name": "wr-short-XMo1-r1",
-   "candidate": "c-8015",
-   "category": "connectivity",
-   "generation_method": "short",
-   "target_file": "dut.spice",
-   "target": "XMo1:drain->r1",
-   "status": "retained",
-   "failing_specs": [
-    "iout1_A",
-    "mirror_ratio"
-   ],
-   "metrics_nominal": {
-    "iout1_A": 0.0,
-    "mirror_ratio": null
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 2935,
-    "target": "XMo1:drain->r1",
-    "old_line": "XMo1 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
-    "new_line": "XMo1 r1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
-    "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-    "faulty_sha256": "c0c59d4579937ba1516a1e233e52ccad2a9b6c4d8a398d1dc4546a2398dffa14"
-   },
-   "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8015",
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
-   },
-   "grid": {
-    "conditions": {
-     "1.62_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.62_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.62_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.8_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_-40": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_27": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     },
-     "1.98_125": {
-      "simulates": true,
-      "failing": [
-       "iout1_A",
-       "mirror_ratio"
-      ]
-     }
-    }
-   },
-   "conditions_failing": 9,
-   "conditions_simulating": 9
-  },
-  {
-   "name": "wr-gate-XMo2-o1",
-   "candidate": "c-8016",
-   "category": "connectivity",
-   "generation_method": "gate",
-   "target_file": "dut.spice",
-   "target": "XMo2:gate->o1",
-   "status": "retained",
-   "failing_specs": [
-    "mirror_ratio"
-   ],
-   "metrics_nominal": {
-    "iout1_A": 9.86817e-06,
-    "mirror_ratio": 4.3831845215475616
-   },
-   "patch": {
-    "version": 1,
-    "category": "connectivity",
-    "seed": 2937,
-    "target": "XMo2:gate->o1",
-    "old_line": "XMo2 o2 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
-    "new_line": "XMo2 o2 o1 vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n",
-    "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-    "faulty_sha256": "f1d5ef1d08ee483701752651e3ff820c224d538b700191eff3ee112ea2b30c33"
-   },
-   "case": "dataset-build/stage4-faults/instances/bias_B1_beta_multiplier/expand/c-8016",
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
-   },
-   "grid": {
-    "conditions": {
-     "1.62_-40": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.62_27": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.62_125": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.8_-40": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.8_27": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.8_125": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.98_-40": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.98_27": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     },
-     "1.98_125": {
-      "simulates": true,
-      "failing": [
-       "mirror_ratio"
-      ]
-     }
-    }
-   },
-   "conditions_failing": 9,
-   "conditions_simulating": 9
-  }
- ]
+  ]
 }

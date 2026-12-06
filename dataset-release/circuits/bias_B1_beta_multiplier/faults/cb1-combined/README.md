@@ -11,8 +11,9 @@ Target: `XMo1:removed` in `dut.spice`
 A device card is commented out. The device is gone: its bias path, its load, or its compensation disappears with it. Commenting rather than deleting keeps the change a single-line edit, which is what makes it exactly reversible.
 
 ```diff
-- XMo1 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1
-+ * removed XMo1
+- XM4 vbn vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1
+XMo1 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1
++ XM4 vbn vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1
 ```
 
 **Step 2: Structural — device deleted**
@@ -22,8 +23,9 @@ Target: `XM2:removed` in `dut.spice`
 A device card is commented out. The device is gone: its bias path, its load, or its compensation disappears with it. Commenting rather than deleting keeps the change a single-line edit, which is what makes it exactly reversible.
 
 ```diff
-- XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4
-+ * removed XM2
+- XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1
+XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4
++ XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1
 ```
 
 The two edits are applied **in this order**, and step 2 was generated against the netlist step 1 had already changed, so the pair is a real sequence rather than two independent edits. Reversal replays them backwards.
@@ -51,7 +53,7 @@ Devices touched: XM2, XMo1
 
 Fails **2 of 2** visible specs at nominal: `iout1_A`, `mirror_ratio`.
 
-Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+Across the 9 supply/temperature points it fails at **9 of 9** — it fails everywhere.
 ![grid](images/grid.png)
 
 ## Images
@@ -79,4 +81,4 @@ The changed device is outlined in red; nets it touches are orange. Rendered from
 | `change.diff` | the exact lines removed and added |
 | `faulty_dut.spice` | the broken file as the agent receives it |
 
-Reference SHA-256 `130c9c50725c99f4…` → faulty `e3795944efb5ebc9…`. `verify.py` at the top of this release re-applies the patch and checks both.
+Reference SHA-256 `130c9c50725c99f4…` → faulty `7c80c3306d0eaf07…`. `verify.py` at the top of this release re-applies the patch and checks both.

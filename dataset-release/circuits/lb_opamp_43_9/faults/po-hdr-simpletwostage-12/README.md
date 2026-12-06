@@ -1,0 +1,59 @@
+# po-hdr-simpletwostage-12
+
+**Circuit** `lb_opamp_43_9` | **category** connectivity | **difficulty** easy | **made by** port_order | **faults in this instance** 1
+
+## What is broken
+
+**Parameter — continuation-block sizing scaled**
+
+Target: `simpletwostageopamp_simpleopamp43_9:header ports 1<->2 (in1/in2)` in `dut.spice`
+
+Sizing held in a `+ NAME=VALUE` continuation block is scaled. Only `fan_smc` stores its sizing this way.
+
+```diff
+- .subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos
++ .subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in2 in1 out sourceNmos sourcePmos
+```
+
+## What it does to the circuit
+
+Devices touched: (a sizing parameter, no topology change)
+
+| spec | requirement | measured (nominal) | verdict |
+|---|---|---|---|
+| `gain_dB` | > 75.106 | -190.555 | **FAILS** |
+| `ugf_Hz` | > 1.47529e+07 | — | **FAILS** |
+| `pm_deg` | > 50.283 | — | **FAILS** |
+| `swing_V` | > 0.734 | 1.7017 | ok |
+
+Fails **3 of 4** visible specs at nominal: `gain_dB`, `ugf_Hz`, `pm_deg`.
+
+Across the 9 supply/temperature points it fails at **9 of 9** — it fails everywhere.
+![grid](images/grid.png)
+
+## Images
+
+![schematic with the fault marked](images/schematic.svg)
+
+The same schematic as the circuit page, redrawn from the **faulty** netlist. Red is what
+changed; a deleted device is left in place in grey and dashed with a ✗ so the gap is
+visible. A moved terminal shows the net it is on now, with the net it left beneath it.
+Nothing here is drawn from the patch text — the image is built by diffing the faulty
+netlist against the reference, and the build fails if that diff disagrees with the
+targets recorded for this instance.
+
+![faulty netlist](images/fault.svg)
+
+The changed device is outlined in red; nets it touches are orange. Rendered from the faulty netlist, not a drawn schematic.
+
+![effect](images/effect.png)
+
+## Files
+
+| file | what it is |
+|---|---|
+| `patch.json` | the reversible patch, with SHA-256 of the netlist before and after |
+| `change.diff` | the exact lines removed and added |
+| `faulty_dut.spice` | the broken file as the agent receives it |
+
+Reference SHA-256 `c6dea04695a62629…` → faulty `7cf96c1c91caaae4…`. `verify.py` at the top of this release re-applies the patch and checks both.

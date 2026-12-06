@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "category": "combined",
+ "kind": "chain",
+ "seed": 104,
+ "target": "XDiodeTransistorNmos1:removed + C1 value x4.0 + R4:removed",
+ "parts": [
+  {
+   "version": 1,
+   "category": "structural",
+   "seed": 104,
+   "target": "XDiodeTransistorNmos1:removed",
+   "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\nXDiodeTransistorNmos1 inputVoltageBiasXXnXX2 inputVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\n",
+   "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+   "faulty_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321"
+  },
+  {
+   "version": 1,
+   "category": "parameter",
+   "seed": 105,
+   "target": "C1 value x4.0",
+   "old_line": "C1 n1 o1 1e-11\n",
+   "new_line": "C1 n1 o1 4e-11\n",
+   "reference_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321",
+   "faulty_sha256": "d3ce7c48dfb85575b2a8e17bb6bcf0dbb80e7110eee093c9e6f24be0ed4a8a93"
+  },
+  {
+   "version": 1,
+   "category": "structural",
+   "seed": 106,
+   "target": "R4:removed",
+   "old_line": "R3 o2 n3 318310.0\nR4 n3 o3 318310.0\n",
+   "new_line": "R3 o2 n3 318310.0\n",
+   "reference_sha256": "d3ce7c48dfb85575b2a8e17bb6bcf0dbb80e7110eee093c9e6f24be0ed4a8a93",
+   "faulty_sha256": "b5c87becfbcb9e9184f6141b0338dd0118678ac92fa006b04b7392aff0882b6b"
+  }
+ ],
+ "n_faults": 3,
+ "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+ "faulty_sha256": "b5c87becfbcb9e9184f6141b0338dd0118678ac92fa006b04b7392aff0882b6b"
+}

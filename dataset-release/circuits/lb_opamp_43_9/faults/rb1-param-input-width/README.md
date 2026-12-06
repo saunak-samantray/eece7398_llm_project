@@ -36,7 +36,7 @@ Devices touched: XNormalTransistorPmos17
 
 Fails **2 of 4** visible specs at nominal: `gain_dB`, `ugf_Hz`.
 
-Across the nine supply/temperature points it fails at **7 of 9** — so a check at nominal alone would not see it at every corner.
+Across the 9 supply/temperature points it fails at **7 of 9** — so a check at nominal alone would not see it at every corner.
 ![grid](images/grid.png)
 
 ## Images

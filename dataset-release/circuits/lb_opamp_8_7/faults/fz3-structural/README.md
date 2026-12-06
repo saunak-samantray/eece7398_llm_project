@@ -11,15 +11,16 @@ Target: `XNormalTransistorPmos8:removed` in `dut.spice`
 A device card is commented out. The device is gone: its bias path, its load, or its compensation disappears with it. Commenting rather than deleting keeps the change a single-line edit, which is what makes it exactly reversible.
 
 ```diff
-- XNormalTransistorPmos8 outFirstStage FirstStageYout1 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos8} l={param_lNormalTransistorPmos8} m={param_mNormalTransistorPmos8} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
-+ * removed XNormalTransistorPmos8
+- XNormalTransistorPmos7 out outFirstStage sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos7} l={param_lNormalTransistorPmos7} m={param_mNormalTransistorPmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+XNormalTransistorPmos8 outFirstStage FirstStageYout1 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos8} l={param_lNormalTransistorPmos8} m={param_mNormalTransistorPmos8} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
++ XNormalTransistorPmos7 out outFirstStage sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos7} l={param_lNormalTransistorPmos7} m={param_mNormalTransistorPmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
 ```
 
 ## Why this breaks the circuit
 
 **`XNormalTransistorPmos8`** is the output side of the first stage's PMOS mirror load. The device is gone from the netlist entirely, so the active load stops delivering current to the stage output node. The differential signal is no longer folded into a single-ended one, which costs roughly half the first-stage gain even when the rest of the stage is intact.
 
-Measured on this instance: `gain_dB` came out -165.975 where it needs to be above 39.822. It also produced no number at all for `ugf_Hz`, `pm_deg`, `swing_V` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
+Measured on this instance: `gain_dB` came out -166.269 where it needs to be above 39.822. It also produced no number at all for `ugf_Hz`, `pm_deg`, `swing_V` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
 
 *The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
 
@@ -29,14 +30,14 @@ Devices touched: XNormalTransistorPmos8
 
 | spec | requirement | measured (nominal) | verdict |
 |---|---|---|---|
-| `gain_dB` | > 39.822 | -165.975 | **FAILS** |
+| `gain_dB` | > 39.822 | -166.269 | **FAILS** |
 | `ugf_Hz` | > 4.31129e+07 | — | **FAILS** |
 | `pm_deg` | > 45.152 | — | **FAILS** |
 | `swing_V` | > 0.582 | — | **FAILS** |
 
 Fails **4 of 4** visible specs at nominal: `gain_dB`, `ugf_Hz`, `pm_deg`, `swing_V`.
 
-Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+Across the 9 supply/temperature points it fails at **9 of 9** — it fails everywhere.
 ![grid](images/grid.png)
 
 ## Images
@@ -64,4 +65,4 @@ The changed device is outlined in red; nets it touches are orange. Rendered from
 | `change.diff` | the exact lines removed and added |
 | `faulty_dut.spice` | the broken file as the agent receives it |
 
-Reference SHA-256 `7d17a31d8b4b1791…` → faulty `af3578932b7a0e41…`. `verify.py` at the top of this release re-applies the patch and checks both.
+Reference SHA-256 `7d17a31d8b4b1791…` → faulty `559489b884d38577…`. `verify.py` at the top of this release re-applies the patch and checks both.

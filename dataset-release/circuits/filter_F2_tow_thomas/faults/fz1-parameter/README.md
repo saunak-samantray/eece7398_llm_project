@@ -36,7 +36,7 @@ Devices touched: (a sizing parameter, no topology change)
 
 Fails **4 of 4** visible specs at nominal: `peak_gain_dB`, `f0_Hz`, `q`, `lp_dc_gain_dB`.
 
-Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+Across the 9 supply/temperature points it fails at **9 of 9** — it fails everywhere.
 ![grid](images/grid.png)
 
 ## Images

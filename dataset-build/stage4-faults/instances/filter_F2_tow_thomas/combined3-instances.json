@@ -1,506 +1,512 @@
 {
- "circuit_id": "filter_F2_tow_thomas",
- "family": "active_filter",
- "split": "held_out",
- "subtlety": "blatant",
- "n_faults": 3,
- "simulations": 12,
- "candidates_tried": 6,
- "reference_sha256": {
-  "dut": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
-  "params": "1e95320eb897f246f83aa76cd961193e7041fb4dc16c73a43caa44d5505f186f"
- },
- "instances": [
-  {
-   "status": "retained",
-   "name": "cb3x1-same_type",
-   "category": "combined",
-   "subtlety": "blatant",
-   "generation_method": "combined_3",
-   "n_faults": 3,
-   "composition": "same_type",
-   "target_file": "dut.spice",
-   "target": "R4:removed + XNormalTransistorPmos16:removed + C2:removed",
-   "failing_specs": [
-    "peak_gain_dB",
-    "f0_Hz",
-    "q",
-    "lp_dc_gain_dB"
-   ],
-   "parts": [
-    {
-     "name": "rb7-struct-remove-passive",
-     "category": "structural",
-     "target": "R4:removed"
-    },
-    {
-     "name": "fz4-structural",
-     "category": "structural",
-     "target": "XNormalTransistorPmos16:removed"
-    },
-    {
-     "name": "fz6-structural",
-     "category": "structural",
-     "target": "C2:removed"
-    }
-   ],
-   "patch": {
-    "version": 1,
-    "category": "combined",
-    "kind": "chain",
-    "seed": 106,
-    "target": "R4:removed + XNormalTransistorPmos16:removed + C2:removed",
-    "parts": [
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 106,
-      "target": "R4:removed",
-      "old_line": "R3 o2 n3 318310.0\nR4 n3 o3 318310.0\n",
-      "new_line": "R3 o2 n3 318310.0\n",
-      "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
-      "faulty_sha256": "bc8d75cfd22deb184d30e878e65b1bc7b768c2e38efe73a0fbb318fdad491e43"
-     },
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 203,
-      "target": "XNormalTransistorPmos16:removed",
-      "old_line": "XNormalTransistorPmos15 outFirstStage FirstStageYout1 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\nXNormalTransistorPmos16 outInputVoltageBiasXXnXX1 ibias sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos16} l={param_lNormalTransistorPmos16} m={param_mNormalTransistorPmos16} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-      "new_line": "XNormalTransistorPmos15 outFirstStage FirstStageYout1 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-      "reference_sha256": "bc8d75cfd22deb184d30e878e65b1bc7b768c2e38efe73a0fbb318fdad491e43",
-      "faulty_sha256": "16c0456c87987cb1151a8baf67fc4aecd8f723290fdc6f21adb6512614f720d6"
-     },
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 205,
-      "target": "C2:removed",
-      "old_line": "R2 o1 n2 318310.0\nC2 n2 o2 1e-11\n",
-      "new_line": "R2 o1 n2 318310.0\n",
-      "reference_sha256": "16c0456c87987cb1151a8baf67fc4aecd8f723290fdc6f21adb6512614f720d6",
-      "faulty_sha256": "9b640b3c4c151176902d41a0e6f16d7f09dc9c0aed7695bba55b436c707641c6"
-     }
-    ],
-    "n_faults": 3,
-    "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
-    "faulty_sha256": "9b640b3c4c151176902d41a0e6f16d7f09dc9c0aed7695bba55b436c707641c6"
-   },
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": true
-   },
-   "case": "dataset-build/stage4-faults/instances/filter_F2_tow_thomas/combined3/instance-001",
-   "removal_style": "deleted (regenerated 2026-12-05; previously commented out)"
+  "circuit_id": "filter_F2_tow_thomas",
+  "family": "active_filter",
+  "split": "held_out",
+  "subtlety": "blatant",
+  "n_faults": 3,
+  "simulations": 12,
+  "candidates_tried": 6,
+  "reference_sha256": {
+    "dut": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+    "params": "1e95320eb897f246f83aa76cd961193e7041fb4dc16c73a43caa44d5505f186f"
   },
-  {
-   "status": "retained",
-   "name": "cb3x2-same_type",
-   "category": "combined",
-   "subtlety": "blatant",
-   "generation_method": "combined_3",
-   "n_faults": 3,
-   "composition": "same_type",
-   "target_file": "dut.spice",
-   "target": "XDiodeTransistorNmos1:removed + Rq1:removed + C2:removed",
-   "failing_specs": [
-    "peak_gain_dB",
-    "f0_Hz",
-    "q",
-    "lp_dc_gain_dB"
-   ],
-   "parts": [
+  "instances": [
     {
-     "name": "rb4-struct-remove-diode-load",
-     "category": "structural",
-     "target": "XDiodeTransistorNmos1:removed"
+      "status": "retained",
+      "name": "cb3x1-same_type",
+      "category": "combined",
+      "subtlety": "blatant",
+      "generation_method": "combined_3",
+      "n_faults": 3,
+      "composition": "same_type",
+      "target_file": "dut.spice",
+      "target": "R4:removed + XNormalTransistorPmos16:removed + C2:removed",
+      "failing_specs": [
+        "peak_gain_dB",
+        "f0_Hz",
+        "q",
+        "lp_dc_gain_dB"
+      ],
+      "parts": [
+        {
+          "name": "rb7-struct-remove-passive",
+          "category": "structural",
+          "target": "R4:removed"
+        },
+        {
+          "name": "fz4-structural",
+          "category": "structural",
+          "target": "XNormalTransistorPmos16:removed"
+        },
+        {
+          "name": "fz6-structural",
+          "category": "structural",
+          "target": "C2:removed"
+        }
+      ],
+      "patch": {
+        "version": 1,
+        "category": "combined",
+        "kind": "chain",
+        "seed": 106,
+        "target": "R4:removed + XNormalTransistorPmos16:removed + C2:removed",
+        "parts": [
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 106,
+            "target": "R4:removed",
+            "old_line": "R3 o2 n3 318310.0\nR4 n3 o3 318310.0\n",
+            "new_line": "R3 o2 n3 318310.0\n",
+            "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+            "faulty_sha256": "bc8d75cfd22deb184d30e878e65b1bc7b768c2e38efe73a0fbb318fdad491e43"
+          },
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 203,
+            "target": "XNormalTransistorPmos16:removed",
+            "old_line": "XNormalTransistorPmos15 outFirstStage FirstStageYout1 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\nXNormalTransistorPmos16 outInputVoltageBiasXXnXX1 ibias sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos16} l={param_lNormalTransistorPmos16} m={param_mNormalTransistorPmos16} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "new_line": "XNormalTransistorPmos15 outFirstStage FirstStageYout1 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "reference_sha256": "bc8d75cfd22deb184d30e878e65b1bc7b768c2e38efe73a0fbb318fdad491e43",
+            "faulty_sha256": "16c0456c87987cb1151a8baf67fc4aecd8f723290fdc6f21adb6512614f720d6"
+          },
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 205,
+            "target": "C2:removed",
+            "old_line": "R2 o1 n2 318310.0\nC2 n2 o2 1e-11\n",
+            "new_line": "R2 o1 n2 318310.0\n",
+            "reference_sha256": "16c0456c87987cb1151a8baf67fc4aecd8f723290fdc6f21adb6512614f720d6",
+            "faulty_sha256": "9b640b3c4c151176902d41a0e6f16d7f09dc9c0aed7695bba55b436c707641c6"
+          }
+        ],
+        "n_faults": 3,
+        "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+        "faulty_sha256": "9b640b3c4c151176902d41a0e6f16d7f09dc9c0aed7695bba55b436c707641c6"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "dataset-build/stage4-faults/instances/filter_F2_tow_thomas/combined3/instance-001",
+      "removal_style": "deleted (regenerated 2026-12-05; previously commented out)",
+      "difficulty": "easy"
     },
     {
-     "name": "fz2-structural",
-     "category": "structural",
-     "target": "Rq1:removed"
+      "status": "retained",
+      "name": "cb3x2-same_type",
+      "category": "combined",
+      "subtlety": "blatant",
+      "generation_method": "combined_3",
+      "n_faults": 3,
+      "composition": "same_type",
+      "target_file": "dut.spice",
+      "target": "XDiodeTransistorNmos1:removed + Rq1:removed + C2:removed",
+      "failing_specs": [
+        "peak_gain_dB",
+        "f0_Hz",
+        "q",
+        "lp_dc_gain_dB"
+      ],
+      "parts": [
+        {
+          "name": "rb4-struct-remove-diode-load",
+          "category": "structural",
+          "target": "XDiodeTransistorNmos1:removed"
+        },
+        {
+          "name": "fz2-structural",
+          "category": "structural",
+          "target": "Rq1:removed"
+        },
+        {
+          "name": "fz6-structural",
+          "category": "structural",
+          "target": "C2:removed"
+        }
+      ],
+      "patch": {
+        "version": 1,
+        "category": "combined",
+        "kind": "chain",
+        "seed": 104,
+        "target": "XDiodeTransistorNmos1:removed + Rq1:removed + C2:removed",
+        "parts": [
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 104,
+            "target": "XDiodeTransistorNmos1:removed",
+            "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\nXDiodeTransistorNmos1 inputVoltageBiasXXnXX2 inputVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\n",
+            "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+            "faulty_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321"
+          },
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 201,
+            "target": "Rq1:removed",
+            "old_line": "Rin in n1 795775.0\nRq1 n1 o1 1591550.0\n",
+            "new_line": "Rin in n1 795775.0\n",
+            "reference_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321",
+            "faulty_sha256": "2ec92a89b827a309cbf9343119b85f6871236c5ce04d252aab373096f85b2cd5"
+          },
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 205,
+            "target": "C2:removed",
+            "old_line": "R2 o1 n2 318310.0\nC2 n2 o2 1e-11\n",
+            "new_line": "R2 o1 n2 318310.0\n",
+            "reference_sha256": "2ec92a89b827a309cbf9343119b85f6871236c5ce04d252aab373096f85b2cd5",
+            "faulty_sha256": "910076e5d1179712a3da616e5c89ac99426c2ab3791306595b72a51c5d6ec2f0"
+          }
+        ],
+        "n_faults": 3,
+        "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+        "faulty_sha256": "910076e5d1179712a3da616e5c89ac99426c2ab3791306595b72a51c5d6ec2f0"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "dataset-build/stage4-faults/instances/filter_F2_tow_thomas/combined3/instance-002",
+      "removal_style": "deleted (regenerated 2026-12-05; previously commented out)",
+      "difficulty": "easy"
     },
     {
-     "name": "fz6-structural",
-     "category": "structural",
-     "target": "C2:removed"
+      "status": "retained",
+      "name": "cb3x3-same_type",
+      "category": "combined",
+      "subtlety": "blatant",
+      "generation_method": "combined_3",
+      "n_faults": 3,
+      "composition": "same_type",
+      "target_file": "dut.spice",
+      "target": "XDiodeTransistorNmos1:removed + R4:removed + C2:removed",
+      "failing_specs": [
+        "peak_gain_dB",
+        "f0_Hz",
+        "q",
+        "lp_dc_gain_dB"
+      ],
+      "parts": [
+        {
+          "name": "rb4-struct-remove-diode-load",
+          "category": "structural",
+          "target": "XDiodeTransistorNmos1:removed"
+        },
+        {
+          "name": "rb7-struct-remove-passive",
+          "category": "structural",
+          "target": "R4:removed"
+        },
+        {
+          "name": "fz6-structural",
+          "category": "structural",
+          "target": "C2:removed"
+        }
+      ],
+      "patch": {
+        "version": 1,
+        "category": "combined",
+        "kind": "chain",
+        "seed": 104,
+        "target": "XDiodeTransistorNmos1:removed + R4:removed + C2:removed",
+        "parts": [
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 104,
+            "target": "XDiodeTransistorNmos1:removed",
+            "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\nXDiodeTransistorNmos1 inputVoltageBiasXXnXX2 inputVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\n",
+            "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+            "faulty_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321"
+          },
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 106,
+            "target": "R4:removed",
+            "old_line": "R3 o2 n3 318310.0\nR4 n3 o3 318310.0\n",
+            "new_line": "R3 o2 n3 318310.0\n",
+            "reference_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321",
+            "faulty_sha256": "b77b929684a547ae0ecd400b787a78285e9233f89f6b8ce99e38e21328e53aa9"
+          },
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 205,
+            "target": "C2:removed",
+            "old_line": "R2 o1 n2 318310.0\nC2 n2 o2 1e-11\n",
+            "new_line": "R2 o1 n2 318310.0\n",
+            "reference_sha256": "b77b929684a547ae0ecd400b787a78285e9233f89f6b8ce99e38e21328e53aa9",
+            "faulty_sha256": "004c64e2dcfbdbbae79012010e42150ed92739ee5aa732901d4aeb3f18c4197f"
+          }
+        ],
+        "n_faults": 3,
+        "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+        "faulty_sha256": "004c64e2dcfbdbbae79012010e42150ed92739ee5aa732901d4aeb3f18c4197f"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "dataset-build/stage4-faults/instances/filter_F2_tow_thomas/combined3/instance-003",
+      "removal_style": "deleted (regenerated 2026-12-05; previously commented out)",
+      "difficulty": "easy"
+    },
+    {
+      "status": "retained",
+      "name": "cb3x4-mixed_type",
+      "category": "combined",
+      "subtlety": "blatant",
+      "generation_method": "combined_3",
+      "n_faults": 3,
+      "composition": "mixed_type",
+      "target_file": "dut.spice",
+      "target": "XDiodeTransistorNmos1:removed + C1 value x4.0 + R4:removed",
+      "failing_specs": [
+        "peak_gain_dB",
+        "f0_Hz",
+        "q",
+        "lp_dc_gain_dB"
+      ],
+      "parts": [
+        {
+          "name": "rb4-struct-remove-diode-load",
+          "category": "structural",
+          "target": "XDiodeTransistorNmos1:removed"
+        },
+        {
+          "name": "rb5-param-passive-cap",
+          "category": "parameter",
+          "target": "C1 value x4.0"
+        },
+        {
+          "name": "rb7-struct-remove-passive",
+          "category": "structural",
+          "target": "R4:removed"
+        }
+      ],
+      "patch": {
+        "version": 1,
+        "category": "combined",
+        "kind": "chain",
+        "seed": 104,
+        "target": "XDiodeTransistorNmos1:removed + C1 value x4.0 + R4:removed",
+        "parts": [
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 104,
+            "target": "XDiodeTransistorNmos1:removed",
+            "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\nXDiodeTransistorNmos1 inputVoltageBiasXXnXX2 inputVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\n",
+            "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+            "faulty_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321"
+          },
+          {
+            "version": 1,
+            "category": "parameter",
+            "seed": 105,
+            "target": "C1 value x4.0",
+            "old_line": "C1 n1 o1 1e-11\n",
+            "new_line": "C1 n1 o1 4e-11\n",
+            "reference_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321",
+            "faulty_sha256": "d3ce7c48dfb85575b2a8e17bb6bcf0dbb80e7110eee093c9e6f24be0ed4a8a93"
+          },
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 106,
+            "target": "R4:removed",
+            "old_line": "R3 o2 n3 318310.0\nR4 n3 o3 318310.0\n",
+            "new_line": "R3 o2 n3 318310.0\n",
+            "reference_sha256": "d3ce7c48dfb85575b2a8e17bb6bcf0dbb80e7110eee093c9e6f24be0ed4a8a93",
+            "faulty_sha256": "b5c87becfbcb9e9184f6141b0338dd0118678ac92fa006b04b7392aff0882b6b"
+          }
+        ],
+        "n_faults": 3,
+        "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+        "faulty_sha256": "b5c87becfbcb9e9184f6141b0338dd0118678ac92fa006b04b7392aff0882b6b"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "dataset-build/stage4-faults/instances/filter_F2_tow_thomas/combined3/instance-004",
+      "removal_style": "deleted (regenerated 2026-12-05; previously commented out)",
+      "difficulty": "easy"
+    },
+    {
+      "status": "retained",
+      "name": "cb3x5-mixed_type",
+      "category": "combined",
+      "subtlety": "blatant",
+      "generation_method": "combined_3",
+      "n_faults": 3,
+      "composition": "mixed_type",
+      "target_file": "dut.spice",
+      "target": "XNormalTransistorNmos7:drain<->gate + Rin value x0.25 + C2:removed",
+      "failing_specs": [
+        "peak_gain_dB",
+        "f0_Hz",
+        "q",
+        "lp_dc_gain_dB"
+      ],
+      "parts": [
+        {
+          "name": "rb3-conn-output-gate-drain-swap",
+          "category": "connectivity",
+          "target": "XNormalTransistorNmos7:drain<->gate"
+        },
+        {
+          "name": "rb6-param-passive-res",
+          "category": "parameter",
+          "target": "Rin value x0.25"
+        },
+        {
+          "name": "fz6-structural",
+          "category": "structural",
+          "target": "C2:removed"
+        }
+      ],
+      "patch": {
+        "version": 1,
+        "category": "combined",
+        "kind": "chain",
+        "seed": 103,
+        "target": "XNormalTransistorNmos7:drain<->gate + Rin value x0.25 + C2:removed",
+        "parts": [
+          {
+            "version": 1,
+            "category": "connectivity",
+            "seed": 103,
+            "target": "XNormalTransistorNmos7:drain<->gate",
+            "old_line": "XNormalTransistorNmos7 out outInputVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "new_line": "XNormalTransistorNmos7 outInputVoltageBiasXXnXX1 out outSourceVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+            "faulty_sha256": "e4bb29933b46999a78424c6785e315646b299b531a3bff4ed30395300e5b2e5d"
+          },
+          {
+            "version": 1,
+            "category": "parameter",
+            "seed": 105,
+            "target": "Rin value x0.25",
+            "old_line": "Rin in n1 795775.0\n",
+            "new_line": "Rin in n1 198943.8\n",
+            "reference_sha256": "e4bb29933b46999a78424c6785e315646b299b531a3bff4ed30395300e5b2e5d",
+            "faulty_sha256": "cecd3d1f109392245d3859f67e732555095dbbc205b74b8712d84c2d8eeec0f2"
+          },
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 205,
+            "target": "C2:removed",
+            "old_line": "R2 o1 n2 318310.0\nC2 n2 o2 1e-11\n",
+            "new_line": "R2 o1 n2 318310.0\n",
+            "reference_sha256": "cecd3d1f109392245d3859f67e732555095dbbc205b74b8712d84c2d8eeec0f2",
+            "faulty_sha256": "b94fb01de5a033ed11664239d1d206d4459d5d7f0498051f722c534964c2815e"
+          }
+        ],
+        "n_faults": 3,
+        "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+        "faulty_sha256": "b94fb01de5a033ed11664239d1d206d4459d5d7f0498051f722c534964c2815e"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "dataset-build/stage4-faults/instances/filter_F2_tow_thomas/combined3/instance-005",
+      "removal_style": "deleted (regenerated 2026-12-05; previously commented out)",
+      "difficulty": "easy"
+    },
+    {
+      "status": "retained",
+      "name": "cb3x6-mixed_type",
+      "category": "combined",
+      "subtlety": "blatant",
+      "generation_method": "combined_3",
+      "n_faults": 3,
+      "composition": "mixed_type",
+      "target_file": "dut.spice",
+      "target": "XNormalTransistorNmos7:drain<->gate + Rq1:removed + C2:removed",
+      "failing_specs": [
+        "peak_gain_dB",
+        "q",
+        "lp_dc_gain_dB"
+      ],
+      "parts": [
+        {
+          "name": "rb3-conn-output-gate-drain-swap",
+          "category": "connectivity",
+          "target": "XNormalTransistorNmos7:drain<->gate"
+        },
+        {
+          "name": "fz2-structural",
+          "category": "structural",
+          "target": "Rq1:removed"
+        },
+        {
+          "name": "fz6-structural",
+          "category": "structural",
+          "target": "C2:removed"
+        }
+      ],
+      "patch": {
+        "version": 1,
+        "category": "combined",
+        "kind": "chain",
+        "seed": 103,
+        "target": "XNormalTransistorNmos7:drain<->gate + Rq1:removed + C2:removed",
+        "parts": [
+          {
+            "version": 1,
+            "category": "connectivity",
+            "seed": 103,
+            "target": "XNormalTransistorNmos7:drain<->gate",
+            "old_line": "XNormalTransistorNmos7 out outInputVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "new_line": "XNormalTransistorNmos7 outInputVoltageBiasXXnXX1 out outSourceVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+            "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+            "faulty_sha256": "e4bb29933b46999a78424c6785e315646b299b531a3bff4ed30395300e5b2e5d"
+          },
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 201,
+            "target": "Rq1:removed",
+            "old_line": "Rin in n1 795775.0\nRq1 n1 o1 1591550.0\n",
+            "new_line": "Rin in n1 795775.0\n",
+            "reference_sha256": "e4bb29933b46999a78424c6785e315646b299b531a3bff4ed30395300e5b2e5d",
+            "faulty_sha256": "157e8f69ff2171bcd56a7dbcceb7dc37699b62176aca578e134944f1d003f17b"
+          },
+          {
+            "version": 1,
+            "category": "structural",
+            "seed": 205,
+            "target": "C2:removed",
+            "old_line": "R2 o1 n2 318310.0\nC2 n2 o2 1e-11\n",
+            "new_line": "R2 o1 n2 318310.0\n",
+            "reference_sha256": "157e8f69ff2171bcd56a7dbcceb7dc37699b62176aca578e134944f1d003f17b",
+            "faulty_sha256": "741dd36a0d87301c37070b36beca40e5ca78fc4cdde327400539c73062ab9d67"
+          }
+        ],
+        "n_faults": 3,
+        "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+        "faulty_sha256": "741dd36a0d87301c37070b36beca40e5ca78fc4cdde327400539c73062ab9d67"
+      },
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": true
+      },
+      "case": "dataset-build/stage4-faults/instances/filter_F2_tow_thomas/combined3/instance-006",
+      "removal_style": "deleted (regenerated 2026-12-05; previously commented out)",
+      "difficulty": "medium"
     }
-   ],
-   "patch": {
-    "version": 1,
-    "category": "combined",
-    "kind": "chain",
-    "seed": 104,
-    "target": "XDiodeTransistorNmos1:removed + Rq1:removed + C2:removed",
-    "parts": [
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 104,
-      "target": "XDiodeTransistorNmos1:removed",
-      "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\nXDiodeTransistorNmos1 inputVoltageBiasXXnXX2 inputVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-      "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\n",
-      "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
-      "faulty_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321"
-     },
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 201,
-      "target": "Rq1:removed",
-      "old_line": "Rin in n1 795775.0\nRq1 n1 o1 1591550.0\n",
-      "new_line": "Rin in n1 795775.0\n",
-      "reference_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321",
-      "faulty_sha256": "2ec92a89b827a309cbf9343119b85f6871236c5ce04d252aab373096f85b2cd5"
-     },
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 205,
-      "target": "C2:removed",
-      "old_line": "R2 o1 n2 318310.0\nC2 n2 o2 1e-11\n",
-      "new_line": "R2 o1 n2 318310.0\n",
-      "reference_sha256": "2ec92a89b827a309cbf9343119b85f6871236c5ce04d252aab373096f85b2cd5",
-      "faulty_sha256": "910076e5d1179712a3da616e5c89ac99426c2ab3791306595b72a51c5d6ec2f0"
-     }
-    ],
-    "n_faults": 3,
-    "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
-    "faulty_sha256": "910076e5d1179712a3da616e5c89ac99426c2ab3791306595b72a51c5d6ec2f0"
-   },
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": true
-   },
-   "case": "dataset-build/stage4-faults/instances/filter_F2_tow_thomas/combined3/instance-002",
-   "removal_style": "deleted (regenerated 2026-12-05; previously commented out)"
-  },
-  {
-   "status": "retained",
-   "name": "cb3x3-same_type",
-   "category": "combined",
-   "subtlety": "blatant",
-   "generation_method": "combined_3",
-   "n_faults": 3,
-   "composition": "same_type",
-   "target_file": "dut.spice",
-   "target": "XDiodeTransistorNmos1:removed + R4:removed + C2:removed",
-   "failing_specs": [
-    "peak_gain_dB",
-    "f0_Hz",
-    "q",
-    "lp_dc_gain_dB"
-   ],
-   "parts": [
-    {
-     "name": "rb4-struct-remove-diode-load",
-     "category": "structural",
-     "target": "XDiodeTransistorNmos1:removed"
-    },
-    {
-     "name": "rb7-struct-remove-passive",
-     "category": "structural",
-     "target": "R4:removed"
-    },
-    {
-     "name": "fz6-structural",
-     "category": "structural",
-     "target": "C2:removed"
-    }
-   ],
-   "patch": {
-    "version": 1,
-    "category": "combined",
-    "kind": "chain",
-    "seed": 104,
-    "target": "XDiodeTransistorNmos1:removed + R4:removed + C2:removed",
-    "parts": [
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 104,
-      "target": "XDiodeTransistorNmos1:removed",
-      "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\nXDiodeTransistorNmos1 inputVoltageBiasXXnXX2 inputVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-      "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\n",
-      "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
-      "faulty_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321"
-     },
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 106,
-      "target": "R4:removed",
-      "old_line": "R3 o2 n3 318310.0\nR4 n3 o3 318310.0\n",
-      "new_line": "R3 o2 n3 318310.0\n",
-      "reference_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321",
-      "faulty_sha256": "b77b929684a547ae0ecd400b787a78285e9233f89f6b8ce99e38e21328e53aa9"
-     },
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 205,
-      "target": "C2:removed",
-      "old_line": "R2 o1 n2 318310.0\nC2 n2 o2 1e-11\n",
-      "new_line": "R2 o1 n2 318310.0\n",
-      "reference_sha256": "b77b929684a547ae0ecd400b787a78285e9233f89f6b8ce99e38e21328e53aa9",
-      "faulty_sha256": "004c64e2dcfbdbbae79012010e42150ed92739ee5aa732901d4aeb3f18c4197f"
-     }
-    ],
-    "n_faults": 3,
-    "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
-    "faulty_sha256": "004c64e2dcfbdbbae79012010e42150ed92739ee5aa732901d4aeb3f18c4197f"
-   },
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": true
-   },
-   "case": "dataset-build/stage4-faults/instances/filter_F2_tow_thomas/combined3/instance-003",
-   "removal_style": "deleted (regenerated 2026-12-05; previously commented out)"
-  },
-  {
-   "status": "retained",
-   "name": "cb3x4-mixed_type",
-   "category": "combined",
-   "subtlety": "blatant",
-   "generation_method": "combined_3",
-   "n_faults": 3,
-   "composition": "mixed_type",
-   "target_file": "dut.spice",
-   "target": "XDiodeTransistorNmos1:removed + C1 value x4.0 + R4:removed",
-   "failing_specs": [
-    "peak_gain_dB",
-    "f0_Hz",
-    "q",
-    "lp_dc_gain_dB"
-   ],
-   "parts": [
-    {
-     "name": "rb4-struct-remove-diode-load",
-     "category": "structural",
-     "target": "XDiodeTransistorNmos1:removed"
-    },
-    {
-     "name": "rb5-param-passive-cap",
-     "category": "parameter",
-     "target": "C1 value x4.0"
-    },
-    {
-     "name": "rb7-struct-remove-passive",
-     "category": "structural",
-     "target": "R4:removed"
-    }
-   ],
-   "patch": {
-    "version": 1,
-    "category": "combined",
-    "kind": "chain",
-    "seed": 104,
-    "target": "XDiodeTransistorNmos1:removed + C1 value x4.0 + R4:removed",
-    "parts": [
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 104,
-      "target": "XDiodeTransistorNmos1:removed",
-      "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\nXDiodeTransistorNmos1 inputVoltageBiasXXnXX2 inputVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-      "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\n",
-      "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
-      "faulty_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321"
-     },
-     {
-      "version": 1,
-      "category": "parameter",
-      "seed": 105,
-      "target": "C1 value x4.0",
-      "old_line": "C1 n1 o1 1e-11\n",
-      "new_line": "C1 n1 o1 4e-11\n",
-      "reference_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321",
-      "faulty_sha256": "d3ce7c48dfb85575b2a8e17bb6bcf0dbb80e7110eee093c9e6f24be0ed4a8a93"
-     },
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 106,
-      "target": "R4:removed",
-      "old_line": "R3 o2 n3 318310.0\nR4 n3 o3 318310.0\n",
-      "new_line": "R3 o2 n3 318310.0\n",
-      "reference_sha256": "d3ce7c48dfb85575b2a8e17bb6bcf0dbb80e7110eee093c9e6f24be0ed4a8a93",
-      "faulty_sha256": "b5c87becfbcb9e9184f6141b0338dd0118678ac92fa006b04b7392aff0882b6b"
-     }
-    ],
-    "n_faults": 3,
-    "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
-    "faulty_sha256": "b5c87becfbcb9e9184f6141b0338dd0118678ac92fa006b04b7392aff0882b6b"
-   },
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": true
-   },
-   "case": "dataset-build/stage4-faults/instances/filter_F2_tow_thomas/combined3/instance-004",
-   "removal_style": "deleted (regenerated 2026-12-05; previously commented out)"
-  },
-  {
-   "status": "retained",
-   "name": "cb3x5-mixed_type",
-   "category": "combined",
-   "subtlety": "blatant",
-   "generation_method": "combined_3",
-   "n_faults": 3,
-   "composition": "mixed_type",
-   "target_file": "dut.spice",
-   "target": "XNormalTransistorNmos7:drain<->gate + Rin value x0.25 + C2:removed",
-   "failing_specs": [
-    "peak_gain_dB",
-    "f0_Hz",
-    "q",
-    "lp_dc_gain_dB"
-   ],
-   "parts": [
-    {
-     "name": "rb3-conn-output-gate-drain-swap",
-     "category": "connectivity",
-     "target": "XNormalTransistorNmos7:drain<->gate"
-    },
-    {
-     "name": "rb6-param-passive-res",
-     "category": "parameter",
-     "target": "Rin value x0.25"
-    },
-    {
-     "name": "fz6-structural",
-     "category": "structural",
-     "target": "C2:removed"
-    }
-   ],
-   "patch": {
-    "version": 1,
-    "category": "combined",
-    "kind": "chain",
-    "seed": 103,
-    "target": "XNormalTransistorNmos7:drain<->gate + Rin value x0.25 + C2:removed",
-    "parts": [
-     {
-      "version": 1,
-      "category": "connectivity",
-      "seed": 103,
-      "target": "XNormalTransistorNmos7:drain<->gate",
-      "old_line": "XNormalTransistorNmos7 out outInputVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-      "new_line": "XNormalTransistorNmos7 outInputVoltageBiasXXnXX1 out outSourceVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-      "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
-      "faulty_sha256": "e4bb29933b46999a78424c6785e315646b299b531a3bff4ed30395300e5b2e5d"
-     },
-     {
-      "version": 1,
-      "category": "parameter",
-      "seed": 105,
-      "target": "Rin value x0.25",
-      "old_line": "Rin in n1 795775.0\n",
-      "new_line": "Rin in n1 198943.8\n",
-      "reference_sha256": "e4bb29933b46999a78424c6785e315646b299b531a3bff4ed30395300e5b2e5d",
-      "faulty_sha256": "cecd3d1f109392245d3859f67e732555095dbbc205b74b8712d84c2d8eeec0f2"
-     },
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 205,
-      "target": "C2:removed",
-      "old_line": "R2 o1 n2 318310.0\nC2 n2 o2 1e-11\n",
-      "new_line": "R2 o1 n2 318310.0\n",
-      "reference_sha256": "cecd3d1f109392245d3859f67e732555095dbbc205b74b8712d84c2d8eeec0f2",
-      "faulty_sha256": "b94fb01de5a033ed11664239d1d206d4459d5d7f0498051f722c534964c2815e"
-     }
-    ],
-    "n_faults": 3,
-    "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
-    "faulty_sha256": "b94fb01de5a033ed11664239d1d206d4459d5d7f0498051f722c534964c2815e"
-   },
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": true
-   },
-   "case": "dataset-build/stage4-faults/instances/filter_F2_tow_thomas/combined3/instance-005",
-   "removal_style": "deleted (regenerated 2026-12-05; previously commented out)"
-  },
-  {
-   "status": "retained",
-   "name": "cb3x6-mixed_type",
-   "category": "combined",
-   "subtlety": "blatant",
-   "generation_method": "combined_3",
-   "n_faults": 3,
-   "composition": "mixed_type",
-   "target_file": "dut.spice",
-   "target": "XNormalTransistorNmos7:drain<->gate + Rq1:removed + C2:removed",
-   "failing_specs": [
-    "peak_gain_dB",
-    "q",
-    "lp_dc_gain_dB"
-   ],
-   "parts": [
-    {
-     "name": "rb3-conn-output-gate-drain-swap",
-     "category": "connectivity",
-     "target": "XNormalTransistorNmos7:drain<->gate"
-    },
-    {
-     "name": "fz2-structural",
-     "category": "structural",
-     "target": "Rq1:removed"
-    },
-    {
-     "name": "fz6-structural",
-     "category": "structural",
-     "target": "C2:removed"
-    }
-   ],
-   "patch": {
-    "version": 1,
-    "category": "combined",
-    "kind": "chain",
-    "seed": 103,
-    "target": "XNormalTransistorNmos7:drain<->gate + Rq1:removed + C2:removed",
-    "parts": [
-     {
-      "version": 1,
-      "category": "connectivity",
-      "seed": 103,
-      "target": "XNormalTransistorNmos7:drain<->gate",
-      "old_line": "XNormalTransistorNmos7 out outInputVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-      "new_line": "XNormalTransistorNmos7 outInputVoltageBiasXXnXX1 out outSourceVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
-      "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
-      "faulty_sha256": "e4bb29933b46999a78424c6785e315646b299b531a3bff4ed30395300e5b2e5d"
-     },
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 201,
-      "target": "Rq1:removed",
-      "old_line": "Rin in n1 795775.0\nRq1 n1 o1 1591550.0\n",
-      "new_line": "Rin in n1 795775.0\n",
-      "reference_sha256": "e4bb29933b46999a78424c6785e315646b299b531a3bff4ed30395300e5b2e5d",
-      "faulty_sha256": "157e8f69ff2171bcd56a7dbcceb7dc37699b62176aca578e134944f1d003f17b"
-     },
-     {
-      "version": 1,
-      "category": "structural",
-      "seed": 205,
-      "target": "C2:removed",
-      "old_line": "R2 o1 n2 318310.0\nC2 n2 o2 1e-11\n",
-      "new_line": "R2 o1 n2 318310.0\n",
-      "reference_sha256": "157e8f69ff2171bcd56a7dbcceb7dc37699b62176aca578e134944f1d003f17b",
-      "faulty_sha256": "741dd36a0d87301c37070b36beca40e5ca78fc4cdde327400539c73062ab9d67"
-     }
-    ],
-    "n_faults": 3,
-    "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
-    "faulty_sha256": "741dd36a0d87301c37070b36beca40e5ca78fc4cdde327400539c73062ab9d67"
-   },
-   "reversal": {
-    "sha256_identical": true,
-    "reversed_passes": true
-   },
-   "case": "dataset-build/stage4-faults/instances/filter_F2_tow_thomas/combined3/instance-006",
-   "removal_style": "deleted (regenerated 2026-12-05; previously commented out)"
-  }
- ]
+  ]
 }

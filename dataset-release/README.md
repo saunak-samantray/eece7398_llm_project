@@ -1,6 +1,6 @@
 # Circuit debugging dataset
 
-**10 analog circuits, 84 verified fault instances.** Frozen 2026-11-28.
+**10 analog circuits, 780 verified fault instances.** Frozen 2026-11-28.
 
 Every instance is a working circuit with one or two deliberate faults injected into its SPICE netlist. Each fault is recorded as a reversible, hash-checked patch, so the broken circuit can always be turned back into the working one byte-for-byte. The dataset exists to test whether an automated agent can find and repair such faults.
 
@@ -25,19 +25,18 @@ A fault folder holds the patch, the exact diff, the broken file, three images an
 python3 verify.py
 ```
 
-It re-applies all 84 patches to the references shipped here, confirms both SHA-256 hashes, reverses each one and confirms the reference comes back identical.
+It re-applies all 780 patches to the references shipped here, confirms both SHA-256 hashes, reverses each one and confirms the reference comes back identical.
 
 ## The numbers
 
 | | |
 |---|---|
 | circuits | 10 |
-| fault instances | 84 |
-| split | 32 development / 52 held-out |
-| by category | combined 16, connectivity 15, parameter 23, structural 30 |
-| by how it was made | combined 16, fuzzed 38, rule_based 30 |
-| by difficulty | easy 42, hard 19, medium 23 |
-| single / double fault | 68 / 16 |
+| fault instances | 780 |
+| by category | combined 69, connectivity 508, parameter 87, structural 116 |
+| by how it was made | combined 16, combined_3 24, family 17, flavour 38, fuzzed 38, gate 41, mirror 183, mismatch 4, polarity 31, port_order 149, rail 56, rule_based 30, short 64, subtle_chain 29, subtle_single 16, value_shape 44 |
+| by difficulty | easy 366, hard 182, medium 232 |
+| single / double fault | 711 / 33 |
 
 ## How each fault was accepted
 
@@ -48,7 +47,7 @@ A candidate is kept only if all four hold:
 3. reversing the patch **restores the reference byte-for-byte** and it passes again;
 4. the instance is **distinct** from everything already kept.
 
-84 of 131 candidates survived. Rejections are kept with their reasons rather than thrown away: 26 does not simulate, 4 duplicate, 17 still passes every spec.
+780 of 1207 candidates survived. Rejections are kept with their reasons rather than thrown away: 107 does not simulate, 15 duplicate, 305 still passes every spec.
 
 ## Why each fault breaks what it breaks
 

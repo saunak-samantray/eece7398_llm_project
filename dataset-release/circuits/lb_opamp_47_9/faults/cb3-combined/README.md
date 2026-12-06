@@ -22,8 +22,9 @@ Target: `XNormalTransistorPmos15:removed` in `dut.spice`
 A device card is commented out. The device is gone: its bias path, its load, or its compensation disappears with it. Commenting rather than deleting keeps the change a single-line edit, which is what makes it exactly reversible.
 
 ```diff
-- XNormalTransistorPmos15 inputVoltageBiasXXnXX1 ibias sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
-+ * removed XNormalTransistorPmos15
+- XNormalTransistorPmos14 inputVoltageBiasXXnXX2 ibias sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos14} l={param_lNormalTransistorPmos14} m={param_mNormalTransistorPmos14} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+XNormalTransistorPmos15 inputVoltageBiasXXnXX1 ibias sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
++ XNormalTransistorPmos14 inputVoltageBiasXXnXX2 ibias sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos14} l={param_lNormalTransistorPmos14} m={param_mNormalTransistorPmos14} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
 ```
 
 The two edits are applied **in this order**, and step 2 was generated against the netlist step 1 had already changed, so the pair is a real sequence rather than two independent edits. Reversal replays them backwards.
@@ -36,7 +37,7 @@ The two edits are applied **in this order**, and step 2 was generated against th
 
 Those two edits are applied in order, and everything measured below is of the pair together. This page does not claim which of the two is responsible for which part of the shortfall — the dataset measured the combination, not the halves.
 
-Measured on this instance: `gain_dB` came out -123.397 where it needs to be above 47.82; `swing_V` came out 4.8e-05 where it needs to be above 0.375. It also produced no number at all for `ugf_Hz`, `pm_deg` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
+Measured on this instance: `gain_dB` came out -152.18 where it needs to be above 47.82; `swing_V` came out 6e-06 where it needs to be above 0.375. It also produced no number at all for `ugf_Hz`, `pm_deg` — the measurement the evaluator makes does not exist on this circuit any more, which is a harder failure than being out of band. It fails at **all 9** supply/temperature points.
 
 *The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
 
@@ -46,14 +47,14 @@ Devices touched: XDiodeTransistorNmos4, XNormalTransistorPmos15 | nets involved:
 
 | spec | requirement | measured (nominal) | verdict |
 |---|---|---|---|
-| `gain_dB` | > 47.82 | -123.397 | **FAILS** |
+| `gain_dB` | > 47.82 | -152.18 | **FAILS** |
 | `ugf_Hz` | > 2.90349e+08 | — | **FAILS** |
 | `pm_deg` | > 47.053 | — | **FAILS** |
-| `swing_V` | > 0.375 | 4.8e-05 | **FAILS** |
+| `swing_V` | > 0.375 | 6e-06 | **FAILS** |
 
 Fails **4 of 4** visible specs at nominal: `gain_dB`, `ugf_Hz`, `pm_deg`, `swing_V`.
 
-Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+Across the 9 supply/temperature points it fails at **9 of 9** — it fails everywhere.
 ![grid](images/grid.png)
 
 ## Images
@@ -81,4 +82,4 @@ The changed device is outlined in red; nets it touches are orange. Rendered from
 | `change.diff` | the exact lines removed and added |
 | `faulty_dut.spice` | the broken file as the agent receives it |
 
-Reference SHA-256 `81e12966315ef3f4…` → faulty `a555afc860c6546b…`. `verify.py` at the top of this release re-applies the patch and checks both.
+Reference SHA-256 `81e12966315ef3f4…` → faulty `0d0e4f7eb5e004d2…`. `verify.py` at the top of this release re-applies the patch and checks both.

@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "category": "combined",
+ "kind": "chain",
+ "seed": 103,
+ "target": "XNormalTransistorNmos7:drain<->gate + XNormalTransistorPmos18:pfet->nfet + XNormalTransistorPmos15:removed",
+ "parts": [
+  {
+   "version": 1,
+   "category": "connectivity",
+   "seed": 103,
+   "target": "XNormalTransistorNmos7:drain<->gate",
+   "old_line": "XNormalTransistorNmos7 out outInputVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "new_line": "XNormalTransistorNmos7 outInputVoltageBiasXXnXX1 out outSourceVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "reference_sha256": "c6dea04695a6262978cda8f26d55f013b6b9cfd4b46870387b2a7f71cc90926d",
+   "faulty_sha256": "4b38955c1bf33db723ae85d0eda524f00742c3c5667d0d6e3497c2d230de97a4"
+  },
+  {
+   "version": 1,
+   "category": "structural",
+   "seed": 201,
+   "target": "XNormalTransistorPmos18:pfet->nfet",
+   "old_line": "XNormalTransistorPmos18 FirstStageYsourceGCC2 in2 FirstStageYsourceTransconductance FirstStageYsourceTransconductance sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos18} l={param_lNormalTransistorPmos18} m={param_mNormalTransistorPmos18} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "new_line": "XNormalTransistorPmos18 FirstStageYsourceGCC2 in2 FirstStageYsourceTransconductance FirstStageYsourceTransconductance sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorPmos18} l={param_lNormalTransistorPmos18} m={param_mNormalTransistorPmos18} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "reference_sha256": "4b38955c1bf33db723ae85d0eda524f00742c3c5667d0d6e3497c2d230de97a4",
+   "faulty_sha256": "7402436d95822dbba37a6c04adf5b4c60ff4dbd75b1762a06d8f94e35319eba1"
+  },
+  {
+   "version": 1,
+   "category": "structural",
+   "seed": 202,
+   "target": "XNormalTransistorPmos15:removed",
+   "old_line": "XNormalTransistorPmos14 out outFirstStage sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos14} l={param_lNormalTransistorPmos14} m={param_mNormalTransistorPmos14} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\nXNormalTransistorPmos15 outFirstStage FirstStageYout1 sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos15} l={param_lNormalTransistorPmos15} m={param_mNormalTransistorPmos15} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "new_line": "XNormalTransistorPmos14 out outFirstStage sourcePmos sourcePmos sky130_fd_pr__pfet_01v8_lvt w={param_wNormalTransistorPmos14} l={param_lNormalTransistorPmos14} m={param_mNormalTransistorPmos14} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "reference_sha256": "7402436d95822dbba37a6c04adf5b4c60ff4dbd75b1762a06d8f94e35319eba1",
+   "faulty_sha256": "d811babc1c8b64879e2c473365f859e218724be4b7c6b5a8169999b1e61c482c"
+  }
+ ],
+ "n_faults": 3,
+ "reference_sha256": "c6dea04695a6262978cda8f26d55f013b6b9cfd4b46870387b2a7f71cc90926d",
+ "faulty_sha256": "d811babc1c8b64879e2c473365f859e218724be4b7c6b5a8169999b1e61c482c"
+}

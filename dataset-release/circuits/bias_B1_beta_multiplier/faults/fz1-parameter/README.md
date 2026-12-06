@@ -12,14 +12,14 @@ Same idea as a `.param` scale, but the circuit writes its sizing inline on the d
 
 ```diff
 - XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1
-+ XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=1.6 l=1 m=1
++ XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=1 m=1
 ```
 
 ## Why this breaks the circuit
 
-**`XM3`** is the diode-connected PMOS of the mirror that forces the two branches to carry equal current. The edit itself: w 16 → 1.6. No connection changed; only a number did. The two branches no longer carry equal current, so the balance between the device ratio and the resistor string settles somewhere other than the design point. The reference still runs; it just runs to the wrong number.
+**`XM3`** is the diode-connected PMOS of the mirror that forces the two branches to carry equal current. The edit itself: w 16 → 2. No connection changed; only a number did. The two branches no longer carry equal current, so the balance between the device ratio and the resistor string settles somewhere other than the design point. The reference still runs; it just runs to the wrong number.
 
-Measured on this instance: `iout1_A` came out 0.000213296 where it has to land between 5e-06 and 2e-05. It fails at **all 9** supply/temperature points.
+Measured on this instance: `iout1_A` came out 0.000198569 where it has to land between 5e-06 and 2e-05. It fails at **all 9** supply/temperature points.
 
 *The paragraphs above are the general consequence of that kind of edit on a device with that job, so they hold for every instance that combines the two. The numbers are this instance's own measurements. Nothing between the two is asserted.*
 
@@ -29,12 +29,12 @@ Devices touched: XM3
 
 | spec | requirement | measured (nominal) | verdict |
 |---|---|---|---|
-| `iout1_A` | between 5e-06 and 2e-05 | 0.000213296 | **FAILS** |
+| `iout1_A` | between 5e-06 and 2e-05 | 0.000198569 | **FAILS** |
 | `mirror_ratio` | between 1.8 and 2.2 | 2 | ok |
 
 Fails **1 of 2** visible specs at nominal: `iout1_A`.
 
-Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+Across the 9 supply/temperature points it fails at **9 of 9** — it fails everywhere.
 ![grid](images/grid.png)
 
 ## Images
@@ -62,4 +62,4 @@ The changed device is outlined in red; nets it touches are orange. Rendered from
 | `change.diff` | the exact lines removed and added |
 | `faulty_dut.spice` | the broken file as the agent receives it |
 
-Reference SHA-256 `130c9c50725c99f4…` → faulty `3e1fd34114a0d82d…`. `verify.py` at the top of this release re-applies the patch and checks both.
+Reference SHA-256 `130c9c50725c99f4…` → faulty `dc6bdc7e6eafa2a5…`. `verify.py` at the top of this release re-applies the patch and checks both.

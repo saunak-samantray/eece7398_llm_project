@@ -34,7 +34,7 @@ Devices touched: xmp1
 
 Fails **2 of 2** visible specs at nominal: `vref_V`, `iq_A`.
 
-Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+Across the 9 supply/temperature points it fails at **9 of 9** — it fails everywhere.
 ![grid](images/grid.png)
 
 ## Images

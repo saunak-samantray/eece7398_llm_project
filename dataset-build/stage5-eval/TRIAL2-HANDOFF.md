@@ -16,7 +16,7 @@ given, so if the conditions differ at all, they differ here.
 
 ## The task list
 
-There are 168 hard instances in the dataset. Running all of them under all three
+There are 182 hard instances in the 780-task dataset. Running all of them under all three
 conditions would be 504 agent runs, roughly 22 million tokens. That is more than we
 need. The sample below is 76 tasks, at most 9 per circuit, drawn with a fixed random
 seed (7) so anyone can regenerate the identical list. 76 tasks x 3 conditions = 228 runs.
@@ -232,7 +232,9 @@ instance, condition and trial number, so nothing depends on the order or on who 
 
 ## Regenerating the sample
 
-The list is reproducible from the seed. If the dataset grows (the `fan_smc` circuit
-is still building and will add roughly 70 tasks), re-running the sampler with seed 7
-gives a different list, so DO NOT regenerate once you have started — the list in
-`trial2-hard-sample.json` is the one we report.
+The list is reproducible from the seed, but DO NOT regenerate it. The `fan_smc` circuit
+finished building on 2026-12-06 and added 88 tasks, so the dataset is now 780 tasks and
+182 of them are hard, up from 168 when the sample was drawn. Re-running the sampler with
+seed 7 against the bigger dataset gives a DIFFERENT list. The 76 names in
+`trial2-hard-sample.json` are the ones we report, and the audit refuses to package a
+dataset that has lost any of them.

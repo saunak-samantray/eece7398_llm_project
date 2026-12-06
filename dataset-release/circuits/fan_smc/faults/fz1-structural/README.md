@@ -11,8 +11,9 @@ Target: `C0:removed` in `dut.spice`
 A resistor or capacitor is commented out, removing a branch of the passive network.
 
 ```diff
-- C0 net050 VOUT 'CAPACITOR_0'
-+ * removed C0
+- I0 net013 GNDA 'CURRENT_0_BIAS'
+C0 net050 VOUT 'CAPACITOR_0'
++ I0 net013 GNDA 'CURRENT_0_BIAS'
 ```
 
 ## Why this breaks the circuit
@@ -35,7 +36,7 @@ Devices touched: C0
 
 Fails **1 of 3** visible specs at nominal: `pm_deg`.
 
-Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+Across the 9 supply/temperature points it fails at **9 of 9** — it fails everywhere.
 ![grid](images/grid.png)
 
 ## Images
@@ -63,4 +64,4 @@ The changed device is outlined in red; nets it touches are orange. Rendered from
 | `change.diff` | the exact lines removed and added |
 | `faulty_dut.spice` | the broken file as the agent receives it |
 
-Reference SHA-256 `1d1558e1cbbc003d…` → faulty `60b54a6aab46f26d…`. `verify.py` at the top of this release re-applies the patch and checks both.
+Reference SHA-256 `1d1558e1cbbc003d…` → faulty `df52cdde00b72a11…`. `verify.py` at the top of this release re-applies the patch and checks both.

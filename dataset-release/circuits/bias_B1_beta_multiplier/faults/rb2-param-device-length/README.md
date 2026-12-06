@@ -34,7 +34,7 @@ Devices touched: XM2
 
 Fails **1 of 2** visible specs at nominal: `iout1_A`.
 
-Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+Across the 9 supply/temperature points it fails at **9 of 9** — it fails everywhere.
 ![grid](images/grid.png)
 
 ## Images

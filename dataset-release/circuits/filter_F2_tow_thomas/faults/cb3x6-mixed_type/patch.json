@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "category": "combined",
+ "kind": "chain",
+ "seed": 103,
+ "target": "XNormalTransistorNmos7:drain<->gate + Rq1:removed + C2:removed",
+ "parts": [
+  {
+   "version": 1,
+   "category": "connectivity",
+   "seed": 103,
+   "target": "XNormalTransistorNmos7:drain<->gate",
+   "old_line": "XNormalTransistorNmos7 out outInputVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "new_line": "XNormalTransistorNmos7 outInputVoltageBiasXXnXX1 out outSourceVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 sky130_fd_pr__nfet_01v8_lvt w={param_wNormalTransistorNmos7} l={param_lNormalTransistorNmos7} m={param_mNormalTransistorNmos7} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+   "faulty_sha256": "e4bb29933b46999a78424c6785e315646b299b531a3bff4ed30395300e5b2e5d"
+  },
+  {
+   "version": 1,
+   "category": "structural",
+   "seed": 201,
+   "target": "Rq1:removed",
+   "old_line": "Rin in n1 795775.0\nRq1 n1 o1 1591550.0\n",
+   "new_line": "Rin in n1 795775.0\n",
+   "reference_sha256": "e4bb29933b46999a78424c6785e315646b299b531a3bff4ed30395300e5b2e5d",
+   "faulty_sha256": "157e8f69ff2171bcd56a7dbcceb7dc37699b62176aca578e134944f1d003f17b"
+  },
+  {
+   "version": 1,
+   "category": "structural",
+   "seed": 205,
+   "target": "C2:removed",
+   "old_line": "R2 o1 n2 318310.0\nC2 n2 o2 1e-11\n",
+   "new_line": "R2 o1 n2 318310.0\n",
+   "reference_sha256": "157e8f69ff2171bcd56a7dbcceb7dc37699b62176aca578e134944f1d003f17b",
+   "faulty_sha256": "741dd36a0d87301c37070b36beca40e5ca78fc4cdde327400539c73062ab9d67"
+  }
+ ],
+ "n_faults": 3,
+ "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+ "faulty_sha256": "741dd36a0d87301c37070b36beca40e5ca78fc4cdde327400539c73062ab9d67"
+}

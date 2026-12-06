@@ -1,6 +1,6 @@
 # ref_R1_bandgap
 
-**Family** voltage reference | **split** held_out | **PDK** pinned SKY130 open_pdks 54435919 | **simulator** ngspice 45.2
+**Family** voltage reference | **PDK** pinned SKY130 open_pdks 54435919 | **simulator** ngspice 45.2
 
 ## Where this circuit comes from
 
@@ -141,15 +141,77 @@ This circuit has no AC sweep — it is a DC reference — so its metrics are sho
 
 ## Faults built on this circuit
 
-**5 retained** out of 13 candidates generated.
+**67 retained** out of 105 candidates generated.
 
 | instance | category | made by | difficulty | faults | fails | of 9 points | target |
 |---|---|---|---|---|---|---|---|
+| [`df-Xra0`](faults/df-Xra0/) | structural | family | medium | 1 | 2 | — | `Xra0:res_high_po->res_xhigh_po` |
+| [`df-Xra1`](faults/df-Xra1/) | structural | family | medium | 1 | 2 | — | `Xra1:res_high_po->res_xhigh_po` |
+| [`df-Xrb0`](faults/df-Xrb0/) | structural | family | hard | 1 | 1 | — | `Xrb0:res_high_po->res_xhigh_po` |
+| [`df-Xrb1`](faults/df-Xrb1/) | structural | family | hard | 1 | 1 | — | `Xrb1:res_high_po->res_xhigh_po` |
+| [`df-Xrb10`](faults/df-Xrb10/) | structural | family | hard | 1 | 1 | — | `Xrb10:res_high_po->res_xhigh_po` |
+| [`df-Xrb11`](faults/df-Xrb11/) | structural | family | hard | 1 | 1 | — | `Xrb11:res_high_po->res_xhigh_po` |
+| [`df-Xrb2`](faults/df-Xrb2/) | structural | family | hard | 1 | 1 | — | `Xrb2:res_high_po->res_xhigh_po` |
+| [`df-Xrb3`](faults/df-Xrb3/) | structural | family | hard | 1 | 1 | — | `Xrb3:res_high_po->res_xhigh_po` |
+| [`df-Xrb4`](faults/df-Xrb4/) | structural | family | hard | 1 | 1 | — | `Xrb4:res_high_po->res_xhigh_po` |
+| [`df-Xrb5`](faults/df-Xrb5/) | structural | family | hard | 1 | 1 | — | `Xrb5:res_high_po->res_xhigh_po` |
+| [`df-Xrb6`](faults/df-Xrb6/) | structural | family | hard | 1 | 1 | — | `Xrb6:res_high_po->res_xhigh_po` |
+| [`df-Xrb7`](faults/df-Xrb7/) | structural | family | hard | 1 | 1 | — | `Xrb7:res_high_po->res_xhigh_po` |
+| [`df-Xrb8`](faults/df-Xrb8/) | structural | family | hard | 1 | 1 | — | `Xrb8:res_high_po->res_xhigh_po` |
+| [`df-Xrb9`](faults/df-Xrb9/) | structural | family | hard | 1 | 1 | — | `Xrb9:res_high_po->res_xhigh_po` |
+| [`fl-xmn1-1v8`](faults/fl-xmn1-1v8/) | structural | flavour | medium | 1 | 2 | — | `xmn1:nfet_01v8_lvt->nfet_01v8` |
+| [`fl-xmn2-1v8`](faults/fl-xmn2-1v8/) | structural | flavour | medium | 1 | 2 | — | `xmn2:nfet_01v8_lvt->nfet_01v8` |
+| [`fl-xmp1-1v8`](faults/fl-xmp1-1v8/) | structural | flavour | medium | 1 | 2 | — | `xmp1:pfet_01v8_lvt->pfet_01v8` |
+| [`fl-xmp1-hvt`](faults/fl-xmp1-hvt/) | structural | flavour | medium | 1 | 2 | — | `xmp1:pfet_01v8_lvt->pfet_01v8_hvt` |
+| [`fl-xmp2-1v8`](faults/fl-xmp2-1v8/) | structural | flavour | medium | 1 | 2 | — | `xmp2:pfet_01v8_lvt->pfet_01v8` |
+| [`fl-xmp2-hvt`](faults/fl-xmp2-hvt/) | structural | flavour | medium | 1 | 2 | — | `xmp2:pfet_01v8_lvt->pfet_01v8_hvt` |
+| [`fl-xmp3-1v8`](faults/fl-xmp3-1v8/) | structural | flavour | hard | 1 | 1 | — | `xmp3:pfet_01v8_lvt->pfet_01v8` |
+| [`fl-xmp3-hvt`](faults/fl-xmp3-hvt/) | structural | flavour | hard | 1 | 1 | — | `xmp3:pfet_01v8_lvt->pfet_01v8_hvt` |
+| [`fl-xmp4-1v8`](faults/fl-xmp4-1v8/) | structural | flavour | hard | 1 | 1 | — | `xmp4:pfet_01v8_lvt->pfet_01v8` |
+| [`fl-xmp4-hvt`](faults/fl-xmp4-hvt/) | structural | flavour | hard | 1 | 1 | — | `xmp4:pfet_01v8_lvt->pfet_01v8_hvt` |
+| [`fl-xmp5-1v8`](faults/fl-xmp5-1v8/) | structural | flavour | hard | 1 | 1 | — | `xmp5:pfet_01v8_lvt->pfet_01v8` |
+| [`fl-xmp5-hvt`](faults/fl-xmp5-hvt/) | structural | flavour | hard | 1 | 1 | — | `xmp5:pfet_01v8_lvt->pfet_01v8_hvt` |
 | [`fz2-structural`](faults/fz2-structural/) | structural | fuzzed | hard | 1 | 1 | 9 | `Xrb6:removed` |
 | [`fz5-connectivity`](faults/fz5-connectivity/) | connectivity | fuzzed | hard | 1 | 1 | 9 | `Xrb2:drain<->source` |
+| [`mr-diode-xmn2`](faults/mr-diode-xmn2/) | connectivity | mirror | hard | 1 | 1 | — | `xmn2:gate net1->own drain net2 (diode-connected)` |
+| [`mr-diode-xmp1`](faults/mr-diode-xmp1/) | connectivity | mirror | hard | 1 | 1 | — | `xmp1:gate net2->own drain net1 (diode-connected)` |
+| [`mr-release-xmn1-gnd`](faults/mr-release-xmn1-gnd/) | connectivity | mirror | medium | 1 | 2 | — | `xmn1:diode tie broken, gate->gnd` |
+| [`mr-release-xmn1-net2`](faults/mr-release-xmn1-net2/) | connectivity | mirror | medium | 1 | 2 | — | `xmn1:diode tie broken, gate->net2` |
+| [`mr-release-xmn1-net3`](faults/mr-release-xmn1-net3/) | connectivity | mirror | hard | 1 | 1 | — | `xmn1:diode tie broken, gate->net3` |
+| [`mr-release-xmn1-net4`](faults/mr-release-xmn1-net4/) | connectivity | mirror | medium | 1 | 2 | — | `xmn1:diode tie broken, gate->net4` |
+| [`mr-release-xmp2-gnd`](faults/mr-release-xmp2-gnd/) | connectivity | mirror | medium | 1 | 2 | — | `xmp2:diode tie broken, gate->gnd` |
+| [`mr-release-xmp2-net1`](faults/mr-release-xmp2-net1/) | connectivity | mirror | medium | 1 | 2 | — | `xmp2:diode tie broken, gate->net1` |
+| [`mr-release-xmp2-net3`](faults/mr-release-xmp2-net3/) | connectivity | mirror | medium | 1 | 2 | — | `xmp2:diode tie broken, gate->net3` |
+| [`mr-release-xmp2-net4`](faults/mr-release-xmp2-net4/) | connectivity | mirror | medium | 1 | 2 | — | `xmp2:diode tie broken, gate->net4` |
+| [`np-xmn1`](faults/np-xmn1/) | structural | polarity | medium | 1 | 2 | — | `xmn1:nfet->pfet` |
+| [`np-xmn2`](faults/np-xmn2/) | structural | polarity | medium | 1 | 2 | — | `xmn2:nfet->pfet` |
+| [`np-xmn3`](faults/np-xmn3/) | structural | polarity | hard | 1 | 1 | — | `xmn3:nfet->pfet` |
+| [`np-xmp1`](faults/np-xmp1/) | structural | polarity | hard | 1 | 1 | — | `xmp1:pfet->nfet` |
+| [`np-xmp2`](faults/np-xmp2/) | structural | polarity | hard | 1 | 1 | — | `xmp2:pfet->nfet` |
+| [`np-xmp3`](faults/np-xmp3/) | structural | polarity | hard | 1 | 1 | — | `xmp3:pfet->nfet` |
+| [`np-xmp4`](faults/np-xmp4/) | structural | polarity | hard | 1 | 1 | — | `xmp4:pfet->nfet` |
+| [`np-xmp6`](faults/np-xmp6/) | structural | polarity | hard | 1 | 1 | — | `xmp6:pfet->nfet` |
 | [`rb1-param-device-width`](faults/rb1-param-device-width/) | parameter | rule_based | medium | 1 | 2 | 9 | `xmp1.w` |
 | [`rb2-param-device-length`](faults/rb2-param-device-length/) | parameter | rule_based | medium | 1 | 2 | 9 | `xmp2.l` |
 | [`rb4-struct-remove-diode-load`](faults/rb4-struct-remove-diode-load/) | structural | rule_based | medium | 1 | 2 | 9 | `xmp2:removed` |
+| [`vs-decade_up-xmp1.m`](faults/vs-decade_up-xmp1.m/) | parameter | value_shape | medium | 1 | 2 | — | `xmp1.m` |
+| [`vs-decade_up-xmp2.m`](faults/vs-decade_up-xmp2.m/) | parameter | value_shape | medium | 1 | 2 | — | `xmp2.m` |
+| [`vs-transpose_0-xmp1.l`](faults/vs-transpose_0-xmp1.l/) | parameter | value_shape | medium | 1 | 2 | — | `xmp1.l` |
+| [`vs-transpose_0-xmp2.l`](faults/vs-transpose_0-xmp2.l/) | parameter | value_shape | medium | 1 | 2 | — | `xmp2.l` |
+| [`vs-transpose_0-xmp2.w`](faults/vs-transpose_0-xmp2.w/) | parameter | value_shape | medium | 1 | 2 | — | `xmp2.w` |
+| [`vs-transpose_0-xmp3.l`](faults/vs-transpose_0-xmp3.l/) | parameter | value_shape | hard | 1 | 1 | — | `xmp3.l` |
+| [`vs-transpose_0-xmp3.w`](faults/vs-transpose_0-xmp3.w/) | parameter | value_shape | hard | 1 | 1 | — | `xmp3.w` |
+| [`wr-gate-xmp2-rb6`](faults/wr-gate-xmp2-rb6/) | connectivity | gate | medium | 1 | 2 | — | `xmp2:gate->rb6` |
+| [`wr-gate-xmp3-rb2`](faults/wr-gate-xmp3-rb2/) | connectivity | gate | hard | 1 | 1 | — | `xmp3:gate->rb2` |
+| [`wr-gate-xmp6-qp1`](faults/wr-gate-xmp6-qp1/) | connectivity | gate | hard | 1 | 1 | — | `xmp6:gate->qp1` |
+| [`wr-rail-bulk-xmn1-vdd`](faults/wr-rail-bulk-xmn1-vdd/) | connectivity | rail | medium | 1 | 2 | — | `xmn1:bulk->vdd` |
+| [`wr-rail-bulk-xmn2-vdd`](faults/wr-rail-bulk-xmn2-vdd/) | connectivity | rail | medium | 1 | 2 | — | `xmn2:bulk->vdd` |
+| [`wr-rail-bulk-xmp2-gnd`](faults/wr-rail-bulk-xmp2-gnd/) | connectivity | rail | medium | 1 | 2 | — | `xmp2:bulk->gnd` |
+| [`wr-rail-src-xmn1-gnd`](faults/wr-rail-src-xmn1-gnd/) | connectivity | rail | medium | 1 | 2 | — | `xmn1:source->gnd` |
+| [`wr-short-xmn1-net3`](faults/wr-short-xmn1-net3/) | connectivity | short | medium | 1 | 2 | — | `xmn1:drain->net3` |
+| [`wr-short-xmn2-net1`](faults/wr-short-xmn2-net1/) | connectivity | short | medium | 1 | 2 | — | `xmn2:drain->net1` |
+| [`wr-short-xmn2-net3`](faults/wr-short-xmn2-net3/) | connectivity | short | medium | 1 | 2 | — | `xmn2:drain->net3` |
+| [`wr-short-xmp1-net2`](faults/wr-short-xmp1-net2/) | connectivity | short | medium | 1 | 2 | — | `xmp1:drain->net2` |
 
 Each folder holds the patch, the exact diff, the broken file, and images of what changed
 and what it did.

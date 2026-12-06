@@ -11,8 +11,9 @@ Target: `XM2:removed` in `dut.spice`
 A device card is commented out. The device is gone: its bias path, its load, or its compensation disappears with it. Commenting rather than deleting keeps the change a single-line edit, which is what makes it exactly reversible.
 
 ```diff
-- XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4
-+ * removed XM2
+- XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1
+XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4
++ XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1
 ```
 
 ## Why this breaks the circuit
@@ -34,7 +35,7 @@ Devices touched: XM2
 
 Fails **1 of 2** visible specs at nominal: `iout1_A`.
 
-Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+Across the 9 supply/temperature points it fails at **9 of 9** — it fails everywhere.
 ![grid](images/grid.png)
 
 ## Images
@@ -62,4 +63,4 @@ The changed device is outlined in red; nets it touches are orange. Rendered from
 | `change.diff` | the exact lines removed and added |
 | `faulty_dut.spice` | the broken file as the agent receives it |
 
-Reference SHA-256 `130c9c50725c99f4…` → faulty `605e50ffa240d526…`. `verify.py` at the top of this release re-applies the patch and checks both.
+Reference SHA-256 `130c9c50725c99f4…` → faulty `42d0a05b0ec0552d…`. `verify.py` at the top of this release re-applies the patch and checks both.

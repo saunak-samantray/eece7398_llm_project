@@ -11,8 +11,9 @@ Target: `R4:removed` in `dut.spice`
 A resistor or capacitor is commented out, removing a branch of the passive network.
 
 ```diff
-- R4 n3 o3 318310.0
-+ * removed R4
+- R3 o2 n3 318310.0
+R4 n3 o3 318310.0
++ R3 o2 n3 318310.0
 ```
 
 ## Why this breaks the circuit
@@ -36,7 +37,7 @@ Devices touched: R4
 
 Fails **4 of 4** visible specs at nominal: `peak_gain_dB`, `f0_Hz`, `q`, `lp_dc_gain_dB`.
 
-Across the nine supply/temperature points it fails at **9 of 9** — it fails everywhere.
+Across the 9 supply/temperature points it fails at **9 of 9** — it fails everywhere.
 ![grid](images/grid.png)
 
 ## Images
@@ -64,4 +65,4 @@ The changed device is outlined in red; nets it touches are orange. Rendered from
 | `change.diff` | the exact lines removed and added |
 | `faulty_dut.spice` | the broken file as the agent receives it |
 
-Reference SHA-256 `5e928e3af05118ab…` → faulty `b61d3228fb2e001e…`. `verify.py` at the top of this release re-applies the patch and checks both.
+Reference SHA-256 `5e928e3af05118ab…` → faulty `bc8d75cfd22deb18…`. `verify.py` at the top of this release re-applies the patch and checks both.

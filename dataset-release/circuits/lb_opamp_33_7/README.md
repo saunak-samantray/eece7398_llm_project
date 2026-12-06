@@ -1,6 +1,6 @@
 # lb_opamp_33_7
 
-**Family** two stage opamp | **split** development | **PDK** LOADBench continuous SKY130 (reduced_sky130_combined) | **simulator** ngspice 45.2
+**Family** two stage opamp | **PDK** LOADBench continuous SKY130 (reduced_sky130_combined) | **simulator** ngspice 45.2
 
 ## Where this circuit comes from
 
@@ -13,7 +13,7 @@
 
 ## What it is
 
-A two-stage CMOS operational amplifier: a differential input pair drives a first gain stage, a second common-source stage drives the output, and a compensation capacitor between the two sets the dominant pole so the loop stays stable. The specs that matter are open-loop gain, unity-gain frequency, phase margin and output swing — gain and bandwidth trade against each other, and phase margin is what stops it ringing. This circuit instantiates `SimpleTwoStageOpAmp_SimpleOpAmp33_7` as a block; a fault inside that block is literally the same netlist as the standalone op-amp task, which is why the two are pinned to the same side of the development/held-out split.
+A two-stage CMOS operational amplifier: a differential input pair drives a first gain stage, a second common-source stage drives the output, and a compensation capacitor between the two sets the dominant pole so the loop stays stable. The specs that matter are open-loop gain, unity-gain frequency, phase margin and output swing — gain and bandwidth trade against each other, and phase margin is what stops it ringing. This circuit instantiates `SimpleTwoStageOpAmp_SimpleOpAmp33_7` as a block, so a fault inside that block is literally the same netlist as the standalone op-amp task; the two are not independent designs.
 
 ## How it works
 
@@ -119,7 +119,7 @@ Reference frequency response at the nominal point, with spec limits drawn.
 
 ## Faults built on this circuit
 
-**7 retained** out of 12 candidates generated.
+**60 retained** out of 107 candidates generated.
 
 | instance | category | made by | difficulty | faults | fails | of 9 points | target |
 |---|---|---|---|---|---|---|---|
@@ -128,8 +128,61 @@ Reference frequency response at the nominal point, with spec limits drawn.
 | [`fz2-structural`](faults/fz2-structural/) | structural | fuzzed | hard | 1 | 1 | 9 | `XNormalTransistorPmos14:pfet->nfet` |
 | [`fz3-structural`](faults/fz3-structural/) | structural | fuzzed | easy | 1 | 4 | 9 | `XNormalTransistorPmos15:removed` |
 | [`fz5-connectivity`](faults/fz5-connectivity/) | connectivity | fuzzed | hard | 1 | 1 | 9 | `XNormalTransistorNmos11:gate<->bulk` |
+| [`mr-diode-XNormalTransistorNmos10`](faults/mr-diode-XNormalTransistorNmos10/) | connectivity | mirror | easy | 1 | 4 | — | `XNormalTransistorNmos10:gate in1->own drain FirstStageYinnerSourceLoad1 (diode-connected)` |
+| [`mr-diode-XNormalTransistorNmos11`](faults/mr-diode-XNormalTransistorNmos11/) | connectivity | mirror | medium | 1 | 2 | — | `XNormalTransistorNmos11:gate ibias->own drain FirstStageYinnerStageBias (diode-connected)` |
+| [`mr-diode-XNormalTransistorNmos12`](faults/mr-diode-XNormalTransistorNmos12/) | connectivity | mirror | hard | 1 | 1 | — | `XNormalTransistorNmos12:gate outVoltageBiasXXnXX1->own drain FirstStageYsourceTransconductance (diode-connected)` |
+| [`mr-diode-XNormalTransistorNmos7`](faults/mr-diode-XNormalTransistorNmos7/) | connectivity | mirror | easy | 1 | 4 | — | `XNormalTransistorNmos7:gate ibias->own drain out (diode-connected)` |
+| [`mr-diode-XNormalTransistorNmos8`](faults/mr-diode-XNormalTransistorNmos8/) | connectivity | mirror | easy | 1 | 4 | — | `XNormalTransistorNmos8:gate in2->own drain outFirstStage (diode-connected)` |
+| [`mr-diode-XNormalTransistorNmos9`](faults/mr-diode-XNormalTransistorNmos9/) | connectivity | mirror | hard | 1 | 1 | — | `XNormalTransistorNmos9:gate ibias->own drain outVoltageBiasXXpXX0 (diode-connected)` |
+| [`mr-diode-XNormalTransistorPmos13`](faults/mr-diode-XNormalTransistorPmos13/) | connectivity | mirror | easy | 1 | 4 | — | `XNormalTransistorPmos13:gate outFirstStage->own drain out (diode-connected)` |
+| [`mr-diode-XNormalTransistorPmos14`](faults/mr-diode-XNormalTransistorPmos14/) | connectivity | mirror | medium | 1 | 2 | — | `XNormalTransistorPmos14:gate inputVoltageBiasXXpXX1->own drain outFirstStage (diode-connected)` |
+| [`mr-diode-XNormalTransistorPmos16`](faults/mr-diode-XNormalTransistorPmos16/) | connectivity | mirror | hard | 1 | 1 | — | `XNormalTransistorPmos16:gate FirstStageYinnerSourceLoad1->own drain FirstStageYinnerTransistorStack2Load1 (diode-connected)` |
+| [`mr-release-XDiodeTransistorNmos1-FirstStage-0026`](faults/mr-release-XDiodeTransistorNmos1-FirstStage-0026/) | connectivity | mirror | medium | 1 | 2 | — | `XDiodeTransistorNmos1:diode tie broken, gate->FirstStageYinnerSourceLoad1` |
+| [`mr-release-XDiodeTransistorNmos1-FirstStage-0027`](faults/mr-release-XDiodeTransistorNmos1-FirstStage-0027/) | connectivity | mirror | easy | 1 | 4 | — | `XDiodeTransistorNmos1:diode tie broken, gate->FirstStageYinnerStageBias` |
+| [`mr-release-XDiodeTransistorNmos1-FirstStage-0028`](faults/mr-release-XDiodeTransistorNmos1-FirstStage-0028/) | connectivity | mirror | medium | 1 | 2 | — | `XDiodeTransistorNmos1:diode tie broken, gate->FirstStageYinnerTransistorStack2Load1` |
+| [`mr-release-XDiodeTransistorNmos1-FirstStage-0029`](faults/mr-release-XDiodeTransistorNmos1-FirstStage-0029/) | connectivity | mirror | easy | 1 | 3 | — | `XDiodeTransistorNmos1:diode tie broken, gate->FirstStageYsourceTransconductance` |
+| [`mr-release-XDiodeTransistorNmos2-FirstStage-0030`](faults/mr-release-XDiodeTransistorNmos2-FirstStage-0030/) | connectivity | mirror | easy | 1 | 4 | — | `XDiodeTransistorNmos2:diode tie broken, gate->FirstStageYinnerSourceLoad1` |
+| [`mr-release-XDiodeTransistorNmos2-FirstStage-0032`](faults/mr-release-XDiodeTransistorNmos2-FirstStage-0032/) | connectivity | mirror | medium | 1 | 2 | — | `XDiodeTransistorNmos2:diode tie broken, gate->FirstStageYinnerTransistorStack2Load1` |
+| [`mr-release-XDiodeTransistorPmos5-FirstStage-0042`](faults/mr-release-XDiodeTransistorPmos5-FirstStage-0042/) | connectivity | mirror | easy | 1 | 3 | — | `XDiodeTransistorPmos5:diode tie broken, gate->FirstStageYinnerStageBias` |
+| [`mr-release-XDiodeTransistorPmos5-FirstStage-0043`](faults/mr-release-XDiodeTransistorPmos5-FirstStage-0043/) | connectivity | mirror | easy | 1 | 4 | — | `XDiodeTransistorPmos5:diode tie broken, gate->FirstStageYinnerTransistorStack2Load1` |
+| [`mr-release-XDiodeTransistorPmos5-FirstStage-0044`](faults/mr-release-XDiodeTransistorPmos5-FirstStage-0044/) | connectivity | mirror | easy | 1 | 3 | — | `XDiodeTransistorPmos5:diode tie broken, gate->FirstStageYsourceTransconductance` |
+| [`mr-release-XDiodeTransistorPmos5-ibias`](faults/mr-release-XDiodeTransistorPmos5-ibias/) | connectivity | mirror | easy | 1 | 3 | — | `XDiodeTransistorPmos5:diode tie broken, gate->ibias` |
+| [`po-hdr-simpletwostage-03`](faults/po-hdr-simpletwostage-03/) | connectivity | port_order | easy | 1 | 4 | — | `simpletwostageopamp_simpleopamp33_7:header ports 0<->3 (ibias/out)` |
+| [`po-hdr-simpletwostage-04`](faults/po-hdr-simpletwostage-04/) | connectivity | port_order | easy | 1 | 4 | — | `simpletwostageopamp_simpleopamp33_7:header ports 0<->4 (ibias/sourceNmos)` |
+| [`po-hdr-simpletwostage-05`](faults/po-hdr-simpletwostage-05/) | connectivity | port_order | easy | 1 | 4 | — | `simpletwostageopamp_simpleopamp33_7:header ports 0<->5 (ibias/sourcePmos)` |
+| [`po-hdr-simpletwostage-12`](faults/po-hdr-simpletwostage-12/) | connectivity | port_order | hard | 1 | 1 | — | `simpletwostageopamp_simpleopamp33_7:header ports 1<->2 (in1/in2)` |
+| [`po-hdr-simpletwostage-14`](faults/po-hdr-simpletwostage-14/) | connectivity | port_order | easy | 1 | 4 | — | `simpletwostageopamp_simpleopamp33_7:header ports 1<->4 (in1/sourceNmos)` |
+| [`po-hdr-simpletwostage-15`](faults/po-hdr-simpletwostage-15/) | connectivity | port_order | easy | 1 | 4 | — | `simpletwostageopamp_simpleopamp33_7:header ports 1<->5 (in1/sourcePmos)` |
+| [`po-hdr-simpletwostage-24`](faults/po-hdr-simpletwostage-24/) | connectivity | port_order | easy | 1 | 2 | — | `simpletwostageopamp_simpleopamp33_7:header ports 2<->4 (in2/sourceNmos)` |
+| [`po-hdr-simpletwostage-25`](faults/po-hdr-simpletwostage-25/) | connectivity | port_order | medium | 1 | 2 | — | `simpletwostageopamp_simpleopamp33_7:header ports 2<->5 (in2/sourcePmos)` |
+| [`po-hdr-simpletwostage-34`](faults/po-hdr-simpletwostage-34/) | connectivity | port_order | easy | 1 | 4 | — | `simpletwostageopamp_simpleopamp33_7:header ports 3<->4 (out/sourceNmos)` |
+| [`po-hdr-simpletwostage-35`](faults/po-hdr-simpletwostage-35/) | connectivity | port_order | easy | 1 | 4 | — | `simpletwostageopamp_simpleopamp33_7:header ports 3<->5 (out/sourcePmos)` |
+| [`po-hdr-simpletwostage-45`](faults/po-hdr-simpletwostage-45/) | connectivity | port_order | easy | 1 | 4 | — | `simpletwostageopamp_simpleopamp33_7:header ports 4<->5 (sourceNmos/sourcePmos)` |
 | [`rb1-param-input-width`](faults/rb1-param-input-width/) | parameter | rule_based | medium | 1 | 2 | 9 | `param_wNormalTransistorNmos10 x0.05` |
 | [`rb3-conn-output-gate-drain-swap`](faults/rb3-conn-output-gate-drain-swap/) | connectivity | rule_based | easy | 1 | 4 | 9 | `XNormalTransistorNmos7:drain<->gate` |
+| [`vs-decade_up-odeTransistorNmos1-0046`](faults/vs-decade_up-odeTransistorNmos1-0046/) | parameter | value_shape | easy | 1 | 3 | — | `param_lDiodeTransistorNmos1 x10.0` |
+| [`vs-decade_up-odeTransistorNmos1-0048`](faults/vs-decade_up-odeTransistorNmos1-0048/) | parameter | value_shape | medium | 1 | 2 | — | `param_wDiodeTransistorNmos1 x10.0` |
+| [`vs-decade_up-odeTransistorNmos1-0050`](faults/vs-decade_up-odeTransistorNmos1-0050/) | parameter | value_shape | medium | 1 | 2 | — | `param_mDiodeTransistorNmos1 x10.0` |
+| [`vs-transpose_0-odeTransistorNmos1-0047`](faults/vs-transpose_0-odeTransistorNmos1-0047/) | parameter | value_shape | hard | 1 | 1 | — | `param_lDiodeTransistorNmos1 x7.000000000000001` |
+| [`vs-transpose_0-odeTransistorNmos1-0049`](faults/vs-transpose_0-odeTransistorNmos1-0049/) | parameter | value_shape | medium | 1 | 2 | — | `param_wDiodeTransistorNmos1 x4.654822335025381` |
+| [`wr-gate-XDiodeTransistorNmos1-inputVoltage`](faults/wr-gate-XDiodeTransistorNmos1-inputVoltage/) | connectivity | gate | easy | 1 | 4 | — | `XDiodeTransistorNmos1:gate->inputVoltageBiasXXpXX1` |
+| [`wr-gate-XDiodeTransistorNmos1-outVoltageBi`](faults/wr-gate-XDiodeTransistorNmos1-outVoltageBi/) | connectivity | gate | easy | 1 | 4 | — | `XDiodeTransistorNmos1:gate->outVoltageBiasXXpXX0` |
+| [`wr-gate-XNormalTransistorNmos6-FirstStageYi`](faults/wr-gate-XNormalTransistorNmos6-FirstStageYi/) | connectivity | gate | easy | 1 | 4 | — | `XNormalTransistorNmos6:gate->FirstStageYinnerStageBias` |
+| [`wr-gate-XNormalTransistorNmos9-inputVoltage`](faults/wr-gate-XNormalTransistorNmos9-inputVoltage/) | connectivity | gate | hard | 1 | 1 | — | `XNormalTransistorNmos9:gate->inputVoltageBiasXXpXX1` |
+| [`wr-gate-XNormalTransistorPmos13-in2`](faults/wr-gate-XNormalTransistorPmos13-in2/) | connectivity | gate | medium | 1 | 2 | — | `XNormalTransistorPmos13:gate->in2` |
+| [`wr-rail-bulk-XNormalTransistorNmos7-sourcePmos`](faults/wr-rail-bulk-XNormalTransistorNmos7-sourcePmos/) | connectivity | rail | hard | 1 | 1 | — | `XNormalTransistorNmos7:bulk->sourcePmos` |
+| [`wr-rail-bulk-XNormalTransistorPmos14-sourceNmos`](faults/wr-rail-bulk-XNormalTransistorPmos14-sourceNmos/) | connectivity | rail | medium | 1 | 3 | — | `XNormalTransistorPmos14:bulk->sourceNmos` |
+| [`wr-rail-src-XNormalTransistorNmos10-sourcePmos`](faults/wr-rail-src-XNormalTransistorNmos10-sourcePmos/) | connectivity | rail | easy | 1 | 4 | — | `XNormalTransistorNmos10:source->sourcePmos` |
+| [`wr-rail-src-XNormalTransistorNmos7-sourcePmos`](faults/wr-rail-src-XNormalTransistorNmos7-sourcePmos/) | connectivity | rail | easy | 1 | 4 | — | `XNormalTransistorNmos7:source->sourcePmos` |
+| [`wr-rail-src-XNormalTransistorPmos13-sourceNmos`](faults/wr-rail-src-XNormalTransistorPmos13-sourceNmos/) | connectivity | rail | easy | 1 | 4 | — | `XNormalTransistorPmos13:source->sourceNmos` |
+| [`wr-rail-src-XNormalTransistorPmos14-sourceNmos`](faults/wr-rail-src-XNormalTransistorPmos14-sourceNmos/) | connectivity | rail | easy | 1 | 4 | — | `XNormalTransistorPmos14:source->sourceNmos` |
+| [`wr-short-XDiodeTransistorPmos4-FirstStageYi`](faults/wr-short-XDiodeTransistorPmos4-FirstStageYi/) | connectivity | short | easy | 1 | 3 | — | `XDiodeTransistorPmos4:drain->FirstStageYinnerSourceLoad1` |
+| [`wr-short-XDiodeTransistorPmos5-FirstStageYi-0003`](faults/wr-short-XDiodeTransistorPmos5-FirstStageYi-0003/) | connectivity | short | easy | 1 | 4 | — | `XDiodeTransistorPmos5:drain->FirstStageYinnerTransistorStack2Load1` |
+| [`wr-short-XDiodeTransistorPmos5-FirstStageYi-0015`](faults/wr-short-XDiodeTransistorPmos5-FirstStageYi-0015/) | connectivity | short | easy | 1 | 4 | — | `XDiodeTransistorPmos5:drain->FirstStageYinnerStageBias` |
+| [`wr-short-XNormalTransistorNmos6-FirstStageYi-0019`](faults/wr-short-XNormalTransistorNmos6-FirstStageYi-0019/) | connectivity | short | easy | 1 | 4 | — | `XNormalTransistorNmos6:drain->FirstStageYinnerSourceLoad1` |
+| [`wr-short-XNormalTransistorNmos6-FirstStageYi-0027`](faults/wr-short-XNormalTransistorNmos6-FirstStageYi-0027/) | connectivity | short | easy | 1 | 4 | — | `XNormalTransistorNmos6:drain->FirstStageYinnerStageBias` |
+| [`wr-short-XNormalTransistorNmos8-FirstStageYi`](faults/wr-short-XNormalTransistorNmos8-FirstStageYi/) | connectivity | short | easy | 1 | 4 | — | `XNormalTransistorNmos8:drain->FirstStageYinnerStageBias` |
+| [`wr-short-XNormalTransistorPmos14-FirstStageYi`](faults/wr-short-XNormalTransistorPmos14-FirstStageYi/) | connectivity | short | easy | 1 | 4 | — | `XNormalTransistorPmos14:drain->FirstStageYinnerStageBias` |
 
 Each folder holds the patch, the exact diff, the broken file, and images of what changed
 and what it did.

@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "category": "combined",
+ "kind": "chain",
+ "seed": 104,
+ "target": "XDiodeTransistorNmos1:removed + R4:removed + C2:removed",
+ "parts": [
+  {
+   "version": 1,
+   "category": "structural",
+   "seed": 104,
+   "target": "XDiodeTransistorNmos1:removed",
+   "old_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\nXDiodeTransistorNmos1 inputVoltageBiasXXnXX2 inputVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos1} l={param_lDiodeTransistorNmos1} m={param_mDiodeTransistorNmos1} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1\n",
+   "new_line": ".subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos\n",
+   "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+   "faulty_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321"
+  },
+  {
+   "version": 1,
+   "category": "structural",
+   "seed": 106,
+   "target": "R4:removed",
+   "old_line": "R3 o2 n3 318310.0\nR4 n3 o3 318310.0\n",
+   "new_line": "R3 o2 n3 318310.0\n",
+   "reference_sha256": "45a5d478574614f4b71497b97ffd424bd487072ede21d5751d3a03bac3db6321",
+   "faulty_sha256": "b77b929684a547ae0ecd400b787a78285e9233f89f6b8ce99e38e21328e53aa9"
+  },
+  {
+   "version": 1,
+   "category": "structural",
+   "seed": 205,
+   "target": "C2:removed",
+   "old_line": "R2 o1 n2 318310.0\nC2 n2 o2 1e-11\n",
+   "new_line": "R2 o1 n2 318310.0\n",
+   "reference_sha256": "b77b929684a547ae0ecd400b787a78285e9233f89f6b8ce99e38e21328e53aa9",
+   "faulty_sha256": "004c64e2dcfbdbbae79012010e42150ed92739ee5aa732901d4aeb3f18c4197f"
+  }
+ ],
+ "n_faults": 3,
+ "reference_sha256": "5e928e3af05118abf7ce26ed8fa81098bebea2ac6fae953be7d3c5fb98a4bd26",
+ "faulty_sha256": "004c64e2dcfbdbbae79012010e42150ed92739ee5aa732901d4aeb3f18c4197f"
+}

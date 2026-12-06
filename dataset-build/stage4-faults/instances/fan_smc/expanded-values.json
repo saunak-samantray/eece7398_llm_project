@@ -1,0 +1,751 @@
+{
+  "circuit_id": "fan_smc",
+  "family": "multi_stage_opamp",
+  "split": "held_out",
+  "provenance": {
+    "dataset": "Open-Source Analog Circuit Sizing Benchmark Suite",
+    "upstream": "CODA-Team/AnalogGym",
+    "licence": "BSD-3-Clause",
+    "suite_revision": "e8308aa273c1a6737a5dee89178c4d48270ff87e"
+  },
+  "simulator": "ngspice 45.2",
+  "pdk": "pinned SKY130 open_pdks 54435919",
+  "visible_specs": {
+    "gain_dB": {
+      "op": ">",
+      "limit": 57.976,
+      "analysis": "AC, open loop",
+      "provenance": "project-defined",
+      "basis": "verified worst case 63.976 dB, 6 dB margin"
+    },
+    "ugf_Hz": {
+      "op": ">",
+      "limit": 1262975.6,
+      "analysis": "AC, unity-gain frequency",
+      "provenance": "project-defined",
+      "basis": "verified worst case 2020761 Hz, 1.6x margin"
+    },
+    "pm_deg": {
+      "op": ">",
+      "limit": 68.315,
+      "analysis": "AC, phase margin",
+      "provenance": "project-defined",
+      "basis": "verified worst case 74.015 deg, 5.7 deg margin"
+    }
+  },
+  "conditions": {
+    "supply_V": [
+      1.8,
+      1.89,
+      1.98
+    ],
+    "temperature_C": [
+      -40,
+      27,
+      125
+    ],
+    "corner": "tt"
+  },
+  "cohort": "expanded-values-2026-12-05",
+  "reference_sha256": {
+    "dut": "1d1558e1cbbc003d83780a46884df1c01ebb4540315875dbec3e4d16d4a13aec",
+    "params": "7fd9ddc06c2de4aad44e62e406587ebb4778acfabe4d298624efbafac5b03247"
+  },
+  "instances": [
+    {
+      "name": "vs-decade_up-ET_10_1_L_gm2_PMOS",
+      "candidate": "c-5001",
+      "category": "parameter",
+      "generation_method": "value_shape",
+      "target_file": "params.cir",
+      "target": "MOSFET_10_1_L_gm2_PMOS x10.0",
+      "status": "retained",
+      "failing_specs": [
+        "gain_dB",
+        "ugf_Hz",
+        "pm_deg"
+      ],
+      "metrics_nominal": {
+        "gain_dB": -14.525733551687845,
+        "ugf_Hz": null,
+        "pm_deg": null
+      },
+      "patch": {
+        "version": 1,
+        "category": "parameter",
+        "seed": 1900,
+        "target": "MOSFET_10_1_L_gm2_PMOS x10.0",
+        "old_line": "+ MOSFET_10_1_L_gm2_PMOS=1 MOSFET_10_1_M_gm2_PMOS=8 \n",
+        "new_line": "+ MOSFET_10_1_L_gm2_PMOS=10 MOSFET_10_1_M_gm2_PMOS=8 \n",
+        "reference_sha256": "7fd9ddc06c2de4aad44e62e406587ebb4778acfabe4d298624efbafac5b03247",
+        "faulty_sha256": "e727b0634050dc76d1705c60b3fe367d9233423f5f6701ee442422ddd89f9d40"
+      },
+      "case": "dataset-build/stage4-faults/instances/fan_smc/expand/c-5001",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.89_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.89_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.89_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "easy",
+      "n_faults": 1
+    },
+    {
+      "name": "vs-decade_up-ET_10_1_M_gm2_PMOS",
+      "candidate": "c-5002",
+      "category": "parameter",
+      "generation_method": "value_shape",
+      "target_file": "params.cir",
+      "target": "MOSFET_10_1_M_gm2_PMOS x10.0",
+      "status": "rejected",
+      "reason": "simulates and still passes every visible spec",
+      "metrics_nominal": {
+        "gain_dB": 102.08596042670239,
+        "ugf_Hz": 2286837.362014743,
+        "pm_deg": 75.50485345580194
+      }
+    },
+    {
+      "name": "vs-decade_up-ET_10_1_W_gm2_PMOS",
+      "candidate": "c-5003",
+      "category": "parameter",
+      "generation_method": "value_shape",
+      "target_file": "params.cir",
+      "target": "MOSFET_10_1_W_gm2_PMOS x10.0",
+      "status": "rejected",
+      "reason": "simulates and still passes every visible spec",
+      "metrics_nominal": {
+        "gain_dB": 101.04322967664737,
+        "ugf_Hz": 2332779.5109767076,
+        "pm_deg": 81.26088732566367
+      }
+    },
+    {
+      "name": "vs-transpose_0-T_11_1_M_gmf2_PMOS",
+      "candidate": "c-5004",
+      "category": "parameter",
+      "generation_method": "value_shape",
+      "target_file": "params.cir",
+      "target": "MOSFET_11_1_M_gmf2_PMOS x0.71875",
+      "status": "rejected",
+      "reason": "simulates and still passes every visible spec",
+      "metrics_nominal": {
+        "gain_dB": 81.76297281577132,
+        "ugf_Hz": 2436791.414064283,
+        "pm_deg": 78.36234290340425
+      }
+    },
+    {
+      "name": "vs-transpose_0-ET_23_1_M_gm3_NMOS",
+      "candidate": "c-5005",
+      "category": "parameter",
+      "generation_method": "value_shape",
+      "target_file": "params.cir",
+      "target": "MOSFET_23_1_M_gm3_NMOS x3.8125",
+      "status": "rejected",
+      "reason": "simulates and still passes every visible spec",
+      "metrics_nominal": {
+        "gain_dB": 86.59967974996061,
+        "ugf_Hz": 2591687.4272137154,
+        "pm_deg": 82.9001142950276
+      }
+    },
+    {
+      "name": "vs-decade_up-T_11_1_L_gmf2_PMOS",
+      "candidate": "c-5006",
+      "category": "parameter",
+      "generation_method": "value_shape",
+      "target_file": "params.cir",
+      "target": "MOSFET_11_1_L_gmf2_PMOS x10.0",
+      "status": "retained",
+      "failing_specs": [
+        "pm_deg"
+      ],
+      "metrics_nominal": {
+        "gain_dB": 88.89458867553728,
+        "ugf_Hz": 1911381.3929895938,
+        "pm_deg": 48.341250730039775
+      },
+      "patch": {
+        "version": 1,
+        "category": "parameter",
+        "seed": 1908,
+        "target": "MOSFET_11_1_L_gmf2_PMOS x10.0",
+        "old_line": "+ MOSFET_10_1_W_gm2_PMOS=1 MOSFET_11_1_L_gmf2_PMOS=1 \n",
+        "new_line": "+ MOSFET_10_1_W_gm2_PMOS=1 MOSFET_11_1_L_gmf2_PMOS=10 \n",
+        "reference_sha256": "7fd9ddc06c2de4aad44e62e406587ebb4778acfabe4d298624efbafac5b03247",
+        "faulty_sha256": "af2326fb670bac3bfd8d8ef2df47822bc694b74cccd7684850d4eb43dd34a143"
+      },
+      "case": "dataset-build/stage4-faults/instances/fan_smc/expand/c-5006",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.89_-40": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.89_27": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.89_125": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "hard",
+      "n_faults": 1
+    },
+    {
+      "name": "vs-decade_up-T_11_1_M_gmf2_PMOS",
+      "candidate": "c-5007",
+      "category": "parameter",
+      "generation_method": "value_shape",
+      "target_file": "params.cir",
+      "target": "MOSFET_11_1_M_gmf2_PMOS x10.0",
+      "status": "retained",
+      "failing_specs": [
+        "gain_dB",
+        "pm_deg"
+      ],
+      "metrics_nominal": {
+        "gain_dB": 35.533992727206446,
+        "ugf_Hz": 1505550.0915647766,
+        "pm_deg": 61.184162431560736
+      },
+      "patch": {
+        "version": 1,
+        "category": "parameter",
+        "seed": 1909,
+        "target": "MOSFET_11_1_M_gmf2_PMOS x10.0",
+        "old_line": "+ MOSFET_11_1_M_gmf2_PMOS=32 MOSFET_11_1_W_gmf2_PMOS=1 \n",
+        "new_line": "+ MOSFET_11_1_M_gmf2_PMOS=320 MOSFET_11_1_W_gmf2_PMOS=1 \n",
+        "reference_sha256": "7fd9ddc06c2de4aad44e62e406587ebb4778acfabe4d298624efbafac5b03247",
+        "faulty_sha256": "85ff1425a284a2f4ed27fbed7fa3134ca0588ba0ad4f15a28f39abdcb664a51a"
+      },
+      "case": "dataset-build/stage4-faults/instances/fan_smc/expand/c-5007",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "pm_deg"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.89_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "pm_deg"
+            ]
+          },
+          "1.89_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "pm_deg"
+            ]
+          },
+          "1.89_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "pm_deg"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "pm_deg"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "pm_deg"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "pm_deg"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "medium",
+      "n_faults": 1
+    },
+    {
+      "name": "vs-decade_up-T_11_1_W_gmf2_PMOS",
+      "candidate": "c-5008",
+      "category": "parameter",
+      "generation_method": "value_shape",
+      "target_file": "params.cir",
+      "target": "MOSFET_11_1_W_gmf2_PMOS x10.0",
+      "status": "retained",
+      "failing_specs": [
+        "gain_dB",
+        "pm_deg"
+      ],
+      "metrics_nominal": {
+        "gain_dB": 36.030443725416774,
+        "ugf_Hz": 1571123.6502605306,
+        "pm_deg": 61.19357065692648
+      },
+      "patch": {
+        "version": 1,
+        "category": "parameter",
+        "seed": 1910,
+        "target": "MOSFET_11_1_W_gmf2_PMOS x10.0",
+        "old_line": "+ MOSFET_11_1_M_gmf2_PMOS=32 MOSFET_11_1_W_gmf2_PMOS=1 \n",
+        "new_line": "+ MOSFET_11_1_M_gmf2_PMOS=32 MOSFET_11_1_W_gmf2_PMOS=10 \n",
+        "reference_sha256": "7fd9ddc06c2de4aad44e62e406587ebb4778acfabe4d298624efbafac5b03247",
+        "faulty_sha256": "68d6e743f4ea768b91e1535e08ec5667010b247bcaa62ff7d952c0012e5bf7fa"
+      },
+      "case": "dataset-build/stage4-faults/instances/fan_smc/expand/c-5008",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "pm_deg"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.89_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB"
+            ]
+          },
+          "1.89_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "pm_deg"
+            ]
+          },
+          "1.89_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "pm_deg"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "pm_deg"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "pm_deg"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "medium",
+      "n_faults": 1
+    },
+    {
+      "name": "vs-transpose_0-_0_8_M_BIASCM_PMOS",
+      "candidate": "c-5009",
+      "category": "parameter",
+      "generation_method": "value_shape",
+      "target_file": "params.cir",
+      "target": "MOSFET_0_8_M_BIASCM_PMOS x3.8125",
+      "status": "rejected",
+      "reason": "simulates and still passes every visible spec",
+      "metrics_nominal": {
+        "gain_dB": 79.46782827785823,
+        "ugf_Hz": 2683428.099502234,
+        "pm_deg": 78.54459414749579
+      }
+    },
+    {
+      "name": "vs-decade_down-T_11_1_M_gmf2_PMOS",
+      "candidate": "c-5010",
+      "category": "parameter",
+      "generation_method": "value_shape",
+      "target_file": "params.cir",
+      "target": "MOSFET_11_1_M_gmf2_PMOS x0.1",
+      "status": "retained",
+      "failing_specs": [
+        "pm_deg"
+      ],
+      "metrics_nominal": {
+        "gain_dB": 88.20491094415168,
+        "ugf_Hz": 2092761.3140907916,
+        "pm_deg": 56.39230920033441
+      },
+      "patch": {
+        "version": 1,
+        "category": "parameter",
+        "seed": 1913,
+        "target": "MOSFET_11_1_M_gmf2_PMOS x0.1",
+        "old_line": "+ MOSFET_11_1_M_gmf2_PMOS=32 MOSFET_11_1_W_gmf2_PMOS=1 \n",
+        "new_line": "+ MOSFET_11_1_M_gmf2_PMOS=3 MOSFET_11_1_W_gmf2_PMOS=1 \n",
+        "reference_sha256": "7fd9ddc06c2de4aad44e62e406587ebb4778acfabe4d298624efbafac5b03247",
+        "faulty_sha256": "d92d63f3c607f749b8f0b74f6a07deddc5884519687a41077df3cb496e8a8798"
+      },
+      "case": "dataset-build/stage4-faults/instances/fan_smc/expand/c-5010",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.8_-40": {
+            "simulates": true,
+            "failing": []
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.89_-40": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.89_27": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.89_125": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "pm_deg"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 8,
+      "conditions_simulating": 9,
+      "difficulty": "hard",
+      "n_faults": 1
+    },
+    {
+      "name": "vs-decade_up-ET_23_1_L_gm3_NMOS",
+      "candidate": "c-5011",
+      "category": "parameter",
+      "generation_method": "value_shape",
+      "target_file": "params.cir",
+      "target": "MOSFET_23_1_L_gm3_NMOS x10.0",
+      "status": "retained",
+      "failing_specs": [
+        "gain_dB",
+        "ugf_Hz",
+        "pm_deg"
+      ],
+      "metrics_nominal": {
+        "gain_dB": 34.82183343082703,
+        "ugf_Hz": 734686.8228207609,
+        "pm_deg": 33.87998254163321
+      },
+      "patch": {
+        "version": 1,
+        "category": "parameter",
+        "seed": 1915,
+        "target": "MOSFET_23_1_L_gm3_NMOS x10.0",
+        "old_line": "+ MOSFET_23_1_L_gm3_NMOS=1 MOSFET_23_1_M_gm3_NMOS=16 \n",
+        "new_line": "+ MOSFET_23_1_L_gm3_NMOS=10 MOSFET_23_1_M_gm3_NMOS=16 \n",
+        "reference_sha256": "7fd9ddc06c2de4aad44e62e406587ebb4778acfabe4d298624efbafac5b03247",
+        "faulty_sha256": "8ad8a8c26c0428deae629ae236b565ee4d9be4cf2954210ec2d5308d47dd3440"
+      },
+      "case": "dataset-build/stage4-faults/instances/fan_smc/expand/c-5011",
+      "reversal": {
+        "sha256_identical": true,
+        "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+      },
+      "grid": {
+        "conditions": {
+          "1.8_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.8_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.8_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.89_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.89_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.89_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.98_-40": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.98_27": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          },
+          "1.98_125": {
+            "simulates": true,
+            "failing": [
+              "gain_dB",
+              "ugf_Hz",
+              "pm_deg"
+            ]
+          }
+        }
+      },
+      "conditions_failing": 9,
+      "conditions_simulating": 9,
+      "difficulty": "medium",
+      "n_faults": 1
+    }
+  ]
+}
