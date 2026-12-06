@@ -951,4 +951,9 @@ def main():
         (OUT/'EXPLANATION-GAPS.txt').write_text('\n'.join(gaps) + '\n')
     else:
         print('  every device a fault touches has a written role')
+    if netlist.STRAIGHT_EDGE_FALLBACKS:
+        n=len(netlist.STRAIGHT_EDGE_FALLBACKS)
+        print(f'\n  {n} graph(s) drawn with straight edges: graphviz 2.43 crashes on them')
+        print('  with curved edges. Same graph, same nodes and edges; only the lines differ.')
+        for f in netlist.STRAIGHT_EDGE_FALLBACKS: print('    '+f)
 if __name__=='__main__': main()

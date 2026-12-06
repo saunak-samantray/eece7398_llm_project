@@ -164,10 +164,38 @@ def engine_for(n_nodes):
     """neato reads best; above ~60 nodes it tangles and sfdp stays legible."""
     return 'neato' if n_nodes<=60 else 'sfdp'
 
+# Graphs that had to be drawn with straight edges. build.py prints this at the end, so a
+# picture that differs from the rest is stated in the build output and never silent.
+STRAIGHT_EDGE_FALLBACKS=[]
+
+def _run(engine,fmt,out_path,src):
+    return subprocess.run([engine,f'-T{fmt}','-o',str(out_path)],input=src,text=True,
+                          capture_output=True,timeout=300)
+
 def render(dot_src,out_path,fmt='svg',engine=None):
+    """Draw the graph, working around a graphviz crash rather than dying on it.
+
+    graphviz 2.43 corrupts its own heap on some graphs when prism overlap removal runs
+    together with curved edges: the same input crashes on roughly half of its runs and
+    succeeds on the rest, with a different glibc message each time. It is the drawing
+    program failing, not the circuit - the netlist it is given is valid either way.
+
+    So: try a few times, since the crash is intermittent, and if it keeps crashing draw
+    that one graph with straight edges, which avoids the bug entirely. Same graph, same
+    nodes, same edges; only the curve of the lines differs, and the build says which.
+    """
     out_path=Path(out_path); out_path.parent.mkdir(parents=True,exist_ok=True)
     engine=engine or 'neato'
-    p=subprocess.run([engine,f'-T{fmt}','-o',str(out_path)],input=dot_src,text=True,
-                     capture_output=True,timeout=300)
-    if p.returncode!=0: raise RuntimeError(f'dot failed: {p.stderr[:300]}')
-    return out_path
+    err=''
+    for _ in range(4):
+        p=_run(engine,fmt,out_path,dot_src)
+        if p.returncode==0: return out_path
+        err=p.stderr
+    straight=dot_src.replace('splines=true;','splines=line;',1)
+    if straight!=dot_src:
+        for _ in range(3):
+            p=_run(engine,fmt,out_path,straight)
+            if p.returncode==0:
+                STRAIGHT_EDGE_FALLBACKS.append(str(out_path)); return out_path
+            err=p.stderr
+    raise RuntimeError(f'dot failed: {err[:300]}')
