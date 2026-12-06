@@ -9,7 +9,7 @@ Selection:  --circuit a,b   explicit circuits
             --split held_out | development
             (default: development, so held-out is never touched by accident)
 """
-import json,sys,argparse,platform,subprocess,time,collections,threading
+import json,os,sys,argparse,platform,subprocess,time,collections,threading
 from tempfile import TemporaryDirectory, NamedTemporaryFile, mkdtemp
 from contextlib import ExitStack
 import fcntl
@@ -412,6 +412,11 @@ def main():
                          'This is the CPU-bound half of the job: ngspice is single-threaded and '
                          'one nine-point grading of fan_smc is ~46 min of CPU, so letting all '
                          'the workers grade at once makes every one of them miss its cap.')
+    ap.add_argument('--point-workers',type=int,default=0,
+                    help='how many of a grading\'s nine grid points re-simulate at once. '
+                         '0 means pick one so that grade-workers x point-workers stays '
+                         'inside the core count. The points are independent, so this '
+                         'changes speed only, never a grade.')
     ap.add_argument('--out',default='results.json')
     ap.add_argument('--run-root',type=Path,help='per-job evidence directory (default: stage5-eval/runs)')
     ap.add_argument('--resume',action='store_true',
@@ -512,7 +517,23 @@ def run_batch(a):
           f'agents: {len(agl)}  trials: {a.trials}')
     print(f'{len(jobs)} runs\n')
     global GRADE_SEM
-    GRADE_SEM=threading.Semaphore(a.grade_workers or min(8,a.workers))
+    gw = a.grade_workers or min(8,a.workers)
+    GRADE_SEM=threading.Semaphore(gw)
+    # ngspice is single-threaded and the nine grid points of one grading are independent,
+    # so a grading may run several of its own points at once. Both halves multiply: the
+    # machine sees gw * point_workers simulators. Oversubscribing makes every point slower
+    # and pushes the slow ones into the evaluator's own 600 s per-point timeout, which the
+    # runner would then record as a grader timeout - a fake infrastructure failure. So the
+    # budget is set here, from the core count, instead of being left to whoever types the
+    # command.
+    budget = max(1, (os.cpu_count() or 4) * 5 // 6)
+    pw = a.point_workers or max(1, min(9, budget // gw))
+    if gw * pw > (os.cpu_count() or 4):
+        raise ValueError(f'{gw} gradings x {pw} points = {gw*pw} simulators on '
+                         f'{os.cpu_count()} cores; lower --grade-workers or --point-workers')
+    os.environ['EVALUATOR_POINT_WORKERS'] = str(pw)
+    print(f'grading: {gw} at once x {pw} points each = up to {gw*pw} simulators '
+          f'on {os.cpu_count()} cores')
     ROWFILE[0]=HERE/(a.out+'.jsonl')
     STOPPED.clear()
     LIMIT_RUN[0] = DONE[0] = 0

@@ -10,6 +10,7 @@ alone is never treated as electrical success. Electrical pass/fail is decided by
 against spec.json, never here.
 """
 import sys,os,re,json,shutil,subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 HERE=Path(__file__).resolve().parent
@@ -60,8 +61,17 @@ def main():
     params=Path(a[3]) if len(a)>3 else HERE/'params.cir'
     pts=[(1.8,27)] if '--quick' in flags else FULL
     case.mkdir(parents=True,exist_ok=True); conds={}; ok=True; diags=[]
-    for vdd,T in pts:
-        r=run_point(case,dut,params,vdd,T); conds[f'{vdd}_{T}']=r
+    # The grid points are independent: each runs its own ngspice in its own directory and
+    # shares nothing. Running several at once cannot change a result, so they are folded back
+    # in grid order below. Serial unless EVALUATOR_POINT_WORKERS says otherwise.
+    _n = max(1, int(os.environ.get('EVALUATOR_POINT_WORKERS') or 1))
+    if _n > 1 and len(pts) > 1:
+        with ThreadPoolExecutor(min(_n, len(pts))) as _ex:
+            _rs = list(_ex.map(lambda p: run_point(case, dut, params, *p), pts))
+    else:
+        _rs = [run_point(case, dut, params, vdd, T) for vdd, T in pts]
+    for (vdd, T), r in zip(pts, _rs):
+        conds[f'{vdd}_{T}'] = r
         if not r['ok']: ok=False; diags+= r['diagnostics'] or [r['reason']]
     out=dict(simulation_ok=ok,conditions=conds,diagnostics=diags[:12],points=len(pts))
     result.write_text(json.dumps(out,indent=1)); print(json.dumps({k:v for k,v in out.items() if k!='conditions'}))

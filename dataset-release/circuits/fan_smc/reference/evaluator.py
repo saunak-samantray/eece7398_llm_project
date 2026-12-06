@@ -7,6 +7,7 @@ from wrdata with unwrapped phase. simulation_ok means the run produced data: met
 because the circuit is broken (no 0 dB crossing) are electrical results, not infrastructure errors.
 """
 import sys,os,re,json,shutil,subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 HERE=Path(__file__).resolve().parent
@@ -51,9 +52,18 @@ def main():
     params=Path(a[3]) if len(a)>3 else HERE/'params.cir'
     pts=[FULL[len(FULL)//2]] if '--quick' in flags else FULL
     case.mkdir(parents=True,exist_ok=True); conds={}; ok=True; diags=[]
-    for vdd,T in pts:
-        r=run_point(case,dut,params,vdd,T); conds[f'{vdd}_{T}']=r
-        if not r['ok']: ok=False; diags+=r['diagnostics'] or [r['reason']]
+    # The grid points are independent: each runs its own ngspice in its own directory and
+    # shares nothing. Running several at once cannot change a result, so they are folded back
+    # in grid order below. Serial unless EVALUATOR_POINT_WORKERS says otherwise.
+    _n = max(1, int(os.environ.get('EVALUATOR_POINT_WORKERS') or 1))
+    if _n > 1 and len(pts) > 1:
+        with ThreadPoolExecutor(min(_n, len(pts))) as _ex:
+            _rs = list(_ex.map(lambda p: run_point(case, dut, params, *p), pts))
+    else:
+        _rs = [run_point(case, dut, params, vdd, T) for vdd, T in pts]
+    for (vdd, T), r in zip(pts, _rs):
+        conds[f'{vdd}_{T}'] = r
+        if not r['ok']: ok=False; diags+= r['diagnostics'] or [r['reason']]
     result.write_text(json.dumps(dict(simulation_ok=ok,conditions=conds,diagnostics=diags[:12],points=len(pts)),indent=1))
     return 0 if ok else 1
 if __name__=='__main__': sys.exit(main())
