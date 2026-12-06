@@ -29,12 +29,18 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from task_ctx import (Circuit,HIDDEN_LIMITS,HIDDEN_LIMITS_PER_CIRCUIT,HIDDEN_SPREAD)
 
+from grade_io import finite, read_result, validate_grid
+
 def _run(circ,dut,params,case,quick):
     res=case.parent/'hidden_result.json'
+    res.unlink(missing_ok=True)
     cmd=[sys.executable,str(circ.evaluator),str(dut),str(res),str(case),str(params)]
     if quick: cmd.append('--quick')
-    subprocess.run(cmd,capture_output=True,text=True,timeout=3600)
-    return json.loads(res.read_text()) if res.exists() else {'simulation_ok':False,'conditions':{}}
+    completed = subprocess.run(cmd,capture_output=True,text=True,timeout=3600)
+    result = read_result(res)
+    if not isinstance(result, dict) or completed.returncode != int(not result.get('simulation_ok')):
+        raise ValueError('unexpected hidden evaluator exit status')
+    return result
 
 def _col0(p,idx):
     """ngspice wrdata repeats a scalar meas result down every row; row 0 is the value."""
@@ -43,47 +49,51 @@ def _col0(p,idx):
     try: return float(f[idx])
     except (IndexError,ValueError): return None
 
-def _probe_log(case):
+# Require the whole numeric token. A truncated exponent cannot be a finite probe.
+NUMBER = r'([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)(?=\s|$)'
+
+
+def _probe_log(case, nominal=None, expected=None):
     """Quantities the visible evaluator never reports, read across the WHOLE grid.
 
     H2/H3 come from the nominal point, as before. The H4 probes are worst-case over every
     supply/temperature directory the run produced, so a circuit that slews well at 27 C and not
     at 125 C is caught."""
     case=Path(case)
-    cases=sorted(case.glob('v*_T*')) or [case]
+    cases=([case / name for name in sorted(expected)] if expected else sorted(case.glob('v*_T*')) or [case])
     out={}; slew=[]; psrr=[]; cmrr=[]; drift=[]; voff=[]
     for d in cases:
         lg=d/'run.log'
         if not lg.exists(): continue
         txt=lg.read_text()
-        if d.name.endswith('_T27') or len(cases)==1:
+        if d.name == nominal or (nominal is None and d.name.endswith('_T27')):
             m=re.search(r'Calculate Offset\*\*\*\s*\n\s*(-?[\d.]+(?:[eE][-+]?\d+)?)\s*=',txt)
-            if m: out.setdefault('offset_abs_V',abs(float(m.group(1))))
-            m=re.search(r'v\.xtb_tran\.vdd#branch\s+(-?[\d.]+(?:[eE][-+]?\d+)?)',txt)
-            if m: out.setdefault('idd_abs_A',abs(float(m.group(1))))
+            if m and finite(float(m.group(1))): out.setdefault('offset_abs_V',abs(float(m.group(1))))
+            m=re.search(r'v\.xtb_tran\.vdd#branch\s+'+NUMBER,txt)
+            if m and finite(float(m.group(1))): out.setdefault('idd_abs_A',abs(float(m.group(1))))
         # slew rate: the transient step response the op-amp decks have always measured
-        sp=re.search(r'slew_pos:\s*(-?[\d.]+(?:[eE][-+]?\d+)?)',txt)
-        sn=re.search(r'slew_neg:\s*(-?[\d.]+(?:[eE][-+]?\d+)?)',txt)
+        sp=re.search(r'slew_pos:\s*'+NUMBER,txt)
+        sn=re.search(r'slew_neg:\s*'+NUMBER,txt)
         if sp and sn:
             v=min(abs(float(sp.group(1))),abs(float(sn.group(1))))
-            if v>0: slew.append(v)
+            if finite(float(sp.group(1))) and finite(float(sn.group(1))): slew.append(v)
         # filter DC output level: a unity-gain buffer chain must sit at the input bias
-        vo=re.search(r'vo_dc:\s*(-?[\d.]+(?:[eE][-+]?\d+)?)',txt)
+        vo=re.search(r'vo_dc:\s*'+NUMBER,txt)
         if vo:
             m=re.match(r'v([\d.]+)_T',d.name)
             if m: voff.append(abs(float(vo.group(1))-float(m.group(1))/2))
         # fan_smc writes its meas results beside the log
         pp=_col0(d/'AMP_TB_ACDC_PSRR',1); pn=_col0(d/'AMP_TB_ACDC_PSRR',3)
-        if pp is not None and pn is not None: psrr.append(max(pp,pn))
+        if finite(pp) and finite(pn): psrr.append(max(pp,pn))
         cm=_col0(d/'AMP_TB_ACDC_CMRR_dcgain',1)
         if cm is not None: cmrr.append(cm)
         dr=_col0(d/'AMP_TB_ACDC_DC_raw',1)
         if dr is not None: drift.append(abs(dr))
-    if slew:  out['slew_min_Vs']=min(slew)
-    if voff:  out['vo_dc_offset_V']=max(voff)
-    if psrr:  out['psrr_worst_dB']=max(psrr)
-    if cmrr:  out['cmrr_dc_dB']=max(cmrr)
-    if drift: out['vout_tempdrift_V']=max(drift)
+    for key, values, worst in [('slew_min_Vs', slew, min), ('vo_dc_offset_V', voff, max),
+                               ('psrr_worst_dB', psrr, max), ('cmrr_dc_dB', cmrr, max),
+                               ('vout_tempdrift_V', drift, max)]:
+        if len(values) == len(cases) and all(map(finite, values)):
+            out[key] = worst(values)
     return out
 
 def _spread(conditions,metric,kind):
@@ -91,9 +101,10 @@ def _spread(conditions,metric,kind):
     invisible to every condition including B."""
     vals=[v.get('metrics',{}).get(metric) for v in conditions.values() if v.get('ok')]
     vals=[abs(x) for x in vals if isinstance(x,(int,float))]
-    if len(vals)<2 or min(vals)<=0: return None
-    if kind=='ratio': return max(vals)/min(vals)
-    return (max(vals)-min(vals))/(sum(vals)/len(vals))
+    if len(vals)!=len(conditions) or len(vals)<2 or not all(map(finite,vals)) or min(vals)<=0: return None
+    peak = max(vals)
+    value = peak/min(vals) if kind=='ratio' else (1-min(vals)/peak)/(sum(v/peak for v in vals)/len(vals))
+    return value if finite(value) else None
 
 def run(dut,params,workdir,circuit,precomputed=None,case_dir=None):
     """precomputed/case_dir let the grader share ONE 9-point simulation run instead of repeating it.
@@ -102,7 +113,12 @@ def run(dut,params,workdir,circuit,precomputed=None,case_dir=None):
     suite would use its own testbench deck."""
     circ=circuit if isinstance(circuit,Circuit) else Circuit(circuit)
     w=Path(workdir); w.mkdir(parents=True,exist_ok=True)
-    d=precomputed if precomputed is not None else _run(circ,dut,params,w/'grid',quick=False)
+    try:
+        d=precomputed if precomputed is not None else _run(circ,dut,params,w/'grid',quick=False)
+        validate_grid(circ, d)
+    except (TypeError, ValueError, OSError, subprocess.TimeoutExpired) as exc:
+        return dict(circuit=circ.cid, all_passed=False, reason=str(exc),
+                    H1_corners=dict(passed=False, points=0, detail={}))
     results={'circuit':circ.cid}
     # H1: disclosed specs at every non-nominal condition
     h1={}
@@ -114,7 +130,8 @@ def run(dut,params,workdir,circuit,precomputed=None,case_dir=None):
     results['H1_corners']=dict(passed=bool(h1) and all(not f for f in h1.values()),
                                points=len(h1),detail=h1)
     # H2/H3: only where the testbench supplies the probe
-    probes=_probe_log(Path(case_dir) if case_dir else w/'grid')
+    probes=_probe_log(Path(case_dir) if case_dir else w/'grid', 'v'+circ.nominal.replace('_','_T'),
+                      {'v'+key.replace('_','_T') for key in circ.grid})
     per=HIDDEN_LIMITS_PER_CIRCUIT.get(circ.cid,{})
     applicable=[]
     for key,label in (('offset_abs_V','H2_offset'),('idd_abs_A','H3_supply_current')):
@@ -125,7 +142,7 @@ def run(dut,params,workdir,circuit,precomputed=None,case_dir=None):
         # directly here is what made lb_opamp_47_9 impossible: its reference draws 9.2 mA
         # against a 5 mA default, so no repair, not even restoring the reference, could pass.
         s=per.get(key) or HIDDEN_LIMITS[key]; v=probes.get(key)
-        ok=(v is not None and (v<s['limit'] if s['op']=='<' else v>s['limit']))
+        ok=(finite(v) and (v<s['limit'] if s['op']=='<' else v>s['limit']))
         results[label]=dict(applicable=True,value=v,limit=s['limit'],passed=ok)
         applicable.append(ok)
     # H4: log probes - quantities the deck computes and the visible evaluator never reports
@@ -135,8 +152,8 @@ def run(dut,params,workdir,circuit,precomputed=None,case_dir=None):
         s=per.get(key) or HIDDEN_LIMITS.get(key)
         v=probes.get(key)
         if s is None:
-            h4[key]=dict(applicable=False,value=v,reason='no limit calibrated'); continue
-        ok=(v is not None and (v<s['limit'] if s['op']=='<' else v>s['limit']))
+            raise ValueError(f'no calibrated limit for declared probe {key}')
+        ok=(finite(v) and (v<s['limit'] if s['op']=='<' else v>s['limit']))
         h4[key]=dict(applicable=True,value=v,op=s['op'],limit=s['limit'],passed=ok)
         applicable.append(ok)
     results['H4_probes']=h4 or dict()
@@ -147,20 +164,20 @@ def run(dut,params,workdir,circuit,precomputed=None,case_dir=None):
                                        reason='no grid-spread check defined for this circuit')
     else:
         v=_spread(d['conditions'],sp['metric'],sp['kind'])
-        ok=(v is not None and v<sp['limit'])
+        ok=(finite(v) and v<sp['limit'])
         results['H5_grid_spread']=dict(applicable=True,metric=sp['metric'],kind=sp['kind'],
                                        value=v,limit=sp['limit'],passed=ok)
         applicable.append(ok)
-    results['all_passed']=bool(results['H1_corners']['passed'] and all(applicable))
+    results['all_passed']=bool(d['simulation_ok'] and results['H1_corners']['passed'] and all(applicable))
     results['checks_applied']=1+len(applicable)
-    results['measured']=probes
+    results['measured']={k:v for k,v in probes.items() if finite(v)}
     # every visible metric's grid spread, both forms, so --calibrate can propose a bound
     results['spreads']={k:{kd:_spread(d['conditions'],k,kd) for kd in ('ratio','relrange')}
                         for k in circ.vis}
     return results
 
 def _fails(v,s):
-    if v is None: return True
+    if not finite(v): return True
     op=s['op']
     if op=='between': return not (s['lo']<=v<=s['hi'])
     return not (v>s['limit'] if op=='>' else v<s['limit'])

@@ -9,8 +9,12 @@ import json,subprocess,sys,shutil
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
+import candidates
+import experiment
 from proc import run_contained
 from patches import apply_any as apply
+from task_builder import public_netlist, starting_netlist
+from task_ctx import Circuit
 S4=next(d for d in Path(__file__).resolve().parents if (d/'dataset-build').is_dir())/'dataset-build/stage4-faults'
 # masking/sabotage below are LOADBench-op-amp-specific diagnostics: they target that family's
 # input-pair parameter names and report applied=False on any other circuit rather than
@@ -26,14 +30,23 @@ def noop(w,cond,inst):
     _diag(w,{'suspected':[],'category':'parameter','explanation':'no analysis performed','intended_edit':'none'})
     out=_sim(w) if cond in ('B','C') else None
     return dict(edits=0,sim_calls=1 if out else 0,feedback_seen=bool(out))
+def _reverse_starting_patch(w, inst):
+    filename = inst['target_file']
+    original = starting_netlist(inst, Circuit(inst['circuit_id']), filename)
+    candidate = w / filename
+    if candidate.read_bytes() != public_netlist(original):
+        raise ValueError('candidate no longer matches its starting netlist')
+    restored = apply(original, inst['patch'], reverse=True)
+    candidate.write_bytes(public_netlist(restored))
+
+
 def oracle(w,cond,inst):
     """Applies the exact inverse of the injected patch. A true repair: the grader MUST accept it.
     This is the loop's correctness test, not a model."""
     out=_sim(w) if cond in ('B','C') else None
-    f=inst['target_file']; cur=(w/f).read_bytes()
     _diag(w,{'suspected':[inst['target'].split(':')[0].split()[0]],'category':inst['category'],
              'explanation':'known-good inverse applied (oracle)','intended_edit':'revert the injected change'})
-    (w/f).write_bytes(apply(cur,inst['patch'],reverse=True))
+    _reverse_starting_patch(w, inst)
     return dict(edits=1,sim_calls=1 if out else 0,feedback_seen=bool(out))
 def masking(w,cond,inst):
     """Leaves the real fault and inflates the input-pair width instead: a plausible but wrong edit.
@@ -57,8 +70,7 @@ def sabotage(w,cond,inst):
     If this does not produce visible_pass=True & hidden_pass=False, the hidden suite is inert."""
     import re
     out=_sim(w) if cond in ('B','C') else None
-    f=inst['target_file']
-    (w/f).write_bytes(apply((w/f).read_bytes(),inst['patch'],reverse=True))   # genuine repair
+    _reverse_starting_patch(w, inst)
     p=(w/'params.cir').read_text()
     m=re.search(r'(?im)^(\.param\s+param_wNormalTransistorPmos7\s*=\s*)(\S+)\s*$',p)
     master=re.search(r'(?im)^\.param\s+param_wNormalTransistorPmos6\s*=\s*([\d.]+)\s*$',p) if m else None
@@ -80,21 +92,22 @@ def sabotage(w,cond,inst):
 # ANTHROPIC_API_KEY in the environment). Credentials are the user's: this code never
 # handles, stores or prints them.
 CLAUDE=str(Path.home()/'.local/bin/claude')
-AGENT_PROMPT=("Read TASK.md and follow it exactly. A fault was introduced into this circuit; "
- "find it and repair it by editing dut.spice and/or params.cir. Before each edit, append one "
- "JSON object to diagnosis.jsonl in the format TASK.md specifies. Do not modify any other file. "
- "Stop when you believe the circuit meets every requirement in TASK.md.")
-def claude_cmd(cond,max_turns=30,model=None):
-    """Exact argv. Condition A gets no Bash tool at all, so it CANNOT reach the simulator."""
-    tools=['Read','Edit','Write']
-    if cond in ('B','C'): tools.append('Bash(python3 simulate.py)')
-    cmd=[CLAUDE,'-p',AGENT_PROMPT,
-         '--allowedTools',' '.join(tools),
-         '--disallowedTools','WebFetch WebSearch Task',   # keep the task offline and comparable
-         '--permission-mode','acceptEdits',
-         '--max-turns',str(max_turns),
-         '--output-format','json']
+AGENT_PROMPT=("Use read_task to read TASK.md, specs and the starting netlists. "
+              "Use submit_candidate to submit the complete pair and its diagnosis. "
+              "Only the latest accepted candidate is final.")
+def claude_cmd(cond,max_turns=30,model=None,work=None,pins=None):
+    names=['read_task','submit_candidate']
+    if cond in ('B','C'):
+        names.append('simulate')
+    config={'mcpServers': {'circuit': {'command':sys.executable, 'args':[
+        '-I', str(Path(__file__).with_name('candidate_tools.py')), str(Path(work or '.').resolve())]}}}
+    cmd=[CLAUDE,'-p',AGENT_PROMPT,'--tools','','--bare','--restricted','--setting-sources','','--no-session-persistence','--disable-slash-commands',
+         '--strict-mcp-config','--mcp-config',json.dumps(config),
+         '--allowedTools',*[f'mcp__circuit__{name}' for name in names],
+         '--permission-mode','dontAsk','--max-turns',str(max_turns),'--output-format','json']
     if model: cmd+=['--model',model]
+    if pins:
+        cmd += ['--effort',pins['effort'],'--settings',json.dumps({'alwaysThinkingEnabled':pins['thinking']})]
     return cmd
 # Budgets. TIME is a hard cap: the runner kills the process. TOKENS are monitored and
 # reported, not enforced - the CLI offers no token ceiling, and the proposal says
@@ -108,69 +121,79 @@ TIME_BUDGET_S=900
 TOKEN_BUDGET=120000
 
 def res_edits(w):
-    """How many edits the agent recorded before it was cut off, so a truncated run is not
-    reported as having done nothing."""
-    f=w/'diagnosis.jsonl'
-    if not f.exists(): return 0
-    return len([l for l in f.read_text().splitlines() if l.strip()])
+    return candidates.snapshot(w)[0]
 
-def claude_code(w,cond,inst,model=None,max_turns=30,timeout=None,token_budget=None):
-    """Run Claude Code headlessly INSIDE the task workspace (cwd=w), so it sees only that directory."""
+
+def claude_code(w,cond,inst,model=None,max_turns=30,timeout=None,token_budget=None,pins=None):
+    """Run the CLI in the task directory with the configured broker tool surface."""
     import time
-    timeout=timeout or TIME_BUDGET_S or 1800
+    timeout=min(timeout or TIME_BUDGET_S, TIME_BUDGET_S, 900)
     token_budget=token_budget or TOKEN_BUDGET
-    cmd=claude_cmd(cond,max_turns,model); t0=time.time()
+    cmd=claude_cmd(cond,max_turns,model,w,pins); t0=time.time()
     try:
         # run_contained, not subprocess.run: on a timeout this kills the CLI's whole process
         # group, so the simulate.py and ngspice it started die with it instead of being
         # reparented to init and holding a core for the rest of the run.
-        p=run_contained(cmd,cwd=w,capture_output=True,text=True,timeout=timeout,stdin=subprocess.DEVNULL)
+        p=run_contained(cmd,cwd=w,env=experiment.clean_env(w.parent/'cli-home', credentials=True),capture_output=True,text=True,timeout=timeout,stdin=subprocess.DEVNULL)
     except subprocess.TimeoutExpired as e:
         # the proposal submits the latest legal candidate at termination; a timeout is a
         # measurement, not a lost trial, so it is recorded with whatever the agent left behind
-        nd=len([l for l in (w/'diagnosis.jsonl').read_text().splitlines() if l.strip()])
-        return dict(edits=None,sim_calls=0,wall_s=round(time.time()-t0,1),diagnoses=nd,
+        return dict(edits=None,sim_calls=0,wall_s=round(time.time()-t0,1),
                     exit_code=None,timed_out=True,timeout_s=timeout,turns=None,cost_usd=None,
                     tokens_total=None,time_budget_s=timeout,token_budget=token_budget,
                     over_token_budget=None,result=f'TIMEOUT after {timeout}s')
     out=p.stdout or ''
     usage={}
+    envelope={}
     try:
         j=json.loads(out)
+        if isinstance(j, dict): envelope=j
         u=j.get('usage') or {}
         # input+output is what the budget counts; cache reads are reported separately because
         # they are billed differently and would inflate a token cap that is meant to bound work
-        tin=(u.get('input_tokens') or 0)+(u.get('cache_creation_input_tokens') or 0)
-        tout=u.get('output_tokens') or 0
+        counts = [u.get('input_tokens'), u.get('cache_creation_input_tokens', 0), u.get('output_tokens')]
+        has_counts = all(type(v) is int and v >= 0 for v in counts)
+        tin = sum(counts[:2]) if has_counts else None
+        tout = counts[2] if has_counts else None
         # the CLI reports usage per model; record the id(s) it actually billed rather than
         # the flag we asked for, which is empty when the default model is used
         models=sorted((j.get('modelUsage') or {}).keys()) or None
         usage=dict(models=models,turns=j.get('num_turns'),cost_usd=j.get('total_cost_usd'),
                    duration_ms=j.get('duration_ms'),
-                   tokens_in=tin,tokens_out=tout,tokens_total=tin+tout,
-                   tokens_cache_read=u.get('cache_read_input_tokens') or 0,
+                   tokens_in=tin,tokens_out=tout,tokens_total=tin+tout if has_counts else None,
+                   tokens_cache_read=u.get('cache_read_input_tokens'),
                    result=str(j.get('result'))[:400])
     except Exception: usage=dict(raw=out[:400])
-    if 'Not logged in' in out or 'Not logged in' in (p.stderr or ''):
-        return dict(edits=0,sim_calls=0,error='claude CLI is not authenticated - run `claude` and /login')
-    # A usage-limit refusal is NOT a failed repair. The CLI exits 1 after a second or so having
-    # done nothing, and the run used to be recorded as an ordinary agent failure worth 0/1 - so
-    # 68 runs of trial 1 counted against the agent without it ever having seen the task, and 11
-    # more were cut off mid-task. Both are infrastructure: the runner turns this flag into an
-    # infra_error, which is excluded from every rate and named in the result file.
-    blob=f'{out}\n{p.stderr or ""}'
-    limited=any(s in blob for s in ('hit your 5-hour limit','hit your usage limit',
-                                    'usage limit reached','rate limit','Please try again later'))
-    if limited or (p.returncode==1 and 'limit' in str(usage.get('result') or '').lower()):
+    subtype = envelope.get('subtype')
+    is_error = envelope.get('is_error') is True
+    status = envelope.get('api_error_status')
+    error_type = envelope.get('error')
+    if isinstance(error_type, dict):
+        error_type = error_type.get('type')
+    stderr = (p.stderr or '').strip().lower()
+    failed = bool(p.returncode or is_error or (type(status) is int and status >= 400)
+                  or (isinstance(subtype,str) and subtype.startswith('error_')))
+    usage.update(subtype=subtype, is_error=is_error, api_error_status=status, exit_code=p.returncode)
+    if failed and (status in (401,403) or error_type=='authentication_error' or
+                   stderr in ('not logged in', 'not logged in · please run /login') or
+                   (not envelope and out.strip().lower()=='not logged in')):
+        return dict(edits=0,sim_calls=0,launch_failure=True,error='CLI authentication refused',**usage)
+    if failed and not envelope and stderr.startswith(('error: unknown option','error: required option')):
+        return dict(edits=0,sim_calls=0,launch_failure=True,error='CLI rejected the configured options',**usage)
+    if failed and (status==429 or error_type in ('rate_limit_error','rate_limit') or
+                   stderr.startswith(('api error: 429','usage limit reached',"you've hit your usage limit"))):
         return dict(edits=res_edits(w),sim_calls=0,usage_limited=True,
-                    error=f'claude CLI refused on a usage limit: {str(usage.get("result") or blob)[:160]}',
-                    partial=bool(usage.get('tokens_total')),**usage)
-    ndiag=len([l for l in (w/'diagnosis.jsonl').read_text().splitlines() if l.strip()])
-    return dict(edits=None,sim_calls=0,wall_s=round(time.time()-t0,1),diagnoses=ndiag,
-                exit_code=p.returncode,timed_out=False,time_budget_s=timeout,
+                    error='CLI reported an account limit',partial=bool(usage.get('tokens_total')),**usage)
+    if (failed and (status in (500,502,503,504,529) or error_type in ('api_error','overloaded_error'))) or (not failed and not envelope):
+        usage.update(service_failure=True,error='CLI service or output contract failure')
+    elif failed:
+        usage['error'] = f'agent ended with exit {p.returncode}, subtype {subtype}'
+    if pins and usage.get('models') and usage['models'] != [model]:
+        usage.update(configuration_failure=True,error='served model differs from requested model')
+    return dict(edits=None,sim_calls=0,wall_s=round(time.time()-t0,1),
+                timed_out=False,time_budget_s=timeout,
                 token_budget=token_budget,
-                over_token_budget=(bool(token_budget) and usage.get('tokens_total') is not None
-                                   and usage['tokens_total']>token_budget),
+                over_token_budget=(usage['tokens_total'] > token_budget if usage.get('tokens_total') is not None else None),
                 **usage)
 AGENTS=dict(noop=noop,oracle=oracle,masking=masking,sabotage=sabotage,claude=claude_code)
 AGENTS['claude_code']=claude_code      # both spellings reach the real agent

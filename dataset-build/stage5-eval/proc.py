@@ -15,26 +15,36 @@ in the agent's own group, so that killing a timed-out agent kills them with it.
 import os,signal,subprocess
 
 def _killtree(p):
-    try: pg=os.getpgid(p.pid)
-    except (ProcessLookupError,PermissionError): return
-    for sig in (signal.SIGTERM,signal.SIGKILL):
-        try: os.killpg(pg,sig)
-        except (ProcessLookupError,PermissionError): return
+    pg = p.pid  # start_new_session sets the group ID, even if its leader exits first.
+    try:
+        os.killpg(pg, signal.SIGTERM)
         try:
-            p.wait(timeout=10); return
-        except subprocess.TimeoutExpired: continue
+            p.wait(timeout=2)
+        except subprocess.TimeoutExpired:
+            pass
+        # A terminated leader can leave a simulator or tool server in the group.
+        os.killpg(pg, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
 
 def run_contained(cmd,timeout=None,capture_output=False,text=False,**kw):
     """subprocess.run's contract, minus the orphans. Re-raises TimeoutExpired as run() does,
     so callers that already handle a timeout need no change."""
     if capture_output:
         kw.setdefault('stdout',subprocess.PIPE); kw.setdefault('stderr',subprocess.PIPE)
+    data=kw.pop('input',None)
+    if data is not None:
+        if 'stdin' in kw:
+            raise ValueError('input and stdin are mutually exclusive')
+        kw['stdin']=subprocess.PIPE
     p=subprocess.Popen(cmd,start_new_session=True,text=text,**kw)
     try:
-        out,err=p.communicate(timeout=timeout)
-    except subprocess.TimeoutExpired:
+        out,err=p.communicate(timeout=timeout,**({'input':data} if data is not None else {}))
+    except BaseException:
         _killtree(p)
         try: p.communicate(timeout=30)
         except Exception: pass
         raise
+    else:
+        _killtree(p)
     return subprocess.CompletedProcess(cmd,p.returncode,out,err)
