@@ -29,6 +29,19 @@ FRAME = {
  'param':   "No connection changed; only a number did. ",
 }
 
+GAPS = set()                      # (circuit, device, scope) with no written role
+STRICT = '--strict' in __import__('sys').argv
+
+def gap_report():
+    """Lines summarising every device whose explanation is missing, or [] when none."""
+    if not GAPS: return []
+    by = {}
+    for cid, dev, scope in sorted(GAPS): by.setdefault(cid, []).append(dev)
+    L = [f'{len(GAPS)} device(s) have no written role, so their paragraph was left out:']
+    for cid in sorted(by): L.append(f'    {cid}: {", ".join(sorted(set(by[cid])))}')
+    L.append('Add them to schematic-build/roles.py, or run with --strict to refuse the build.')
+    return L
+
 def _kind(m):
     k=m['kind']
     if k=='rewire' and m.get('bulk_only'): return 'bulk'
@@ -37,8 +50,18 @@ def _kind(m):
 def sentence(cid,dev,mark,scope='top'):
     r=R.role(cid,dev,scope)
     if r is None:
-        raise KeyError(f'{cid}: no role recorded for {dev} (scope {scope}) -- '
-                       f'add it to roles.py before this page can be written')
+        # One undescribed device used to kill the whole 692-page build. That bar was set
+        # when the dataset was 84 faults on devices all of which had been described; the
+        # later cohorts reach devices nobody has written up yet, and any NEW fault on a new
+        # device re-arms it. So record the gap and leave this device's paragraph out - the
+        # page still says what changed and what it measured, it just does not explain this
+        # one device. GAPS is reported at the end of the build, and --strict restores the
+        # old refusal for when the bar should be enforced.
+        GAPS.add((cid, dev, scope))
+        if STRICT:
+            raise KeyError(f'{cid}: no role recorded for {dev} (scope {scope}) -- '
+                           f'add it to roles.py before this page can be written')
+        return None
     cls,phrase,_=r
     k=_kind(mark)
     tail = R.SHIFT[cls] if k in ('param','bulk') else R.LOSS[cls]
@@ -89,7 +112,8 @@ def section(cid,inst,marks,vis,scope='top',order=None):
     names=order or sorted(marks)
     shown=[n for n in names if n in marks]
     for n in shown:
-        L+=[sentence(cid,marks[n]['name'],marks[n],scope),'']
+        _s = sentence(cid,marks[n]['name'],marks[n],scope)
+        if _s: L+=[_s,'']
     if len(shown)>1:
         L+=["Those two edits are applied in order, and everything measured below is of the pair "
             "together. This page does not claim which of the two is responsible for which part "

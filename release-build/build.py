@@ -940,4 +940,15 @@ def main():
     print('  '+r.stdout.strip().replace('\n','\n  '))
     if r.returncode: print(r.stderr); raise SystemExit('schematics did not verify')
     print(f'\n{len(allrows)} instances written to {OUT}')
+    # A page may omit one device's explanation when no role has been written for it. That
+    # is recorded, never silent: say so here, and leave the list in the release so a reader
+    # of the dataset sees the same gap we do.
+    import why as _why
+    gaps = _why.gap_report()
+    if gaps:
+        print('\n  EXPLANATION GAPS')
+        for line in gaps: print('  ' + line)
+        (OUT/'EXPLANATION-GAPS.txt').write_text('\n'.join(gaps) + '\n')
+    else:
+        print('  every device a fault touches has a written role')
 if __name__=='__main__': main()
