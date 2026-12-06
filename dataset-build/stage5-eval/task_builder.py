@@ -132,12 +132,17 @@ def _leak_check(w,instance=None,circuit=None):
         # whole-line comparison: "...Pmos6=1" is a PREFIX of the faulty "...Pmos6=10", so a
         # substring test false-positives on every parameter fault.
         pat=instance['patch']
-        # A deletion's old_line is TWO lines (the anchor neighbour plus the doomed line), so
-        # comparing it whole against single stripped lines could never match and the assertion
-        # below was unconditionally true - the answer-leak guard was off for every rebuilt
-        # instance. Compare line by line instead.
+        # A deletion's old_line is TWO lines (the doomed line plus a surviving neighbour used
+        # as the anchor), so comparing it whole against single stripped lines could never match
+        # and the guard was off for every rebuilt instance. Compare line by line instead - but
+        # the answer is only what the fault REMOVED, which is old_line minus new_line. The
+        # anchor survives into the delivered netlist on purpose; flagging it is a false alarm.
         parts=pat['parts'] if pat.get('kind')=='chain' else [pat]
-        answers=[ln.strip() for q in parts for ln in q['old_line'].splitlines() if ln.strip()]
+        answers=[]
+        for q in parts:
+            kept={ln.strip() for ln in (q.get('new_line') or '').splitlines() if ln.strip()}
+            answers+=[ln.strip() for ln in q['old_line'].splitlines()
+                      if ln.strip() and ln.strip() not in kept]
         for p,t in blobs.items():
             lines=[ln.strip() for ln in t.splitlines()]
             for answer in answers:
