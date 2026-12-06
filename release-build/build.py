@@ -201,7 +201,9 @@ def build_circuit(cid,man):
     else: plots.metric_bars(cdir/'images/response.png',vis,refmet,None,
                             title=f'{cid} — reference metrics (DC-only circuit, no AC sweep)',sub=sub)
     rows=[]
-    for inst in circ.instances():
+    # ONE dataset: every cohort, not just the frozen 'blatant' default. The files stay apart
+    # on disk because each records a different generation run; what ships is their union.
+    for inst in circ.instances(source='all'):
         rows.append(build_fault(cid,circ,inst,dut,par,devs,nets,ports,dev_names,vis,refac,refmet,cdir))
     write_circuit_readme(cid,circ,spec,devs,nets,ports,subs,rows,cdir,man,bool(refac))
     return rows
@@ -350,7 +352,7 @@ def write_circuit_readme(cid,circ,spec,devs,nets,ports,subs,rows,cdir,man,has_ac
     cm=(man['circuits'].get(cid) or {})
     kept=len(rows)
     L=[f"# {cid}",'',
-       f"**Family** {spec['family'].replace('_',' ')} | **split** {spec['split']} | "
+       f"**Family** {spec['family'].replace('_',' ')} | "
        f"**PDK** {spec['pdk']} | **simulator** {spec['simulator']}",'',
        '## Where this circuit comes from','',
        '| | |','|---|---|']
@@ -447,9 +449,9 @@ def describe(cid,spec,devs,subs):
     extra=''
     if subs and any(subs[s][1] for s in subs):
         s=next(iter(subs))
-        extra=(f" This circuit instantiates `{s}` as a block; a fault inside that block is "
-               f"literally the same netlist as the standalone op-amp task, which is why the two "
-               f"are pinned to the same side of the development/held-out split.")
+        extra=(f" This circuit instantiates `{s}` as a block, so a fault inside that block is "
+               f"literally the same netlist as the standalone op-amp task; the two are not "
+               f"independent designs.")
     return base+extra
 
 VERIFY='''#!/usr/bin/env python3
@@ -534,7 +536,6 @@ def write_top(man,allrows):
        '| | |','|---|---|',
        f"| circuits | {t['circuits']} |",
        f"| fault instances | {t['instances']} |",
-       f"| split | {t['by_split']['development']} development / {t['by_split']['held_out']} held-out |",
        f"| by category | "+', '.join(f"{k} {v}" for k,v in sorted(t['by_category'].items()))+' |',
        f"| by how it was made | "+', '.join(f"{k} {v}" for k,v in sorted(t['by_method'].items()))+' |',
        f"| by difficulty | "+', '.join(f"{k} {v}" for k,v in sorted(t['by_difficulty'].items()))+' |',
@@ -621,36 +622,23 @@ def write_top(man,allrows):
     L=['# The circuits','',
        'Ten analog circuits across four families. Each passed every specification at all nine '
        'supply/temperature points before any fault was injected.','',
-       '| circuit | family | split | devices | faults | what it is |','|---|---|---|---|---|---|']
+       '| circuit | family | devices | faults | what it is |','|---|---|---|---|---|']
     for cid in sorted({r['circuit'] for r in allrows}):
         c=Circuit(cid); s=c.spec
         d,n,_=netlist.parse((c.ref/'dut.spice').read_text())
         k=len([r for r in allrows if r['circuit']==cid])
         one=DESCRIBE.get(s['family'],'').split('.')[0]+'.'
-        L.append(f"| [`{cid}`](circuits/{cid}/) | {s['family'].replace('_',' ')} | {s['split']} | "
+        L.append(f"| [`{cid}`](circuits/{cid}/) | {s['family'].replace('_',' ')} | "
                  f"{len(d)} | {k} | {one} |")
-    import collections
-    ns=collections.Counter(Circuit(c).spec['split'] for c in sorted({r['circuit'] for r in allrows}))
-    ni=collections.Counter(Circuit(r['circuit']).spec['split'] for r in allrows)
-    nh=collections.Counter(Circuit(r['circuit']).spec['split'] for r in allrows
-                           if r.get('difficulty')=='hard')
-    L+=['','## Why the split is drawn where it is','',
-        f"**{ns['development']} designs ({ni['development']} faults) development, "
-        f"{ns['held_out']} designs ({ni['held_out']} faults) held out.** Results are reported on "
-        'the held-out side; the development side is what prompts, budgets and tolerance bands '
-        'were tuned against. Keeping the reported side the larger one is why it is split this '
-        'way round.','',
-        f"The hard tier is split {nh['development']} development / {nh['held_out']} held out. "
-        'That is deliberate: a feedback condition can only show its worth on a task that is not '
-        'trivially solvable, so the harder instances belong on the side that gets measured.','',
-        'Circuits that share a netlist cannot sit on opposite sides of the line, or the held-out '
-        'set would not be held out:','',
-        '- `filter_F1` embeds two copies of `lb_opamp_1_1`; all are **development**.',
-        '- `filter_F2` embeds three copies of `lb_opamp_43_9`; all are **held-out**.',
+    # No development/held-out section: this release is ONE dataset. The per-circuit split is
+    # still recorded in each circuit's spec.json for anyone reproducing the earlier two-sided
+    # evaluation, but the dataset shipped here is not divided.
+    L+=['','## Shared sub-circuits','',
+        'Some circuits embed others, so they are not independent designs:','',
+        '- `filter_F1` embeds two copies of `lb_opamp_1_1`.',
+        '- `filter_F2` embeds three copies of `lb_opamp_43_9`.',
         '- `lb_opamp_1_1` (3 nfet / 5 pfet) and `lb_opamp_8_7` (5 nfet / 3 pfet) are exact '
-        'complementary duals, checked by device census; both are **development**.','',
-        'No group straddles the split. The split was redrawn on 30 November 2026, before any '
-        'held-out run; `dataset-build/stage4-faults/circuits.py` records what moved and why.','']
+        'complementary duals, checked by device census.','']
     (OUT/'CIRCUITS.md').write_text('\n'.join(L))
     return ops,cat
 

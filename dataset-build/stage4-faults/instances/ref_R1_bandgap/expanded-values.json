@@ -1,0 +1,872 @@
+{
+ "circuit_id": "ref_R1_bandgap",
+ "family": "voltage_reference",
+ "split": "held_out",
+ "provenance": {
+  "dataset": "project-authored",
+  "design_basis": "bandgap voltage reference, corrected from the Sizing Suite sky130_bgr topology"
+ },
+ "simulator": "ngspice 45.2",
+ "pdk": "pinned SKY130 open_pdks 54435919",
+ "visible_specs": {
+  "vref_V": {
+   "op": "between",
+   "lo": 1.1,
+   "hi": 1.22,
+   "analysis": "DC operating point",
+   "provenance": "project-defined",
+   "basis": "stage-3 frozen band; verified 1.1513-1.1664 V"
+  },
+  "iq_A": {
+   "op": "between",
+   "lo": 2e-05,
+   "hi": 8e-05,
+   "analysis": "DC operating point",
+   "provenance": "project-defined",
+   "basis": "stage-3 verified 40.5-41.6 uA; 2x margin either side"
+  }
+ },
+ "conditions": {
+  "supply_V": [
+   1.8,
+   1.89,
+   1.98
+  ],
+  "temperature_C": [
+   -40,
+   27,
+   125
+  ],
+  "corner": "tt"
+ },
+ "cohort": "expanded-values-2026-12-05",
+ "reference_sha256": {
+  "dut": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+  "params": "30a8c41f4914cafa46767ee36463d742f2751ed7d8d7be8e42464f21685b9738"
+ },
+ "instances": [
+  {
+   "name": "vs-decade_up-xmp1.w",
+   "candidate": "c-5001",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "dut.spice",
+   "target": "xmp1.w",
+   "status": "rejected",
+   "reason": "does not simulate: exit 1 could not find a valid modelname;     Simulation interrupted due to error!; Error: incomplete or empty "
+  },
+  {
+   "name": "vs-transpose_0-xmp1.w",
+   "candidate": "c-5002",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "dut.spice",
+   "target": "xmp1.w",
+   "status": "rejected",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.6715734,
+    "iq_A": 9.89617e-07
+   },
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 1901,
+    "target": "xmp1.w",
+    "old_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=4 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "b96e8719efdb748968d7976860b8caf62a8aa38d78d02e325d369c4c4672f6ef"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-5002",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "reason": "duplicate of an existing instance"
+  },
+  {
+   "name": "vs-decade_up-xmp1.l",
+   "candidate": "c-5003",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "dut.spice",
+   "target": "xmp1.l",
+   "status": "rejected",
+   "reason": "does not simulate: exit 1 could not find a valid modelname;     Simulation interrupted due to error!; Error: incomplete or empty "
+  },
+  {
+   "name": "vs-transpose_0-xmp1.l",
+   "candidate": "c-5004",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "dut.spice",
+   "target": "xmp1.l",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.6785528,
+    "iq_A": 1.24392e-06
+   },
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 1903,
+    "target": "xmp1.l",
+    "old_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=61 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "6f439c6b815f3f989913b4f43aaf16fdae4c0f01745dcc65e94a5ec9269caa30"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-5004",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "vs-decade_up-xmp1.m",
+   "candidate": "c-5005",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "dut.spice",
+   "target": "xmp1.m",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.741763,
+    "iq_A": 0.000459941
+   },
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 1904,
+    "target": "xmp1.m",
+    "old_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=40\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "9e40bdcf19b45fd42e7478f0390d77cd363ff01dd6767eb51cb0e9ffa98c9707"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-5005",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "vs-decade_down-xmp1.w",
+   "candidate": "c-5006",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "dut.spice",
+   "target": "xmp1.w",
+   "status": "rejected",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.6715734,
+    "iq_A": 9.89617e-07
+   },
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 1905,
+    "target": "xmp1.w",
+    "old_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=4 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "b96e8719efdb748968d7976860b8caf62a8aa38d78d02e325d369c4c4672f6ef"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-5006",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "reason": "duplicate of an existing instance"
+  },
+  {
+   "name": "vs-transpose_0-xmp2.w",
+   "candidate": "c-5007",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "dut.spice",
+   "target": "xmp2.w",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.810403,
+    "iq_A": 0.000155885
+   },
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 1906,
+    "target": "xmp2.w",
+    "old_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=4 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "662ddf6c62131549e6309579266d71e6c83351487b0039e07239a18e9de48967"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-5007",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "vs-transpose_0-xmp2.l",
+   "candidate": "c-5008",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "dut.spice",
+   "target": "xmp2.l",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.793059,
+    "iq_A": 0.000143432
+   },
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 1908,
+    "target": "xmp2.l",
+    "old_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=61 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "99f24b8267ae24c82b3c8659a943b3965151c1088a384d44b8736afaf547eb45"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-5008",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "vs-decade_up-xmp2.w",
+   "candidate": "c-5009",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "dut.spice",
+   "target": "xmp2.w",
+   "status": "rejected",
+   "reason": "does not simulate: exit 1 could not find a valid modelname;     Simulation interrupted due to error!; Error: incomplete or empty "
+  },
+  {
+   "name": "vs-transpose_0-xmp3.w",
+   "candidate": "c-5010",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "dut.spice",
+   "target": "xmp3.w",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.7326067,
+    "iq_A": 2.93412e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 1911,
+    "target": "xmp3.w",
+    "old_line": "xmp3 net3 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp3 net3 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=4 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "fe6d81f6a0e22de84966f58d7a467e4d8463a53b40edb6e332e372590194d53b"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-5010",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "vs-decade_up-xmp2.l",
+   "candidate": "c-5011",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "dut.spice",
+   "target": "xmp2.l",
+   "status": "rejected",
+   "reason": "does not simulate: exit 1 could not find a valid modelname;     Simulation interrupted due to error!; Error: incomplete or empty "
+  },
+  {
+   "name": "vs-transpose_0-xmp3.l",
+   "candidate": "c-5012",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "dut.spice",
+   "target": "xmp3.l",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.8209495,
+    "iq_A": 3.13935e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 1913,
+    "target": "xmp3.l",
+    "old_line": "xmp3 net3 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp3 net3 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=61 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "013110ba6917ba2d0c28978cf0e856266084b6fb0f1ca805112e5ec4451e191a"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-5012",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "vs-decade_up-xmp2.m",
+   "candidate": "c-5013",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "dut.spice",
+   "target": "xmp2.m",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.649933,
+    "iq_A": 2.8362e-06
+   },
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 1914,
+    "target": "xmp2.m",
+    "old_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=40\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "9047d1c608155ee11ae8512dad6a521e85e7ef37fa3bbe8a2f870476d2347293"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-5013",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "vs-decade_down-xmp2.w",
+   "candidate": "c-5014",
+   "category": "parameter",
+   "generation_method": "value_shape",
+   "target_file": "dut.spice",
+   "target": "xmp2.w",
+   "status": "rejected",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.810403,
+    "iq_A": 0.000155885
+   },
+   "patch": {
+    "version": 1,
+    "category": "parameter",
+    "seed": 1915,
+    "target": "xmp2.w",
+    "old_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=4 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "662ddf6c62131549e6309579266d71e6c83351487b0039e07239a18e9de48967"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-5014",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "reason": "duplicate of an existing instance"
+  }
+ ]
+}
