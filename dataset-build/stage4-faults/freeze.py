@@ -16,13 +16,7 @@ import sys,json,os,hashlib,collections
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 def sha_file(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def difficulty(i):
-    f=i.get('failing_specs') or []; m=i.get('metrics_nominal') or {}
-    g=m.get('gain_dB')
-    if g is not None and g<0: return 'easy'
-    n_spec=len(f)
-    if n_spec<=1: return 'hard'
-    return 'easy' if n_spec>=4 else 'medium'
+from difficulty import difficulty   # one definition, shared with release-build
 man={'generated':'2026-11-28','circuits':{},'totals':{}}
 cat=collections.Counter(); meth=collections.Counter(); spl=collections.Counter()
 diff=collections.Counter(); fam=collections.defaultdict(set); tot=0; rej=collections.Counter()

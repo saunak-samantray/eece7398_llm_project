@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Assemble dataset-release/ from the frozen dataset. Reads only what is already on disk."""
 import json,re,sys,os,shutil,hashlib
+import sys as _sys; _sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1]/'dataset-build/stage4-faults'))
+from difficulty import difficulty as _difficulty   # same rule freeze.py writes
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 ROOT=next(d for d in HERE.parents if (d/'dataset-build').is_dir())
@@ -245,7 +247,7 @@ def build_fault(cid,circ,inst,dut,par,devs,nets,ports,dev_names,vis,refac,refmet
                    title=f'{name}: specs failing at each condition')
     write_fault_readme(cid,inst,kinds,hdev,hnet,vis,fdir,marks,scope)
     return dict(circuit=cid,name=name,category=inst['category'],method=inst['generation_method'],
-                difficulty=inst['difficulty'],n_faults=inst.get('n_faults',1),
+                difficulty=inst.get('difficulty') or _difficulty(inst),n_faults=inst.get('n_faults',1),
                 operators=kinds,targets=[p['target'] for p in parts_of(patch)],
                 # the proposal lists the generator seed among the fields each instance stores;
                 # a chained fault carries one per link, so this is always a list
@@ -282,7 +284,7 @@ def _params_from_text(text):
 def write_fault_readme(cid,inst,kinds,hdev,hnet,vis,fdir,marks=None,scope='top'):
     p=inst['patch']; parts=parts_of(p); g=inst.get('grid') or {}
     L=[f"# {inst['name']}",'',
-       f"**Circuit** `{cid}` | **category** {inst['category']} | **difficulty** {inst['difficulty']} "
+       f"**Circuit** `{cid}` | **category** {inst['category']} | **difficulty** {inst.get('difficulty') or _difficulty(inst)} "
        f"| **made by** {inst['generation_method']} | **faults in this instance** {inst.get('n_faults',1)}",'',
        '## What is broken','']
     for i,(q,k) in enumerate(zip(parts,kinds),1):
