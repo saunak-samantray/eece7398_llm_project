@@ -124,6 +124,49 @@ tail = (r.stdout or r.stderr).strip().splitlines()
 print(f'  patch re-apply / reverse / re-grade : {tail[-1].strip() if tail else "no output"}')
 if r.returncode != 0: bad('DATASET', 'dataset_check.py reported problems')
 
+
+# ---- fields a consumer hard-subscripts must exist on every instance it will see ----
+# Two landmines came from this in one night: build.py read inst['difficulty'] (absent on
+# 608 of 692) and g['conditions_failing'] (absent on 5 of 6 cohorts). Both only showed up
+# as a crash, and one of them was armed to run unattended. Enumerate instead of waiting.
+CONSUMERS = {
+    'release-build/build.py': ('inst', 'g'),
+}
+for rel, varnames in CONSUMERS.items():
+    src = (ROOT/rel)
+    if not src.is_file(): continue
+    tree = ast.parse(src.read_text())
+    guarded = set()
+    for n in ast.walk(tree):          # inst.get('x') is fine; inst['x'] unguarded is the risk
+        if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+                and n.func.attr == 'get' and n.args and isinstance(n.args[0], ast.Constant)):
+            guarded.add(n.args[0].value)
+        # ... and so is a membership test: if 'x' in g: g['x']
+        if isinstance(n, ast.Compare) and isinstance(n.left, ast.Constant) \
+                and any(isinstance(o, ast.In) for o in n.ops):
+            guarded.add(n.left.value)
+    need = {v: set() for v in varnames}
+    for n in ast.walk(tree):
+        if (isinstance(n, ast.Subscript) and isinstance(n.value, ast.Name)
+                and n.value.id in need and isinstance(n.slice, ast.Constant)
+                and isinstance(n.slice.value, str)):
+            need[n.value.id].add(n.slice.value)
+    missing = defaultdict(set)
+    for cid, p, i in retained():
+        for k in need.get('inst', set()):
+            if k not in i and k not in guarded: missing[p.name].add(f"inst['{k}']")
+        g = i.get('grid') or {}
+        for k in need.get('g', set()):
+            if g and k not in g and k not in guarded: missing[p.name].add(f"grid['{k}']")
+    print(f'\n  {rel} hard-subscripts: '
+          f"inst{sorted(need.get('inst', set()))} g{sorted(need.get('g', set()))}")
+    if missing:
+        for f in sorted(missing):
+            bad('CONSUMER', f'{rel} would crash on {f}: missing {sorted(missing[f])}')
+        print(f'    MISSING on {len(missing)} cohort file(s) - see problems below')
+    else:
+        print('    every subscripted field is present, or guarded with .get()')
+
 print()
 print('=' * 72)
 print('CODE - the bug shapes that actually occurred here')

@@ -281,6 +281,27 @@ def _params_from_text(text):
     try: return SCH.load_params(Path(p))
     finally: os.unlink(p)
 
+
+def grid_summary(g):
+    """(failing_points, total_points, fails_everywhere), or None when no grid was recorded.
+
+    Only instances.json stores these three as fields. The five cohorts added later keep the
+    raw per-point grid and no summary, and subtle/combined3 keep no grid at all - so reading
+    g['conditions_failing'] crashed the release build on the first expanded instance.
+    Deriving it reproduces the stored summary on all 84 instances that do record one.
+    """
+    c = (g or {}).get('conditions') or {}
+    if not c: return None
+    stored = (g or {}).get('conditions_failing')
+    if stored is not None:
+        # .get on all three, not a subscript behind one membership test: a reader (and
+        # audit/full_audit.py) can then see at a glance that nothing here can KeyError.
+        return stored, (g or {}).get('conditions_total'), (g or {}).get('fails_everywhere')
+    total = len(c)
+    failing = sum(1 for v in c.values()
+                  if (v or {}).get('failing') or not (v or {}).get('simulates', True))
+    return failing, total, failing == total
+
 def write_fault_readme(cid,inst,kinds,hdev,hnet,vis,fdir,marks=None,scope='top'):
     p=inst['patch']; parts=parts_of(p); g=inst.get('grid') or {}
     L=[f"# {inst['name']}",'',
@@ -315,10 +336,11 @@ def write_fault_readme(cid,inst,kinds,hdev,hnet,vis,fdir,marks=None,scope='top')
                  f"| {'**FAILS**' if bad else 'ok'} |")
     _fs=', '.join('`'+x+'`' for x in inst['failing_specs'])
     L+=['',f"Fails **{len(inst['failing_specs'])} of {len(vis)}** visible specs at nominal: {_fs}.",'']
-    if g:
-        L+=[f"Across the nine supply/temperature points it fails at **{g['conditions_failing']} of "
-            f"{g['conditions_total']}**"
-            +(" — it fails everywhere." if g['fails_everywhere'] else
+    _gs = grid_summary(g)
+    if _gs:
+        _fail, _tot, _everywhere = _gs
+        L+=[f"Across the {_tot} supply/temperature points it fails at **{_fail} of {_tot}**"
+            +(" — it fails everywhere." if _everywhere else
               " — so a check at nominal alone would not see it at every corner.")+'','![grid](images/grid.png)','']
     L+=['## Images','',
         '![schematic with the fault marked](images/schematic.svg)','',
