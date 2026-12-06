@@ -5,7 +5,10 @@ Three people run these commands on three machines. A mistake here does not fail 
 it fails on someone else's machine, hours later, after they have spent money. Two real
 ones were found by hand on 2026-12-06: --resume on a first command (nothing to resume
 from) and a smoke test sharing the real batch's archive directory (a fresh batch refuses
-a non-empty one). This checks for those and for the quieter class underneath them.
+a non-empty one). A third was found only after the handed-out commands had been read line
+by line: --resume into one output file with a different circuit, which runner.py refuses,
+and which this script's own earlier rule actively required. This checks for those and for
+the quieter class underneath them.
 
 The quiet one: the runner selects instances by filtering the circuit's list by name. A
 mistyped name matches nothing and is NOT an error - the batch is simply short, and the
@@ -88,16 +91,40 @@ for run_root in archives.get('smoke', ()):
             problems.append(f'the smoke test shares --run-root {run_root} with {out}; the real '
                             f'batch then refuses it as a non-empty archive')
 
-# the first command writing to a given output cannot resume - there is nothing to resume from
+# What --resume actually means, checked the way runner.py enforces it.
+#
+# This block used to require --resume on every command after the first one writing to a
+# given output, and that rule is what shipped a broken handoff: it is satisfied by a
+# command that --resumes a DIFFERENT circuit, which runner.py refuses outright. Line 545
+# compares the job list against the manifest written the first time and raises 'resume
+# schedule differs from the original manifest'; lines 549-551 raise 'resume output belongs
+# to a different schedule' on the journal. Every person's second command hit this.
+#
+# So the real rule is about the circuit, not the flag: one output file belongs to one job
+# list for its whole life.
 for out in {o for o, _, _ in firsts}:
     seq = [(c, r) for o2, c, r in firsts if o2 == out]
     if seq and seq[0][1]:
         problems.append(f'{out}: the first command ({seq[0][0]}) has --resume, but no schedule '
                         f'or journal exists yet')
+    base = seq[0][0] if seq else None
     for cid, res in seq[1:]:
-        if not res:
-            problems.append(f'{out}: {cid} has no --resume, so it refuses the archive the '
-                            f'earlier command already wrote into')
+        if cid != base:
+            problems.append(f'{out}: {cid} writes to the same output as {base}. runner.py:545 '
+                            f'compares the job list against the manifest and stops with "resume '
+                            f'schedule differs from the original manifest", with or without '
+                            f'--resume. Give each circuit its own --out and --run-root.')
+        elif not res:
+            problems.append(f'{out}: a second command for {cid} needs --resume, or the fresh-batch '
+                            f'check refuses the archive the earlier one already wrote into')
+
+# --instances filters by name across every circuit in --circuit, and names repeat between
+# circuits, so a combined command silently runs tasks nobody chose.
+for cid in commanded:
+    if ',' in cid:
+        problems.append(f'{cid}: several circuits in one --circuit. runner.py:471 filters '
+                        f'--instances by name alone across all of them, and names repeat '
+                        f'between circuits, so this adds tasks that are not in the sample.')
 
 for cid, names in sample.items():
     got = commanded.get(cid, set())
