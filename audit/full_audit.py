@@ -179,8 +179,15 @@ for rel, varnames in CONSUMERS.items():
 # frozen 84 kept theirs under cand-*/, which .gitignore treated as scratch, so a teammate
 # who cloned the repo got a dataset 84 tasks short and found out as a crash. It worked
 # perfectly on the machine that built it, which is exactly why nobody noticed.
-_tracked = set(subprocess.run(['git','ls-files'], cwd=ROOT,
-                              capture_output=True, text=True).stdout.splitlines())
+#
+# The question is "will a fresh clone have this file", and the answer is yes in two cases:
+# the file is already committed, or it is on disk and .gitignore does not exclude it, so the
+# commit that packages this build picks it up. Asking only about committed files would be
+# wrong in the one situation that matters - a build that has just produced NEW instances,
+# which are never committed yet at the moment the audit runs. That is not a dataset anyone
+# can use being broken; it is the check reading the clock wrong.
+_tracked = set(subprocess.run(['git','ls-files','--cached','--others','--exclude-standard'],
+                              cwd=ROOT, capture_output=True, text=True).stdout.splitlines())
 _absent, _n = [], 0
 for cid, p, i in retained():
     case = (i.get('case') or '').rstrip('/')
@@ -189,11 +196,11 @@ for cid, p, i in retained():
     _n += 1
     for f in ('dut.spice', 'params.cir'):
         if f'{case}/{f}' not in _tracked:
-            _absent.append(f'{cid}/{i["name"]}: {case}/{f} not in git')
+            _absent.append(f'{cid}/{i["name"]}: {case}/{f} missing or git-ignored')
 print(f'  usable from a fresh clone            : {_n - len({x.split(":")[0] for x in _absent})}/{_n}')
 if _absent:
-    bad('PORTABILITY', f'{len(_absent)} file(s) exist only on this machine, e.g. '
-                       f'{_absent[0]} - a fresh clone gets an incomplete dataset')
+    bad('PORTABILITY', f'{len(_absent)} file(s) will not reach a fresh clone, e.g. '
+                       f'{_absent[0]} - either absent or excluded by .gitignore')
 
 # ---- the handed-out sample must survive every rebuild ----
 # 76 tasks were sampled with seed 7 and the exact instance names were written into three
