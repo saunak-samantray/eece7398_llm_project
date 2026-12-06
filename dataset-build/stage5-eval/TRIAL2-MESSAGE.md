@@ -17,7 +17,7 @@ not about to hit the "it only works on the machine that built it" problem again.
 1. The nominal-point bug is gone. Nothing hardcodes a supply any more; each circuit
    works out its own nominal point from its own supply list. `lb_opamp_47_9` resolves
    to 1.89 V at 27 °C, `lb_opamp_43_9` to 1.8 V at 27 °C, which is what they should
-   be. The audit confirms the nominal point is present in the grid for all 623
+   be. The audit confirms the nominal point is present in the grid for all 711
    instances that record one. And the end-to-end proof: the oracle agent on
    `lb_opamp_47_9/fz5-parameter` under condition A now comes back
    `legal True, visible True, hidden True, VERIFIED True`. That is the full grading
