@@ -195,6 +195,23 @@ if _absent:
     bad('PORTABILITY', f'{len(_absent)} file(s) exist only on this machine, e.g. '
                        f'{_absent[0]} - a fresh clone gets an incomplete dataset')
 
+# ---- the handed-out sample must survive every rebuild ----
+# 76 tasks were sampled with seed 7 and the exact instance names were written into three
+# people's run commands. A rebuild that drops or renames one of them does not look broken
+# here - it looks broken on their machine, hours later, after they have spent tokens.
+_samp = ROOT/'dataset-build/stage5-eval/trial2-hard-sample.json'
+if _samp.is_file():
+    _want = json.loads(_samp.read_text())['sample']
+    _have = {(cid, i['name']) for cid, _p, i in retained()}
+    _lost = [f'{c}/{n}' for c, names in _want.items() for n in names if (c, n) not in _have]
+    _tot = sum(len(v) for v in _want.values())
+    print(f'  handed-out sample still present     : {_tot - len(_lost)}/{_tot}')
+    if _lost:
+        bad('SAMPLE', f'{len(_lost)} handed-out task(s) are gone from the dataset, e.g. '
+                      f'{_lost[0]} - the commands in TRIAL2-HANDOFF.md would fail')
+else:
+    bad('SAMPLE', 'trial2-hard-sample.json is missing - the handed-out task list is unverifiable')
+
 print()
 print('=' * 72)
 print('CODE - the bug shapes that actually occurred here')
