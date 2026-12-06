@@ -105,38 +105,53 @@ Every command below needs three things the runner now demands for a real-agent r
 
 Make them once:
 
-```bash
-mkdir -p /var/tmp/trial2-live /var/tmp/trial2-runs /var/tmp/trial2-smoke-live /var/tmp/trial2-smoke-runs
-```
+Each command below creates the directories it names, so there is nothing to make by
+hand. Every command has its own pair, so no two can tread on each other even when run
+on the same machine.
 
-You also need `ANTHROPIC_API_KEY` set. The runner builds a clean environment per task and
-passes only that key, so it does not use your personal Claude sign-in.
+Credentials: either your Claude Code sign-in or an API key works, and you do not need
+to buy credits. The runner builds a clean environment per task. If `ANTHROPIC_API_KEY`
+is set it passes only that key; if it is not, it exposes only the directory holding your
+sign-in, and nothing else of yours is reachable. Which route was used is recorded with
+every run as `auth`, because which account paid for a number is part of what produced
+it. (Before commit 987c410f the agent ran under `--bare`, which reads an API key and
+never a sign-in; that is why this used to say a key was required.)
 
 ### Person 1 — 27 tasks, 81 agent runs
 
 Smoke test first — one task, one condition:
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit bias_B1_beta_multiplier --instances df-XR0 --workers 1 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-smoke-live --run-root /var/tmp/trial2-smoke-runs --out smoke-p1.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit bias_B1_beta_multiplier --instances df-XR0 --workers 1 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-smoke-p1-live --run-root /var/tmp/trial2-smoke-p1-runs --out smoke-p1.json
 ```
 
-Then the real run, one command per circuit, IN ORDER. They share one output file and
-one archive directory, so run them one after another, never at the same time - the
-second one started would refuse with "another batch owns ...". The first command has no
-`--resume` because there is nothing yet to resume from; every later one needs it, or it
-refuses with "fresh batch requires unused output and archive paths". If a command is
-interrupted, add `--resume` to it and run it again.
+Then the real run, one command per circuit. Each has its own output file, its own
+archive directory and its own scratch directory, so none of them can collide. Run them
+one after another anyway: they would otherwise compete for the same cores and each
+would be slower than both run in sequence.
+
+Do NOT add `--resume` to these. `--resume` means "continue THIS command", and the
+runner enforces that by comparing the job list against the manifest it wrote the first
+time. A second circuit resumed into the first circuit's output file is a different job
+list, so it stops with `resume schedule differs from the original manifest`. The only
+correct use of `--resume` is re-running one of these commands unchanged after it was
+interrupted.
+
+Do NOT merge circuits into one command either. `--instances` filters by name only,
+across every circuit named in `--circuit`, and the names repeat between circuits — 9
+repeats inside Person 1's three circuits, 68 inside Person 2's, 60 inside Person 3's.
+Merging would silently add tasks nobody chose.
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit bias_B1_beta_multiplier --instances df-XR0,fl-XM1-lvt,mr-release-XM1-o2,mr-release-XM1-r1,mr-release-XM3-o1,rb4-struct-remove-diode-load,vs-decade_up-XM1.m,vs-decade_up-XM1.w,wr-gate-XMo2-sR --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p1.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit bias_B1_beta_multiplier --instances df-XR0,fl-XM1-lvt,mr-release-XM1-o2,mr-release-XM1-r1,mr-release-XM3-o1,rb4-struct-remove-diode-load,vs-decade_up-XM1.m,vs-decade_up-XM1.w,wr-gate-XMo2-sR --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-p1-bias_B1_beta_multiplier-live --run-root /var/tmp/trial2-p1-bias_B1_beta_multiplier-runs --out trial2-p1-bias_B1_beta_multiplier.json
 ```
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_43_9 --instances mr-diode-XNormalTransistorNmos10,mr-diode-XNormalTransistorPmos13,mr-diode-XNormalTransistorPmos19,sb1-subtle-1,sb11-subtle-2,sb2-subtle-1,sb3-subtle-1,wr-gate-XNormalTransistorNmos8-FirstStageYs,wr-rail-bulk-XNormalTransistorNmos12-sourcePmos --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p1.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_43_9 --instances mr-diode-XNormalTransistorNmos10,mr-diode-XNormalTransistorPmos13,mr-diode-XNormalTransistorPmos19,sb1-subtle-1,sb11-subtle-2,sb2-subtle-1,sb3-subtle-1,wr-gate-XNormalTransistorNmos8-FirstStageYs,wr-rail-bulk-XNormalTransistorNmos12-sourcePmos --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-p1-lb_opamp_43_9-live --run-root /var/tmp/trial2-p1-lb_opamp_43_9-runs --out trial2-p1-lb_opamp_43_9.json
 ```
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit ref_R1_bandgap --instances df-Xrb1,df-Xrb3,df-Xrb9,fl-xmp3-1v8,fz2-structural,np-xmp1,np-xmp2,np-xmp4,np-xmp6 --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p1.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit ref_R1_bandgap --instances df-Xrb1,df-Xrb3,df-Xrb9,fl-xmp3-1v8,fz2-structural,np-xmp1,np-xmp2,np-xmp4,np-xmp6 --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-p1-ref_R1_bandgap-live --run-root /var/tmp/trial2-p1-ref_R1_bandgap-runs --out trial2-p1-ref_R1_bandgap.json
 ```
 
 
@@ -145,26 +160,36 @@ cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A
 Smoke test first — one task, one condition:
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit filter_F1_sallen_key_lp4 --instances mr-diode-XNormalTransistorPmos8 --workers 1 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-smoke-live --run-root /var/tmp/trial2-smoke-runs --out smoke-p2.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit filter_F1_sallen_key_lp4 --instances mr-diode-XNormalTransistorPmos8 --workers 1 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-smoke-p2-live --run-root /var/tmp/trial2-smoke-p2-runs --out smoke-p2.json
 ```
 
-Then the real run, one command per circuit, IN ORDER. They share one output file and
-one archive directory, so run them one after another, never at the same time - the
-second one started would refuse with "another batch owns ...". The first command has no
-`--resume` because there is nothing yet to resume from; every later one needs it, or it
-refuses with "fresh batch requires unused output and archive paths". If a command is
-interrupted, add `--resume` to it and run it again.
+Then the real run, one command per circuit. Each has its own output file, its own
+archive directory and its own scratch directory, so none of them can collide. Run them
+one after another anyway: they would otherwise compete for the same cores and each
+would be slower than both run in sequence.
+
+Do NOT add `--resume` to these. `--resume` means "continue THIS command", and the
+runner enforces that by comparing the job list against the manifest it wrote the first
+time. A second circuit resumed into the first circuit's output file is a different job
+list, so it stops with `resume schedule differs from the original manifest`. The only
+correct use of `--resume` is re-running one of these commands unchanged after it was
+interrupted.
+
+Do NOT merge circuits into one command either. `--instances` filters by name only,
+across every circuit named in `--circuit`, and the names repeat between circuits — 9
+repeats inside Person 1's three circuits, 68 inside Person 2's, 60 inside Person 3's.
+Merging would silently add tasks nobody chose.
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit filter_F1_sallen_key_lp4 --instances mr-diode-XNormalTransistorPmos8,rb5-param-passive-cap,rb6-param-passive-res,sb1-subtle-1,sb2-subtle-1,sb3-subtle-1 --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p2.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit filter_F1_sallen_key_lp4 --instances mr-diode-XNormalTransistorPmos8,rb5-param-passive-cap,rb6-param-passive-res,sb1-subtle-1,sb2-subtle-1,sb3-subtle-1 --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-p2-filter_F1_sallen_key_lp4-live --run-root /var/tmp/trial2-p2-filter_F1_sallen_key_lp4-runs --out trial2-p2-filter_F1_sallen_key_lp4.json
 ```
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_1_1 --instances fz1-parameter,mr-diode-XNormalTransistorPmos8,mr-release-XDiodeTransistorNmos1-in1,mr-release-XDiodeTransistorPmos2-FirstStage-0025,mr-release-XDiodeTransistorPmos2-in1,mr-release-XDiodeTransistorPmos2-in2,vs-decade_down-odeTransistorNmos1-0034,vs-decade_up-odeTransistorPmos2-0040,vs-transpose_1-malTransistorNmos3 --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p2.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_1_1 --instances fz1-parameter,mr-diode-XNormalTransistorPmos8,mr-release-XDiodeTransistorNmos1-in1,mr-release-XDiodeTransistorPmos2-FirstStage-0025,mr-release-XDiodeTransistorPmos2-in1,mr-release-XDiodeTransistorPmos2-in2,vs-decade_down-odeTransistorNmos1-0034,vs-decade_up-odeTransistorPmos2-0040,vs-transpose_1-malTransistorNmos3 --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-p2-lb_opamp_1_1-live --run-root /var/tmp/trial2-p2-lb_opamp_1_1-runs --out trial2-p2-lb_opamp_1_1.json
 ```
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_47_9 --instances fz5-parameter,mr-diode-XNormalTransistorPmos23,sb2-subtle-1,sb5-subtle-3,sb6-subtle-2,sb7-subtle-3,vs-decade_up-odeTransistorNmos3,vs-transpose_0-odeTransistorNmos3,wr-gate-XNormalTransistorNmos9-inputVoltage --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p2.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_47_9 --instances fz5-parameter,mr-diode-XNormalTransistorPmos23,sb2-subtle-1,sb5-subtle-3,sb6-subtle-2,sb7-subtle-3,vs-decade_up-odeTransistorNmos3,vs-transpose_0-odeTransistorNmos3,wr-gate-XNormalTransistorNmos9-inputVoltage --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-p2-lb_opamp_47_9-live --run-root /var/tmp/trial2-p2-lb_opamp_47_9-runs --out trial2-p2-lb_opamp_47_9.json
 ```
 
 
@@ -176,30 +201,40 @@ cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A
 Smoke test first — one task, one condition:
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit filter_F2_tow_thomas --instances mr-release-XDiodeTransistorNmos1-FirstStage-0073 --workers 1 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-smoke-live --run-root /var/tmp/trial2-smoke-runs --out smoke-p3.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit filter_F2_tow_thomas --instances mr-release-XDiodeTransistorNmos1-FirstStage-0073 --workers 1 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-smoke-p3-live --run-root /var/tmp/trial2-smoke-p3-runs --out smoke-p3.json
 ```
 
-Then the real run, one command per circuit, IN ORDER. They share one output file and
-one archive directory, so run them one after another, never at the same time - the
-second one started would refuse with "another batch owns ...". The first command has no
-`--resume` because there is nothing yet to resume from; every later one needs it, or it
-refuses with "fresh batch requires unused output and archive paths". If a command is
-interrupted, add `--resume` to it and run it again.
+Then the real run, one command per circuit. Each has its own output file, its own
+archive directory and its own scratch directory, so none of them can collide. Run them
+one after another anyway: they would otherwise compete for the same cores and each
+would be slower than both run in sequence.
+
+Do NOT add `--resume` to these. `--resume` means "continue THIS command", and the
+runner enforces that by comparing the job list against the manifest it wrote the first
+time. A second circuit resumed into the first circuit's output file is a different job
+list, so it stops with `resume schedule differs from the original manifest`. The only
+correct use of `--resume` is re-running one of these commands unchanged after it was
+interrupted.
+
+Do NOT merge circuits into one command either. `--instances` filters by name only,
+across every circuit named in `--circuit`, and the names repeat between circuits — 9
+repeats inside Person 1's three circuits, 68 inside Person 2's, 60 inside Person 3's.
+Merging would silently add tasks nobody chose.
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit fan_smc --instances fz1-structural --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p3.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit fan_smc --instances fz1-structural --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-p3-fan_smc-live --run-root /var/tmp/trial2-p3-fan_smc-runs --out trial2-p3-fan_smc.json
 ```
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit filter_F2_tow_thomas --instances mr-release-XDiodeTransistorNmos1-FirstStage-0073,sb1-subtle-1,sb5-subtle-2,sb6-subtle-2,sb7-subtle-2,sb8-subtle-3 --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p3.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit filter_F2_tow_thomas --instances mr-release-XDiodeTransistorNmos1-FirstStage-0073,sb1-subtle-1,sb5-subtle-2,sb6-subtle-2,sb7-subtle-2,sb8-subtle-3 --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-p3-filter_F2_tow_thomas-live --run-root /var/tmp/trial2-p3-filter_F2_tow_thomas-runs --out trial2-p3-filter_F2_tow_thomas.json
 ```
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_33_7 --instances fz2-structural,fz5-connectivity,mr-diode-XNormalTransistorNmos12,mr-diode-XNormalTransistorNmos9,mr-diode-XNormalTransistorPmos16,po-hdr-simpletwostage-12,vs-transpose_0-odeTransistorNmos1-0047,wr-gate-XNormalTransistorNmos9-inputVoltage,wr-rail-bulk-XNormalTransistorNmos7-sourcePmos --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p3.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_33_7 --instances fz2-structural,fz5-connectivity,mr-diode-XNormalTransistorNmos12,mr-diode-XNormalTransistorNmos9,mr-diode-XNormalTransistorPmos16,po-hdr-simpletwostage-12,vs-transpose_0-odeTransistorNmos1-0047,wr-gate-XNormalTransistorNmos9-inputVoltage,wr-rail-bulk-XNormalTransistorNmos7-sourcePmos --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-p3-lb_opamp_33_7-live --run-root /var/tmp/trial2-p3-lb_opamp_33_7-runs --out trial2-p3-lb_opamp_33_7.json
 ```
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_8_7 --instances bmlit-DiodeTransistorNmos1-x1.6,fz1-parameter,fz5-connectivity,sb11-subtle-2,sb3-subtle-1,sb4-subtle-1,sb5-subtle-2,vs-decade_down-odeTransistorPmos2,vs-decade_up-odeTransistorNmos1-0032 --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p3.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_8_7 --instances bmlit-DiodeTransistorNmos1-x1.6,fz1-parameter,fz5-connectivity,sb11-subtle-2,sb3-subtle-1,sb4-subtle-1,sb5-subtle-2,vs-decade_down-odeTransistorPmos2,vs-decade_up-odeTransistorNmos1-0032 --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-p3-lb_opamp_8_7-live --run-root /var/tmp/trial2-p3-lb_opamp_8_7-runs --out trial2-p3-lb_opamp_8_7.json
 ```
 
 
@@ -215,16 +250,26 @@ cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A
   runner silently uses only the old development half and you will miss tasks.
 - `--faults all` — read all six task files per circuit, not just the original one.
   The default is `blatant`, which is only the 84 tasks trial 1 used.
-- `--workers 4` — four agents at once. Raise it only if your machine has lots of
-  cores and memory; the agents each start a simulator.
+- `--workers 4` — four agents at once. An agent spends nearly all of its time waiting
+  on the network rather than on your processor, so this costs far less than it looks;
+  on a 24-core machine 10 is comfortable. It does not affect any result.
 - `--grade-workers 4` — how many results may re-simulate at once. Grading is the
   slow part: the simulator runs on one core, and one full grading of the `fan_smc`
   circuit is about 46 minutes of processor time.
-- `--resume` — keep the rows already finished and run only what is missing. Safe to
-  re-run after a crash, a reboot, or a usage limit. A finished run is never repeated,
-  because repeating it would be the same measurement at double the cost.
-- `--out trial2-pN.json` — your own results file, so three people's results never
-  overwrite each other.
+- `--point-workers` — how many of a grading's nine operating points run at once. The
+  nine are independent, so this changes speed only. Left alone, the runner picks a
+  number that keeps `grade-workers x point-workers` inside your core count and prints
+  it before starting. Oversubscribing pushes slow points into the evaluator's own
+  600-second limit, which the runner then records as a grader timeout — an
+  infrastructure failure that never actually happened.
+- `--resume` — continue THIS command after it was interrupted: keep the rows already
+  finished and run only what is missing. A finished run is never repeated, because
+  repeating it would be the same measurement at double the cost. It is not a way to
+  add a second circuit to an existing file; the runner compares the job list against
+  the manifest it wrote the first time and refuses when they differ.
+- `--out trial2-pN-<circuit>.json` — one results file per circuit per person, so
+  nothing overwrites anything. Merge them at the end; the `.jsonl` journal beside each
+  one holds the individual rows.
 
 ## If you hit a usage limit
 
