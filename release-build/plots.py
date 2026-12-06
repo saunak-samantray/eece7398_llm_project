@@ -136,10 +136,17 @@ def grid_map(out,grid,title=''):
     sup=sorted({v[0] for v in parsed.values()},key=float)
     tmp=sorted({v[1] for v in parsed.values()},key=float)
     M=np.full((len(sup),len(tmp)),np.nan)
+    dead=[]   # points that did not simulate at all
     for i,s in enumerate(sup):
         for j,t in enumerate(tmp):
             v=grid['conditions'].get(f'{s}_{t}')
-            if v is not None: M[i,j]=len(v['failing'])
+            # A point that did not simulate has failing=None, not an empty list: there is no
+            # spec count to draw. Leaving it blank would read as "no data" when in fact it is
+            # the worst outcome there is, so mark it and say so in the caption.
+            if v is not None and v.get('failing') is not None:
+                M[i,j]=len(v['failing'])
+            elif v is not None:
+                dead.append((i,j))
     fig,ax=plt.subplots(figsize=(4.6,3.0))
     im=ax.imshow(M,cmap='Reds',vmin=0,vmax=max(1,np.nanmax(M)))
     ax.set_xticks(range(len(tmp))); ax.set_xticklabels([f'{t} C' for t in tmp],fontsize=8)
@@ -149,6 +156,9 @@ def grid_map(out,grid,title=''):
             if not np.isnan(M[i,j]):
                 ax.text(j,i,int(M[i,j]),ha='center',va='center',fontsize=10,
                         color='white' if M[i,j]>np.nanmax(M)/2 else '#333333')
+    for i,j in dead:
+        ax.text(j,i,'x',ha='center',va='center',fontsize=12,color='#111111')
+    if dead: title=(title+'  (x = did not simulate)').strip()
     ax.set_title(title,fontsize=9.5)
     fig.colorbar(im,ax=ax,shrink=0.85,label='specs failing')
     fig.tight_layout()
