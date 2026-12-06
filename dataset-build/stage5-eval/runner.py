@@ -21,6 +21,23 @@ from datetime import datetime,timezone
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 HERE=Path(__file__).resolve().parent
+
+
+def repo_state():
+    """Which commit of this repository produced a run, and whether it was edited.
+
+    A dirty tree means the commit does not fully describe the code that ran, so say so
+    rather than record a commit that is only approximately true.
+    """
+    def git(*args):
+        try:
+            r = subprocess.run(['git',*args],cwd=HERE,capture_output=True,text=True,timeout=10)
+            return r.stdout.strip() if r.returncode==0 else None
+        except Exception:
+            return None
+    return dict(commit=git('rev-parse','HEAD'),
+                dirty=bool(git('status','--porcelain')),
+                at=datetime.now(timezone.utc).isoformat(timespec='seconds'))
 sys.path.insert(0,str(HERE))
 import task_builder,grader,agents,task_ctx,candidates
 from grade_io import save_json
@@ -460,11 +477,22 @@ def run_batch(a):
         identity = dict(preflight=EXPERIMENT,run_root=str(RUN_ROOT),time_budget=agents.TIME_BUDGET_S,
                         token_threshold=agents.TOKEN_BUDGET,faults=a.faults,split=a.split,
                         max_turns=30, prompt=agents.AGENT_PROMPT)
+        # The agent's prompt, the grading code and the dataset all live in this repository,
+        # so the commit is part of what produced a number. Three people on three machines
+        # can be on three commits and nothing would say so. Recorded, never enforced: a
+        # resume must not break because somebody pulled a fix to the instructions, so a
+        # commit that changes mid-batch is appended and visible rather than fatal.
+        stamp = dict(identity=identity, repo=[repo_state()])
         if a.resume:
-            if not record.exists() or json.loads(record.read_text()) != identity:
+            prev = json.loads(record.read_text()) if record.exists() else None
+            if not isinstance(prev,dict) or prev.get('identity') != identity:
                 raise ValueError('resume requires the identical recorded experiment configuration')
+            here = repo_state()
+            if not prev.get('repo') or prev['repo'][-1]['commit'] != here['commit']:
+                prev.setdefault('repo',[]).append(here)
+                save_json(record,prev)
         else:
-            save_json(record,identity)
+            save_json(record,stamp)
     jobs=[(i,c,g,tr) for tr in range(a.trial_start,a.trials+1)
           for g in agl for c in cnd for i in sel]
     if not jobs: sys.exit(f'nothing to do: --trial-start {a.trial_start} > --trials {a.trials}')
