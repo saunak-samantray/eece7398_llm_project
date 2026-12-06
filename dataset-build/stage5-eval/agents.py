@@ -101,7 +101,11 @@ def claude_cmd(cond,max_turns=30,model=None,work=None,pins=None):
         names.append('simulate')
     config={'mcpServers': {'circuit': {'command':sys.executable, 'args':[
         '-I', str(Path(__file__).with_name('candidate_tools.py')), str(Path(work or '.').resolve())]}}}
-    cmd=[CLAUDE,'-p',AGENT_PROMPT,'--tools','','--bare','--restricted','--setting-sources','','--no-session-persistence','--disable-slash-commands',
+    # No --bare: under it the CLI reads only an API key, never a sign-in, so the whole
+    # team would need paid credits. Everything --bare also switched off is either still
+    # off by another flag here (settings, slash commands, foreign MCP config, the tool
+    # surface) or checked by the preflight (a CLAUDE.md in the user's config directory).
+    cmd=[CLAUDE,'-p',AGENT_PROMPT,'--tools','','--restricted','--setting-sources','','--no-session-persistence','--disable-slash-commands',
          '--strict-mcp-config','--mcp-config',json.dumps(config),
          '--allowedTools',*[f'mcp__circuit__{name}' for name in names],
          '--permission-mode','dontAsk','--max-turns',str(max_turns),'--output-format','json']
@@ -180,7 +184,14 @@ def claude_code(w,cond,inst,model=None,max_turns=30,timeout=None,token_budget=No
         return dict(edits=0,sim_calls=0,launch_failure=True,error='CLI authentication refused',**usage)
     if failed and not envelope and stderr.startswith(('error: unknown option','error: required option')):
         return dict(edits=0,sim_calls=0,launch_failure=True,error='CLI rejected the configured options',**usage)
-    if failed and (status==429 or error_type in ('rate_limit_error','rate_limit') or
+    # A run the account would not pay for is a run the agent never got to attempt, exactly
+    # like a usage limit. Classed as an agent failure it would be indistinguishable in the
+    # results from a genuine failed repair, and --resume would never retry it - so a balance
+    # running dry mid-batch would quietly turn the rest of the batch into zeros.
+    billing = any(t in (str(usage.get('result') or '') + ' ' + stderr).lower()
+                  for t in ('credit balance is too low', 'credit balance too low',
+                            'insufficient credit', 'billing'))
+    if failed and (status==429 or error_type in ('rate_limit_error','rate_limit') or billing or
                    stderr.startswith(('api error: 429','usage limit reached',"you've hit your usage limit"))):
         return dict(edits=res_edits(w),sim_calls=0,usage_limited=True,
                     error='CLI reported an account limit',partial=bool(usage.get('tokens_total')),**usage)

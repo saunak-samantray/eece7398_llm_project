@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 PIN_FIELDS = {'model','cli_version','effort','thinking'}
-FLAGS = ('--bare','--restricted','--setting-sources','--settings','--no-session-persistence',
+FLAGS = ('--restricted','--setting-sources','--settings','--no-session-persistence',
          '--disable-slash-commands','--strict-mcp-config','--mcp-config','--allowedTools','--tools',
          '--output-format','--model','--effort','--permission-mode')
 
@@ -39,12 +39,52 @@ def outside_project(directory):
     return base
 
 
+SIGN_IN_DIR = Path(os.environ.get('CLAUDE_CONFIG_DIR') or Path.home()/'.claude')
+
+
+def auth_route():
+    """Which credential the agent will use: an API key, or the user's own sign-in.
+
+    The CLI reads a sign-in only when --bare is absent, which is why the experiment used
+    to need a key. Recorded with every run, because "which account paid for this" is part
+    of what produced a number.
+    """
+    if os.environ.get('ANTHROPIC_API_KEY'):
+        return 'api_key'
+    if (SIGN_IN_DIR/'.credentials.json').is_file():
+        return 'sign_in'
+    return 'none'
+
+
 def clean_env(home, credentials=False):
+    """A scrubbed environment for one agent run.
+
+    HOME stays a throwaway directory even on the sign-in route, so nothing of the user's
+    is reachable through it. Only the directory holding the sign-in is exposed, and only
+    when there is no API key to use instead.
+    """
     env = dict(PATH=os.defpath, HOME=str(home), CLAUDE_CONFIG_DIR=str(home/'.config'),
                CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC='1', LANG='C.UTF-8')
-    if credentials and os.environ.get('ANTHROPIC_API_KEY'):
-        env['ANTHROPIC_API_KEY'] = os.environ['ANTHROPIC_API_KEY']
+    if credentials:
+        if os.environ.get('ANTHROPIC_API_KEY'):
+            env['ANTHROPIC_API_KEY'] = os.environ['ANTHROPIC_API_KEY']
+        elif auth_route() == 'sign_in':
+            env['CLAUDE_CONFIG_DIR'] = str(SIGN_IN_DIR)
     return env
+
+
+def context_leaks(config_dir=None):
+    """Context --bare used to switch off that the sign-in route lets back in.
+
+    Dropping --bare restores CLAUDE.md auto-discovery, so a file in the user's own config
+    directory would now be read into every run - on one machine and not the others, with
+    nothing in the results to say so. Three people must get the same agent; with --bare
+    that was true without checking, and now it has to be checked.
+    """
+    d = Path(config_dir or SIGN_IN_DIR)
+    found = [str(f) for f in (d/'CLAUDE.md', d/'CLAUDE.local.md', Path.home()/'CLAUDE.md')
+             if f.is_file()]
+    return found
 
 
 def preflight(binary, pins, live_root):
@@ -67,6 +107,10 @@ def preflight(binary, pins, live_root):
         command = claude_cmd('C', model=pins['model'], work=Path(tmp), pins=pins)
         if inspect(*command[3:], '--version').strip() != version:
             raise ValueError('configured CLI flags failed the version-only parser check')
+    leaks = context_leaks()
+    if leaks:
+        raise ValueError(f'context files would be read into every run: {leaks} - the other '
+                         f'machines do not have them, so the agent would not be the same one')
     from broker_probe import permissions
     permissions(root)
     digest=hashlib.sha256()
@@ -75,7 +119,9 @@ def preflight(binary, pins, live_root):
             digest.update(block)
     return dict(pins=pins, cli_version=version, binary_sha256=digest.hexdigest(),
                 public_tools={'A':['read_task','submit_candidate'],'BC':['read_task','submit_candidate','simulate']},
-                context='external cwd, ephemeral HOME/config, bare, restricted, empty setting sources',
+                auth=auth_route(),
+                context='external cwd, ephemeral HOME, restricted, empty setting sources, '
+                        'no session persistence, no slash commands, strict MCP config',
                 host_acceptance='managed policy, client negotiation and effective runtime context require host verification')
 
 
