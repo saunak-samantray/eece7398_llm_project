@@ -1,0 +1,43 @@
+* --- self-biased core: PMOS mirror + NMOS mirror forces V(q1)=V(q2), so I*R_A = dVBE ---
+xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4
+xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4
+xmp3 net3 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4
+xmn1 net1 net1 q1 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8
+xmn2 net2 net1 q2 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8
+* --- startup (upstream topology) ---
+xmp4 net4 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=2 w=5
+xmp5 net5 net2 net4 vdd sky130_fd_pr__pfet_01v8_lvt l=2 w=5
+xmp6 net2 net6 net2 vdd sky130_fd_pr__pfet_01v8_lvt l=2 w=5 m=8
+xmn3 net6 net6 net8 gnd sky130_fd_pr__nfet_01v8_lvt l=7 w=1
+xmn4 net8 net8 gnd gnd sky130_fd_pr__nfet_01v8_lvt l=7 w=1
+vid5 net5 net6 dc 0
+vid4 net7 net1 dc 0
+* --- BJTs: Q2 is N=8 PHYSICALLY PARALLEL devices (mult= does not scale area in this PDK) ---
+XQ1 gnd gnd qp1 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2_0 gnd gnd qp2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2_1 gnd gnd qp2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2_2 gnd gnd qp2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2_3 gnd gnd qp2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2_4 gnd gnd qp2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2_5 gnd gnd qp2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2_6 gnd gnd qp2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ2_7 gnd gnd qp2 sky130_fd_pr__pnp_05v5_W3p40L3p40
+XQ3 gnd gnd qp3 sky130_fd_pr__pnp_05v5_W3p40L3p40
+* --- resistors: R_A sets the PTAT current, R_B sets the CTAT+PTAT sum ---
+Xra0 q2x ra0 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+Xra1 ra0 qp2 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8
+Xrb0 vref rb0 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25
+Xrb1 rb0 rb1 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25
+Xrb2 rb1 rb2 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25
+Xrb3 rb2 rb3 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25
+Xrb4 rb3 rb4 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25
+Xrb5 rb4 rb5 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25
+Xrb6 rb5 rb6 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25
+Xrb7 rb6 rb7 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25
+Xrb8 rb7 rb8 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25
+Xrb9 rb8 rb9 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25
+Xrb10 rb9 rb10 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25
+Xrb11 rb10 qp3 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25
+vid1 q1 qp1 dc 0
+vid2 q2 q2x dc 0
+vid3 net3 vref dc 0
