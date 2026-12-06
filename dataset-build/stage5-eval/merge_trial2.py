@@ -36,8 +36,11 @@ def key(row):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--glob', default='trial2-p*.json',
-                    help='per-circuit result files to merge (default: trial2-p*.json)')
+    # trial2-p*.json also matched trial2-partial-TEST.json, which would have been merged
+    # in as if it were a circuit. The tags are always p<digit>..., so require the digit,
+    # and exclude the -diagnosis.json sidecar a scoring run leaves beside a results file.
+    ap.add_argument('--glob', default='trial2-p[0-9]*.json',
+                    help='per-circuit result files to merge (default: trial2-p[0-9]*.json)')
     ap.add_argument('--out', default='trial2-complete.json')
     ap.add_argument('--expect', type=int, default=228, help='runs the sample should contain')
     ap.add_argument('--allow-partial', action='store_true',
@@ -45,7 +48,8 @@ def main():
     a = ap.parse_args()
 
     files = sorted(p for p in glob.glob(str(HERE / a.glob))
-                   if not p.endswith(('.jsonl', '.lock', '.schedule.json', '.experiment.json'))
+                   if not p.endswith(('.jsonl', '.lock', '.schedule.json',
+                                      '.experiment.json', '-diagnosis.json'))
                    and Path(p).name != a.out)
     if not files:
         sys.exit(f'no files matched {a.glob}')
