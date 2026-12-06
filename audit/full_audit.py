@@ -173,6 +173,28 @@ for rel, varnames in CONSUMERS.items():
     else:
         print('    every subscripted field is present, or guarded with .get()')
 
+
+# ---- the dataset must be usable by someone who only has the repository ----
+# task_builder copies dut.spice and params.cir out of each instance's case folder. The
+# frozen 84 kept theirs under cand-*/, which .gitignore treated as scratch, so a teammate
+# who cloned the repo got a dataset 84 tasks short and found out as a crash. It worked
+# perfectly on the machine that built it, which is exactly why nobody noticed.
+_tracked = set(subprocess.run(['git','ls-files'], cwd=ROOT,
+                              capture_output=True, text=True).stdout.splitlines())
+_absent, _n = [], 0
+for cid, p, i in retained():
+    case = (i.get('case') or '').rstrip('/')
+    if not case:
+        _absent.append(f'{cid}/{i["name"]}: no case path'); continue
+    _n += 1
+    for f in ('dut.spice', 'params.cir'):
+        if f'{case}/{f}' not in _tracked:
+            _absent.append(f'{cid}/{i["name"]}: {case}/{f} not in git')
+print(f'  usable from a fresh clone            : {_n - len({x.split(":")[0] for x in _absent})}/{_n}')
+if _absent:
+    bad('PORTABILITY', f'{len(_absent)} file(s) exist only on this machine, e.g. '
+                       f'{_absent[0]} - a fresh clone gets an incomplete dataset')
+
 print()
 print('=' * 72)
 print('CODE - the bug shapes that actually occurred here')

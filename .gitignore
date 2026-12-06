@@ -17,8 +17,14 @@ dataset-build/loadbench/
 dataset-build/stage3-loadbench/pdk*/
 dataset-build/stage3-loadbench/*.zip
 
-# Simulation scratch - regenerable, not part of the dataset
-dataset-build/stage4-faults/instances/*/cand-*/
+# Simulation scratch - regenerable, not part of the dataset. EXCEPT the two netlists:
+# task_builder copies dut.spice and params.cir out of the case folder to build a task, so
+# ignoring them whole meant the frozen 84 faults existed only on the machine that made
+# them. Anyone else who cloned the repository got a dataset 84 tasks short, and found out
+# as a crash. Same rule already used for subtle/, combined3/ and expand/ below.
+dataset-build/stage4-faults/instances/*/cand-*/*
+!dataset-build/stage4-faults/instances/*/cand-*/dut.spice
+!dataset-build/stage4-faults/instances/*/cand-*/params.cir
 dataset-build/stage4-faults/instances/*/reference-check/
 dataset-build/stage4-faults/instances/*/subtle-reference-check/
 # the subtle and three-fault generators leave their search behind (screen-, grow-, try-, rev-).
