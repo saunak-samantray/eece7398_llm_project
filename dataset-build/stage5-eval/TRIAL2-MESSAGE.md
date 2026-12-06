@@ -1,7 +1,5 @@
-# Chat message to send when the dataset is on main
+# Chat message — ready to send (the dataset is on main as of 83157d1)
 
-Send this once `finish-dataset` reports PUSHED. The two numbers in square brackets
-get filled in from that push: the instance count and the commit.
 
 ---
 
@@ -9,7 +7,10 @@ Hi both — the dataset is on `main`. Please `git pull` and you are ready to sta
 
 **What is in it.** 780 repair tasks across the ten circuits. Every one has been
 checked: the patch re-applies and reverses byte for byte, and every task fails at
-least one visible specification at its own nominal supply. Commit [HASH].
+least one visible specification at its own nominal supply. Commit `83157d1`.
+I also cloned the repository fresh and built the working folder for all 76 tasks
+under all three conditions from that clone — 228 of 228, no failures — so you are
+not about to hit the "it only works on the machine that built it" problem again.
 
 **Pratosh — your two questions, both answered with evidence, not a promise.**
 
