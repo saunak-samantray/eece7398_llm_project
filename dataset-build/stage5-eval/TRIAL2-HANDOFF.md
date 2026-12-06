@@ -106,7 +106,7 @@ Every command below needs three things the runner now demands for a real-agent r
 Make them once:
 
 ```bash
-mkdir -p /var/tmp/trial2-live /var/tmp/trial2-runs
+mkdir -p /var/tmp/trial2-live /var/tmp/trial2-runs /var/tmp/trial2-smoke-live /var/tmp/trial2-smoke-runs
 ```
 
 You also need `ANTHROPIC_API_KEY` set. The runner builds a clean environment per task and
@@ -117,13 +117,18 @@ passes only that key, so it does not use your personal Claude sign-in.
 Smoke test first — one task, one condition:
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit bias_B1_beta_multiplier --instances df-XR0 --workers 1 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out smoke-p1.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit bias_B1_beta_multiplier --instances df-XR0 --workers 1 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-smoke-live --run-root /var/tmp/trial2-smoke-runs --out smoke-p1.json
 ```
 
-Then the real run, one command per circuit:
+Then the real run, one command per circuit, IN ORDER. They share one output file and
+one archive directory, so run them one after another, never at the same time - the
+second one started would refuse with "another batch owns ...". The first command has no
+`--resume` because there is nothing yet to resume from; every later one needs it, or it
+refuses with "fresh batch requires unused output and archive paths". If a command is
+interrupted, add `--resume` to it and run it again.
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit bias_B1_beta_multiplier --instances df-XR0,fl-XM1-lvt,mr-release-XM1-o2,mr-release-XM1-r1,mr-release-XM3-o1,rb4-struct-remove-diode-load,vs-decade_up-XM1.m,vs-decade_up-XM1.w,wr-gate-XMo2-sR --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p1.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit bias_B1_beta_multiplier --instances df-XR0,fl-XM1-lvt,mr-release-XM1-o2,mr-release-XM1-r1,mr-release-XM3-o1,rb4-struct-remove-diode-load,vs-decade_up-XM1.m,vs-decade_up-XM1.w,wr-gate-XMo2-sR --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p1.json
 ```
 
 ```bash
@@ -140,13 +145,18 @@ cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A
 Smoke test first — one task, one condition:
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit filter_F1_sallen_key_lp4 --instances mr-diode-XNormalTransistorPmos8 --workers 1 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out smoke-p2.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit filter_F1_sallen_key_lp4 --instances mr-diode-XNormalTransistorPmos8 --workers 1 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-smoke-live --run-root /var/tmp/trial2-smoke-runs --out smoke-p2.json
 ```
 
-Then the real run, one command per circuit:
+Then the real run, one command per circuit, IN ORDER. They share one output file and
+one archive directory, so run them one after another, never at the same time - the
+second one started would refuse with "another batch owns ...". The first command has no
+`--resume` because there is nothing yet to resume from; every later one needs it, or it
+refuses with "fresh batch requires unused output and archive paths". If a command is
+interrupted, add `--resume` to it and run it again.
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit filter_F1_sallen_key_lp4 --instances mr-diode-XNormalTransistorPmos8,rb5-param-passive-cap,rb6-param-passive-res,sb1-subtle-1,sb2-subtle-1,sb3-subtle-1 --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p2.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit filter_F1_sallen_key_lp4 --instances mr-diode-XNormalTransistorPmos8,rb5-param-passive-cap,rb6-param-passive-res,sb1-subtle-1,sb2-subtle-1,sb3-subtle-1 --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p2.json
 ```
 
 ```bash
@@ -166,13 +176,18 @@ cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A
 Smoke test first — one task, one condition:
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit filter_F2_tow_thomas --instances mr-release-XDiodeTransistorNmos1-FirstStage-0073 --workers 1 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out smoke-p3.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit filter_F2_tow_thomas --instances mr-release-XDiodeTransistorNmos1-FirstStage-0073 --workers 1 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-smoke-live --run-root /var/tmp/trial2-smoke-runs --out smoke-p3.json
 ```
 
-Then the real run, one command per circuit:
+Then the real run, one command per circuit, IN ORDER. They share one output file and
+one archive directory, so run them one after another, never at the same time - the
+second one started would refuse with "another batch owns ...". The first command has no
+`--resume` because there is nothing yet to resume from; every later one needs it, or it
+refuses with "fresh batch requires unused output and archive paths". If a command is
+interrupted, add `--resume` to it and run it again.
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit fan_smc --instances fz1-structural --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p3.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit fan_smc --instances fz1-structural --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p3.json
 ```
 
 ```bash
