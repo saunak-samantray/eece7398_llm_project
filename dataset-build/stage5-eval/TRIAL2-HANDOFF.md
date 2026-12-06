@@ -66,82 +66,125 @@ The path is hardcoded in `agents.py`. If your install is somewhere else, make a 
 **3. Run one single task first and look at it.** Do not launch the whole batch blind.
 The one-task command is in your section below.
 
+## The pins file
+
+`experiment.py` validates this strictly and supplies no defaults on purpose. It must have
+these four keys and nothing else:
+
+```json
+{
+  "model": "claude-opus-5",
+  "cli_version": "2.1.326",
+  "effort": "high",
+  "thinking": true
+}
+```
+
+- `model` — an explicit versioned id. A name containing `latest` is rejected, because a
+  moving target makes the run unrepeatable.
+- `cli_version` — three numbers. It is compared against what `claude --version` prints on
+  your machine and the run refuses to start if they differ, so **all three of us need the
+  same CLI build**. Saunak's is `2.1.326`.
+- `effort` — one of `low`, `medium`, `high`, `xhigh`, `max`.
+- `thinking` — true or false, not a string.
+
+The preflight also records the SHA-256 of the binary it ran, so the trial can state exactly
+what produced it. The values above are a FORMAT EXAMPLE, not a decision: Jingshu picks them.
+
 ## Your tasks
+
+Every command below needs three things the runner now demands for a real-agent run:
+
+- `--experiment-config` — the approved pins file (model, CLI version, effort, thinking).
+  Jingshu sets these; put the file at `~/trial2-pins.json`.
+- `--live-root` — a scratch directory the agent runs in. It **must not** sit under any
+  git checkout or anywhere with a `.claude` folder above it, and the preflight walks all
+  the way up to check. That rules out your home directory, because `~/.claude` exists on
+  any machine running Claude Code. Use `/var/tmp`.
+- `--run-root` — where per-task evidence is kept.
+
+Make them once:
+
+```bash
+mkdir -p /var/tmp/trial2-live /var/tmp/trial2-runs
+```
+
+You also need `ANTHROPIC_API_KEY` set. The runner builds a clean environment per task and
+passes only that key, so it does not use your personal Claude sign-in.
 
 ### Person 1 — 27 tasks, 81 agent runs
 
-Smoke test first (one task, one condition, two to five minutes):
+Smoke test first — one task, one condition:
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit bias_B1_beta_multiplier --instances df-XR0 --workers 1 --out smoke-p1.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit bias_B1_beta_multiplier --instances df-XR0 --workers 1 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out smoke-p1.json
 ```
 
 Then the real run, one command per circuit:
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit bias_B1_beta_multiplier --instances df-XR0,fl-XM1-lvt,mr-release-XM1-o2,mr-release-XM1-r1,mr-release-XM3-o1,rb4-struct-remove-diode-load,vs-decade_up-XM1.m,vs-decade_up-XM1.w,wr-gate-XMo2-sR --workers 4 --grade-workers 4 --resume --out trial2-p1.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit bias_B1_beta_multiplier --instances df-XR0,fl-XM1-lvt,mr-release-XM1-o2,mr-release-XM1-r1,mr-release-XM3-o1,rb4-struct-remove-diode-load,vs-decade_up-XM1.m,vs-decade_up-XM1.w,wr-gate-XMo2-sR --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p1.json
 ```
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_43_9 --instances mr-diode-XNormalTransistorNmos10,mr-diode-XNormalTransistorPmos13,mr-diode-XNormalTransistorPmos19,sb1-subtle-1,sb11-subtle-2,sb2-subtle-1,sb3-subtle-1,wr-gate-XNormalTransistorNmos8-FirstStageYs,wr-rail-bulk-XNormalTransistorNmos12-sourcePmos --workers 4 --grade-workers 4 --resume --out trial2-p1.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_43_9 --instances mr-diode-XNormalTransistorNmos10,mr-diode-XNormalTransistorPmos13,mr-diode-XNormalTransistorPmos19,sb1-subtle-1,sb11-subtle-2,sb2-subtle-1,sb3-subtle-1,wr-gate-XNormalTransistorNmos8-FirstStageYs,wr-rail-bulk-XNormalTransistorNmos12-sourcePmos --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p1.json
 ```
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit ref_R1_bandgap --instances df-Xrb1,df-Xrb3,df-Xrb9,fl-xmp3-1v8,fz2-structural,np-xmp1,np-xmp2,np-xmp4,np-xmp6 --workers 4 --grade-workers 4 --resume --out trial2-p1.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit ref_R1_bandgap --instances df-Xrb1,df-Xrb3,df-Xrb9,fl-xmp3-1v8,fz2-structural,np-xmp1,np-xmp2,np-xmp4,np-xmp6 --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p1.json
 ```
 
 
 ### Person 2 — 24 tasks, 72 agent runs
 
-Smoke test first (one task, one condition, two to five minutes):
+Smoke test first — one task, one condition:
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit filter_F1_sallen_key_lp4 --instances mr-diode-XNormalTransistorPmos8 --workers 1 --out smoke-p2.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit filter_F1_sallen_key_lp4 --instances mr-diode-XNormalTransistorPmos8 --workers 1 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out smoke-p2.json
 ```
 
 Then the real run, one command per circuit:
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit filter_F1_sallen_key_lp4 --instances mr-diode-XNormalTransistorPmos8,rb5-param-passive-cap,rb6-param-passive-res,sb1-subtle-1,sb2-subtle-1,sb3-subtle-1 --workers 4 --grade-workers 4 --resume --out trial2-p2.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit filter_F1_sallen_key_lp4 --instances mr-diode-XNormalTransistorPmos8,rb5-param-passive-cap,rb6-param-passive-res,sb1-subtle-1,sb2-subtle-1,sb3-subtle-1 --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p2.json
 ```
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_1_1 --instances fz1-parameter,mr-diode-XNormalTransistorPmos8,mr-release-XDiodeTransistorNmos1-in1,mr-release-XDiodeTransistorPmos2-FirstStage-0025,mr-release-XDiodeTransistorPmos2-in1,mr-release-XDiodeTransistorPmos2-in2,vs-decade_down-odeTransistorNmos1-0034,vs-decade_up-odeTransistorPmos2-0040,vs-transpose_1-malTransistorNmos3 --workers 4 --grade-workers 4 --resume --out trial2-p2.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_1_1 --instances fz1-parameter,mr-diode-XNormalTransistorPmos8,mr-release-XDiodeTransistorNmos1-in1,mr-release-XDiodeTransistorPmos2-FirstStage-0025,mr-release-XDiodeTransistorPmos2-in1,mr-release-XDiodeTransistorPmos2-in2,vs-decade_down-odeTransistorNmos1-0034,vs-decade_up-odeTransistorPmos2-0040,vs-transpose_1-malTransistorNmos3 --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p2.json
 ```
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_47_9 --instances fz5-parameter,mr-diode-XNormalTransistorPmos23,sb2-subtle-1,sb5-subtle-3,sb6-subtle-2,sb7-subtle-3,vs-decade_up-odeTransistorNmos3,vs-transpose_0-odeTransistorNmos3,wr-gate-XNormalTransistorNmos9-inputVoltage --workers 4 --grade-workers 4 --resume --out trial2-p2.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_47_9 --instances fz5-parameter,mr-diode-XNormalTransistorPmos23,sb2-subtle-1,sb5-subtle-3,sb6-subtle-2,sb7-subtle-3,vs-decade_up-odeTransistorNmos3,vs-transpose_0-odeTransistorNmos3,wr-gate-XNormalTransistorNmos9-inputVoltage --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p2.json
 ```
 
 
 ### Person 3 — 25 tasks, 75 agent runs
 
-> Note: `fan_smc` is one task but a slow one. Grading it re-runs the simulator
-> over nine operating points, about 46 minutes of processor time per run, so
-> those three runs alone are a couple of hours. Run that circuit last.
+> `fan_smc` is one task but a slow one: grading re-runs the simulator over nine
+> points, about 46 minutes of processor time per run. Run that circuit last.
 
-Smoke test first (one task, one condition, two to five minutes):
+Smoke test first — one task, one condition:
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit filter_F2_tow_thomas --instances mr-release-XDiodeTransistorNmos1-FirstStage-0073 --workers 1 --out smoke-p3.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A --split all --faults all --circuit filter_F2_tow_thomas --instances mr-release-XDiodeTransistorNmos1-FirstStage-0073 --workers 1 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out smoke-p3.json
 ```
 
 Then the real run, one command per circuit:
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit fan_smc --instances fz1-structural --workers 4 --grade-workers 4 --resume --out trial2-p3.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit fan_smc --instances fz1-structural --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p3.json
 ```
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit filter_F2_tow_thomas --instances mr-release-XDiodeTransistorNmos1-FirstStage-0073,sb1-subtle-1,sb5-subtle-2,sb6-subtle-2,sb7-subtle-2,sb8-subtle-3 --workers 4 --grade-workers 4 --resume --out trial2-p3.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit filter_F2_tow_thomas --instances mr-release-XDiodeTransistorNmos1-FirstStage-0073,sb1-subtle-1,sb5-subtle-2,sb6-subtle-2,sb7-subtle-2,sb8-subtle-3 --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p3.json
 ```
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_33_7 --instances fz2-structural,fz5-connectivity,mr-diode-XNormalTransistorNmos12,mr-diode-XNormalTransistorNmos9,mr-diode-XNormalTransistorPmos16,po-hdr-simpletwostage-12,vs-transpose_0-odeTransistorNmos1-0047,wr-gate-XNormalTransistorNmos9-inputVoltage,wr-rail-bulk-XNormalTransistorNmos7-sourcePmos --workers 4 --grade-workers 4 --resume --out trial2-p3.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_33_7 --instances fz2-structural,fz5-connectivity,mr-diode-XNormalTransistorNmos12,mr-diode-XNormalTransistorNmos9,mr-diode-XNormalTransistorPmos16,po-hdr-simpletwostage-12,vs-transpose_0-odeTransistorNmos1-0047,wr-gate-XNormalTransistorNmos9-inputVoltage,wr-rail-bulk-XNormalTransistorNmos7-sourcePmos --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p3.json
 ```
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_8_7 --instances bmlit-DiodeTransistorNmos1-x1.6,fz1-parameter,fz5-connectivity,sb11-subtle-2,sb3-subtle-1,sb4-subtle-1,sb5-subtle-2,vs-decade_down-odeTransistorPmos2,vs-decade_up-odeTransistorNmos1-0032 --workers 4 --grade-workers 4 --resume --out trial2-p3.json
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_8_7 --instances bmlit-DiodeTransistorNmos1-x1.6,fz1-parameter,fz5-connectivity,sb11-subtle-2,sb3-subtle-1,sb4-subtle-1,sb5-subtle-2,vs-decade_down-odeTransistorPmos2,vs-decade_up-odeTransistorNmos1-0032 --workers 4 --grade-workers 4 --resume --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-live --run-root /var/tmp/trial2-runs --out trial2-p3.json
 ```
 
 
