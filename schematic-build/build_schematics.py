@@ -19,6 +19,41 @@ LEGEND=[('red = what the fault changed',draw.S.BAD),
 NOTE=('Drawn from the netlist: boxes are devices, every pin carries the net the netlist gives it.\n'
       'A tag is a named net -- two tags with the same name are the same wire. W/L in micrometres.')
 
+
+def load_patch(fdir):
+    """The fault's own patch.json. dataset.json deliberately withholds the patch -- it is
+    the answer -- so the released per-fault file is the only place the edit is written out."""
+    f = fdir/'patch.json'
+    if not f.exists(): return None
+    try: return json.loads(f.read_text())
+    except Exception: return None
+
+
+def header_swap(rec):
+    """A sentence naming the ports a .subckt header fault moved, or '' if it is not one.
+
+    The fault rewrites the subcircuit's port list, e.g.
+        .subckt X ibias in1 in2 out ...   ->   .subckt X out in1 in2 ibias ...
+    Every device line is byte-identical, which is exactly why the device diff sees nothing.
+    """
+    if not rec: return ''
+    pat = rec.get('patch') or rec   # a cohort record nests the patch; patch.json IS the patch
+    parts = pat.get('parts') if pat.get('kind') == 'chain' else [pat]
+    for q in parts or []:
+        old = (q.get('old_line') or '').strip()
+        new = (q.get('new_line') or '').strip()
+        if not old.lower().startswith('.subckt') or not new.lower().startswith('.subckt'):
+            continue
+        o, n = old.split()[2:], new.split()[2:]
+        if len(o) != len(n): return 'The block\'s port list was rewritten.'
+        moved = [(a, b) for a, b in zip(o, n) if a != b]
+        if len(moved) == 2 and moved[0] == moved[1][::-1]:
+            return f'The header swaps {moved[0][0]} and {moved[0][1]} in the block\'s port list.'
+        if moved:
+            return ('The header lists the block\'s ports in a different order: '
+                    + ', '.join(f'{a} is now where {b} was' for a, b in moved) + '.')
+    return ''
+
 def sub_layout(name):
     """`SimpleTwoStageOpAmp_SimpleOpAmp43_9` is the netlist of `lb_opamp_43_9`."""
     m=re.search(r'SimpleOpAmp(\d+_\d+)$',name or '')
@@ -74,6 +109,21 @@ def main():
                                ' instantiates more than once; it is present in every instance.')
                         break
             if not marks:
+                # A port-order fault rewrites the .subckt HEADER, not any device line, so a
+                # device-level diff correctly finds nothing. The netlists are NOT identical
+                # and the fault is real - it fails every visible spec - so this is a picture
+                # with no device to mark, not a missing fault. Say what moved instead.
+                swap = header_swap(load_patch(fdir))
+                if swap:
+                    cap = (NOTE + '\nEvery device is unchanged. ' + swap +
+                           ' The block is wired to the rest of the circuit through those '
+                           'ports, so the devices below are connected to the wrong nets.')
+                    svg,_ = draw.render(bdev, layouts.LAY[cid],
+                                        f'{cid}  —  {fdir.name}', cap,
+                                        marks={}, ghosts=[], legend=LEGEND, params=bpar)
+                    (fdir/'images').mkdir(exist_ok=True)
+                    (fdir/'images'/'schematic.svg').write_text(svg); made+=1
+                    continue
                 problems.append(f'{cid}/{fdir.name}: the two netlists are identical, nothing to mark')
                 continue
             what=[]
