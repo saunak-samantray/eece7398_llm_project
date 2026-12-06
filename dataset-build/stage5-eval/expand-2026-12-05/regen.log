@@ -1,0 +1,95 @@
+55 instances to rebuild (APPLYING)
+Traceback (most recent call last):
+  File "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/regen_removals.py", line 149, in <module>
+    if not APPLY: return 0
+                           
+  File "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/regen_removals.py", line 103, in main
+    if v is not None and abs(v-w)>max(1e-9,1e-6*abs(v)):
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/regen_removals.py", line 100, in one
+    for k,v in om.items():
+                   ^^^^^^^^
+  File "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/regen_removals.py", line 64, in verify
+    base=(ctx.dut if fname=='dut.spice' else ctx.params)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/generate.py", line 41, in evaluate
+    bad=[]
+    ^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/usr/bin/python3', '/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/references/fan_smc/evaluator.py', '/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/regen/instances-001/dut.spice', '/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/regen/instances-001/eval/result.json', '/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/regen/instances-001/eval', '/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/regen/instances-001/params.cir']' timed out after 3600 seconds
+55 instances to rebuild (APPLYING)
+rebuilt and verified 48/55 in 1139s
+  FAILED fan_smc/1: metric gain_dB moved -186.94242454422874 -> -187.96942633018728
+  FAILED fan_smc/2: does not simulate after rebuild
+  FAILED fan_smc/3: metric gain_dB moved -181.9679773757813 -> -181.21388332388815
+  FAILED fan_smc/5: metric gain_dB moved -15.22801028156583 -> -16.27341221275405
+  FAILED fan_smc/9: metric gain_dB moved -13.821545263065323 -> -15.08882065879802
+  FAILED ref_R1_bandgap/2: metric vref_V moved 1.850316 -> 1.760101
+  FAILED ref_R1_bandgap/4: metric vref_V moved 1.89 -> 1.8
+refusing to write: not every instance verified
+   regen exit=1
+======== RERUN with corrected nominal() 20:08:58 ========
+55 instances to rebuild (APPLYING)
+rebuilt and verified 47/55 in 1621s
+  FAILED lb_opamp_33_7/5: metric gain_dB moved -25.384459708455815 -> -26.107202468584667
+  FAILED lb_opamp_33_7/9: metric gain_dB moved -25.57169673845694 -> -26.285364857776877
+  FAILED lb_opamp_47_9/2: metric gain_dB moved -165.61160342287303 -> -167.00104699240566
+  FAILED lb_opamp_47_9/6: metric gain_dB moved -94.50662047250378 -> -125.88179447082061
+  FAILED lb_opamp_47_9/9: metric gain_dB moved -165.6116353744659 -> -167.00105243950262
+  FAILED lb_opamp_47_9/11: metric gain_dB moved -123.39669065763103 -> -152.1804693996624
+  FAILED lb_opamp_8_7/5: metric gain_dB moved -165.97515252578788 -> -166.26856830093237
+  FAILED lb_opamp_8_7/9: metric gain_dB moved -319.29199438000853 -> -319.8411631999435
+refusing to write: not every instance verified
+   rerun exit=1
+======== RERUN relabel 20:36:04 ========
+55 instances to rebuild (APPLYING)
+rebuilt and verified 55/55 in 0s
+  8 instances had metrics_nominal read off the WRONG corner by the old nominal() (hardcoded '1.8_27'); correcting each to its true nominal point:
+    lb_opamp_33_7[5]: stale values were measured at 1.8_27
+    lb_opamp_33_7[9]: stale values were measured at 1.8_27
+    lb_opamp_47_9[2]: stale values were measured at 1.8_27
+    lb_opamp_47_9[6]: stale values were measured at 1.8_27
+    lb_opamp_47_9[9]: stale values were measured at 1.8_27
+    lb_opamp_47_9[11]: stale values were measured at 1.8_27
+    lb_opamp_8_7[5]: stale values were measured at 1.8_27
+    lb_opamp_8_7[9]: stale values were measured at 1.8_27
+  wrote bias_B1_beta_multiplier/instances.json: 4 instances
+  wrote fan_smc/instances.json: 5 instances
+  wrote filter_F1_sallen_key_lp4/combined3-instances.json: 3 instances
+  wrote filter_F1_sallen_key_lp4/instances.json: 4 instances
+  wrote filter_F2_tow_thomas/combined3-instances.json: 6 instances
+  wrote filter_F2_tow_thomas/instances.json: 6 instances
+  wrote lb_opamp_1_1/instances.json: 4 instances
+  wrote lb_opamp_33_7/instances.json: 2 instances
+  wrote lb_opamp_43_9/combined3-instances.json: 4 instances
+  wrote lb_opamp_43_9/instances.json: 3 instances
+  wrote lb_opamp_47_9/combined3-instances.json: 3 instances
+  wrote lb_opamp_47_9/instances.json: 4 instances
+  wrote lb_opamp_8_7/combined3-instances.json: 3 instances
+  wrote lb_opamp_8_7/instances.json: 2 instances
+  wrote ref_R1_bandgap/instances.json: 2 instances
+  NOTE: 19 instances store no grid or nominal metrics, so only their failing-spec set could be compared: cb3x1-same_type, cb3x3-mixed_type, cb3x4-mixed_type, cb3x1-same_type ...
+   rerun exit=0

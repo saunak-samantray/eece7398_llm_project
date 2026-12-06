@@ -59,7 +59,7 @@ def candidates(ctx,cap=48):
     for ln in F.passive_lines(ctx.dut):
         nm=ln.split()[0]
         for n in [x for x in signal if x!=ln.split()[1]][:2]:
-            add(f'wr-pas-{nm}-{n[:12]}','short',F.op_rewire_passive,ctx.dut,nm,0,n)
+            add(f'wr-pas-{nm}-{n[:12]}','gate',F.op_rewire_passive,ctx.dut,nm,0,n)
 
     # broken matched pair, two ways. op_break_match handles the circuits that share sizing through
     # an alias; the LOADBench decks express a matched pair as two parameters holding the SAME
@@ -96,7 +96,10 @@ def main():
     W=int(a[a.index('--workers')+1]) if '--workers' in a else 8
     CAP=int(a[a.index('--cap')+1]) if '--cap' in a else 48
     ctx=E.Ctx(cid); (ctx.out/'expand').mkdir(parents=True,exist_ok=True)
-    t0=time.time(); E.calibrate(ctx); cands=candidates(ctx,CAP)
+    # Retention is difference-free: if the reference itself fails a spec, every candidate
+    # fails it and the pass keeps everything. This pass used to skip the check entirely.
+    if E.reference_ok(ctx) is False: return 1
+    t0=time.time(); E.calibrate(ctx,W); cands=candidates(ctx,CAP)
     print(f'[{cid}] {len(cands)} wire candidates, {W} workers',flush=True)
     with ThreadPoolExecutor(W) as ex:
         recs=list(ex.map(lambda t:E.screen(ctx,t[1],t[0]),enumerate(cands,8001)))
@@ -104,7 +107,8 @@ def main():
     for f in ('instances.json','expanded-instances.json','expanded-values.json'):
         p=ctx.out/f
         if p.exists():
-            have|={i['patch']['faulty_sha256'] for i in json.loads(p.read_text())['instances'] if i.get('patch')}
+            have|={i['patch']['faulty_sha256'] for i in json.loads(p.read_text())['instances']
+                   if i.get('patch') and i.get('status')=='retained'}
     out=[]
     for r in recs:
         if r['status']=='retained':
@@ -114,12 +118,13 @@ def main():
         out.append(r)
     ret=[r for r in out if r['status']=='retained']
     with ThreadPoolExecutor(W) as ex: list(ex.map(lambda r:E.confirm(ctx,r),ret))
-    (ctx.out/'expanded-wires.json').write_text(json.dumps(dict(
+    E.uniquify(out)
+    E.write_json(ctx.out/'expanded-wires.json',dict(
         circuit_id=cid,family=ctx.spec['family'],split=ctx.spec['split'],provenance=ctx.spec['source'],
         simulator=ctx.spec['simulator'],pdk=ctx.spec['pdk'],visible_specs=ctx.lim,
         conditions=ctx.spec['conditions'],cohort='expanded-wires-2026-12-05',
         reference_sha256=dict(dut=sha(ctx.dut.encode()),params=sha(ctx.params.encode())),
-        instances=out),indent=1))
+        instances=out))
     print(f'[{cid}] retained {len(ret)}/{len(out)} in {time.time()-t0:.0f}s')
     return 0
 if __name__=='__main__': sys.exit(main())

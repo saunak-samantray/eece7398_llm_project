@@ -63,16 +63,19 @@ def main():
     W=int(a[a.index('--workers')+1]) if '--workers' in a else 8
     CAP=int(a[a.index('--cap')+1]) if '--cap' in a else 30
     ctx=E.Ctx(cid); (ctx.out/'expand').mkdir(parents=True,exist_ok=True)
-    t0=time.time(); E.calibrate(ctx); cands=candidates(ctx,CAP)
+    if E.reference_ok(ctx) is False: return 1   # see expand_wires.py: retention is difference-free
+    t0=time.time(); E.calibrate(ctx,W); cands=candidates(ctx,CAP)
     print(f'[{cid}] {len(cands)} value-shape candidates, {W} workers',flush=True)
     with ThreadPoolExecutor(W) as ex:
         recs=list(ex.map(lambda t:E.screen(ctx,t[1],t[0]),enumerate(cands,5001)))
-    prev=ctx.out/'expanded-instances.json'
-    have={i['patch']['faulty_sha256'] for i in (json.loads(prev.read_text())['instances'] if prev.exists() else []) if i.get('patch')}
-    for f in ('instances.json',):
+    # expanded-wires.json was missing from this list, and the orchestrator runs the wire pass
+    # FIRST - so the one cohort that could hold a colliding fault was the one not consulted.
+    have=set()
+    for f in ('instances.json','expanded-instances.json','expanded-wires.json'):
         p=ctx.out/f
         if p.exists():
-            have|={i['patch']['faulty_sha256'] for i in json.loads(p.read_text())['instances'] if i.get('patch')}
+            have|={i['patch']['faulty_sha256'] for i in json.loads(p.read_text())['instances']
+                   if i.get('patch') and i.get('status')=='retained'}
     out=[]
     for r in recs:
         if r['status']=='retained':
@@ -82,12 +85,13 @@ def main():
         out.append(r)
     ret=[r for r in out if r['status']=='retained']
     with ThreadPoolExecutor(W) as ex: list(ex.map(lambda r:E.confirm(ctx,r),ret))
-    (ctx.out/'expanded-values.json').write_text(json.dumps(dict(
+    E.uniquify(out)
+    E.write_json(ctx.out/'expanded-values.json',dict(
         circuit_id=cid,family=ctx.spec['family'],split=ctx.spec['split'],provenance=ctx.spec['source'],
         simulator=ctx.spec['simulator'],pdk=ctx.spec['pdk'],visible_specs=ctx.lim,
         conditions=ctx.spec['conditions'],cohort='expanded-values-2026-12-05',
         reference_sha256=dict(dut=sha(ctx.dut.encode()),params=sha(ctx.params.encode())),
-        instances=out),indent=1))
+        instances=out))
     print(f'[{cid}] retained {len(ret)}/{len(out)} in {time.time()-t0:.0f}s')
     return 0
 if __name__=='__main__': sys.exit(main())

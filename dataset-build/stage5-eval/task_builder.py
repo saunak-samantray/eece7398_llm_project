@@ -15,10 +15,26 @@ from task_ctx import Circuit,fmt_req
 # The real secrets: the correct line the fault replaced, the reference files themselves, the
 # hidden-test thresholds, and the grader. Checking for the bare word "hidden" is useless - it
 # appears in docstrings that explain what is withheld.
-HIDDEN_LIMIT_TOKENS=('offset_abs_V','idd_abs_A')
-# instances built before make_deletion existed still carry a `* removed X` marker;
-# counted here so the known leak stays visible rather than silent.
+# Every hidden probe name, derived from task_ctx rather than listed by hand: the hand-written
+# pair covered 2 of the 8 declared probes, so slew_min_Vs and the filter/fan probes could have
+# appeared in an agent workspace without the guard noticing.
+from task_ctx import HIDDEN_PROBES as _HP
+HIDDEN_LIMIT_TOKENS=tuple(sorted({t for ps in _HP.values() for t in ps}))
+# Instances built before make_deletion existed still carry a `* removed X` marker. Counted so
+# the known leak stays visible rather than silent - and ACTUALLY REPORTED: the counter used to
+# be written and never read anywhere, which is the same as not counting. tell_report() is
+# called by the runner at the end of a trial; it is also safe to call directly.
+import threading
 TELL_COUNTS={}
+_TELL_LOCK=threading.Lock()   # the runner builds workspaces from worker threads
+
+def tell_report():
+    """One line per legacy marker still reaching an agent workspace, or a clean bill."""
+    with _TELL_LOCK:
+        if not TELL_COUNTS: return 'tells: none - no workspace carried a fault marker'
+        n=sum(TELL_COUNTS.values())
+        top=', '.join(f'{k}x{v}' for k,v in sorted(TELL_COUNTS.items(),key=lambda x:-x[1])[:6])
+        return f'tells: {n} workspace(s) carried a legacy `* removed` marker ({top})'
 
 TASK_MD="""# Circuit repair task {tid}
 
@@ -116,8 +132,12 @@ def _leak_check(w,instance=None,circuit=None):
         # whole-line comparison: "...Pmos6=1" is a PREFIX of the faulty "...Pmos6=10", so a
         # substring test false-positives on every parameter fault.
         pat=instance['patch']
-        answers=[q['old_line'].strip() for q in pat['parts']] if pat.get('kind')=='chain' \
-                else [pat['old_line'].strip()]
+        # A deletion's old_line is TWO lines (the anchor neighbour plus the doomed line), so
+        # comparing it whole against single stripped lines could never match and the assertion
+        # below was unconditionally true - the answer-leak guard was off for every rebuilt
+        # instance. Compare line by line instead.
+        parts=pat['parts'] if pat.get('kind')=='chain' else [pat]
+        answers=[ln.strip() for q in parts for ln in q['old_line'].splitlines() if ln.strip()]
         for p,t in blobs.items():
             lines=[ln.strip() for ln in t.splitlines()]
             for answer in answers:
@@ -144,7 +164,8 @@ def _leak_check(w,instance=None,circuit=None):
         for ln in t.splitlines():
             if re.match(r'^\*\s*(removed|deleted|fault|broken|injected)\b',ln.strip()):
                 assert ln.strip() in legacy, f'TELL: {pth.name} names the fault: {ln.strip()!r}'
-                TELL_COUNTS[ln.strip().split()[-1]]=TELL_COUNTS.get(ln.strip().split()[-1],0)+1
+                key=f"{circ.cid if 'circ' in dir() else instance.get('circuit_id','?')}/{ln.strip().split()[-1]}"
+                with _TELL_LOCK: TELL_COUNTS[key]=TELL_COUNTS.get(key,0)+1
     circ=circuit if isinstance(circuit,Circuit) else Circuit(circuit or instance['circuit_id'])
     ref_dut=(circ.ref/'dut.spice').read_text()
     for p,t in blobs.items():

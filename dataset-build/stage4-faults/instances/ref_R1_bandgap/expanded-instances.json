@@ -1,0 +1,4437 @@
+{
+ "circuit_id": "ref_R1_bandgap",
+ "family": "voltage_reference",
+ "split": "held_out",
+ "provenance": {
+  "dataset": "project-authored",
+  "design_basis": "bandgap voltage reference, corrected from the Sizing Suite sky130_bgr topology"
+ },
+ "simulator": "ngspice 45.2",
+ "pdk": "pinned SKY130 open_pdks 54435919",
+ "visible_specs": {
+  "vref_V": {
+   "op": "between",
+   "lo": 1.1,
+   "hi": 1.22,
+   "analysis": "DC operating point",
+   "provenance": "project-defined",
+   "basis": "stage-3 frozen band; verified 1.1513-1.1664 V"
+  },
+  "iq_A": {
+   "op": "between",
+   "lo": 2e-05,
+   "hi": 8e-05,
+   "analysis": "DC operating point",
+   "provenance": "project-defined",
+   "basis": "stage-3 verified 40.5-41.6 uA; 2x margin either side"
+  }
+ },
+ "conditions": {
+  "supply_V": [
+   1.8,
+   1.89,
+   1.98
+  ],
+  "temperature_C": [
+   -40,
+   27,
+   125
+  ],
+  "corner": "tt"
+ },
+ "cohort": "expanded-2026-12-05",
+ "reference_sha256": {
+  "dut": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+  "params": "30a8c41f4914cafa46767ee36463d742f2751ed7d8d7be8e42464f21685b9738"
+ },
+ "instances": [
+  {
+   "name": "mr-diode-xmp1",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmp1:gate net2->own drain net1 (diode-connected)",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.005681,
+    "iq_A": 2.45466e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 900,
+    "target": "xmp1:gate net2->own drain net1 (diode-connected)",
+    "old_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp1 net1 net1 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "8a86f6cf2a5d702b548497e1400fa18c767b30226eb68505128a3f13e302f8f6"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0001",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": []
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 8,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-diode-xmp3",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmp3:gate net2->own drain net3 (diode-connected)",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.173968,
+    "iq_A": 4.1449e-05
+   }
+  },
+  {
+   "name": "mr-diode-xmn2",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmn2:gate net1->own drain net2 (diode-connected)",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.9657014,
+    "iq_A": 2.31978e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 902,
+    "target": "xmn2:gate net1->own drain net2 (diode-connected)",
+    "old_line": "xmn2 net2 net1 q2 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8\n",
+    "new_line": "xmn2 net2 net2 q2 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "a4eec7202e0672421ca0cc5e69a533f0ed018054c58f5f9f0b45d7628c49025e"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0003",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-diode-xmp4",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmp4:gate net2->own drain net4 (diode-connected)",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.156252,
+    "iq_A": 3.89251e-05
+   }
+  },
+  {
+   "name": "mr-diode-xmp5",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmp5:gate net2->own drain net5 (diode-connected)",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.161773,
+    "iq_A": 3.99533e-05
+   }
+  },
+  {
+   "name": "mr-diode-xmp6",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmp6:gate net6->own drain net7 (diode-connected)",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.161773,
+    "iq_A": 4.10852e-05
+   }
+  },
+  {
+   "name": "mr-release-xmp2-gnd",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmp2:diode tie broken, gate->gnd",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.5080857,
+    "iq_A": 0.000168398
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 906,
+    "target": "xmp2:diode tie broken, gate->gnd",
+    "old_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp2 net2 gnd vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "31bab11db47ad51c8a1ff4e8807d8fd5d378e54c168a6b44f5f2ebbbbc8deeab"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0007",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-xmp2-net1",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmp2:diode tie broken, gate->net1",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.8804573,
+    "iq_A": 1.81363e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 907,
+    "target": "xmp2:diode tie broken, gate->net1",
+    "old_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp2 net2 net1 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "f7bd436cd85ede1b0f6ec20d53b1b6232ab6b3a5cca1a974620826e005755f17"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0008",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-xmp2-net3",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmp2:diode tie broken, gate->net3",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.5391036,
+    "iq_A": 0.000118768
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 908,
+    "target": "xmp2:diode tie broken, gate->net3",
+    "old_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp2 net2 net3 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "88c9e1c2a2c3b1ee61eb667a459b7094f240422c8628c812f414fe6e13218ef2"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0009",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-xmp2-net4",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmp2:diode tie broken, gate->net4",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.848015,
+    "iq_A": 0.000242426
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 909,
+    "target": "xmp2:diode tie broken, gate->net4",
+    "old_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp2 net2 net4 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "09bff0f46af4bd6fba3853de6f437f2f9ea4e68fc5eabeca3a33dfbf91ae54f3"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0010",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-xmn1-gnd",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmn1:diode tie broken, gate->gnd",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.746132,
+    "iq_A": 8.48952e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 910,
+    "target": "xmn1:diode tie broken, gate->gnd",
+    "old_line": "xmn1 net1 net1 q1 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8\n",
+    "new_line": "xmn1 net1 gnd q1 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "d57fcdfd06268f5e93979055e4f2a84c3276ec20fabde1b764c27315cc7be7a9"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0011",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-xmn1-net2",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmn1:diode tie broken, gate->net2",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.74613,
+    "iq_A": 8.49581e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 911,
+    "target": "xmn1:diode tie broken, gate->net2",
+    "old_line": "xmn1 net1 net1 q1 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8\n",
+    "new_line": "xmn1 net1 net2 q1 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "30326941490aa248558afdaf5a4a6b105673689a8c23bf9bd81901d7308ad2dc"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0012",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-xmn1-net3",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmn1:diode tie broken, gate->net3",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.341305,
+    "iq_A": 5.76892e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 912,
+    "target": "xmn1:diode tie broken, gate->net3",
+    "old_line": "xmn1 net1 net1 q1 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8\n",
+    "new_line": "xmn1 net1 net3 q1 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "f8526c3bfd08b8b132fab8ba6e5ede6cb1441804d77448eada870a4cf7755eac"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0013",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-xmn1-net4",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmn1:diode tie broken, gate->net4",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.6576428,
+    "iq_A": 9.48677e-07
+   },
+   "patch": {
+    "version": 1,
+    "category": "connectivity",
+    "seed": 913,
+    "target": "xmn1:diode tie broken, gate->net4",
+    "old_line": "xmn1 net1 net1 q1 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8\n",
+    "new_line": "xmn1 net1 net4 q1 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "e978cfcf8f46bddfc6f4272e8fdd3e0f298dee14b8a1c85fcd5755a4df1c2fa4"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0014",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "mr-release-xmn3-gnd",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmn3:diode tie broken, gate->gnd",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.161773,
+    "iq_A": 3.94036e-05
+   }
+  },
+  {
+   "name": "mr-release-xmn3-net1",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmn3:diode tie broken, gate->net1",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.161773,
+    "iq_A": 3.98792e-05
+   }
+  },
+  {
+   "name": "mr-release-xmn3-net2",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmn3:diode tie broken, gate->net2",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.161773,
+    "iq_A": 3.96174e-05
+   }
+  },
+  {
+   "name": "mr-release-xmn3-net3",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmn3:diode tie broken, gate->net3",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.161773,
+    "iq_A": 3.95954e-05
+   }
+  },
+  {
+   "name": "mr-release-xmn4-gnd",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmn4:diode tie broken, gate->gnd",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.161773,
+    "iq_A": 3.94036e-05
+   }
+  },
+  {
+   "name": "mr-release-xmn4-net1",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmn4:diode tie broken, gate->net1",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.146311,
+    "iq_A": 3.97955e-05
+   }
+  },
+  {
+   "name": "mr-release-xmn4-net2",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmn4:diode tie broken, gate->net2",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.150369,
+    "iq_A": 4.01741e-05
+   }
+  },
+  {
+   "name": "mr-release-xmn4-net3",
+   "category": "connectivity",
+   "generation_method": "mirror",
+   "target_file": "dut.spice",
+   "target": "xmn4:diode tie broken, gate->net3",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.151354,
+    "iq_A": 4.0266e-05
+   }
+  },
+  {
+   "name": "fl-xmp1-1v8",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmp1:pfet_01v8_lvt->pfet_01v8",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.6681966,
+    "iq_A": 8.60512e-07
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 922,
+    "target": "xmp1:pfet_01v8_lvt->pfet_01v8",
+    "old_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8 l=16 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "952f07a415b20f11bc998b163e1bfcc21998c078a5d6717ead5d2e5835df08e3"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0023",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "fl-xmp1-hvt",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmp1:pfet_01v8_lvt->pfet_01v8_hvt",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.6681966,
+    "iq_A": 8.60511e-07
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 923,
+    "target": "xmp1:pfet_01v8_lvt->pfet_01v8_hvt",
+    "old_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_hvt l=16 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "c583de36cde628fbc6998762550d1308ede117e4e8b0924841a9b9002bc6ccf9"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0024",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "np-xmp1",
+   "category": "structural",
+   "generation_method": "polarity",
+   "target_file": "dut.spice",
+   "target": "xmp1:pfet->nfet",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.004469,
+    "iq_A": 2.44311e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 924,
+    "target": "xmp1:pfet->nfet",
+    "old_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp1 net1 net2 vdd vdd sky130_fd_pr__nfet_01v8_lvt l=16 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "88511adca5c333afedf6ce8082d68aa9808cdd6b1475af3c4b5e6862baaa790a"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0025",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": []
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": []
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 7,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "fl-xmp2-1v8",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmp2:pfet_01v8_lvt->pfet_01v8",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.816054,
+    "iq_A": 0.00016103
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 925,
+    "target": "xmp2:pfet_01v8_lvt->pfet_01v8",
+    "old_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8 l=16 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "21a54ae06fe8d226726062c406a1c28142c66afec09ef44196147a1c185dda93"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0026",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "fl-xmp2-hvt",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmp2:pfet_01v8_lvt->pfet_01v8_hvt",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.819342,
+    "iq_A": 0.000164743
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 926,
+    "target": "xmp2:pfet_01v8_lvt->pfet_01v8_hvt",
+    "old_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_hvt l=16 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "71ea947b2b307e58c68a8bc816722427fc35bd6e3f08e661b42eb4369c8835e0"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0027",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "np-xmp2",
+   "category": "structural",
+   "generation_method": "polarity",
+   "target_file": "dut.spice",
+   "target": "xmp2:pfet->nfet",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.9598088,
+    "iq_A": 2.47632e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 927,
+    "target": "xmp2:pfet->nfet",
+    "old_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp2 net2 net2 vdd vdd sky130_fd_pr__nfet_01v8_lvt l=16 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "bf63c299de8409148d4db53c466e1f192095651a539cacf6064b8b597bd761bd"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0028",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "fl-xmp3-1v8",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmp3:pfet_01v8_lvt->pfet_01v8",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.5189669,
+    "iq_A": 2.79413e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 928,
+    "target": "xmp3:pfet_01v8_lvt->pfet_01v8",
+    "old_line": "xmp3 net3 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp3 net3 net2 vdd vdd sky130_fd_pr__pfet_01v8 l=16 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "9cb31db43401ff9d91f5b2c009efa3dca2c247b1ac9baa447cc2cac11a1bcbaa"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0029",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "fl-xmp3-hvt",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmp3:pfet_01v8_lvt->pfet_01v8_hvt",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.4587237,
+    "iq_A": 2.79393e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 929,
+    "target": "xmp3:pfet_01v8_lvt->pfet_01v8_hvt",
+    "old_line": "xmp3 net3 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp3 net3 net2 vdd vdd sky130_fd_pr__pfet_01v8_hvt l=16 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "eb5d83d2ab82084edabe7de037ca469d8dc94d3c470a6432f5ea4835a3f594f7"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0030",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "np-xmp3",
+   "category": "structural",
+   "generation_method": "polarity",
+   "target_file": "dut.spice",
+   "target": "xmp3:pfet->nfet",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.229378,
+    "iq_A": 4.3109e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 930,
+    "target": "xmp3:pfet->nfet",
+    "old_line": "xmp3 net3 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=16 w=40 m=4\n",
+    "new_line": "xmp3 net3 net2 vdd vdd sky130_fd_pr__nfet_01v8_lvt l=16 w=40 m=4\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "bda493b95369d914252b06cd701549b6fdd6a14ccc8f1875a4eefbb496644f52"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0031",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": []
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": []
+     }
+    }
+   },
+   "conditions_failing": 7,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "fl-xmn1-1v8",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmn1:nfet_01v8_lvt->nfet_01v8",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.715427,
+    "iq_A": 0.000113112
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 931,
+    "target": "xmn1:nfet_01v8_lvt->nfet_01v8",
+    "old_line": "xmn1 net1 net1 q1 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8\n",
+    "new_line": "xmn1 net1 net1 q1 gnd sky130_fd_pr__nfet_01v8 l=8 w=40 m=8\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "49b39de77ae36138a3e9e2301cc1e6143b857abd0827b27c269fc14e1deaeb4b"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0032",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "np-xmn1",
+   "category": "structural",
+   "generation_method": "polarity",
+   "target_file": "dut.spice",
+   "target": "xmn1:nfet->pfet",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.6577781,
+    "iq_A": 9.53756e-07
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 932,
+    "target": "xmn1:nfet->pfet",
+    "old_line": "xmn1 net1 net1 q1 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8\n",
+    "new_line": "xmn1 net1 net1 q1 gnd sky130_fd_pr__pfet_01v8_lvt l=8 w=40 m=8\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "98456aaab5bb5b1ee9001eee55345b07869dbd3d4371ac54b4457da16088ee6e"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0033",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "fl-xmn2-1v8",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmn2:nfet_01v8_lvt->nfet_01v8",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.664003,
+    "iq_A": 1.12264e-06
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 933,
+    "target": "xmn2:nfet_01v8_lvt->nfet_01v8",
+    "old_line": "xmn2 net2 net1 q2 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8\n",
+    "new_line": "xmn2 net2 net1 q2 gnd sky130_fd_pr__nfet_01v8 l=8 w=40 m=8\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "b7c8ff078eef12cac67c1fdf315bd5e583026d2e419cfe791b484b8f21320ad2"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0034",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "np-xmn2",
+   "category": "structural",
+   "generation_method": "polarity",
+   "target_file": "dut.spice",
+   "target": "xmn2:nfet->pfet",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.81033,
+    "iq_A": 0.000265222
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 934,
+    "target": "xmn2:nfet->pfet",
+    "old_line": "xmn2 net2 net1 q2 gnd sky130_fd_pr__nfet_01v8_lvt l=8 w=40 m=8\n",
+    "new_line": "xmn2 net2 net1 q2 gnd sky130_fd_pr__pfet_01v8_lvt l=8 w=40 m=8\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "e585d18eaa628ce54277041cf7bfe69dbf7eabf4b2788b3d21b8855805ea1004"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0035",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "fl-xmp4-1v8",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmp4:pfet_01v8_lvt->pfet_01v8",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.9559492,
+    "iq_A": 2.13227e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 935,
+    "target": "xmp4:pfet_01v8_lvt->pfet_01v8",
+    "old_line": "xmp4 net4 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=2 w=5\n",
+    "new_line": "xmp4 net4 net2 vdd vdd sky130_fd_pr__pfet_01v8 l=2 w=5\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "bf26c59a1db8d9dd99a3b65102bfb58c7db4511205362f41693efd319599d190"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0036",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "fl-xmp4-hvt",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmp4:pfet_01v8_lvt->pfet_01v8_hvt",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.9490195,
+    "iq_A": 2.07331e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 936,
+    "target": "xmp4:pfet_01v8_lvt->pfet_01v8_hvt",
+    "old_line": "xmp4 net4 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=2 w=5\n",
+    "new_line": "xmp4 net4 net2 vdd vdd sky130_fd_pr__pfet_01v8_hvt l=2 w=5\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "4becd2eb43f7328ce7d065aef9398386d1193c24e0572496799c9d8d783cc2ed"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0037",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "np-xmp4",
+   "category": "structural",
+   "generation_method": "polarity",
+   "target_file": "dut.spice",
+   "target": "xmp4:pfet->nfet",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.9898107,
+    "iq_A": 2.4228e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 937,
+    "target": "xmp4:pfet->nfet",
+    "old_line": "xmp4 net4 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=2 w=5\n",
+    "new_line": "xmp4 net4 net2 vdd vdd sky130_fd_pr__nfet_01v8_lvt l=2 w=5\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "547ca56152d20a7c58e2f50a613271c2477e1f7a83e63975005cdd8d0b2a90cf"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0038",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": []
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": []
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": []
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 6,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "fl-xmp5-1v8",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmp5:pfet_01v8_lvt->pfet_01v8",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.9560994,
+    "iq_A": 2.13355e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 938,
+    "target": "xmp5:pfet_01v8_lvt->pfet_01v8",
+    "old_line": "xmp5 net5 net2 net4 vdd sky130_fd_pr__pfet_01v8_lvt l=2 w=5\n",
+    "new_line": "xmp5 net5 net2 net4 vdd sky130_fd_pr__pfet_01v8 l=2 w=5\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "189f22c419cda09f12728ee17b9bd09002ba64aa3c498e890bea7bcf70d0d3d0"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0039",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "fl-xmp5-hvt",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmp5:pfet_01v8_lvt->pfet_01v8_hvt",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.9489213,
+    "iq_A": 2.07247e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 939,
+    "target": "xmp5:pfet_01v8_lvt->pfet_01v8_hvt",
+    "old_line": "xmp5 net5 net2 net4 vdd sky130_fd_pr__pfet_01v8_lvt l=2 w=5\n",
+    "new_line": "xmp5 net5 net2 net4 vdd sky130_fd_pr__pfet_01v8_hvt l=2 w=5\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "73e31785e2c9bee6d82804e37e8a5982e4609eab9c5ccb7932345a1be1ac4d1a"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0040",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "np-xmp5",
+   "category": "structural",
+   "generation_method": "polarity",
+   "target_file": "dut.spice",
+   "target": "xmp5:pfet->nfet",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.161773,
+    "iq_A": 3.98413e-05
+   }
+  },
+  {
+   "name": "fl-xmp6-1v8",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmp6:pfet_01v8_lvt->pfet_01v8",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.161773,
+    "iq_A": 4.10852e-05
+   }
+  },
+  {
+   "name": "fl-xmp6-hvt",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmp6:pfet_01v8_lvt->pfet_01v8_hvt",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.161773,
+    "iq_A": 4.10852e-05
+   }
+  },
+  {
+   "name": "np-xmp6",
+   "category": "structural",
+   "generation_method": "polarity",
+   "target_file": "dut.spice",
+   "target": "xmp6:pfet->nfet",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.8773719,
+    "iq_A": 2.64144e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 943,
+    "target": "xmp6:pfet->nfet",
+    "old_line": "xmp6 net7 net6 net2 vdd sky130_fd_pr__pfet_01v8_lvt l=2 w=5 m=8\n",
+    "new_line": "xmp6 net7 net6 net2 vdd sky130_fd_pr__nfet_01v8_lvt l=2 w=5 m=8\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "e65fcefa407f686a0c4a7d066adeecc8c05ecc093304b96b27480c58558cfd1f"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0044",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "fl-xmn3-1v8",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmn3:nfet_01v8_lvt->nfet_01v8",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.161773,
+    "iq_A": 4.08352e-05
+   }
+  },
+  {
+   "name": "np-xmn3",
+   "category": "structural",
+   "generation_method": "polarity",
+   "target_file": "dut.spice",
+   "target": "xmn3:nfet->pfet",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.9908266,
+    "iq_A": 2.54938e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 945,
+    "target": "xmn3:nfet->pfet",
+    "old_line": "xmn3 net6 net6 net8 gnd sky130_fd_pr__nfet_01v8_lvt l=7 w=1\n",
+    "new_line": "xmn3 net6 net6 net8 gnd sky130_fd_pr__pfet_01v8_lvt l=7 w=1\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "00979b5db181bb9987cb7321a051a74898da5124f5435f210f002e0934e90557"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0046",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": []
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": []
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 7,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "fl-xmn4-1v8",
+   "category": "structural",
+   "generation_method": "flavour",
+   "target_file": "dut.spice",
+   "target": "xmn4:nfet_01v8_lvt->nfet_01v8",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.161773,
+    "iq_A": 4.08582e-05
+   }
+  },
+  {
+   "name": "np-xmn4",
+   "category": "structural",
+   "generation_method": "polarity",
+   "target_file": "dut.spice",
+   "target": "xmn4:nfet->pfet",
+   "status": "rejected",
+   "reason": "simulates and still passes every visible spec",
+   "metrics_nominal": {
+    "vref_V": 1.161773,
+    "iq_A": 4.11756e-05
+   }
+  },
+  {
+   "name": "df-Xra0",
+   "category": "structural",
+   "generation_method": "family",
+   "target_file": "dut.spice",
+   "target": "Xra0:res_high_po->res_xhigh_po",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.8477752,
+    "iq_A": 1.30033e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 948,
+    "target": "Xra0:res_high_po->res_xhigh_po",
+    "old_line": "Xra0 q2x ra0 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8\n",
+    "new_line": "Xra0 q2x ra0 vdd sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=7.8\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "e0ea41922981b454f054e2ac19ef1388acff6b9cf14ddfda9c174ed3a8383188"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0049",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "df-Xra1",
+   "category": "structural",
+   "generation_method": "family",
+   "target_file": "dut.spice",
+   "target": "Xra1:res_high_po->res_xhigh_po",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V",
+    "iq_A"
+   ],
+   "metrics_nominal": {
+    "vref_V": 0.8477752,
+    "iq_A": 1.30033e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 949,
+    "target": "Xra1:res_high_po->res_xhigh_po",
+    "old_line": "Xra1 ra0 qp2 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=7.8\n",
+    "new_line": "Xra1 ra0 qp2 vdd sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=7.8\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "15c5b9434e8ffbb9ba259d72792d8cf7f4353669c9a625b9680ddb455293999d"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0050",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V",
+       "iq_A"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "df-Xrb0",
+   "category": "structural",
+   "generation_method": "family",
+   "target_file": "dut.spice",
+   "target": "Xrb0:res_high_po->res_xhigh_po",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.319899,
+    "iq_A": 4.1052e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 950,
+    "target": "Xrb0:res_high_po->res_xhigh_po",
+    "old_line": "Xrb0 vref rb0 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
+    "new_line": "Xrb0 vref rb0 vdd sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=10.25\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "e84473129d7ac6b6f99c4c5ce366ec7b6235065b6af0ee1ad5b2caf93fe64074"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0051",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "df-Xrb1",
+   "category": "structural",
+   "generation_method": "family",
+   "target_file": "dut.spice",
+   "target": "Xrb1:res_high_po->res_xhigh_po",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.319899,
+    "iq_A": 4.1052e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 951,
+    "target": "Xrb1:res_high_po->res_xhigh_po",
+    "old_line": "Xrb1 rb0 rb1 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
+    "new_line": "Xrb1 rb0 rb1 vdd sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=10.25\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "2413670d226d4b4624c1c600de4455e17899c778e1fd29663b75c67e361a98b6"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0052",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "df-Xrb2",
+   "category": "structural",
+   "generation_method": "family",
+   "target_file": "dut.spice",
+   "target": "Xrb2:res_high_po->res_xhigh_po",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.319899,
+    "iq_A": 4.1052e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 952,
+    "target": "Xrb2:res_high_po->res_xhigh_po",
+    "old_line": "Xrb2 rb1 rb2 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
+    "new_line": "Xrb2 rb1 rb2 vdd sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=10.25\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "e14f4c558d3f21ba02f013861446ed0f4ae857b116f4659e3f527b47461d5e66"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0053",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "df-Xrb3",
+   "category": "structural",
+   "generation_method": "family",
+   "target_file": "dut.spice",
+   "target": "Xrb3:res_high_po->res_xhigh_po",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.319899,
+    "iq_A": 4.1052e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 953,
+    "target": "Xrb3:res_high_po->res_xhigh_po",
+    "old_line": "Xrb3 rb2 rb3 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
+    "new_line": "Xrb3 rb2 rb3 vdd sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=10.25\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "ba2b4cb9b7cab2e9072c6eadaa38cb589c154ac8a7ea043fc7ef9a501f5c14a7"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0054",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "df-Xrb4",
+   "category": "structural",
+   "generation_method": "family",
+   "target_file": "dut.spice",
+   "target": "Xrb4:res_high_po->res_xhigh_po",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.319899,
+    "iq_A": 4.1052e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 954,
+    "target": "Xrb4:res_high_po->res_xhigh_po",
+    "old_line": "Xrb4 rb3 rb4 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
+    "new_line": "Xrb4 rb3 rb4 vdd sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=10.25\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "e9680c899467f78867602bb944c6c46164a2412a9c5d969d6b07af89c5966a68"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0055",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "df-Xrb5",
+   "category": "structural",
+   "generation_method": "family",
+   "target_file": "dut.spice",
+   "target": "Xrb5:res_high_po->res_xhigh_po",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.319899,
+    "iq_A": 4.1052e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 955,
+    "target": "Xrb5:res_high_po->res_xhigh_po",
+    "old_line": "Xrb5 rb4 rb5 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
+    "new_line": "Xrb5 rb4 rb5 vdd sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=10.25\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "9193c579bf22f8b45a2e08aa06e6bc040d1701c27554f4a3acb3546b5540b659"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0056",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "df-Xrb6",
+   "category": "structural",
+   "generation_method": "family",
+   "target_file": "dut.spice",
+   "target": "Xrb6:res_high_po->res_xhigh_po",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.319899,
+    "iq_A": 4.1052e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 956,
+    "target": "Xrb6:res_high_po->res_xhigh_po",
+    "old_line": "Xrb6 rb5 rb6 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
+    "new_line": "Xrb6 rb5 rb6 vdd sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=10.25\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "360a0c1f34bdcecbb4357ee0a9dee6d5233b6d815bf551b1998fd1040817b2d1"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0057",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "df-Xrb7",
+   "category": "structural",
+   "generation_method": "family",
+   "target_file": "dut.spice",
+   "target": "Xrb7:res_high_po->res_xhigh_po",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.319899,
+    "iq_A": 4.1052e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 957,
+    "target": "Xrb7:res_high_po->res_xhigh_po",
+    "old_line": "Xrb7 rb6 rb7 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
+    "new_line": "Xrb7 rb6 rb7 vdd sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=10.25\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "f98ae609710f9ff36b37dbed8663ba0425dcf888b69c72034029fbc303b4f7ef"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0058",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "df-Xrb8",
+   "category": "structural",
+   "generation_method": "family",
+   "target_file": "dut.spice",
+   "target": "Xrb8:res_high_po->res_xhigh_po",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.319899,
+    "iq_A": 4.1052e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 958,
+    "target": "Xrb8:res_high_po->res_xhigh_po",
+    "old_line": "Xrb8 rb7 rb8 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
+    "new_line": "Xrb8 rb7 rb8 vdd sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=10.25\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "edc650e08446a11a9f676d15deb07dc6b98b97dfeb93cc36b8ef55648ac19d84"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0059",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "df-Xrb9",
+   "category": "structural",
+   "generation_method": "family",
+   "target_file": "dut.spice",
+   "target": "Xrb9:res_high_po->res_xhigh_po",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.319899,
+    "iq_A": 4.1052e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 959,
+    "target": "Xrb9:res_high_po->res_xhigh_po",
+    "old_line": "Xrb9 rb8 rb9 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
+    "new_line": "Xrb9 rb8 rb9 vdd sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=10.25\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "8f171c01aaa24e5e5829450b1662a9896bb9d690f94a2d42ac95c224904dc064"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0060",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "df-Xrb10",
+   "category": "structural",
+   "generation_method": "family",
+   "target_file": "dut.spice",
+   "target": "Xrb10:res_high_po->res_xhigh_po",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.319899,
+    "iq_A": 4.1052e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 960,
+    "target": "Xrb10:res_high_po->res_xhigh_po",
+    "old_line": "Xrb10 rb9 rb10 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
+    "new_line": "Xrb10 rb9 rb10 vdd sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=10.25\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "d9d07966b2a2ed681ef42d6c609617fb21b3a01f6358dcb337986f1732df5eab"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0061",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  },
+  {
+   "name": "df-Xrb11",
+   "category": "structural",
+   "generation_method": "family",
+   "target_file": "dut.spice",
+   "target": "Xrb11:res_high_po->res_xhigh_po",
+   "status": "retained",
+   "failing_specs": [
+    "vref_V"
+   ],
+   "metrics_nominal": {
+    "vref_V": 1.319899,
+    "iq_A": 4.1052e-05
+   },
+   "patch": {
+    "version": 1,
+    "category": "structural",
+    "seed": 961,
+    "target": "Xrb11:res_high_po->res_xhigh_po",
+    "old_line": "Xrb11 rb10 qp3 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25\n",
+    "new_line": "Xrb11 rb10 qp3 vdd sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=10.25\n",
+    "reference_sha256": "33c32bf49e430d4982fb88c4f5d0be7ed1ed873e6164cc9042e90a5d7cfa1669",
+    "faulty_sha256": "720cf2bbad0c8ad55235e7f96dfb2b3ed44e73fbe2917b96d6f3a22e172e631a"
+   },
+   "case": "dataset-build/stage4-faults/instances/ref_R1_bandgap/expand/c-0062",
+   "reversal": {
+    "sha256_identical": true,
+    "reversed_passes": "inherited: reversal is byte-identical to the reference, which passes all nine conditions"
+   },
+   "grid": {
+    "conditions": {
+     "1.8_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.8_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.89_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_-40": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_27": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     },
+     "1.98_125": {
+      "simulates": true,
+      "failing": [
+       "vref_V"
+      ]
+     }
+    }
+   },
+   "conditions_failing": 9,
+   "conditions_simulating": 9
+  }
+ ]
+}

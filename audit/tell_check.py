@@ -18,19 +18,34 @@ For every retained instance, old and new, compare the edited line against (a) th
 replaced and (b) its sibling lines in the same file. A fault should be findable only by
 electrical reasoning, never because the text looks different.
 
-Six tells, in rough order of how badly they would compromise an instance:
+Seven tells, in rough order of how badly they would compromise an instance:
   COMMENT     the edit added or changed a comment - it names the fault outright
   WORDS       the edit introduced a suspicious word (removed, fault, broken, fixme, ...)
   SPACING     the edit normalised whitespace, so the line's spacing differs from its siblings
   NUMSTYLE    the new number is written in a style no other number in the file uses
   TRAILING    the edit changed trailing whitespace or the line ending
   CASE        the edit changed the case of a token it was not supposed to touch
+  NODENAME    the edit put a PDK model name in a node position, so the net is named after a
+              model - electrically a sound open, but it marks the edited line to any reader
 """
 import json,glob,re,collections,sys
 from pathlib import Path
 ROOT=Path('/home/saunak/Coursework/EECE7398/circuit-debugging-project')
 S4=ROOT/'dataset-build/stage4-faults'
-SUSPECT=re.compile(r'(?i)\b(removed?|delet|fault|broken|bug|inject|fixme|todo|xxx|hack|was |orig)')
+SUSPECT=re.compile(r'(?i)\b(removed?|delet|fault|broken|bug|inject|fixme|todo|xxx|hack|was|orig|old|before)\b')
+MODELISH=re.compile(r'sky130_fd_pr__|SimpleTwoStage|_01v8')
+
+def node_positions(line):
+    """Tokens of a device card that sit in a NODE position, for any card kind."""
+    t=line.strip().split()
+    if not t: return []
+    k=t[0][0].upper()
+    if k=='X':
+        body=t[1:]
+        cut=next((i for i,x in enumerate(body) if '=' in x),len(body))
+        return body[:max(0,cut-1)]
+    if k in 'RCLVI': return t[1:3]
+    return []
 
 def walk(p):
     if 'parts' in p:
@@ -41,11 +56,21 @@ def spacing_sig(line):
     """The run-lengths of whitespace between tokens - the line's visual fingerprint."""
     return tuple(len(w) for w in re.findall(r'\s+',line.rstrip('\n')))
 
+SUFFIX=r'(?:meg|mil|[tgkmunpfa])?'          # SPICE engineering suffixes, case-insensitive
+NUMRE=re.compile(rf'(?i)(?<![\w.])([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?){SUFFIX}(?![\w.])')
+
 def numstyle(tok):
-    if re.fullmatch(r'[-+]?\d+',tok): return 'int'
-    m=re.fullmatch(r'[-+]?\d*\.(\d+)',tok)
+    """The writing style of one numeric literal, ignoring any unit suffix.
+
+    The suffix has to be stripped rather than excluded: a deck of integer-with-suffix values
+    (3Meg, 1u) would otherwise hide a decimal introduced among them, because the old lookahead
+    refused to match any suffixed number at all."""
+    m=re.fullmatch(rf'(?i)([-+]?[\d.eE+-]*?){SUFFIX}',tok)
+    core=m.group(1) if m and m.group(1) else tok
+    if re.fullmatch(r'[-+]?\d+',core): return 'int'
+    m=re.fullmatch(r'[-+]?\d*\.(\d+)',core)
     if m: return f'dec{len(m.group(1))}'
-    if re.fullmatch(r'[-+]?\d*\.?\d+[eE][-+]?\d+',tok): return 'sci'
+    if re.fullmatch(r'[-+]?\d*\.?\d+[eE][-+]?\d+',core): return 'sci'
     return None
 
 def check(cid,inst,fname,patch,ref_text):
@@ -63,25 +88,30 @@ def check(cid,inst,fname,patch,ref_text):
     # 3. spacing, against the file's other device lines
     if not new.lstrip().startswith('*'):
         so,sn=spacing_sig(old),spacing_sig(new)
+        # no token-count gate: an edit that also changes the token count can still reformat the
+        # line, and that reformatting is exactly as much of a tell.
         if so!=sn and len(old.split())==len(new.split()):
             tells.append(('SPACING',f'whitespace changed {so}->{sn}'))
+        elif so!=sn:
+            import itertools as _it
+            runs=lambda t:[len(g) for ch,g in ((c,list(g)) for c,g in _it.groupby(t)) if ch==' ']
+            if sorted(set(runs(old.rstrip())))!=sorted(set(runs(new.rstrip()))):
+                tells.append(('SPACING','the edit changed the line\'s spacing pattern'))
         sibs=[l for l in ref_text.splitlines() if l.strip() and not l.lstrip().startswith(('*','.','+')) and l!=old.rstrip('\n')]
         if sibs:
             common=collections.Counter(spacing_sig(l) for l in sibs).most_common(1)[0][0]
-            if len(new.split())==len(old.split()) and spacing_sig(new)!=common and spacing_sig(old)==common:
+            if spacing_sig(new)!=common and spacing_sig(old)==common:
                 tells.append(('SPACING',"the edited line's spacing no longer matches its siblings"))
     # 4. numeric style, against every other number in the file
-    NUM0=r'(?<![\w.])([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)(?![\w.])'
-    on=[t for t in re.findall(NUM0,old) if numstyle(t)]; nn=[t for t in re.findall(NUM0,new) if numstyle(t)]
+    on=[t for t in NUMRE.findall(old) if numstyle(t)]; nn=[t for t in NUMRE.findall(new) if numstyle(t)]
     if len(on)==len(nn):
         for a,b in zip(on,nn):
             if a!=b and numstyle(a)!=numstyle(b):
                 tells.append(('NUMSTYLE',f'{a} -> {b}: style {numstyle(a)} -> {numstyle(b)}'))
     # only numbers the edit actually INTRODUCED can be a tell; untouched ones were always there
-    oldnums=set(re.findall(r'(?<![\w.])([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)(?![\w.])',old))
-    NUM=r'(?<![\w.])([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)(?![\w.])'
-    others={numstyle(t) for t in re.findall(NUM,ref_text) if numstyle(t)}
-    for m in re.finditer(r'(?<![\w.])([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)(?![\w.])',new):
+    oldnums=set(NUMRE.findall(old))
+    others={numstyle(t) for t in NUMRE.findall(ref_text) if numstyle(t)}
+    for m in NUMRE.finditer(new):
         tok=m.group(1)
         if tok in oldnums: continue
         st=numstyle(tok)
@@ -90,12 +120,24 @@ def check(cid,inst,fname,patch,ref_text):
             tells.append(('NUMSTYLE',f'{tok!r} is in a style no other number in the file uses'))
             break
     # 5. trailing whitespace / line ending
-    if old.rstrip('\n').rstrip()!=old.rstrip('\n') or new.rstrip('\n').rstrip()!=new.rstrip('\n'):
-        if (old.rstrip('\n')!=old.rstrip('\n').rstrip())!=(new.rstrip('\n')!=new.rstrip('\n').rstrip()):
-            tells.append(('TRAILING','trailing whitespace differs between the two lines'))
+    tw=lambda t:t.rstrip('\n')[len(t.rstrip('\n').rstrip()):]
+    if tw(old)!=tw(new):
+        tells.append(('TRAILING',f'trailing whitespace changed {tw(old)!r} -> {tw(new)!r}'))
     # 6. case
-    if old.lower()==new.lower() and old!=new:
+    ot,nt=old.split(),new.split()
+    if len(ot)==len(nt):
+        for a,b in zip(ot,nt):
+            if a!=b and a.lower()==b.lower():
+                tells.append(('CASE',f'token case changed {a!r} -> {b!r} with no other difference'))
+                break
+    elif old.lower()==new.lower() and old!=new:
         tells.append(('CASE','only the letter case changed'))
+    # 7. a net named after a device model. fault_ops.nets() once took a fixed [1:5] slice of
+    # every X card, which on a 3-terminal resistor cell is the MODEL NAME, so model names
+    # entered the pool of legal rewire targets.
+    for tok in node_positions(new):
+        if tok not in set(node_positions(old)) and MODELISH.search(tok):
+            tells.append(('NODENAME',f'{tok!r} is a device model used as a net name'))
     return tells
 
 def main():
@@ -117,7 +159,7 @@ def main():
             for p in walk(i['patch']):
                 n_edit+=1
                 fname=i.get('target_file','dut.spice')
-                ref=refs[cid][0] if not p['old_line'].lstrip().startswith('.param') else refs[cid][1]
+                ref=refs[cid][1] if fname=='params.cir' else refs[cid][0]
                 for kind,msg in check(cid,i,fname,p,ref):
                     counts[(cohort.replace('-instances.json','').replace('instances.json','frozen'),kind)]+=1
                     dirty.add((cid,cohort,i['name']))

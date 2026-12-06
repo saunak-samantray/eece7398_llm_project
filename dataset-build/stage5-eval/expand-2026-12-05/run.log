@@ -53,25 +53,109 @@ Terminated
    exit=143
 ######## bias_B1_beta_multiplier  15:13:02
 [bias_B1_beta_multiplier] reference ok; 31 candidates, 20 workers
-### wires lb_opamp_33_7 14:11:12
-[lb_opamp_33_7] 32 wire candidates, 6 workers
-[lb_opamp_33_7] retained 18/32 in 345s
+[bias_B1_beta_multiplier] retained 27/31 in 5055s
+    family       retained   3 /   3
+    flavour      retained  10 /  10
+    mirror       retained  10 /  12
+    polarity     retained   4 /   6
    exit=0
-######## wires lb_opamp_43_9 14:16:57
-[lb_opamp_43_9] 32 wire candidates, 6 workers
-[lb_opamp_43_9] retained 22/32 in 2112s
-   exit=0
-######## wires lb_opamp_47_9 14:52:09
-[lb_opamp_47_9] 32 wire candidates, 6 workers
-[lb_opamp_47_9] retained 19/32 in 1575s
-   exit=0
-======== PASS 3 early half done 15:18:24
-######## RERUN pass1 fan_smc (no timeout wrapper) 15:18:39
-######## wires filter_F1_sallen_key_lp4 15:43:03
-[filter_F1_sallen_key_lp4] 32 wire candidates, 6 workers
-[filter_F1_sallen_key_lp4] retained 13/32 in 26s
-   exit=0
-######## wires filter_F2_tow_thomas 15:43:28
+######## ref_R1_bandgap  16:37:18
+[ref_R1_bandgap] reference ok; 62 candidates, 20 workers
+/tmp/claude-1000/s/563025258763/scratchpad/run_expand.sh: line 4: 89978 Killed                  timeout 5400 python3 dataset-build/stage4-faults/expand.py "$c" --workers 20 --cap-value 24
+   exit=137
+[ref_R1_bandgap] retained 44/62 in 10773s
+    family       retained  14 /  14
+    flavour      retained  12 /  16
+    mirror       retained  10 /  22
+    polarity     retained   8 /  10
+r_F2_tow_thomas 15:43:28
 [filter_F2_tow_thomas] 32 wire candidates, 6 workers
 [filter_F2_tow_thomas] retained 15/32 in 54s
    exit=0
+Traceback (most recent call last):
+  File "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/expand.py", line 191, in <module>
+    if __name__=='__main__': sys.exit(main())
+                                      ^^^^^^
+  File "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/expand.py", line 156, in main
+    r0=ctx.evaluate(ctx.ref/'dut.spice',ctx.ref/'params.cir',g,quick=False)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/generate.py", line 41, in evaluate
+    subprocess.run(cmd,capture_output=True,text=True,timeout=3600)
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/usr/bin/python3', '/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/references/fan_smc/evaluator.py', '/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/references/fan_smc/dut.spice', '/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/expand/reference-check/result.json', '/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/instances/fan_smc/expand/reference-check', '/home/saunak/Coursework/EECE7398/circuit-debugging-project/dataset-build/stage4-faults/references/fan_smc/params.cir']' timed out after 3600 seconds
+   fan_smc rerun exit=1
+######## wires bias_B1 16:37:21
+[bias_B1_beta_multiplier] 32 wire candidates, 8 workers
+   exit=124
+######## values bias_B1 17:02:21
+[bias_B1_beta_multiplier] 30 value-shape candidates, 8 workers
+   exit=124
+======== pass 1 finished 17:50:28, starting passes 3 and 2
+======== PASS 3 + 2 for ref_R1  17:50:28
+/tmp/claude-1000/s/563025258763/scratchpad/run_passes23.sh: line 4: 109243 Killed                  timeout 1800 python3 dataset-build/stage4-faults/expand_wires.py ref_R1_bandgap --workers 16 --cap 32
+   exit=137
+/tmp/claude-1000/s/563025258763/scratchpad/chain.sh: line 4: 109241 Killed                  /tmp/claude-1000/s/563025258763/scratchpad/run_passes23.sh
+./tailvalues.sh: line 4: 122442 Killed                  sleep 20
+======== ref_R1 pass 1 finished 19:37:08
+======== restarting the rebuild with 20 workers (finished grids are reused) 19:37:08
+======== REBUILD STAGE DONE 19:56:11
+======== rewriting the decimal-width and model-name tells 19:56:11
+bias_B1_beta_multiplier/rb1-param-device-width  [NUMSTYLE]
+    w=0.8 -> w=1   (NUMSTYLE)
+    failing specs ['iout1_A'] -> ['iout1_A']
+    fails at 9/9 conditions
+bias_B1_beta_multiplier/fz1-parameter  [NUMSTYLE]
+    w=1.6 -> w=2   (NUMSTYLE)
+    failing specs ['iout1_A'] -> ['iout1_A']
+    fails at 9/9 conditions
+bias_B1_beta_multiplier/cb3-combined  [NODENAME+NUMSTYLE]
+    sky130_fd_pr__res_high_po_1p41 -> r3   (NODENAME)
+    w=1.6 -> w=2   (NUMSTYLE)
+    failing specs ['iout1_A'] -> ['iout1_A']
+    fails at 9/9 conditions
+wrote bias_B1_beta_multiplier/instances.json
+done
+   exit=0
+======== TELL FIXES DONE 20:11:48
+======== pass1 fan_smc 20:11:48
+[fan_smc] reference check reused: identical bytes, nine points already verified
+======== in-flight rebuild exited 20:36:04
+======== RERUN rebuild (relabel fix; cached grids reused) 20:36:04
+  wrote filter_F1_sallen_key_lp4/instances.json: 4 instances
+  wrote filter_F2_tow_thomas/combined3-instances.json: 6 instances
+  wrote filter_F2_tow_thomas/instances.json: 6 instances
+  wrote lb_opamp_1_1/instances.json: 4 instances
+  wrote lb_opamp_33_7/instances.json: 2 instances
+  wrote lb_opamp_43_9/combined3-instances.json: 4 instances
+  wrote lb_opamp_43_9/instances.json: 3 instances
+  wrote lb_opamp_47_9/combined3-instances.json: 3 instances
+  wrote lb_opamp_47_9/instances.json: 4 instances
+  wrote lb_opamp_8_7/combined3-instances.json: 3 instances
+  wrote lb_opamp_8_7/instances.json: 2 instances
+  wrote ref_R1_bandgap/instances.json: 2 instances
+  NOTE: 19 instances store no grid or nominal metrics, so only their failing-spec set could be compared: cb3x1-same_type, cb3x3-mixed_type, cb3x4-mixed_type, cb3x1-same_type ...
+   rerun exit=0
+======== REBUILD STAGE DONE 20:36:04
+======== wires RERUN (rails now reachable) filter_F1_sallen_key_lp4 20:36:04
+[filter_F1_sallen_key_lp4] reference check reused: identical bytes, nine points already verified
+[filter_F1_sallen_key_lp4] one nominal point takes 0s serial; screening limit 90s at 20 workers
+[filter_F1_sallen_key_lp4] 32 wire candidates, 20 workers
+[filter_F1_sallen_key_lp4] retained 11/32 in 4s
+======== wires RERUN (rails now reachable) filter_F2_tow_thomas 20:36:08
+[filter_F2_tow_thomas] reference check reused: identical bytes, nine points already verified
+[filter_F2_tow_thomas] one nominal point takes 1s serial; screening limit 90s at 20 workers
+[filter_F2_tow_thomas] 32 wire candidates, 20 workers
+[filter_F2_tow_thomas] retained 12/32 in 9s
+======== wires bias_B1_beta_multiplier 20:36:17
+[bias_B1_beta_multiplier] reference check reused: identical bytes, nine points already verified
+[bias_B1_beta_multiplier] one nominal point takes 63s serial; screening limit 6274s at 20 workers
+[bias_B1_beta_multiplier] 16 wire candidates, 20 workers

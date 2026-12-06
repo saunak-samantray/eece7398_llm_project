@@ -28,6 +28,9 @@ def make_patch(reference:bytes, old_line:bytes, new_line:bytes, *, category:str,
         if not line.endswith(b'\n'): raise PatchError('each side must end in a newline')
         if not block and b'\n' in line.rstrip(b'\r\n'): raise PatchError('one complete line required')
     changed=_replace_once(reference,old_line,new_line)
+    if changed.count(new_line)!=1:
+        raise PatchError('reversal anchor is not unique: the new side appears '
+                         f'{changed.count(new_line)} times, so the patch could not be undone')
     return {'version':VERSION,'category':category,'seed':int(seed),'target':target,'old_line':old_line.decode('utf-8'),'new_line':new_line.decode('utf-8'),'reference_sha256':sha(reference),'faulty_sha256':sha(changed)}
 
 def make_deletion(reference:bytes, line:bytes, *, seed:int, target:str)->dict:
@@ -63,6 +66,36 @@ def apply(data:bytes, patch:dict, *, reverse:bool=False)->bytes:
     if sha(out)!=patch[after]:raise PatchError('output hash mismatch')
     return out
 
+def match_format(original:str,value:float)->str:
+    """Render a mutated value in the SAME numeric style as the one it replaces.
+
+    The pilot showed an agent reasoning that a value "is the only clean round number among
+    otherwise optimizer-style values, consistent with it having been scaled down" - i.e. a
+    mutation can be identifiable by its formatting rather than its electrical effect."""
+    o=original.strip()
+    if re.fullmatch(r'[-+]?\d+',o): return str(int(round(value)))          # integer stays integer
+    m=re.fullmatch(r'[-+]?(\d*)\.(\d+)',o)
+    if m: return f'{value:.{len(m.group(2))}f}'                            # keep decimal places
+    m=re.fullmatch(r'([-+]?\d*\.?\d+)[eE]([-+]?\d+)',o)
+    if m:                                                                  # keep scientific style
+        dec=len(m.group(1).split('.')[1]) if '.' in m.group(1) else 0
+        return f'{value:.{dec}e}'
+    return format(value,'.15g')
+
+def render(original:str,value:float)->str:
+    """Format in the original's style AND verify the result still means what was intended.
+
+    Integer-preserving formatting can round a scaled value to zero: M=4 scaled by 0.1 renders as
+    '0', an invalid device multiplier. Such a candidate is rejected (and recorded) rather than
+    silently emitted as a different fault than the one requested."""
+    out=match_format(original,value)
+    try: back=float(out)
+    except ValueError: raise PatchError(f'unrenderable value {value!r}')
+    if back<=0: raise PatchError(f'value {value:g} renders as {out!r} in this file\'s integer style')
+    if abs(back-value)>0.2*abs(value): raise PatchError(
+        f'formatting to this file\'s style changes {value:g} to {back:g} (>20%)')
+    return out
+
 def scale_device_parameter(reference:bytes,instance:str,parameter:str,factor:float,seed:int)->dict:
     """Scale one literal numeric instance parameter; rejects control/testbench directives."""
     if not (0 < factor < float('inf')):raise PatchError('invalid scale')
@@ -80,7 +113,12 @@ def scale_device_parameter(reference:bytes,instance:str,parameter:str,factor:flo
     if len(matches)!=1:raise PatchError('parameter must have exactly one unitless numeric literal')
     m=matches[0];value=float(m.group(2))*factor
     if not (0 < value < float('inf')):raise PatchError('invalid changed value')
-    new=old[:m.start(2)]+format(value,'.15g').encode()+old[m.end(2):]
+    # render(), not format(,'.15g'): plain formatting emits a value in a style the deck never
+    # uses - w=8 scaled by 0.1 became w=0.8 in a deck where every width is an integer, and
+    # m=4 became m=0.1, a fractional device multiplier. That is a tell, and sometimes an
+    # invalid geometry the PDK rejects. render() keeps the original's style and refuses the
+    # candidate when that style cannot represent the intended value.
+    new=old[:m.start(2)]+render(m.group(2).decode(),value).encode()+old[m.end(2):]
     return make_patch(reference,old,new,category='parameter',seed=seed,target=instance+'.'+parameter)
 
 # --- combined (multi-) faults -------------------------------------------------------------

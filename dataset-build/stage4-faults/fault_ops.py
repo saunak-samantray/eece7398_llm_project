@@ -10,38 +10,12 @@ import re,sys,random
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 from patches import make_patch, make_deletion, apply, sha, PatchError
+# match_format/render live in patches.py so scale_device_parameter can use them too;
+# re-exported here because every call site in this file and its callers says F.render.
+from patches import match_format, render
 
 TERMS=['drain','gate','source','bulk']
 
-def match_format(original:str,value:float)->str:
-    """Render a mutated value in the SAME numeric style as the one it replaces.
-
-    The pilot showed an agent reasoning that a value "is the only clean round number among
-    otherwise optimizer-style values, consistent with it having been scaled down" - i.e. a
-    mutation can be identifiable by its formatting rather than its electrical effect."""
-    o=original.strip()
-    if re.fullmatch(r'[-+]?\d+',o): return str(int(round(value)))          # integer stays integer
-    m=re.fullmatch(r'[-+]?(\d*)\.(\d+)',o)
-    if m: return f'{value:.{len(m.group(2))}f}'                            # keep decimal places
-    m=re.fullmatch(r'([-+]?\d*\.?\d+)[eE]([-+]?\d+)',o)
-    if m:                                                                  # keep scientific style
-        dec=len(m.group(1).split('.')[1]) if '.' in m.group(1) else 0
-        return f'{value:.{dec}e}'
-    return format(value,'.15g')
-
-def render(original:str,value:float)->str:
-    """Format in the original's style AND verify the result still means what was intended.
-
-    Integer-preserving formatting can round a scaled value to zero: M=4 scaled by 0.1 renders as
-    '0', an invalid device multiplier. Such a candidate is rejected (and recorded) rather than
-    silently emitted as a different fault than the one requested."""
-    out=match_format(original,value)
-    try: back=float(out)
-    except ValueError: raise PatchError(f'unrenderable value {value!r}')
-    if back<=0: raise PatchError(f'value {value:g} renders as {out!r} in this file\'s integer style')
-    if abs(back-value)>0.2*abs(value): raise PatchError(
-        f'formatting to this file\'s style changes {value:g} to {back:g} (>20%)')
-    return out
 def device_lines(dut:str):
     """Device cards inside the .subckt (never .subckt/.ends/comments/continuations)."""
     out=[]
@@ -53,16 +27,37 @@ def device_lines(dut:str):
     return out
 def ports(dut:str):
     m=re.search(r'(?im)^\.subckt\s+\S+\s+(.*)$',dut); return m.group(1).split()
+def node_tokens(line:str):
+    """The tokens of one X card that sit in a NODE position.
+
+    Everything between the instance name and the model/subckt name. The model name is the last
+    bare token before the first key=value token, or the final token when the card carries no
+    parameters. Taking a fixed slice [1:5] instead was wrong in both directions: on a 3-terminal
+    resistor cell (`XR0 sR r1 0 sky130_fd_pr__res_high_po_1p41 w=...`) it swept the MODEL NAME in
+    as if it were a net, and on a 6-port opamp cell it dropped the last two real ports. A model
+    name admitted as a net is how `Rkick vdd sky130_fd_pr__res_high_po_1p41 3Meg` was generated -
+    electrically a valid open, but a node named after a PDK model tells any reader which line was
+    edited."""
+    t=line.split()
+    if len(t)<3: return []
+    body=t[1:]
+    cut=next((i for i,tok in enumerate(body) if '=' in tok),len(body))
+    return body[:max(0,cut-1)]     # drop the model/subckt name that sits just before the params
+
 def nets(dut:str):
     s=set()
-    for ln in device_lines(dut): s.update(ln.split()[1:5])
+    for ln in device_lines(dut): s.update(node_tokens(ln))
     return sorted(s)
 def _tokens(line:str):
     return line.split()
 
 def op_parameter(params:str,param_name:str,factor:float,seed:int):
     """Parameter fault: scale one .param literal in params.cir."""
-    pat=re.compile(rf'(?im)^(\.param\s+{re.escape(param_name)}\s*=\s*)([-+]?[\d.]+(?:[eE][-+]?\d+)?)\s*$')
+    # [ \t]*$ not \s*$: \s* is greedy across newlines, so the match ran past this line's own
+    # newline and `$` landed on the following BLANK line. old_line then spanned two lines while
+    # new_line spanned one, and applying the patch silently deleted the blank separator - a
+    # spacing tell. It also made the LAST .param in a file unmatchable.
+    pat=re.compile(rf'(?im)^(\.param\s+{re.escape(param_name)}\s*=\s*)([-+]?[\d.]+(?:[eE][-+]?\d+)?)[ \t]*$')
     ms=[m for m in pat.finditer(params)]
     if len(ms)!=1: raise PatchError(f'{param_name}: not a unique numeric .param')
     m=ms[0]; old=params[m.start():m.end()]+'\n'
@@ -75,7 +70,9 @@ def op_parameter(params:str,param_name:str,factor:float,seed:int):
 def op_pin_swap(dut:str,instance:str,i:int,j:int,seed:int):
     """Connectivity fault: swap two terminals of one DUT device."""
     line=_find(dut,instance); t=_tokens(line)
-    if len(t)<6: raise PatchError('not a 4-terminal device card')
+    slots=node_tokens(line)
+    if max(i,j)>=len(slots):
+        raise PatchError(f'card has {len(slots)} nodes; cannot swap terminals {i} and {j}')
     if t[1+i]==t[1+j]: raise PatchError('terminals already identical - no electrical change')
     n=t[:]; n[1+i],n[1+j]=n[1+j],n[1+i]
     return make_patch(dut.encode(),line.encode(),(' '.join(n)+'\n').encode(),category='connectivity',
@@ -84,6 +81,8 @@ def op_pin_swap(dut:str,instance:str,i:int,j:int,seed:int):
 def op_rewire(dut:str,instance:str,i:int,new_net:str,seed:int):
     """Connectivity fault: point one terminal at a different existing DUT net."""
     line=_find(dut,instance); t=_tokens(line)
+    slots=node_tokens(line)
+    if i>=len(slots): raise PatchError(f'card has {len(slots)} nodes; cannot rewire terminal {i}')
     if t[1+i]==new_net: raise PatchError('terminal already on that net')
     if new_net not in nets(dut): raise PatchError('target net not in DUT')
     n=t[:]; n[1+i]=new_net

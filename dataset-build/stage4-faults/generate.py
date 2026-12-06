@@ -14,9 +14,12 @@ import sys,json,re,shutil,subprocess,random
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 HERE=Path(__file__).resolve().parent
-ROOT=next(d for d in HERE.parents if (d/'dataset-build').is_dir())  # case paths are stored relative to this
+ROOT=next((d for d in HERE.parents if (d/'dataset-build').is_dir()),None)  # case paths are relative to this
+if ROOT is None: raise SystemExit('cannot locate the project root: no parent of '
+                                  f'{HERE} contains a dataset-build/ directory')
 sys.path.insert(0,str(HERE)); sys.path.insert(0,str(HERE.parent))
 import fault_ops as F
+import re
 from patches import apply, apply_any, make_chain, sha, PatchError
 from circuits import CIRCUITS
 
@@ -25,25 +28,71 @@ class Ctx:
         self.cid=cid; self.ref=HERE/'references'/cid; self.out=HERE/'instances'/cid
         self.spec=json.loads((self.ref/'spec.json').read_text()); self.lim=self.spec['visible_specs']
         self.dut=(self.ref/'dut.spice').read_text(); self.params=(self.ref/'params.cir').read_text()
+        # The outer limit must be larger than the worst case the evaluator can legitimately take,
+        # or a slow-but-valid circuit is killed and reported as a crash. Each evaluator caps a
+        # SINGLE operating point; the grid has nine of them, run one after another. A flat 3600s
+        # here was smaller than 9 x 600s, so on the five circuits that allow 600s per point a
+        # slow grid raised TimeoutExpired instead of returning results - which is what killed the
+        # fan_smc pass on 5 December. Derive it from the evaluator's own cap instead of guessing.
+        m=re.search(r'timeout=(\d+)',(self.ref/'evaluator.py').read_text())
+        self.point_timeout=int(m.group(1)) if m else 600
+        self.grid_timeout=9*self.point_timeout+600      # nine points, plus start-up and parsing
     def check(self,metrics):
         bad=[]
         for k,s in self.lim.items():
             v=metrics.get(k)
             if v is None: bad.append(k); continue
             op=s['op']
-            ok=(s['lo']<=v<=s['hi']) if op=='between' else (v>s['limit'] if op=='>' else v<s['limit'])
+            if op=='between': ok=s['lo']<=v<=s['hi']
+            elif op=='>': ok=v>s['limit']
+            elif op=='<': ok=v<s['limit']
+            else: raise ValueError(f'unknown spec op {op!r} for {k}')   # was silently graded as '<'
             if not ok: bad.append(k)
         return bad
     def evaluate(self,dut,params,case,quick=True):
         res=case/'result.json'
         cmd=[sys.executable,str(self.ref/'evaluator.py'),str(dut),str(res),str(case),str(params)]
         if quick: cmd.append('--quick')
-        subprocess.run(cmd,capture_output=True,text=True,timeout=3600)
-        return json.loads(res.read_text()) if res.exists() else dict(simulation_ok=False,conditions={},diagnostics=['evaluator produced no result'])
+        lim=self.point_timeout+300 if quick else self.grid_timeout
+        try:
+            subprocess.run(cmd,capture_output=True,text=True,timeout=lim)
+        except subprocess.TimeoutExpired:
+            # Returning the failure dict rather than raising: this is called from inside worker
+            # threads whose exception would propagate out of ThreadPoolExecutor.map and abandon
+            # every other candidate's completed work before anything was written.
+            return dict(simulation_ok=False,conditions={},
+                        diagnostics=[f'evaluator exceeded {lim}s'])
+        if not res.exists():
+            return dict(simulation_ok=False,conditions={},diagnostics=['evaluator produced no result'])
+        try: return json.loads(res.read_text())
+        except ValueError as e:
+            return dict(simulation_ok=False,conditions={},diagnostics=[f'unreadable result: {e}'])
+
+def nominal_key(c):
+    """Condition key of the nominal point: the MIDDLE supply at 27 C.
+
+    Five of the ten decks (fan_smc, ref_R1_bandgap, lb_opamp_8_7/33_7/47_9) run on
+    1.8/1.89/1.98 V, so their nominal is 1.89 V, not 1.8 V.
+    """
+    if not c: return None
+    vs=sorted({k.rsplit('_',1)[0] for k in c},key=float)
+    return f'{vs[len(vs)//2]}_27'
 
 def nominal(r):
-    c=r['conditions']
-    return c.get('1.8_27') or (list(c.values())[0] if c else {})
+    """The circuit's own nominal point: the MIDDLE supply at 27 C.
+
+    This was a hardcoded '1.8_27' with a fallback to the first condition. On a quick result the
+    fallback was right by accident - a quick run emits exactly one point, so whatever it held was
+    returned. On a nine-point grid '1.8_27' is present but is NOT nominal for the two decks whose
+    middle supply is 1.89 V (fan_smc, ref_R1_bandgap), so a stored metric measured at 1.89 V got
+    compared against the 1.8 V point and looked like a regression. Every evaluator picks its own
+    one-point run as pts=[FULL[len(FULL)//2]]; deriving the key from the supplies actually present
+    reproduces that choice for quick and full results alike, and for both supply families
+    (1.62/1.8/1.98 and 1.8/1.89/1.98).
+    """
+    c=r.get('conditions') or {}
+    if not c: return {}
+    return c.get(nominal_key(c)) or list(c.values())[0]
 
 def verify(ctx,cand,idx):
     name,cat,method,fname,patch=cand
@@ -218,7 +267,7 @@ def combined(ctx,singles,rng,n=3):
     while made<n and guard<120:
         guard+=1
         fname=rng.choice(list(by_file)) if by_file else None
-        if not fname or len(by_file[fname])<2: break
+        if not fname or len(by_file[fname])<2: continue   # resample; `break` gave up entirely
         a,b=rng.sample(by_file[fname],2)
         if a[4]['target'].split(':')[0].split('.')[0]==b[4]['target'].split(':')[0].split('.')[0]:
             continue                      # two edits to the same element is still one fault site
@@ -249,8 +298,15 @@ def main():
     seen=set(); final=[]
     for r in recs:
         if r['status']=='retained':
-            sig=(r['category'],r['target'])
-            if sig in seen: r={**r,'status':'rejected','reason':'duplicate of a retained instance'}
+            # Compare the FAULTY NETLIST, not the label. (category,target) let two byte-identical
+            # circuits through whenever their target strings differed in order ('A + B' vs
+            # 'B + A'), and rejected two different circuits whenever their labels collided -
+            # scale_device_parameter's target is 'XM1.w' with no factor in it.
+            sig=(r['target_file'],r['patch']['faulty_sha256'])
+            if sig in seen:
+                r={k:v for k,v in r.items() if k not in ('patch','case','failing_specs',
+                                                         'metrics_nominal','reversal','grid')}
+                r={**r,'status':'rejected','reason':'duplicate: identical faulty netlist'}
             else: seen.add(sig)
         final.append(r)
     lines={l.split()[0]:l for l in F.device_lines(ctx.dut)}

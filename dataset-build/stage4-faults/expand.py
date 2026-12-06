@@ -28,7 +28,8 @@ from patches import apply_any, sha, PatchError
 from generate import Ctx, nominal
 
 MIN_DEV=0.05   # a value shape that moves the number by less than this can never break a spec
-SCREEN_T=[None] # screening time limit, set at startup from the reference's own runtime
+SCREEN_T=[None]
+CAL_BASE=[None]   # the reference's own serial runtime, so a timeout rejection is auditable # screening time limit, set at startup from the reference's own runtime
 
 def timed_evaluate(ctx,dut,params,case,quick=True,limit=None):
     """ctx.evaluate with a time limit, so a candidate that will not converge is dropped in
@@ -48,7 +49,7 @@ def timed_evaluate(ctx,dut,params,case,quick=True,limit=None):
     return json.loads(res.read_text()) if res.exists() else dict(
         simulation_ok=False,conditions={},diagnostics=['evaluator produced no result'])
 
-def calibrate(ctx):
+def calibrate(ctx,workers=1):
     """Set the screening time limit from how long ONE nominal point takes on THIS circuit.
 
     The circuits differ by two orders of magnitude - a Sallen-Key point is under half a second,
@@ -56,10 +57,21 @@ def calibrate(ctx):
     the other. Five times the reference's own runtime, never under 90s."""
     import time as _t
     _s=_t.time()
-    timed_evaluate(ctx,ctx.ref/'dut.spice',ctx.ref/'params.cir',ctx.out/'expand'/'calib',limit=900)
+    # one pass per calibration directory: all three passes call this, and a shared scratch dir
+    # would have two concurrent passes overwrite each other's timing run.
+    cal=ctx.out/'expand'/f'calib-{Path(sys.argv[0]).stem}'
+    r=timed_evaluate(ctx,ctx.ref/'dut.spice',ctx.ref/'params.cir',cal,limit=900)
     base=_t.time()-_s
-    SCREEN_T[0]=max(90.0,5*base)
-    print(f'[{ctx.cid}] one nominal point takes {base:.0f}s; screening limit {SCREEN_T[0]:.0f}s',flush=True)
+    if r.get('timed_out') or not r.get('simulation_ok'):
+        print(f'[{ctx.cid}] WARNING: calibration run did not complete; using the 90s floor',flush=True)
+        base=0.0
+    # The calibration is ONE serial run of the healthy reference on an idle machine. Screening
+    # then runs `workers` deliberately-broken decks at once, which are harder to converge and
+    # compete for the same cores, so 5x a serial healthy run is not an upper bound on them.
+    SCREEN_T[0]=max(90.0,5*base*max(1,workers))
+    CAL_BASE[0]=base
+    print(f'[{ctx.cid}] one nominal point takes {base:.0f}s serial; screening limit '
+          f'{SCREEN_T[0]:.0f}s at {workers} workers',flush=True)
     return SCREEN_T[0]
 
 def reduced_pdk(ctx):
@@ -100,6 +112,7 @@ def candidates(ctx,cap_value=24):
     allnets=F.nets(ctx.dut)
     for inst in F.diode_connected(ctx.dut):
         # release the tie onto the nets a real mis-wire would reach: the other diodes' gates
+        if inst not in mos: continue   # diode_connected() admits cards mos_lines() does not
         for tgt in [n for n in allnets if n!=mos[inst][1]][:4]:
             add(f'mr-release-{inst}-{tgt[:10]}','connectivity','mirror','dut.spice',
                 F.op_mirror_release,ctx.dut,inst,tgt)
@@ -138,15 +151,82 @@ def candidates(ctx,cap_value=24):
         add(f'vs-{lab}-{p[-18:]}','parameter','value_shape','params.cir',F.op_parameter,ctx.params,p,fac)
     return c
 
+def demote(rec,reason):
+    """Flip a record to rejected and drop the retained-only payload.
+
+    Keeping patch/case/failing_specs on a rejected record leaves a faulty_sha256 belonging to no
+    retained instance; the next pass reads it into its duplicate set and rejects a genuinely
+    novel candidate as a duplicate."""
+    return {**{k:v for k,v in rec.items()
+               if k not in ('patch','case','failing_specs','metrics_nominal','reversal','grid')},
+            'status':'rejected','reason':reason}
+
+def uniquify(recs):
+    """Guarantee instance names are unique, because downstream they are the primary key.
+
+    characterize.py stores each nine-point grid as res[i['name']] and writes it back by name, so
+    two instances sharing a name get each OTHER's grid recorded beside their netlist.
+    diagnosis.py writes one release directory per name, so one silently overwrites the other.
+    Several name tags truncate the token that distinguishes siblings - every LOADBench net
+    starts 'FirstStage', so mr-release-XDiodeTransistorNmos1-FirstStage named four different
+    circuits. Append the candidate id, which is unique within the pass by construction."""
+    import collections as _c
+    n=_c.Counter(r['name'] for r in recs)
+    for i,r in enumerate(recs):
+        if n[r['name']]>1:
+            r['name']=f"{r['name']}-{r.get('candidate') or i:04d}" if not r.get('candidate') \
+                      else f"{r['name']}-{r['candidate']}"
+    names=[r['name'] for r in recs]
+    dup=[k for k,v in _c.Counter(names).items() if v>1]
+    assert not dup, f'instance names still not unique after uniquify: {dup[:5]}'
+    return recs
+
+def detect_indent(path,default=1):
+    """The indent an existing JSON file already uses, so a rewrite is a reviewable diff.
+
+    instances.json is written with indent 2 by freeze.py; the expanded-*.json cohorts use 1.
+    A writer that picks the wrong one reformats every record, burying a 55-instance change in a
+    whole-file diff - and the next freeze.py run reformats it straight back."""
+    try:
+        for ln in Path(path).read_text().splitlines()[1:6]:
+            m=re.match(r'^( +)\S',ln)
+            if m: return len(m.group(1))
+    except OSError: pass
+    return default
+
+def write_json(path,obj,indent=None):
+    """Write via a temp file and os.replace, so a kill cannot shred an existing cohort.
+
+    write_text truncates first: a kill mid-write leaves half a JSON where a complete cohort was,
+    and the other passes read that file to build their duplicate set."""
+    import os as _o
+    tmp=Path(str(path)+'.tmp')
+    if indent is None: indent=detect_indent(path)
+    tmp.write_text(json.dumps(obj,indent=indent))
+    _o.replace(tmp,path)
+
 def screen(ctx,cand,idx):
+    """screen one candidate, never raising. A single bad candidate must not abort the pass.
+
+    list(ex.map(...)) re-raises the first worker exception in main(), which happens AFTER every
+    candidate has been screened and BEFORE anything is written - so one TimeoutExpired, one
+    truncated result.json or one unexpected KeyError threw away the whole circuit's work. That
+    is how fan_smc and ref_R1 lost their passes. Rejecting the candidate keeps the other 100."""
+    try: return _screen(ctx,cand,idx)
+    except Exception as e:
+        return dict(name=cand[0],category=cand[1],generation_method=cand[2],target_file=cand[3],
+                    target=(cand[4] or {}).get('target'),candidate=f'c-{idx:04d}',
+                    status='rejected',reason=f'worker error: {type(e).__name__}: {e}')
+
+def _screen(ctx,cand,idx):
     """Simulate one candidate at the nominal point and prove its reversal is byte-identical."""
     name,cat,method,fname,patch=cand
     case=ctx.out/'expand'/f'c-{idx:04d}'
-    if case.exists(): shutil.rmtree(case)
-    case.mkdir(parents=True)
     base=(ctx.dut if fname=='dut.spice' else ctx.params)
-    rec=dict(name=name,category=cat,generation_method=method,target_file=fname,
-             target=patch['target'])
+    # `candidate` is the one field guaranteed unique within a pass; uniquify() falls back to it
+    # when a name tag truncated away the token that distinguished two siblings.
+    rec=dict(name=name,candidate=f'c-{idx:04d}',category=cat,generation_method=method,
+             target_file=fname,target=patch['target'])
     try: faulty=apply_any(base.encode(),patch)
     except PatchError as e: return {**rec,'status':'rejected','reason':f'patch failed: {e}'}
     try: rev=apply_any(faulty,patch,reverse=True)
@@ -154,9 +234,28 @@ def screen(ctx,cand,idx):
     if sha(rev)!=sha(base.encode()):
         return {**rec,'status':'rejected','reason':'not reversible: reversal is not byte-identical'}
     dp,pp=case/'dut.spice',case/'params.cir'
-    dp.write_text(faulty.decode() if fname=='dut.spice' else ctx.dut)
-    pp.write_text(faulty.decode() if fname=='params.cir' else ctx.params)
-    r=timed_evaluate(ctx,dp,pp,case/'faulty',limit=SCREEN_T[0]); n=nominal(r)
+    want_d=faulty.decode() if fname=='dut.spice' else ctx.dut
+    want_p=faulty.decode() if fname=='params.cir' else ctx.params
+    # RESUME. A killed pass leaves finished candidate simulations behind, and this used to
+    # delete them unread: fan_smc had 106 screened candidates on disk and one screening point
+    # costs about 250 s, so starting over is hours of machine time for answers already written.
+    # The NETLIST BYTES are what prove this directory holds THIS candidate - the index alone
+    # does not, because fixing nets() changed which fault lands on which index. A timed-out
+    # result is never banked: that records how busy the machine was, not what the circuit does.
+    r=None; res=case/'faulty'/'result.json'
+    if res.exists() and dp.exists() and pp.exists() \
+       and dp.read_text()==want_d and pp.read_text()==want_p:
+        try:
+            j=json.loads(res.read_text()); cond=j.get('conditions',{})
+            if len(cond)==1 and not any((v or {}).get('reason')=='timeout' for v in cond.values()):
+                r=j
+        except (ValueError,OSError): r=None
+    if r is None:
+        if case.exists(): shutil.rmtree(case)
+        case.mkdir(parents=True)
+        dp.write_text(want_d); pp.write_text(want_p)
+        r=timed_evaluate(ctx,dp,pp,case/'faulty',limit=SCREEN_T[0])
+    n=nominal(r)
     if r.get('timed_out'):
         return {**rec,'status':'rejected','reason':r['diagnostics'][0],'timed_out':True}
     if not r['simulation_ok']:
@@ -171,14 +270,61 @@ def screen(ctx,cand,idx):
             'reversal':dict(sha256_identical=True,reversed_passes='inherited: reversal is byte-identical to the reference, which passes all nine conditions')}
 
 def confirm(ctx,rec):
+    """Re-run over the full nine-point grid, never raising; see screen() for why."""
+    try: return _confirm(ctx,rec)
+    except Exception as e:
+        rec['status']='rejected'; rec['reason']=f'grid failed: {type(e).__name__}: {e}'
+        return rec
+
+def _confirm(ctx,rec):
     """Re-run a retained candidate over the full nine-point grid."""
     case=ROOT/rec['case']
-    r=ctx.evaluate(case/'dut.spice',case/'params.cir',case/'grid',quick=False)
+    # Same resume rule as screening; a nine-point grid on a slow circuit is most of an hour.
+    r=None; res=case/'grid'/'result.json'
+    if res.exists():
+        try:
+            j=json.loads(res.read_text()); cond=j.get('conditions',{})
+            if len(cond)==9 and not any((v or {}).get('reason')=='timeout' for v in cond.values()):
+                r=j
+        except (ValueError,OSError): r=None
+    if r is None:
+        r=ctx.evaluate(case/'dut.spice',case/'params.cir',case/'grid',quick=False)
     rec['grid']={'conditions':{k:{'simulates':v['ok'],'failing':ctx.check(v.get('metrics',{}) or {}) if v['ok'] else None}
                                for k,v in r['conditions'].items()}}
     rec['conditions_failing']=sum(1 for v in rec['grid']['conditions'].values() if v['failing'])
     rec['conditions_simulating']=sum(1 for v in rec['grid']['conditions'].values() if v['simulates'])
     return rec
+
+def reference_ok(ctx):
+    """Nine full simulations of the UNCHANGED circuit; abort the pass unless it passes all nine.
+
+    Retention asks 'does this candidate fail a visible spec?'. That is meaningless if the
+    reference already fails one: ctx.check() is difference-free, so every candidate fails it too
+    and the pass retains its whole candidate list, faults that change nothing included. Passes 2
+    and 3 skipped this check entirely and were saved only by always running after pass 1.
+
+    Reused when the frozen build already ran it on BYTE-IDENTICAL files - on fan_smc it costs
+    over an hour and can only reproduce the same answer."""
+    cid=ctx.cid
+    g=ctx.out/'expand'/'reference-check'
+    prev=ctx.out/'reference-check'/'result.json'; frozen=ctx.out/'instances.json'
+    r0=None
+    if prev.exists() and frozen.exists():
+        rec=json.loads(frozen.read_text()).get('reference_sha256') or {}
+        cur=dict(dut=sha(ctx.dut.encode()),params=sha(ctx.params.encode()))
+        cand=json.loads(prev.read_text())
+        if rec==cur and cand.get('simulation_ok') and len(cand.get('conditions',{}))==9:
+            r0=cand
+            print(f'[{cid}] reference check reused: identical bytes, nine points already verified',flush=True)
+    if r0 is None:
+        if g.exists(): shutil.rmtree(g)
+        r0=ctx.evaluate(ctx.ref/'dut.spice',ctx.ref/'params.cir',g,quick=False)
+    per={c:ctx.check(v.get('metrics',{})) for c,v in r0['conditions'].items()}
+    if not (r0['simulation_ok'] and not any(per.values())):
+        print(f'[{cid}] ABORT: reference does not pass every point',
+              {k:v for k,v in per.items() if v},flush=True)
+        return False
+    return True
 
 def main():
     a=sys.argv[1:]; cid=a[0]
@@ -190,21 +336,7 @@ def main():
     # frozen build already ran it on BYTE-IDENTICAL files, re-running it can only reproduce the
     # same answer - on fan_smc it costs over an hour. Reuse it, but only when the recorded
     # fingerprints still match what is on disk; otherwise run it.
-    g=ctx.out/'expand'/'reference-check'
-    prev=ctx.out/'reference-check'/'result.json'; frozen=ctx.out/'instances.json'
-    r0=None
-    if prev.exists() and frozen.exists():
-        rec=json.loads(frozen.read_text()).get('reference_sha256') or {}
-        cur=dict(dut=sha(ctx.dut.encode()),params=sha(ctx.params.encode()))
-        cand=json.loads(prev.read_text())
-        if rec==cur and cand.get('simulation_ok') and len(cand.get('conditions',{}))==9:
-            r0=cand; print(f'[{cid}] reference check reused: identical bytes, nine points already verified',flush=True)
-    if r0 is None:
-        if g.exists(): shutil.rmtree(g)
-        r0=ctx.evaluate(ctx.ref/'dut.spice',ctx.ref/'params.cir',g,quick=False)
-    per={c:ctx.check(v.get('metrics',{})) for c,v in r0['conditions'].items()}
-    if not (r0['simulation_ok'] and not any(per.values())):
-        print(f'[{cid}] ABORT: reference does not pass every point',{k:v for k,v in per.items() if v}); return 1
+    if reference_ok(ctx) is False: return 1
     calibrate(ctx)
     cands=candidates(ctx,CAP)
     print(f'[{cid}] reference ok; {len(cands)} candidates, {W} workers',flush=True)
@@ -214,25 +346,28 @@ def main():
     seen_sha=set(); seen_tgt=set(); kept=[]
     already={i['patch']['faulty_sha256'] for i in
              (json.loads((ctx.out/'instances.json').read_text())['instances']
-              if (ctx.out/'instances.json').exists() else []) if i.get('patch')}
+              if (ctx.out/'instances.json').exists() else [])
+             if i.get('patch') and i.get('status')=='retained'}
     for r in recs:
         if r['status']=='retained':
             s=r['patch']['faulty_sha256']
-            if s in already: r={**r,'status':'rejected','reason':'duplicate of an existing instance'}
-            elif s in seen_sha: r={**r,'status':'rejected','reason':'duplicate: identical faulty netlist'}
-            elif r['target'] in seen_tgt: r={**r,'status':'rejected','reason':'duplicate target'}
+            why=('duplicate of an existing instance' if s in already else
+                 'duplicate: identical faulty netlist' if s in seen_sha else
+                 'duplicate target' if r['target'] in seen_tgt else None)
+            if why: r=demote(r,why)
             else: seen_sha.add(s); seen_tgt.add(r['target'])
         kept.append(r)
     ret=[r for r in kept if r['status']=='retained']
     if '--screen-only' not in a:
         with ThreadPoolExecutor(W) as ex: list(ex.map(lambda r:confirm(ctx,r),ret))
     by=collections.Counter((r['generation_method'],r['status']) for r in kept)
-    (ctx.out/'expanded-instances.json').write_text(json.dumps(dict(
+    uniquify(kept)
+    write_json(ctx.out/'expanded-instances.json',dict(
         circuit_id=cid,family=ctx.spec['family'],split=ctx.spec['split'],provenance=ctx.spec['source'],
         simulator=ctx.spec['simulator'],pdk=ctx.spec['pdk'],visible_specs=ctx.lim,
         conditions=ctx.spec['conditions'],cohort='expanded-2026-12-05',
         reference_sha256=dict(dut=sha(ctx.dut.encode()),params=sha(ctx.params.encode())),
-        instances=kept),indent=1))
+        instances=kept))
     print(f'[{cid}] retained {len(ret)}/{len(kept)} in {time.time()-t0:.0f}s')
     for m in sorted({k[0] for k in by}):
         print(f"    {m:12s} retained {by[(m,'retained')]:3d} / {by[(m,'retained')]+by[(m,'rejected')]:3d}")

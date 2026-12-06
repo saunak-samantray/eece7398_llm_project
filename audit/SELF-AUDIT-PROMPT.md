@@ -1,88 +1,86 @@
-# Self-audit specification
+# Audit prompt: find every bug in the code written on 5 December 2026
 
-**Written 2026-12-03, before the audit was run.** Fixing the method before seeing the results is
-the point: an audit designed after the fact tends to check what it expects to pass.
+Written 5 December 2026, during the build. The code below was written fast, under a deadline,
+by one author with no review. Several bugs were already found by accident *after* the code had
+run — a fixed array slice that swept model names in as net names, a write loop that could leave
+the dataset half-rewritten, a timeout smaller than the worst case it was wrapping. Each of those
+was found by luck, not by looking. This prompt is the looking.
 
-## Why this exists
+## What the code does
 
-A teammate's independent audit found a defect in the agent feedback path that I had not caught,
-on a circuit I had been reporting results from. That is evidence my own checking was not good
-enough, so this audit treats my claims as the primary suspect rather than a baseline.
+The project injects reversible faults into verified analog circuits to build a debugging
+benchmark. A fault is one line changed in `dut.spice` or `params.cir`, recorded as a patch that
+can be applied and reversed to a byte-identical original. An instance is kept only if it still
+simulates, breaks at least one visible specification at the nominal operating point, reverses
+exactly, and is distinct from the others.
 
-I have also made at least four mistakes in this project that reached the user before I caught
-them. Each one shares a shape: a number stated from memory or from a hard-coded string instead of
-measured, or a result reported before its confound was checked. The audit is built around that
-shape.
+## Files in scope
 
-## Rules
+Changed today:
+- `dataset-build/stage4-faults/fault_ops.py`   — fault operators; `nets()` / `node_tokens()` new
+- `dataset-build/stage4-faults/generate.py`    — `Ctx.evaluate` timeouts now derived per circuit
+- `dataset-build/patches.py`                   — `make_deletion`, `make_patch(block=)`
+- `audit/tell_check.py`                        — the tell audit
 
-1. **Every claim is guilty until measured.** No number enters the report because it appeared in an
-   earlier message, a commit message, a slide or a document. It is recomputed from primary data —
-   the JSON on disk, the files in the repository, the live remote — or it is recorded as unverified.
-2. **Primary data only.** `instances.json` and the result JSONL files are primary. `DATASET-ANALYSIS.md`,
-   `README.md`, any deck and any of my own prose are not: they are claims to be checked.
-3. **A check that cannot fail is not a check.** For each item, state what result would have counted
-   as a failure. If nothing could have, the item is dropped.
-4. **Separate "wrong" from "unverified".** A claim I cannot test here is recorded as unverified,
-   not quietly asserted and not silently dropped.
-5. **Report every discrepancy**, including ones that make my work look worse, and including ones
-   that are trivial. Trivial errors are evidence about the process that produced them.
-6. **Other people's findings get reproduced, not cited.** A teammate's conclusion is a hypothesis
-   until this audit derives it independently from the same primary data.
-7. **Count the misses.** The audit ends with what it did *not* cover, so the next person knows the
-   boundary.
+Written today:
+- `dataset-build/stage4-faults/expand.py`        — enumeration pass 1
+- `dataset-build/stage4-faults/expand_wires.py`  — enumeration pass 3 (connectivity)
+- `dataset-build/stage4-faults/expand_values.py` — enumeration pass 2 (value shapes)
+- `dataset-build/stage4-faults/expand_summary.py`— cohort summary
+- `dataset-build/stage4-faults/regen_removals.py`— rebuilds instances that used to leave a marker
+- `dataset-build/stage4-faults/fix_tells.py`     — rewrites instances whose text betrays the fault
+- `dataset-build/stage4-faults/fix_model_net.py` — SUPERSEDED by fix_tells.py; say so if it is a hazard
+- `dataset-build/stage4-faults/prune_expand.py`  — deletes rejected candidates' working dirs
 
-## Sections
+## What counts as a bug here
 
-### A — The claims ledger
+Rank by what it would corrupt, not by how ugly it is.
 
-Collect every quantitative claim I have made to the user in this project and recompute it.
-At minimum: circuit count, instance counts by split and category, rejection counts, trial 1 scores
-per condition, costs, token medians, oracle results, the subtle generation yields, the symmetry-tell
-counts, the repository commit and file counts, and the partial results of the run in progress.
+1. **Silent dataset corruption.** A record whose stored numbers do not match the netlist beside
+   it. A partial write. A field dropped on rewrite so some instances carry it and others do not.
+   A patch whose reversal is not checked, or checked against the wrong base.
+2. **A wrong retention decision.** An instance kept that breaks no spec, or rejected though it
+   does. A distinctness check that compares the wrong thing. A screening limit that rejects a
+   slow-but-valid circuit as a failure.
+3. **A leak or a tell.** Anything that lets the faulty netlist betray which line was edited:
+   an added comment, an invented token, a value in a style nothing else in the file uses, a net
+   named after a device model, spacing that no longer matches its siblings.
+4. **A crash that loses work.** An exception that escapes a worker and takes a whole run down.
+   A timeout smaller than the worst case it wraps. Work that cannot resume.
+5. **Ordinary wrongness.** Off-by-one, a regex that matches a prefix where it meant a whole
+   token, a dict key assumed present, an iterator that can raise StopIteration.
 
-For each: the claim, the measured value, and a verdict of `confirmed`, `corrected` or `unverified`.
+## Things already known — do not re-report these
 
-### B — Dataset integrity
+- `nets()` once took tokens `[1:5]` of every X card and so admitted model names. Fixed.
+- `regen_removals.py` once wrote case files and JSON interleaved. Fixed; it now stages first.
+- `Ctx.evaluate` once used a flat 3600 s for a grid whose worst case is 5400 s. Fixed.
+- 55 frozen instances carry `* removed X`. Being rebuilt right now; that is not a finding.
+- Three instances use a decimal width in an all-integer deck. Being rewritten right now.
 
-- Every retained instance's patch applies to the reference and reverses to a byte-identical copy,
-  checked by SHA-256, for all three instance files (`instances.json`, `combined3-instances.json`,
-  `subtle-instances.json`).
-- Every instance's stored `case` directory exists and its files match what the patch produces.
-- The development / held-out split obeys the ancestry rule: no held-out circuit shares a design
-  ancestor with a development circuit.
-- Every subtle chain part is recorded as harmless alone, and the recorded `symmetry_tell` is
-  recomputed from the reference rather than trusted.
+## Specific questions worth answering
 
-### C — Harness correctness
+- `make_deletion` anchors a deletion on a neighbouring line. What happens when the neighbour is
+  not unique, when the doomed line is first or last in the file, or when two deletions in one
+  chain are adjacent?
+- `remake` rebuilds a patch against a different base. Can a chain's second part silently retarget
+  the wrong line after the first part changed the text?
+- The screening limit in `expand.py` is calibrated from one nominal point. What does it do to a
+  circuit that is fast at nominal and slow at a corner?
+- `expand_summary.py` counts categories. Can one instance be counted twice, or under a category
+  its parts do not share?
+- Does anything write to `instances/*/expanded-*.json` from two passes at once?
+- `prune_expand.py` deletes directories. Enumerate every input under which it deletes something
+  it should keep.
 
-- The nominal feedback key the wrapper requests versus the key each evaluator emits, for all ten
-  circuits, decided by running the evaluator rather than by reading it.
-- Whether the grader's verdict can be reconstructed from the stored measurements for every row of
-  trial 1, independently of the stored verdict.
-- What the agent's workspace discloses: the title, the task text, and any comment in the netlist
-  that names the injected fault. Counted per instance, not sampled.
-- Whether the leak check would catch a reference, patch or evaluator placed in a workspace.
+## Required output
 
-### D — Experiment validity
+A numbered list, worst first. For each:
+- file and line
+- what is wrong, in one sentence
+- the exact input or sequence that triggers it
+- whether it would corrupt already-generated data, or only affect future runs
+- the smallest correct fix
 
-- Which rows of each run are measurements and which are artefacts of the harness or the account.
-- For every condition comparison I have reported, whether it is confounded by circuit, by the
-  feedback defect, or by unbalanced coverage; state the confound or state that there is none.
-- The usable evidence that remains after exclusions, stated as a count, not a rate.
-
-### E — The teammates' findings, reproduced
-
-Independently derive, from primary data: the nominal-key mismatch and its circuit list; the task
-title disclosure counts; the deletion-marker counts; and trial 1's per-condition totals as their
-analysis reports them. Agree or disagree with a number, not a sentiment.
-
-### F — Repository and publication state
-
-Working tree, local and remote hashes, what is tracked that should not be, what is ignored that
-should not be, and whether anything published carries personal paths or secrets.
-
-## Output
-
-`audit/SELF-AUDIT-2026-12-03.md`. Findings first, method second, and the uncovered boundary last.
-Every row carries its evidence. The report is committed whatever it says.
+If a file is clean, say so in one line. Do not pad. Do not restate the code back. A finding with
+no trigger is a guess — mark it as one or leave it out.

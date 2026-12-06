@@ -56,8 +56,8 @@
         "iout1_A"
       ],
       "metrics_nominal": {
-        "iout1_A": 6.77761e-05,
-        "mirror_ratio": 2.0
+        "iout1_A": 6.694382e-05,
+        "mirror_ratio": 1.999999402484053
       },
       "patch": {
         "version": 1,
@@ -65,9 +65,9 @@
         "seed": 101,
         "target": "XM1.w",
         "old_line": "XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1\n",
-        "new_line": "XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=0.8 l=1 m=1\n",
+        "new_line": "XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=1 l=1 m=1\n",
         "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-        "faulty_sha256": "3dcedc41c8ba3f95772035df154127c402f953ab4c905184aac13e558eed7495"
+        "faulty_sha256": "73eaaa63120b1d5cc50d4efe1342f91f883567702a4109af2be53f332a94e2e4"
       },
       "reversal": {
         "sha256_identical": true,
@@ -136,7 +136,8 @@
         "conditions_failing": 9,
         "conditions_total": 9,
         "fails_everywhere": true
-      }
+      },
+      "tell_fix": "rewritten 2026-12-05: NUMSTYLE"
     },
     {
       "status": "retained",
@@ -250,10 +251,10 @@
         "category": "structural",
         "seed": 104,
         "target": "XM1:removed",
-        "old_line": "XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1\n",
-        "new_line": "* removed XM1\n",
+        "old_line": "XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1\nXM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
+        "new_line": "XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
         "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-        "faulty_sha256": "ea642282ddf08d85f27f89bed7b1c300253dee5cebfcd325c9d5397c90a1c140"
+        "faulty_sha256": "28b60ca596e652db3d0827753241b5225c5c9c32548b67e44a5f99981087695e"
       },
       "reversal": {
         "sha256_identical": true,
@@ -322,7 +323,8 @@
         "conditions_failing": 9,
         "conditions_total": 9,
         "fails_everywhere": true
-      }
+      },
+      "removal_style": "deleted (regenerated 2026-12-05; previously commented out)"
     },
     {
       "status": "retained",
@@ -335,8 +337,8 @@
         "iout1_A"
       ],
       "metrics_nominal": {
-        "iout1_A": 0.000213296,
-        "mirror_ratio": 1.9999995311679546
+        "iout1_A": 0.0001985692,
+        "mirror_ratio": 2.0
       },
       "patch": {
         "version": 1,
@@ -344,9 +346,9 @@
         "seed": 200,
         "target": "XM3.w",
         "old_line": "XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
-        "new_line": "XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=1.6 l=1 m=1\n",
+        "new_line": "XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=1 m=1\n",
         "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-        "faulty_sha256": "3e1fd34114a0d82dad27e7ce0c156bcf25adb6d380c2fea8512f57b95d5a5bb2"
+        "faulty_sha256": "dc6bdc7e6eafa2a525cd1545dae33fa8f9a21a358ae5879544fd0b54eeeaa3dd"
       },
       "reversal": {
         "sha256_identical": true,
@@ -415,7 +417,8 @@
         "conditions_failing": 9,
         "conditions_total": 9,
         "fails_everywhere": true
-      }
+      },
+      "tell_fix": "rewritten 2026-12-05: NUMSTYLE"
     },
     {
       "status": "rejected",
@@ -461,10 +464,10 @@
         "category": "structural",
         "seed": 203,
         "target": "XMo1:removed",
-        "old_line": "XMo1 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
-        "new_line": "* removed XMo1\n",
+        "old_line": "XM4 vbn vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\nXMo1 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
+        "new_line": "XM4 vbn vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
         "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-        "faulty_sha256": "c247086f4c21eeefb8cc0ef4f8efb36470b4f11b9c1a354ceb0554924de11c79"
+        "faulty_sha256": "f80be3759e0649116c118ac153b0fffa399d62ca91fe8905d481b1e7c1289c89"
       },
       "reversal": {
         "sha256_identical": true,
@@ -542,7 +545,8 @@
         "conditions_failing": 9,
         "conditions_total": 9,
         "fails_everywhere": true
-      }
+      },
+      "removal_style": "deleted (regenerated 2026-12-05; previously commented out)"
     },
     {
       "status": "rejected",
@@ -571,10 +575,10 @@
         "category": "structural",
         "seed": 205,
         "target": "XM2:removed",
-        "old_line": "XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
-        "new_line": "* removed XM2\n",
+        "old_line": "XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1\nXM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
+        "new_line": "XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1\n",
         "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-        "faulty_sha256": "605e50ffa240d5260b8e8ecdc5fb8a02ebd8f8c8e57c9f7da31edace2b88cb46"
+        "faulty_sha256": "42d0a05b0ec0552df7b7734239c48c31640c509650cc9a2879946b683193397c"
       },
       "reversal": {
         "sha256_identical": true,
@@ -643,7 +647,8 @@
         "conditions_failing": 9,
         "conditions_total": 9,
         "fails_everywhere": true
-      }
+      },
+      "removal_style": "deleted (regenerated 2026-12-05; previously commented out)"
     },
     {
       "status": "rejected",
@@ -684,25 +689,25 @@
             "category": "structural",
             "seed": 203,
             "target": "XMo1:removed",
-            "old_line": "XMo1 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
-            "new_line": "* removed XMo1\n",
+            "old_line": "XM4 vbn vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\nXMo1 o1 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
+            "new_line": "XM4 vbn vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
             "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-            "faulty_sha256": "c247086f4c21eeefb8cc0ef4f8efb36470b4f11b9c1a354ceb0554924de11c79"
+            "faulty_sha256": "f80be3759e0649116c118ac153b0fffa399d62ca91fe8905d481b1e7c1289c89"
           },
           {
             "version": 1,
             "category": "structural",
             "seed": 205,
             "target": "XM2:removed",
-            "old_line": "XM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
-            "new_line": "* removed XM2\n",
-            "reference_sha256": "c247086f4c21eeefb8cc0ef4f8efb36470b4f11b9c1a354ceb0554924de11c79",
-            "faulty_sha256": "e3795944efb5ebc9bc37bd02396dc75996b62cd10d45b87ed361e02006020b07"
+            "old_line": "XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1\nXM2 vbp vbn sR 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=4\n",
+            "new_line": "XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1\n",
+            "reference_sha256": "f80be3759e0649116c118ac153b0fffa399d62ca91fe8905d481b1e7c1289c89",
+            "faulty_sha256": "7c80c3306d0eaf079adde891cd2f6be85caf16925144faf0b306a4de13e4786a"
           }
         ],
         "n_faults": 2,
         "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-        "faulty_sha256": "e3795944efb5ebc9bc37bd02396dc75996b62cd10d45b87ed361e02006020b07"
+        "faulty_sha256": "7c80c3306d0eaf079adde891cd2f6be85caf16925144faf0b306a4de13e4786a"
       },
       "reversal": {
         "sha256_identical": true,
@@ -780,7 +785,8 @@
         "conditions_failing": 9,
         "conditions_total": 9,
         "fails_everywhere": true
-      }
+      },
+      "removal_style": "deleted (regenerated 2026-12-05; previously commented out)"
     },
     {
       "status": "rejected",
@@ -796,30 +802,30 @@
       "category": "combined",
       "generation_method": "combined",
       "target_file": "dut.spice",
-      "target": "Rkick:terminal1->sky130_fd_pr__res_high_po_1p41 + XM3.w",
+      "target": "Rkick:terminal1->r3 + XM3.w",
       "failing_specs": [
         "iout1_A"
       ],
       "metrics_nominal": {
-        "iout1_A": 0.0002132903,
-        "mirror_ratio": 2.0
+        "iout1_A": 0.0001985602,
+        "mirror_ratio": 2.000000503625601
       },
       "patch": {
         "version": 1,
         "category": "combined",
         "kind": "chain",
         "seed": 206,
-        "target": "Rkick:terminal1->sky130_fd_pr__res_high_po_1p41 + XM3.w",
+        "target": "Rkick:terminal1->r3 + XM3.w",
         "parts": [
           {
             "version": 1,
             "category": "connectivity",
             "seed": 206,
-            "target": "Rkick:terminal1->sky130_fd_pr__res_high_po_1p41",
+            "target": "Rkick:terminal1->r3",
             "old_line": "Rkick vdd vbn 3Meg\n",
-            "new_line": "Rkick vdd sky130_fd_pr__res_high_po_1p41 3Meg\n",
+            "new_line": "Rkick vdd r3 3Meg\n",
             "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-            "faulty_sha256": "1e2bde32c5fe9fdf249130ba38a1b5d2092a44f87dcc41a40d43b07232643b3f"
+            "faulty_sha256": "5c2ca5f14552d32bacb4868b787205f0db6ddb54fb91dcf4b28f40587816c7b2"
           },
           {
             "version": 1,
@@ -827,14 +833,14 @@
             "seed": 200,
             "target": "XM3.w",
             "old_line": "XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1\n",
-            "new_line": "XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=1.6 l=1 m=1\n",
-            "reference_sha256": "1e2bde32c5fe9fdf249130ba38a1b5d2092a44f87dcc41a40d43b07232643b3f",
-            "faulty_sha256": "caf5534cceab8f8d80922a5c2516904ee3d777cdd83ec8575cd9c04579fe5d94"
+            "new_line": "XM3 vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=1 m=1\n",
+            "reference_sha256": "5c2ca5f14552d32bacb4868b787205f0db6ddb54fb91dcf4b28f40587816c7b2",
+            "faulty_sha256": "fc5cf4bda91ef6badeb44613682cc6998b897270bb12fae963987c878435700d"
           }
         ],
         "n_faults": 2,
         "reference_sha256": "130c9c50725c99f4695ea60fdfa7b085104aff7b3a27395ddbf058b93907c87f",
-        "faulty_sha256": "caf5534cceab8f8d80922a5c2516904ee3d777cdd83ec8575cd9c04579fe5d94"
+        "faulty_sha256": "fc5cf4bda91ef6badeb44613682cc6998b897270bb12fae963987c878435700d"
       },
       "reversal": {
         "sha256_identical": true,
@@ -903,7 +909,8 @@
         "conditions_failing": 9,
         "conditions_total": 9,
         "fails_everywhere": true
-      }
+      },
+      "tell_fix": "rewritten 2026-12-05: NODENAME+NUMSTYLE"
     }
   ]
 }

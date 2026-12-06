@@ -13,7 +13,9 @@ def walk(p):
 def old_kind(t,nl):
     if '<->' in t and 'ports' not in t: return 'swap two terminals'
     if re.search(r'(nfet|pfet)->(nfet|pfet)',t): return 'swap transistor type'
-    if nl.lstrip().startswith('* removed'): return 'delete a device'
+    # key on the TARGET, not the marker text: make_deletion no longer leaves `* removed X`
+    # behind, so the marker test silently reclassified every deletion as a number change.
+    if t.endswith(':removed') or nl.lstrip().startswith('* removed'): return 'delete a device'
     if '->' in t: return 'move one terminal'
     return 'change a number'
 
@@ -64,10 +66,13 @@ def main():
            'gate':'gate on the wrong signal','rail':'source or bulk on the wrong rail',
            'short':'two nodes shorted together','mismatch':'matched pair broken'}
     for k,v in new.items(): combo[label.get(k,k)]+=v
+    if not (O+N):
+        print('   no instances found - has any pass written a cohort file yet?'); return
+    pc=lambda x,d: f'{100*x/d:5.1f}%' if d else '    -'
     print(f"   {'edit kind':34s} {'old':>6} {'new':>6} {'total':>6}   {'old %':>6} {'tot %':>6}")
     for k,v in combo.most_common():
         o=old.get(k,0); n=v-o
-        print(f'   {k:34s} {o:6d} {n:6d} {v:6d}   {100*o/O:5.1f}% {100*v/(O+N):5.1f}%')
+        print(f'   {k:34s} {o:6d} {n:6d} {v:6d}   {pc(o,O)} {pc(v,O+N)}')
     # Two different claims, kept apart on purpose.
     # "wrong signal source" is the literature's own category (25-30% of real design errors,
     # Van Campenhout et al. 1998): a terminal moved to a node it does not belong on. Only
@@ -76,11 +81,11 @@ def main():
     # terminal swaps. Reporting the broad number against the literature's narrow one would
     # overstate the match.
     wss_old=old.get('move one terminal',0)
-    wss_new=new.get('gate',0)+new.get('short',0)+new.get('rail',0)
-    conn_old=wss_old+old.get('swap two terminals',0)
-    conn_new=wss_new+new.get('port_order',0)+new.get('mirror',0)
+    wss_new=new.get('gate',0)+new.get('short',0)          # NOT 'rail': see the note above -
+    conn_old=wss_old+old.get('swap two terminals',0)      # a wrong rail is a supply/bias error
+    conn_new=wss_new+new.get('rail',0)+new.get('port_order',0)+new.get('mirror',0)
     print(f'\n   wrong signal source (the literature\'s own category, 25-30% of real errors)')
-    print(f'      {wss_old} of {O} = {100*wss_old/O:.1f}%   ->   {wss_old+wss_new} of {O+N} = {100*(wss_old+wss_new)/(O+N):.1f}%')
+    print(f'      {wss_old} of {O} = {pc(wss_old,O)}   ->   {wss_old+wss_new} of {O+N} = {pc(wss_old+wss_new,O+N)}')
     print(f'   all connectivity faults (broader: also port order, mirror, terminal swaps)')
-    print(f'      {conn_old} of {O} = {100*conn_old/O:.1f}%   ->   {conn_old+conn_new} of {O+N} = {100*(conn_old+conn_new)/(O+N):.1f}%')
+    print(f'      {conn_old} of {O} = {pc(conn_old,O)}   ->   {conn_old+conn_new} of {O+N} = {pc(conn_old+conn_new,O+N)}')
 if __name__=='__main__': main()

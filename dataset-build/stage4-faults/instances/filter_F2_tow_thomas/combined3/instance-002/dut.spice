@@ -1,5 +1,4 @@
 .subckt SimpleTwoStageOpAmp_SimpleOpAmp43_9 ibias in1 in2 out sourceNmos sourcePmos
-* removed XDiodeTransistorNmos1
 XDiodeTransistorNmos2 outInputVoltageBiasXXnXX1 outInputVoltageBiasXXnXX1 VoltageBiasXXnXX1Yinner VoltageBiasXXnXX1Yinner sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos2} l={param_lDiodeTransistorNmos2} m={param_mDiodeTransistorNmos2} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
 XDiodeTransistorNmos3 outSourceVoltageBiasXXnXX1 outSourceVoltageBiasXXnXX1 sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos3} l={param_lDiodeTransistorNmos3} m={param_mDiodeTransistorNmos3} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
 XDiodeTransistorNmos4 outSourceVoltageBiasXXnXX2 outSourceVoltageBiasXXnXX2 sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt w={param_wDiodeTransistorNmos4} l={param_lDiodeTransistorNmos4} m={param_mDiodeTransistorNmos4} nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
@@ -21,13 +20,11 @@ XNormalTransistorPmos19 FirstStageYsourceTransconductance ibias sourcePmos sourc
     Capacitor2 outFirstStage out {param_cCapacitor2}
 .ends SimpleTwoStageOpAmp_SimpleOpAmp43_9
 Rin in n1 795775.0
-* removed Rq1
 C1 n1 o1 1e-11
 Rf o3 n1 318310.0
 XA1 nib_A1 n1 vcm o1 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp43_9
 Ib_A1 nib_A1 0 DC {ibias}
 R2 o1 n2 318310.0
-* removed C2
 XA2 nib_A2 n2 vcm o2 0 vdd SimpleTwoStageOpAmp_SimpleOpAmp43_9
 Ib_A2 nib_A2 0 DC {ibias}
 R3 o2 n3 318310.0
