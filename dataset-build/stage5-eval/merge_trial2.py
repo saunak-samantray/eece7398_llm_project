@@ -28,6 +28,15 @@ import runner                                   # for accounting() and aggregate
 
 KEY = ('circuit', 'instance', 'condition', 'trial')
 PINNED = ('model', 'cli_version', 'effort', 'thinking')
+# How the agent authenticated is recorded by experiment.py:122 as preflight.auth, either
+# 'sign_in' or 'api_key'. It was not checked here, so a file produced through a personal API
+# key would have merged silently beside files produced through the account sign-in. The model
+# is pinned and identical either way, but the routes need not be identical in throughput, and
+# a run is bounded by a 900 s wall clock: anything that changes how much work fits inside that
+# clock changes the measurement. The danger is not the difference itself, it is that a partial
+# batch is almost never spread evenly over the conditions, so the difference lands on one
+# condition and becomes indistinguishable from the effect under test. Refuse, and make the
+# caller say out loud that they are mixing routes.
 
 
 def key(row):
@@ -45,6 +54,9 @@ def main():
     ap.add_argument('--expect', type=int, default=228, help='runs the sample should contain')
     ap.add_argument('--allow-partial', action='store_true',
                     help='write the merge even when runs are missing')
+    ap.add_argument('--allow-mixed-auth', action='store_true',
+                    help='merge files produced through different credentials (sign-in vs API '
+                         'key). Only with a line in the paper saying so.')
     a = ap.parse_args()
 
     files = sorted(p for p in glob.glob(str(HERE / a.glob))
@@ -55,11 +67,14 @@ def main():
         sys.exit(f'no files matched {a.glob}')
 
     rows, source, pins_seen, env_seen, overlap = {}, {}, {}, [], {}
+    auth_seen = {}
     for f in files:
         d = json.loads(Path(f).read_text())
         env = d.get('environment') or {}
-        pf = (env.get('cli_preflight') or {}).get('pins') or {}
+        pre = (env.get('cli_preflight') or {})
+        pf = pre.get('pins') or {}
         pins_seen[Path(f).name] = tuple(pf.get(k) for k in PINNED)
+        auth_seen[Path(f).name] = pre.get('auth')
         env_seen.append((Path(f).name, env.get('claude_code'), env.get('ngspice')))
         for r in d.get('rows', []):
             k = key(r)
@@ -81,6 +96,21 @@ def main():
             for k in sorted(keys)[:3]:
                 print(f'      {k[0]} / {k[1]} / {k[2]}')
         sys.exit(2)
+
+    # One results file must describe one agent, reached one way.
+    routes = set(auth_seen.values())
+    if len(routes) > 1 and not a.allow_mixed_auth:
+        print('REFUSING TO MERGE: these files were not produced through the same credential.')
+        print('The model is the same, but the routes need not match in throughput, and a run is')
+        print('bounded by a 900 s wall clock. A partial batch is rarely spread evenly over the')
+        print('conditions, so the difference lands on one condition and cannot be told apart')
+        print('from the effect being measured. Re-run the odd files, or pass --allow-mixed-auth')
+        print('and report it in the paper as a known limitation.')
+        for name, r in sorted(auth_seen.items()):
+            print(f'  {name:<44} auth={r}')
+        sys.exit(2)
+    if len(routes) == 1 and None in routes:
+        print('NOTE: no file records an authentication route (older runs). Not checked.')
 
     # One results file must describe one agent. Refuse to hide a mismatch inside a merge.
     distinct = set(pins_seen.values())
@@ -131,7 +161,9 @@ def main():
         note='merged from the per-circuit trial-2 files by merge_trial2.py',
         merged_from={Path(f).name: sum(1 for k in source if source[k] == Path(f).name)
                      for f in files},
-        environments=[dict(file=n, claude_code=v, ngspice=g) for n, v, g in env_seen],
+        environments=[dict(file=n, claude_code=v, ngspice=g, auth=auth_seen.get(n))
+                      for n, v, g in env_seen],
+        auth_routes=sorted({str(r) for r in routes}),
         circuits=sorted({r['circuit'] for r in merged}),
         conditions=sorted({r['condition'] for r in merged}),
         agents=sorted({r['agent'] for r in merged}),
