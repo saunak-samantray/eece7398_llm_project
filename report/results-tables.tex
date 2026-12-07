@@ -2,73 +2,9 @@
 % Source: trial1-complete-2026-12-01.json and the analysis CSVs under dataset-build/stage5-eval/.
 % Every results number the report quotes comes from here, so the text cannot drift.
 
-\newcommand{\vrA}{50/52}
-\newcommand{\vrPctA}{96.2}
-\newcommand{\vrB}{51/52}
-\newcommand{\vrPctB}{98.1}
-\newcommand{\vrC}{50/52}
-\newcommand{\vrPctC}{96.2}
-\newcommand{\visA}{50/52}
-\newcommand{\visPctA}{96.2}
-\newcommand{\visB}{51/52}
-\newcommand{\visPctB}{98.1}
-\newcommand{\visC}{50/52}
-\newcommand{\visPctC}{96.2}
-\newcommand{\locA}{51/52}
-\newcommand{\locPctA}{98.1}
-\newcommand{\locB}{51/52}
-\newcommand{\locPctB}{98.1}
-\newcommand{\locC}{51/52}
-\newcommand{\locPctC}{98.1}
-\newcommand{\vrTotal}{151/156}
-\newcommand{\nRuns}{156}
-\newcommand{\mcnemarPAB}{1.00}
-\newcommand{\discordAB}{0:1}
-\newcommand{\mcnemarPAC}{1.00}
-\newcommand{\discordAC}{2:2}
-\newcommand{\mcnemarPBC}{1.00}
-\newcommand{\discordBC}{2:1}
-\newcommand{\medWallDiffAB}{-76}
-\newcommand{\medWallLoAB}{-148}
-\newcommand{\medWallHiAB}{-16}
-\newcommand{\medWallDiffAC}{-46}
-\newcommand{\medWallLoAC}{-98}
-\newcommand{\medWallHiAC}{-16}
-\newcommand{\medWallDiffBC}{12}
-\newcommand{\medWallLoBC}{6}
-\newcommand{\medWallHiBC}{34}
-\newcommand{\medTokDiffAB}{-3{,}367}
-\newcommand{\medTokLoAB}{-25{,}843}
-\newcommand{\medTokHiAB}{-872}
-\newcommand{\medTokDiffAC}{-3{,}840}
-\newcommand{\medTokLoAC}{-12{,}169}
-\newcommand{\medTokHiAC}{-1{,}568}
-\newcommand{\medTokDiffBC}{1{,}490}
-\newcommand{\medTokLoBC}{-991}
-\newcommand{\medTokHiBC}{7{,}050}
-\newcommand{\medUsdDiffAB}{-0.07}
-\newcommand{\medUsdLoAB}{-0.53}
-\newcommand{\medUsdHiAB}{-0.01}
-\newcommand{\medUsdDiffAC}{-0.12}
-\newcommand{\medUsdLoAC}{-0.34}
-\newcommand{\medUsdHiAC}{-0.06}
-\newcommand{\medUsdDiffBC}{0.03}
-\newcommand{\medUsdLoBC}{-0.10}
-\newcommand{\medUsdHiBC}{0.11}
-\newcommand{\xtRightFixRightReasonA}{50}
-\newcommand{\xtRightFixWrongReasonA}{0}
-\newcommand{\xtWrongFixRightReasonA}{1}
-\newcommand{\xtWrongFixWrongReasonA}{1}
-\newcommand{\xtRightFixRightReasonB}{51}
-\newcommand{\xtRightFixWrongReasonB}{0}
-\newcommand{\xtWrongFixRightReasonB}{0}
-\newcommand{\xtWrongFixWrongReasonB}{1}
-\newcommand{\xtRightFixRightReasonC}{49}
-\newcommand{\xtRightFixWrongReasonC}{1}
-\newcommand{\xtWrongFixRightReasonC}{2}
-\newcommand{\xtWrongFixWrongReasonC}{0}
+\PENDING{these tables come from trial1-complete-2026-12-01.json; trial 1 cannot be reported. Regenerate from the trial 2 results.}
 
-\begin{table}[t]\caption{Verified repair by condition. Wilson intervals treat tasks as independent; the bootstrap resamples whole circuits (design level) and is rough with six circuits.}\label{tab:res-verified}
+\begin{table}[t]\caption{Verified repair by condition. Wilson intervals treat tasks as independent; the bootstrap resamples whole circuits (design level) and is rough with this few circuits.}\label{tab:res-verified}
 \centering\footnotesize\begin{tabular}{lrrrr}\toprule
 cond. & verified & \% & Wilson 95\% & circuit bootstrap 95\%\\\midrule
 A & 50/52 & 96.2 & [87.0, 98.9] & [91.5, 100.0]\\
@@ -95,7 +31,7 @@ hard & 10/10 & 10/10 & 10/10\\
 \bottomrule\end{tabular}
 \end{table}
 
-\begin{table}[t]\caption{Verified repair by family, fault category and generation method.}\label{tab:res-groups}
+\begin{table}[t]\caption{Verified repair by family and fault category. By generation method is in Table~\ref{tab:res-methods}.}\label{tab:res-groups}
 \centering\footnotesize\begin{tabular}{lrrr}\toprule
  & A & B & C\\\midrule
 \textit{Family} &  &  & \\
@@ -110,15 +46,10 @@ combined & 9/10 & 10/10 & 9/10\\
 connectivity & 8/8 & 8/8 & 7/8\\
 parameter & 13/14 & 13/14 & 14/14\\
 structural & 20/20 & 20/20 & 20/20\\
-\midrule
-\textit{Generation method} &  &  & \\
-combined & 9/10 & 10/10 & 9/10\\
-fuzzed & 23/24 & 23/24 & 23/24\\
-rule\_based & 18/18 & 18/18 & 18/18\\
 \bottomrule\end{tabular}
 \end{table}
 
-\begin{table}[t]\caption{Diagnosis scores. The first diagnosis is primary: it is written before any feedback. Category is cued by the task title in every task.}\label{tab:res-diagnosis}
+\begin{table}[t]\caption{Diagnosis scores. The first diagnosis is primary: it is written before any feedback. Category is cued by the task title in every task of this source.}\label{tab:res-diagnosis}
 \centering\footnotesize\begin{tabular}{lrrr}\toprule
 measure & A & B & C\\\midrule
 Localization & 51/52 & 51/52 & 51/52\\
@@ -136,7 +67,7 @@ Category complete (any record) & 51/52 & 52/52 & 51/52\\
 \bottomrule\end{tabular}
 \end{table}
 
-\begin{table}[t]\caption{Verified repair against a valid diagnosis (first diagnosis localized the fault and the final edits touched what it named).}\label{tab:res-crosstab}
+\begin{table}[t]\caption{Verified repair against a valid diagnosis (first diagnosis localized the fault and the final submission changed what it named).}\label{tab:res-crosstab}
 \centering\footnotesize\begin{tabular}{lrrr}\toprule
  & A & B & C\\\midrule
 right fix, right reason & 50/52 & 51/52 & 49/52\\
@@ -174,3 +105,4 @@ C & lb\_opamp\_47\_9/fz6-connectivity & no & invalid connectivity; no recovery /
 C & lb\_opamp\_43\_9/cb1-combined & no & budget exhaustion; partial recovery\\
 \bottomrule\end{tabular}
 \end{table*}
+

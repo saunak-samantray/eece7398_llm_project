@@ -4,6 +4,8 @@
 
 % Numbers about the dataset come from dataset.json via refresh.py. Run it before compiling.
 \input{numbers}
+% Numbers about the results come from report/results_tables.py. Regenerate after every analysis.
+\input{results-macros}
 
 % Anything still waiting on the trial-2 evaluation. Nothing else here is a placeholder.
 \newcommand{\PENDING}[1]{\textcolor{red}{\textbf{[PENDING: #1]}}}
@@ -192,6 +194,8 @@ fault.
 \section{Results}
 \PENDING{everything in this section}
 
+\input{results-tables}
+
 \begin{table}[t]\caption{Fuzzing yield by generation method}\label{tab:yield}
 \centering\begin{tabular}{lrrr}\toprule
 method & candidates & retained & rate\\\midrule
@@ -255,6 +259,10 @@ circuit.
 
 \section{Conclusion}
 \PENDING{written last}
+
+\appendix
+\section{Verified repair by generation method}
+\input{results-appendix}
 
 \begin{thebibliography}{8}
 \bibitem{vera} VERA, ``Training Beyond Reach: Recursive Self-Improvement with Verifiable
