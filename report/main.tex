@@ -144,6 +144,25 @@ in the cheapest condition at 23{,}116 tokens, so that cap would have terminated 
 mid-repair and read as agent failure. Budgets were re-derived from the pilot and frozen at
 900\,s and 120{,}000 tokens before any measured run.
 
+\subsection{Interrupted runs and the denominator}
+A run can be cut short by something other than its own budget: the account's rolling usage
+limit. That is an infrastructure event, not a property of the condition, and it must not be
+allowed to decide a rate quietly.
+
+We distinguish two cases by what the agent had already done. Where it had submitted a candidate
+before being cut off, the submission is a real artefact: the grade is recomputed from the
+checkpoint, with the candidate's checksum verified against the submission, and the run is kept
+with its interruption recorded. Where it had submitted nothing, there is no measurement at all,
+and the task was re-run from scratch in a fresh workspace rather than counted as a failure.
+
+Recovered runs are kept in the primary analysis. This is the conservative choice in the
+direction that matters: those agents still had budget left when they were cut off, so counting
+them as finished understates the condition they fall in. Because the interruptions were not
+spread evenly across conditions, the alternative is reported alongside as a sensitivity arm in
+which every interrupted run is dropped, which shrinks that condition's denominator instead.
+Both arms are produced by the same script from the same file, and each states which arm it is.
+\PENDING{both arms, once all runs are in}
+
 \subsection{Hidden tests}
 Authored separately from the visible specifications and the feedback wrapper, run outside the
 agent workspace, frozen before any measured run. H1 applies the disclosed specifications at

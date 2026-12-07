@@ -50,7 +50,7 @@ def interval(vals):
 
 def r3(x): return None if x is None else round(x,4)
 
-def load(results,scores,include_recovered=False):
+def load(results,scores,drop_recovered=False):
     """task key -> condition -> dict of values
 
     A row carrying infra_error is dropped: the run did not produce a measurement. One case is
@@ -62,10 +62,16 @@ def load(results,scores,include_recovered=False):
 
     Dropping them shrinks the denominator of the condition they fall in. Keeping them counts a
     run that still had budget left - 2 of 5 candidates and 6 of 30 turns on the one measured -
-    as if it had finished, which understates that condition. Neither is obviously right, the
-    truncation was not spread evenly across conditions, so it is not noise, and the choice
-    moves the number. Report both arms and say which is which: default drops them,
-    --include-recovered keeps the ones that carry a real grade.
+    as if it had finished, which understates that condition. The truncation was not spread
+    evenly across conditions, so it is not noise, and the choice moves the number: on the
+    111-run interim, condition B reads 31/37 = 0.838 keeping them and 30/34 = 0.882 dropping
+    them, while A and C do not move at all.
+
+    The team chose on 7 December 2026 to KEEP them as the primary analysis, because those
+    agents still had budget left, so counting them understates condition B, and an error that
+    understates your own effect is easier to defend than one that shrinks a denominator. That
+    is the default here. --drop-recovered gives the sensitivity arm, which must still be
+    reported beside it.
     """
     loc={}
     if scores:
@@ -73,8 +79,8 @@ def load(results,scores,include_recovered=False):
             loc[(s['circuit'],s['instance'],s['condition'],s.get('trial',1))]=bool(s['localization_hit'])
     data=collections.defaultdict(dict)
     for r in results['rows']:
-        if r.get('infra_error') and not (include_recovered
-                                         and type(r.get('verified_repair')) is bool): continue
+        if r.get('infra_error') and (drop_recovered
+                                     or type(r.get('verified_repair')) is not bool): continue
         t=(r['circuit'],r['instance'],r.get('trial',1)); am=r.get('agent_meta') or {}
         data[t][r['condition']]=dict(
             verified=bool(r.get('verified_repair')),visible=bool(r.get('visible_pass')),
@@ -89,15 +95,16 @@ def main():
     ap.add_argument('--out',default='stats')
     ap.add_argument('--reps',type=int,default=10000)
     ap.add_argument('--seed',type=int,default=7)
-    ap.add_argument('--include-recovered',action='store_true',
-                    help='keep interrupted runs whose grade was recovered from a checkpoint '
-                         '(sensitivity arm; the default drops them)')
+    ap.add_argument('--drop-recovered',action='store_true',
+                    help='drop interrupted runs even when their grade was recovered from a '
+                         'verified checkpoint (the sensitivity arm; the default keeps them, '
+                         'which is the primary analysis the team chose on 7 December 2026)')
     a=ap.parse_args()
     rp=Path(a.results); dp=Path(a.diagnosis) if a.diagnosis else rp.with_name(rp.stem+'-diagnosis.json')
     out=Path(a.out); out=out if out.is_absolute() else HERE/out
     out.mkdir(parents=True,exist_ok=True)
     results=json.loads(rp.read_text()); scores=json.loads(dp.read_text()) if dp.exists() else None
-    data=load(results,scores,include_recovered=a.include_recovered)
+    data=load(results,scores,drop_recovered=a.drop_recovered)
     conds=sorted({c for v in data.values() for c in v})
     circuits=sorted({t[0] for t in data})
     by_circ=collections.defaultdict(list)
@@ -175,10 +182,12 @@ def main():
           'treat tasks as independent and are narrower than the design supports. McNemar is exact, '
           'two-sided, on discordant tasks only; with few discordant tasks it cannot detect a '
           'difference, and a large p is absence of evidence, not evidence of equivalence. '
-          + ('ARM: interrupted runs whose grade was recovered from a checkpoint are KEPT '
-             '(--include-recovered).' if a.include_recovered else
-             'ARM: interrupted runs are dropped, including any whose grade was recovered from '
-             'a checkpoint. Re-run with --include-recovered for the other arm.') + '\n')
+          + ('ARM: SENSITIVITY (--drop-recovered). Interrupted runs are dropped even where a '
+             'grade was recovered from a verified checkpoint. The primary analysis keeps them.'
+             if a.drop_recovered else
+             'ARM: PRIMARY. Interrupted runs whose grade was recovered from a verified '
+             'checkpoint are kept, the choice made on 7 December 2026. Re-run with '
+             '--drop-recovered for the sensitivity arm.') + '\n')
     doc=[f'# Statistics: {rp.name}\n',note,'\n## Rates\n',diagnosis_tables.md(rate_rows),
          '\n## Paired comparisons (left minus right)\n',diagnosis_tables.md(pair_rows),
          '\n## Cost, paired by task (left minus right)\n',diagnosis_tables.md(cost_rows)]
