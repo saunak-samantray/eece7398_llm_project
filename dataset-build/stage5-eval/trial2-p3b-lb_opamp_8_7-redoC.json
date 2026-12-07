@@ -1,0 +1,342 @@
+{
+ "note": "Agent evaluation run.",
+ "environment": {
+  "utc": "2026-12-07T05:30:38+00:00",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "ngspice": "** ngspice-45.2 : Circuit level simulation program",
+  "claude_code": "2.1.326 (Claude Code)",
+  "model": "claude-opus-5",
+  "prompt": "Use read_task to read TASK.md, specs and the starting netlists. Use submit_candidate to submit the complete pair and its diagnosis. Only the latest accepted candidate is final.",
+  "time_budget_s": 900,
+  "token_budget": 120000,
+  "cli_preflight": {
+   "pins": {
+    "model": "claude-opus-5",
+    "cli_version": "2.1.326",
+    "effort": "high",
+    "thinking": true
+   },
+   "cli_version": "2.1.326 (Claude Code)",
+   "binary_sha256": "b6b3647d981130dc44fc670846ae97b6cde531ffb667cf9c4d17cfcafb38cb37",
+   "public_tools": {
+    "A": [
+     "read_task",
+     "submit_candidate"
+    ],
+    "BC": [
+     "read_task",
+     "submit_candidate",
+     "simulate"
+    ]
+   },
+   "auth": "sign_in",
+   "context": "external cwd, ephemeral HOME, restricted, empty setting sources, no session persistence, no slash commands, strict MCP config",
+   "host_acceptance": "managed policy, client negotiation and effective runtime context require host verification"
+  },
+  "observed_models": null
+ },
+ "faults": "all",
+ "split": "all",
+ "run_root": "/var/tmp/trial2-p3c-redo-runs",
+ "budgets": {
+  "candidate_edits": 5,
+  "time_budget_s": 900,
+  "token_budget": 120000,
+  "token_budget_enforced": false,
+  "note": "time is a hard cap; tokens are monitored and reported, not enforced"
+ },
+ "infra_failures": [],
+ "circuits": [
+  "lb_opamp_8_7"
+ ],
+ "instances": 1,
+ "conditions": [
+  "C"
+ ],
+ "agents": [
+  "claude"
+ ],
+ "aggregate": {
+  "family": {
+   "two_stage_opamp": {
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "fault_category": {
+   "parameter": {
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "generation_method": {
+   "fuzzed": {
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "difficulty": {
+   "hard": {
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "subtlety": {
+   "blatant": {
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "subtlety_grade": {
+   "visible": {
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "n_faults": {
+   "1": {
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "composition": {
+   "single": {
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "cell": {
+   "blatant/1/single": {
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  }
+ },
+ "accounting": {
+  "scheduled": 1,
+  "evaluable": 1,
+  "verified_repair": 0,
+  "infrastructure_failure": 0,
+  "infrastructure_failure_excluding_grader_timeout": 0,
+  "unresolved": 0,
+  "agent_failure": 0,
+  "agent_timeout": 1,
+  "grader_timeout": 0,
+  "invalid_submission": 0,
+  "rate_scheduled": 0.0,
+  "rate_evaluable": 0.0
+ },
+ "accounting_by_condition": {
+  "C": {
+   "scheduled": 1,
+   "evaluable": 1,
+   "verified_repair": 0,
+   "infrastructure_failure": 0,
+   "infrastructure_failure_excluding_grader_timeout": 0,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 1,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 0.0,
+   "rate_evaluable": 0.0
+  }
+ },
+ "rows": [
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_8_7",
+   "family": "two_stage_opamp",
+   "split": "development",
+   "instance": "fz1-parameter",
+   "fault_category": "parameter",
+   "generation_method": "fuzzed",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "electrical_failure",
+   "agent_status": "agent_timeout",
+   "agent_outcome": "agent_timeout",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 900.2,
+    "exit_code": null,
+    "timed_out": true,
+    "timeout_s": 900,
+    "turns": null,
+    "cost_usd": null,
+    "tokens_total": null,
+    "over_token_budget": null,
+    "result": "TIMEOUT after 900s"
+   },
+   "wall_seconds": 900.17,
+   "edits": 0,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "initial_fallback",
+   "candidate_id": 0,
+   "candidate_sha256": "65a098d51ee60bb91adc88edb2c710a1c092c567387d91ae763bb44d20bc20df",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 0,
+   "diagnosis_records": [],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.8_-40": [
+     "ugf_Hz"
+    ],
+    "1.8_27": [
+     "ugf_Hz"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz"
+    ],
+    "1.89_-40": [
+     "ugf_Hz"
+    ],
+    "1.89_27": [
+     "ugf_Hz"
+    ],
+    "1.89_125": [
+     "ugf_Hz"
+    ],
+    "1.98_-40": [
+     "ugf_Hz"
+    ],
+    "1.98_27": [
+     "ugf_Hz"
+    ],
+    "1.98_125": [
+     "ugf_Hz"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_8_7",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [
+       "ugf_Hz"
+      ],
+      "1.8_27": [
+       "ugf_Hz"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz"
+      ],
+      "1.89_-40": [
+       "ugf_Hz"
+      ],
+      "1.89_125": [
+       "ugf_Hz"
+      ],
+      "1.98_-40": [
+       "ugf_Hz"
+      ],
+      "1.98_27": [
+       "ugf_Hz"
+      ],
+      "1.98_125": [
+       "ugf_Hz"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00622838,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 1.00953e-05,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 2371650.0,
+      "op": ">",
+      "limit": 8320000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.00622838,
+     "idd_abs_A": 1.00953e-05,
+     "slew_min_Vs": 2371650.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.5164223529538088,
+      "relrange": 0.37436464364865046
+     },
+     "ugf_Hz": {
+      "ratio": 1.590802288208339,
+      "relrange": 0.45010513247197353
+     },
+     "pm_deg": {
+      "ratio": 1.0640056155941515,
+      "relrange": 0.061314152237586336
+     },
+     "swing_V": {
+      "ratio": 1.5691426851239387,
+      "relrange": 0.4508922171796883
+     }
+    }
+   }
+  }
+ ]
+}
