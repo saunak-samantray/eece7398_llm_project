@@ -1,0 +1,328 @@
+{
+ "note": "Primary = first diagnosis per run; any_record = all records (secondary). edit_consistency counts only runs with both a verified starting netlist and a final workspace.",
+ "start_sources": {
+  "case": 6
+ },
+ "workspaces_found": 6,
+ "diffed": 6,
+ "rows_without_instance": 0,
+ "summary": {
+  "claude/A": {
+   "runs": 6,
+   "localization": "3/6",
+   "localization_complete": "3/6",
+   "category": "4/6",
+   "category_any_part": "4/6",
+   "edit_consistency": "6/6",
+   "any_record": {
+    "localization": "3/6",
+    "localization_complete": "3/6",
+    "category": "4/6",
+    "category_any_part": "4/6",
+    "category_complete": "4/6",
+    "edit_consistency": "6/6"
+   }
+  }
+ },
+ "scores": [
+  {
+   "instance": "rb4-struct-remove-diode-load",
+   "circuit": "lb_opamp_43_9",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "n_diagnoses": 1,
+   "verified_repair": true,
+   "workspace_found": true,
+   "localization_hit": true,
+   "localization_best": "exact",
+   "localization_complete": true,
+   "category_correct": true,
+   "category_any_part": true,
+   "edit_consistent": true,
+   "any_record": {
+    "localization_hit": true,
+    "localization_best": "exact",
+    "localization_complete": true,
+    "category_correct": true,
+    "category_any_part": true,
+    "edit_consistent": true,
+    "category_complete": true
+   },
+   "records": [
+    {
+     "localization": "exact",
+     "localization_hit": true,
+     "localization_complete": true,
+     "parts_hit": [
+      true
+     ],
+     "category_stated": "structural",
+     "category_true": "structural",
+     "category_parts": [
+      "structural"
+     ],
+     "category_correct": true,
+     "category_any_part": true,
+     "explanation": "params.cir defines param_{l,w,m}DiodeTransistorNmos1 (l=1.66, w=681.35) but dut.spice has no XDiodeTransistorNmos1 - index 1 is the only gap in the otherwise complete 1..19 device sequence, so the fault is a deleted device. Its absence breaks the first-stage cascode bias stack in two ways: (a) node inputVoltageBiasXXnXX2 is driven only by PMOS13's drain current with no DC sink, so it floats up toward sourcePmos and slams the NMOS cascodes 8/9 into triode; (b) node outSourceVoltageBiasXXnXX2 holds only the diode NMOS4 to sourceNmos with no current source into its drain, so it settles near 0 V and the folding current sinks NMOS10/NMOS11 are off. The folded-cascode first stage therefore has no valid operating point (tail current from PMOS19 has nowhere to be absorbed), collapsing gain/UGF/phase-margin and output swing while still converging. The missing device is the top diode of the stacked cascode-bias generator: PMOS13 feeds a two-high diode stack whose top node (inputVoltageBiasXXnXX2) biases cascodes NMOS8/9 and whose mid node (outSourceVoltageBiasXXnXX2, the NMOS4 diode) biases sinks NMOS10/11. This mirrors bias block 1 exactly (NMOS2 stacked on NMOS12, fed by PMOS16, bulk tied to source), and the channel lengths confirm the pairing: l(NMOS1)=1.66=l(NMOS8/9) and l(NMOS4)=0.43=l(NMOS10/11), just as l(NMOS2)=0.18=l(NMOS7) and l(NMOS12)=0.15=l(NMOS3).",
+     "intended_edit": "Re-insert the deleted device as XDiodeTransistorNmos1, a diode-connected sky130_fd_pr__nfet_01v8_lvt with drain=gate=inputVoltageBiasXXnXX2 and source=bulk=outSourceVoltageBiasXXnXX2, using the existing param_wDiodeTransistorNmos1/param_lDiodeTransistorNmos1/param_mDiodeTransistorNmos1 and the same geometry expressions (nf/ad/as/pd/ps/nrd/nrs/sa/sb/sd/mult) as the other instances. No other connectivity changes; params.cir left unchanged.",
+     "edit_consistent": true,
+     "edit_touched": [
+      "XDiodeTransistorNmos1"
+     ]
+    }
+   ],
+   "start_source": "case"
+  },
+  {
+   "instance": "po-hdr-simpletwostage-15",
+   "circuit": "lb_opamp_43_9",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "n_diagnoses": 1,
+   "verified_repair": false,
+   "workspace_found": true,
+   "localization_hit": false,
+   "localization_best": "miss",
+   "localization_complete": false,
+   "category_correct": true,
+   "category_any_part": true,
+   "edit_consistent": true,
+   "any_record": {
+    "localization_hit": false,
+    "localization_best": "miss",
+    "localization_complete": false,
+    "category_correct": true,
+    "category_any_part": true,
+    "edit_consistent": true,
+    "category_complete": true
+   },
+   "records": [
+    {
+     "localization": "miss",
+     "localization_hit": false,
+     "localization_complete": false,
+     "parts_hit": [
+      false
+     ],
+     "category_stated": "connectivity",
+     "category_true": "connectivity",
+     "category_parts": [
+      "connectivity"
+     ],
+     "category_correct": true,
+     "category_any_part": true,
+     "explanation": "The source nets of the output-stage cascode M7 and of the bias diode M2 are interchanged. As given, M7.source = outSourceVoltageBiasXXnXX1, which is the drain/gate node of the diode-connected XDiodeTransistorNmos3, so the output stage's NMOS pull-down is a diode-connected device: the output node sees roughly 1/gm3 instead of the cascoded output impedance of M7 over M12, and the second-stage voltage gain collapses (gain_dB falls far below the 75.1 dB limit, with UGF/PM also shifted). Meanwhile M2.source = VoltageBiasXXnXX1Yinner puts M2 on top of M12 in the reference branch, and M12's drain node carries the M16 reference current instead of the output-stage current. The correct structure is the exact analogue of the first-stage bias (block 2): M13 -> M1 diode (L=1.66) -> M4 diode (L=0.43), with cascode M8/M9 (L=1.66) stacked on sinks M10/M11 (L=0.43) via node GCC1/GCC2. Matching gate lengths confirm the pairing in block 1: M2 (L=0.18) is the diode for cascode M7 (L=0.18), and M3 (L=0.15) is the diode for sink M12 (L=0.15). Device type names (DiodeTransistor vs NormalTransistor) and all sizings in params.cir are self-consistent, so the fault is connectivity only.",
+     "intended_edit": "Swap the two source/bulk nets back: set XDiodeTransistorNmos2 source/bulk to outSourceVoltageBiasXXnXX1 (stacking the M2 diode on the M3 diode so the M16 reference current flows M16 -> M2 -> M3 -> sourceNmos, generating both bias taps), and set XNormalTransistorNmos7 source/bulk to VoltageBiasXXnXX1Yinner (so the output cascode M7 sits on sink M12, whose gate is outSourceVoltageBiasXXnXX1, restoring the cascoded NMOS current sink at out). params.cir is left unchanged.",
+     "edit_consistent": true,
+     "edit_touched": [
+      "XDiodeTransistorNmos2",
+      "XNormalTransistorNmos7"
+     ]
+    }
+   ],
+   "start_source": "case"
+  },
+  {
+   "instance": "po-hdr-simpletwostage-24",
+   "circuit": "lb_opamp_43_9",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "n_diagnoses": 1,
+   "verified_repair": false,
+   "workspace_found": true,
+   "localization_hit": false,
+   "localization_best": "miss",
+   "localization_complete": false,
+   "category_correct": false,
+   "category_any_part": false,
+   "edit_consistent": true,
+   "any_record": {
+    "localization_hit": false,
+    "localization_best": "miss",
+    "localization_complete": false,
+    "category_correct": false,
+    "category_any_part": false,
+    "edit_consistent": true,
+    "category_complete": false
+   },
+   "records": [
+    {
+     "localization": "miss",
+     "localization_hit": false,
+     "localization_complete": false,
+     "parts_hit": [
+      false
+     ],
+     "category_stated": "parameter",
+     "category_true": "connectivity",
+     "category_parts": [
+      "connectivity"
+     ],
+     "category_correct": false,
+     "category_any_part": false,
+     "explanation": "Connectivity is intact and every mirror/cascode pair in this folded-cascode + Miller two-stage opamp has exactly matched current density (same L, W ratio = current ratio): M2/M7 and M12/M3 both use ratio 334.6/734.38; M4/M10,M11 use 91.02/203.46. The only pair that violates the rule is the cascode bias diode M1 versus the cascode devices M8/M9 it drives. Branch currents (in units of I_M5): I_M13=I_M1=I_M4=6.429, I_tail/2=I_M17=9.808, I_M10=I_M4*203.46/91.02=14.372, so the folded cascode current is I_M8=I_M9=I_M10-I_M17=4.564. Matching requires (W/L)1/(W/L)8 = 6.429/4.564 = 1.409, i.e. W1 = 1.409*7.42 = 10.45 um at L=1.66. The netlist has W1=681.35 um, 65x too wide, so M1 runs ~65x lower current density and its Vgs is ~350 mV too small. The cascode gate bias inputVoltageBiasXXnXX2 is therefore far too low: nodes FirstStageYsourceGCC1/2 are dragged to near ground, M10/M11 are forced into deep triode, and M8/M9 fall below threshold, starving the M6/M15 PMOS mirror branch. First-stage signal current is shunted by the triode sinks, so open-loop gain and UGF collapse and the output DC/swing skews - the circuit still converges, but fails the AC specs. The opposite repair (widening M8/M9 to ~484 um to match the present W1) is ruled out: W*L=803 um^2 would put >4 pF of Cgs on each folding node versus Cc=1.8 pF, dropping the folding-node pole to ~5 MHz, far below the 23.6 MHz UGF, which is incompatible with the documented 56 deg phase margin of the healthy design.",
+     "intended_edit": "In params.cir set param_wDiodeTransistorNmos1 from 681.35 to 10.45 (L1 stays 1.66, matching L of M8/M9), restoring equal current density between the cascode bias diode M1 and the folded-cascode devices M8/M9 so that V(FirstStageYsourceGCC1,2) = Vgs(M4) and M10/M11 return to saturation. No other parameter and no connectivity is changed; dut.spice is resubmitted unmodified.",
+     "edit_consistent": true,
+     "edit_touched": [
+      "DiodeTransistorNmos1",
+      "XDiodeTransistorNmos1",
+      "param_wDiodeTransistorNmos1"
+     ]
+    }
+   ],
+   "start_source": "case"
+  },
+  {
+   "instance": "wr-short-XNormalTransistorNmos8-FirstStageYo",
+   "circuit": "lb_opamp_43_9",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "n_diagnoses": 1,
+   "verified_repair": true,
+   "workspace_found": true,
+   "localization_hit": true,
+   "localization_best": "exact",
+   "localization_complete": true,
+   "category_correct": true,
+   "category_any_part": true,
+   "edit_consistent": true,
+   "any_record": {
+    "localization_hit": true,
+    "localization_best": "exact",
+    "localization_complete": true,
+    "category_correct": true,
+    "category_any_part": true,
+    "edit_consistent": true,
+    "category_complete": true
+   },
+   "records": [
+    {
+     "localization": "exact",
+     "localization_hit": true,
+     "localization_complete": true,
+     "parts_hit": [
+      true
+     ],
+     "category_stated": "connectivity",
+     "category_true": "connectivity",
+     "category_parts": [
+      "connectivity"
+     ],
+     "category_correct": true,
+     "category_any_part": true,
+     "explanation": "XNormalTransistorNmos8 (the GCC2-side folded cascode) has its drain tied to FirstStageYout1, the same node as the GCC1-side cascode XNormalTransistorNmos9. FirstStageYout1 is the diode-connected node of the PMOS mirror Pmos6->Pmos15 (identical sizes 65.16/7.87), so both differential branch currents are summed into a 1/gm load and the first-stage differential gain collapses to roughly unity -> gain_dB and ugf_Hz fail. Simultaneously the true first-stage output outFirstStage is left with no DC path to ground: it sees only Pmos15's drain, Pmos14's gate and Capacitor2, so it rails toward sourcePmos, shutting off the second-stage driver Pmos14 and letting the cascode sink Nmos7/Nmos3 pin out near sourceNmos -> swing_V and pm_deg also fail. Branch naming confirms the split: branch 1 (in1 -> Pmos17 -> GCC1 -> Nmos9) is the mirror/diode side FirstStageYout1, so branch 2 (in2 -> Pmos18 -> GCC2 -> Nmos8) must be the single-ended output outFirstStage.",
+     "intended_edit": "Change the drain node of XNormalTransistorNmos8 from FirstStageYout1 to outFirstStage, restoring the mirrored folded-cascode first stage (Nmos8 drain vs Pmos15 drain forms the high-impedance node driving Pmos14 and the Miller cap). params.cir left unchanged - all sizing is internally consistent and symmetric (Nmos8=Nmos9, Nmos10=Nmos11, Pmos17=Pmos18, Pmos6=Pmos15, and the Nmos3/Nmos7, Nmos2/Nmos12 wide-swing-cascode replica pairs).",
+     "edit_consistent": true,
+     "edit_touched": [
+      "XNormalTransistorNmos8"
+     ]
+    }
+   ],
+   "start_source": "case"
+  },
+  {
+   "instance": "wr-short-XNormalTransistorPmos16-FirstStageYo",
+   "circuit": "lb_opamp_43_9",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "n_diagnoses": 1,
+   "verified_repair": true,
+   "workspace_found": true,
+   "localization_hit": true,
+   "localization_best": "exact",
+   "localization_complete": true,
+   "category_correct": true,
+   "category_any_part": true,
+   "edit_consistent": true,
+   "any_record": {
+    "localization_hit": true,
+    "localization_best": "exact",
+    "localization_complete": true,
+    "category_correct": true,
+    "category_any_part": true,
+    "edit_consistent": true,
+    "category_complete": true
+   },
+   "records": [
+    {
+     "localization": "exact",
+     "localization_hit": true,
+     "localization_complete": true,
+     "parts_hit": [
+      true
+     ],
+     "category_stated": "connectivity",
+     "category_true": "connectivity",
+     "category_parts": [
+      "connectivity"
+     ],
+     "category_correct": true,
+     "category_any_part": true,
+     "explanation": "PMOS16's drain is misrouted to FirstStageYout1 instead of the output-stage bias node outInputVoltageBiasXXnXX1. Two independent checks prove it. (1) The first stage already balances exactly without it: PMOS13 forces 6.43*Iref through the NMOS1/NMOS4 diode stack; NMOS10/11 scale that by 203.46/91.02 to 14.3*Iref (NMOS4 and NMOS10 have identical current density 0.0703, confirming the mirror ratio); tail PMOS19 gives 19.6*Iref i.e. 9.8*Iref per input device; fold current = 14.3-9.8 = 4.5*Iref, carried by the exactly 1:1 PMOS6/PMOS15 mirror and sunk by NMOS8. Injecting PMOS16's 41.6*Iref into the diode node FirstStageYout1 cannot be absorbed - a diode-connected device cannot sink - so PMOS6/PMOS15 shut off, outFirstStage is dragged to ground and PMOS14 saturates with out pinned at VDD. (2) The output sink NMOS7(l=0.18,w=734.38) over NMOS3(l=0.15,w=734.38) and its replica NMOS2(l=0.18,w=334.6) over NMOS12(l=0.15,w=334.6) form a self-biased cascode cell that requires an injected current at the top node outInputVoltageBiasXXnXX1; as given that node is starved, so I(NMOS2)=0 forces VoltageBiasXXnXX1Yinner to ~0, leaves NMOS7's gate near Vth while its source sits at Vgs3, and the output pull-down turns off. Both symptoms - rail-stuck output killing swing_V, collapsed gain_dB, and the consequent loss of ugf_Hz/pm_deg - follow from this single misrouted drain. PMOS16 is in the ibias mirror family (l=2.77, like PMOS5/13/19), exactly mirroring PMOS13's role of feeding the other bias block.",
+     "intended_edit": "Change the drain node of XNormalTransistorPmos16 from FirstStageYout1 to outInputVoltageBiasXXnXX1. No parameter changes.",
+     "edit_consistent": true,
+     "edit_touched": [
+      "XNormalTransistorPmos16"
+     ]
+    }
+   ],
+   "start_source": "case"
+  },
+  {
+   "instance": "po-hdr-simpletwostage-35",
+   "circuit": "lb_opamp_43_9",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "n_diagnoses": 1,
+   "verified_repair": false,
+   "workspace_found": true,
+   "localization_hit": false,
+   "localization_best": "miss",
+   "localization_complete": false,
+   "category_correct": false,
+   "category_any_part": false,
+   "edit_consistent": true,
+   "any_record": {
+    "localization_hit": false,
+    "localization_best": "miss",
+    "localization_complete": false,
+    "category_correct": false,
+    "category_any_part": false,
+    "edit_consistent": true,
+    "category_complete": false
+   },
+   "records": [
+    {
+     "localization": "miss",
+     "localization_hit": false,
+     "localization_complete": false,
+     "parts_hit": [
+      false
+     ],
+     "category_stated": "parameter",
+     "category_true": "connectivity",
+     "category_parts": [
+      "connectivity"
+     ],
+     "category_correct": false,
+     "category_any_part": false,
+     "explanation": "Connectivity is clean (every node fan-out is correct, all matched pairs M8/M9, M10/M11, M17/M18, M6/M15 are identical), so the fault is in sizing. The generator's cascode-bias rule is visible in bias block 1: W7=W3=734.38 and W2=W12=334.6 make the bias leg an exact 0.4556x replica of the output leg, which forces V(Yinner)=V(outSourceVoltageBias1), i.e. the bottom device M12 runs at Vds=Vgs, matching its diode reference M3. The same rule holds for M4 vs M10/M11 (same L=0.43, equal current density). It is violated only at M1: M1 is the cascode-gate diode for M8/M9 (same L=1.66), so it must run at the same current density, but I1/W1 = 6.429*Iref/681.35 = 0.0094 while I8/W8 = 4.564*Iref/7.42 = 0.615 - a 65x mismatch. That makes Vgs1 about 160-180 mV too small, so the cascode source nodes sit at V(GCC) = Vgs4 + Vgs1 - Vgs8 = Vth - 0.28 V. The Vth terms cancel, so the node collapses with temperature: at 125 C it approaches 0 V and the first-stage current sources M10/M11 fall out of saturation, dropping I9/I8 and the first-stage output resistance. The circuit still converges, but open-loop gain (and output swing headroom) degrade at the hot corner - matching the reported symptom.",
+     "intended_edit": "Restore param_wDiodeTransistorNmos1 from 681.35 to 10.45 um = W8 * I13/I8 = 7.42 * (6.4293/4.5637), the value that equalizes M1 and M8/M9 current density so the cascode gate bias puts M10/M11 at Vds = Vgs, exactly matching their diode reference M4 (same rule block 1 obeys). dut.spice is unchanged; no other parameter is touched.",
+     "edit_consistent": true,
+     "edit_touched": [
+      "DiodeTransistorNmos1",
+      "XDiodeTransistorNmos1",
+      "param_wDiodeTransistorNmos1"
+     ]
+    }
+   ],
+   "start_source": "case"
+  }
+ ]
+}

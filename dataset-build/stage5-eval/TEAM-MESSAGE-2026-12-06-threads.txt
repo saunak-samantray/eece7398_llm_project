@@ -1,0 +1,83 @@
+Pratosh - good catch on the threads, and I checked it on my machine. You're right, and
+the important part is that it doesn't change any numbers.
+
+spinit line 14 does say "set num_threads=8". On my 24 cores it never caused a timeout -
+0 grader timeouts and 0 simulator failures across all 111 of my runs - so it's purely a
+concurrency problem and your 14 cores hit it where mine didn't.
+
+I ran the comparison two ways:
+  - audit/toolchain_fingerprint.py, 8 threads vs OMP_THREAD_LIMIT=1: every printed digit
+    identical.
+  - a real graded candidate from lb_opamp_43_9, full nine-point grid, re-graded both
+    ways: the two result files are BYTE-identical.
+
+So that's three of us confirming independently. Let's standardise on single thread, and
+do it the way you suggested - "set num_threads=1" in spinit, not the environment
+variable, because clean_env() scrubs the environment and the env route never reaches the
+simulate tool in B and C. Jingshu is already set up that way.
+
+One correction to something I said earlier: single thread is NOT reliably faster. On an
+idle machine I measured it both ways (69s vs 88s one run, 245s vs 201s another). The
+reason to standardise is predictability under concurrency and reaching the agent's
+simulate tool, not speed.
+
+---
+
+Pratosh, on your 4 stuck lb_opamp_1_1 runs - ORACLE-CHECK.md line 94 covers it and
+regrade.py already does the work:
+
+  - The 3 where the agent finished but grading was cut off: do NOT re-run the agent.
+    "Never invoke the model to recover a grading failure." The candidates are still on
+    your disk. regrade.py re-runs only the grader against those saved bytes, refuses to
+    start if the output path exists, and leaves every agent-side field untouched.
+  - The 1 killed mid-run: depends on whether it submitted a candidate before it died.
+    That's the manual evidence reconciliation the document means - someone has to look.
+  - Do NOT --resume lb_opamp_1_1 until those are settled. The markers will stop the
+    batch in seconds. To keep moving, run the untouched instances into a SEPARATE output
+    file; one output file belongs to one job list, and merge_trial2.py joins them by task
+    key afterwards. Moving to circuit 3 was the right call.
+
+---
+
+Both of you - one thing I learned the hard way tonight, please pull before you resume
+from a usage limit.
+
+When my quota ran out at 20:33, six tasks were cut off. Three had really worked ($0.78,
+$1.31, $0.34 spent, candidates submitted) and must never be re-run. Three were refused
+instantly and cost nothing.
+
+I pushed a fix (be81687d) so the harness can tell those apart - it now tests tokens and
+cost, not turn count, because a refusal is itself reported as "1 turn" with zero tokens.
+Without that fix, a refused task sticks as an infrastructure failure forever and never
+gets attempted.
+
+BUT the fix only half works, so don't rely on it: the model-attempt marker is written
+BEFORE the agent is called, so a refused task still has one, and --resume hits
+"incomplete model attempt already recorded" and stops. Worse, each retry converts one
+more refused row into a plain infrastructure failure and loses the record of why. I
+watched mine go 6 -> 4 -> 5 before I stopped.
+
+So: if you hit a usage limit, resume ONCE. If it stops in a couple of seconds with that
+marker message, stop - don't keep retrying. Those tasks need the same manual
+reconciliation as Pratosh's four. It's a handful of tasks out of 228 and not worth
+making worse at 1am.
+
+---
+
+Where I am: 111 of the 228 done.
+
+  bias_B1_beta_multiplier    27/27 graded, 27 verified
+  ref_R1_bandgap             27/27 graded, 27 verified
+  fan_smc                     3/3  graded,  3 verified
+  lb_opamp_43_9              27/27 graded, 18 verified
+  lb_opamp_8_7               21/27 graded, 14 verified  (6 stuck as above)
+
+lb_opamp_8_7 is the hardest circuit anyone has run so far. The two reference circuits and
+the fan controller were ceilings - every condition solved everything, including condition
+A with no simulator at all.
+
+117 runs left: Jingshu has filter_F2_tow_thomas and lb_opamp_33_7 (45), Pratosh has
+lb_opamp_47_9 and the lb_opamp_1_1 reconciliation (72).
+
+Please push your .json and .jsonl files as each circuit finishes rather than at the end -
+I'd rather see partial results than wonder whether a machine is stuck.

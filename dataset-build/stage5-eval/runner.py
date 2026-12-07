@@ -6,8 +6,13 @@ its final netlist outside that workspace, and record the outcome. Conditions dif
 simulator access; the task set, budget and grader are identical.
 
 Selection:  --circuit a,b   explicit circuits
-            --split held_out | development
-            (default: development, so held-out is never touched by accident)
+            --split all (the default) runs every circuit.
+
+The development / held-out division was part of building the benchmark, not a property of the
+released dataset, and results are reported over all 780 instances. This option used to default
+to "development", which silently resolved to 4 circuits out of 10: a run that forgot the flag
+looked complete and covered 40 % of the dataset. The two subset values are kept only so that
+a command written against the old default still runs and still says what it selected.
 """
 import json,os,sys,argparse,platform,subprocess,time,collections,threading
 from tempfile import TemporaryDirectory, NamedTemporaryFile, mkdtemp
@@ -354,6 +359,27 @@ def _compromised(r):
     status = r.get('status')
     if status == 'unresolved' and r.get('agent_status') == 'not_completed':
         return True
+    # A quota limit refused before the agent ran leaves nothing to protect: no turns, no
+    # tokens, no candidate. Re-running that is the FIRST attempt at the task, not a second
+    # one, and without this branch --resume never retries it - the real-agent guard below
+    # returns False and the row stays an infrastructure failure for good.
+    #
+    # But a limit can also arrive AFTER the agent has worked. agents.py:197 sets
+    # partial=bool(tokens_total) for exactly that case, and on 2026-12-06 three runs
+    # written off as empty had in fact spent $4.79 across 18 turns. Re-running one of
+    # those would pay twice and overwrite a real measurement, which is what the
+    # model-attempt.started marker exists to prevent. So retry only a row that shows no
+    # work was done. Tested in audit/test_compromised.py.
+    if r.get('usage_limited'):
+        # Test SPEND, not turns. A refusal is itself reported as turns=1 with zero tokens
+        # and zero cost, so counting turns as work left those tasks stuck as permanent
+        # infrastructure failures - the opposite of what this branch is for. Seen on
+        # 2026-12-06: three rows with turns=1, tokens_total=0, cost_usd=0, no candidate,
+        # beside three real ones that had spent $0.78, $1.31 and $0.34.
+        meta = r.get('agent_meta') or {}
+        spent = bool(meta.get('tokens_total') or meta.get('cost_usd')
+                     or r.get('edits') or r.get('candidate_id'))
+        return not spent
     if r.get('agent') in agents.REAL_AGENTS or r.get('agent_status') in ('agent_failure','agent_timeout'):
         return False
     return status == 'infrastructure_failure'
@@ -389,7 +415,8 @@ def main():
     ap.add_argument('--agents',default='oracle,noop,masking')
     ap.add_argument('--conditions',default='A,B,C')
     ap.add_argument('--circuit',default='')
-    ap.add_argument('--split',default='development',choices=['development','held_out','all'])
+    ap.add_argument('--split',default='all',choices=['all','development','held_out'],
+                    help='which circuits to run (default: all 10; the subsets are build history)')
     ap.add_argument('--instances',default='')
     ap.add_argument('--faults',default='blatant',
                     help='which parts of the dataset to run, comma separated, or "all": '

@@ -222,10 +222,6 @@ repeats inside Person 1's three circuits, 68 inside Person 2's, 60 inside Person
 Merging would silently add tasks nobody chose.
 
 ```bash
-cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit fan_smc --instances fz1-structural --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-p3-fan_smc-live --run-root /var/tmp/trial2-p3-fan_smc-runs --out trial2-p3-fan_smc.json
-```
-
-```bash
 cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit filter_F2_tow_thomas --instances mr-release-XDiodeTransistorNmos1-FirstStage-0073,sb1-subtle-1,sb5-subtle-2,sb6-subtle-2,sb7-subtle-2,sb8-subtle-3 --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-p3-filter_F2_tow_thomas-live --run-root /var/tmp/trial2-p3-filter_F2_tow_thomas-runs --out trial2-p3-filter_F2_tow_thomas.json
 ```
 
@@ -235,6 +231,10 @@ cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A
 
 ```bash
 cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit lb_opamp_8_7 --instances bmlit-DiodeTransistorNmos1-x1.6,fz1-parameter,fz5-connectivity,sb11-subtle-2,sb3-subtle-1,sb4-subtle-1,sb5-subtle-2,vs-decade_down-odeTransistorPmos2,vs-decade_up-odeTransistorNmos1-0032 --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-p3-lb_opamp_8_7-live --run-root /var/tmp/trial2-p3-lb_opamp_8_7-runs --out trial2-p3-lb_opamp_8_7.json
+```
+
+```bash
+cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A,B,C --split all --faults all --circuit fan_smc --instances fz1-structural --workers 4 --grade-workers 4 --experiment-config ~/trial2-pins.json --live-root /var/tmp/trial2-p3-fan_smc-live --run-root /var/tmp/trial2-p3-fan_smc-runs --out trial2-p3-fan_smc.json
 ```
 
 
@@ -273,9 +273,25 @@ cd dataset-build/stage5-eval && python3 runner.py --agents claude --conditions A
 
 ## If you hit a usage limit
 
-Stop, wait for the limit to reset, and re-run the exact same command. `--resume`
-picks up where it stopped. Rows that were cut off by a limit are marked and will be
-re-run automatically; they are not counted as agent failures.
+Stop, wait for the limit to reset, and re-run the exact same command with `--resume`
+added. `--resume` means "continue THIS command" and nothing else, so the command must
+otherwise be identical, character for character.
+
+What `--resume` will and will not redo, checked against `runner.py:352`:
+
+- A task the limit refused outright - the service said no before the agent did
+  anything, so the row has no turns, no tokens and no candidate - **is re-run.** There
+  is no measurement to lose, so running it again is the first real attempt.
+- A task where the agent worked, used turns or submitted a candidate, and only then
+  hit the limit, **is kept as it stands and not re-run.** This is deliberate. An
+  account limit can arrive after real work: `agents.py:197` records `partial` for
+  exactly that case, and on 2026-12-06 three runs we had written off as empty turned
+  out to have spent $4.79 across 18 turns. Re-running one would pay a second time and
+  overwrite a real measurement.
+
+So after a limit, expect a few rows to stay marked as infrastructure failures. That is
+the guard working, not a bug. Report the count when you send results back; those tasks
+are excluded from the rates rather than counted as failed repairs.
 
 ## Sending results back
 

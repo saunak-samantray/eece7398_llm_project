@@ -3,121 +3,207 @@
   "bias_B1_beta_multiplier": {
    "split": "held_out",
    "family": "bias_reference",
-   "retained": 8,
-   "candidates": 13,
-   "reversible": 8,
+   "retained": 55,
+   "candidates": 72,
+   "reversible": 55,
    "spec_mismatch": 0,
-   "missing_fields": 0
+   "missing_fields": 0,
+   "cohorts": [
+    "instances.json",
+    "expanded-instances.json",
+    "expanded-wires.json",
+    "expanded-values.json"
+   ]
   },
   "fan_smc": {
    "split": "held_out",
    "family": "multi_stage_opamp",
-   "retained": 7,
-   "candidates": 11,
-   "reversible": 7,
+   "retained": 95,
+   "candidates": 144,
+   "reversible": 95,
    "spec_mismatch": 0,
-   "missing_fields": 0
+   "missing_fields": 0,
+   "cohorts": [
+    "instances.json",
+    "expanded-instances.json",
+    "expanded-wires.json",
+    "expanded-values.json"
+   ]
   },
   "filter_F1_sallen_key_lp4": {
    "split": "development",
    "family": "active_filter",
-   "retained": 7,
-   "candidates": 17,
-   "reversible": 7,
+   "retained": 71,
+   "candidates": 133,
+   "reversible": 71,
    "spec_mismatch": 0,
-   "missing_fields": 0
+   "missing_fields": 0,
+   "cohorts": [
+    "instances.json",
+    "combined3-instances.json",
+    "subtle-instances.json",
+    "expanded-instances.json",
+    "expanded-wires.json"
+   ]
   },
   "filter_F2_tow_thomas": {
    "split": "held_out",
    "family": "active_filter",
-   "retained": 10,
-   "candidates": 16,
-   "reversible": 10,
+   "retained": 108,
+   "candidates": 178,
+   "reversible": 108,
    "spec_mismatch": 0,
-   "missing_fields": 0
+   "missing_fields": 0,
+   "cohorts": [
+    "instances.json",
+    "combined3-instances.json",
+    "subtle-instances.json",
+    "expanded-instances.json",
+    "expanded-wires.json"
+   ]
   },
   "lb_opamp_1_1": {
    "split": "development",
    "family": "two_stage_opamp",
-   "retained": 9,
-   "candidates": 13,
-   "reversible": 9,
+   "retained": 66,
+   "candidates": 94,
+   "reversible": 66,
    "spec_mismatch": 0,
-   "missing_fields": 0
+   "missing_fields": 0,
+   "cohorts": [
+    "instances.json",
+    "expanded-instances.json",
+    "expanded-wires.json"
+   ]
   },
   "lb_opamp_33_7": {
    "split": "development",
    "family": "two_stage_opamp",
-   "retained": 7,
-   "candidates": 12,
-   "reversible": 7,
+   "retained": 60,
+   "candidates": 107,
+   "reversible": 60,
    "spec_mismatch": 0,
-   "missing_fields": 0
+   "missing_fields": 0,
+   "cohorts": [
+    "instances.json",
+    "expanded-instances.json",
+    "expanded-wires.json"
+   ]
   },
   "lb_opamp_43_9": {
    "split": "held_out",
    "family": "two_stage_opamp",
-   "retained": 11,
-   "candidates": 12,
-   "reversible": 11,
+   "retained": 92,
+   "candidates": 131,
+   "reversible": 92,
    "spec_mismatch": 0,
-   "missing_fields": 0
+   "missing_fields": 0,
+   "cohorts": [
+    "instances.json",
+    "combined3-instances.json",
+    "subtle-instances.json",
+    "expanded-instances.json",
+    "expanded-wires.json"
+   ]
   },
   "lb_opamp_47_9": {
    "split": "held_out",
    "family": "two_stage_opamp",
-   "retained": 11,
-   "candidates": 12,
-   "reversible": 11,
+   "retained": 88,
+   "candidates": 134,
+   "reversible": 88,
    "spec_mismatch": 0,
-   "missing_fields": 0
+   "missing_fields": 0,
+   "cohorts": [
+    "instances.json",
+    "combined3-instances.json",
+    "subtle-instances.json",
+    "expanded-instances.json",
+    "expanded-wires.json"
+   ]
   },
   "lb_opamp_8_7": {
    "split": "development",
    "family": "two_stage_opamp",
-   "retained": 9,
-   "candidates": 12,
-   "reversible": 9,
+   "retained": 78,
+   "candidates": 109,
+   "reversible": 78,
    "spec_mismatch": 0,
-   "missing_fields": 0
+   "missing_fields": 0,
+   "cohorts": [
+    "instances.json",
+    "combined3-instances.json",
+    "subtle-instances.json",
+    "expanded-instances.json",
+    "expanded-wires.json"
+   ]
   },
   "ref_R1_bandgap": {
    "split": "held_out",
    "family": "voltage_reference",
-   "retained": 5,
-   "candidates": 13,
-   "reversible": 5,
+   "retained": 67,
+   "candidates": 105,
+   "reversible": 67,
    "spec_mismatch": 0,
-   "missing_fields": 0
+   "missing_fields": 0,
+   "cohorts": [
+    "instances.json",
+    "expanded-instances.json",
+    "expanded-wires.json",
+    "expanded-values.json"
+   ]
   }
  },
  "problems": [],
  "totals": {
-  "instances": 84,
-  "reversible": 84,
+  "instances": 780,
+  "reversible": 780,
   "by_category": {
-   "parameter": 23,
-   "structural": 30,
-   "combined": 16,
-   "connectivity": 15
+   "parameter": 87,
+   "structural": 116,
+   "combined": 69,
+   "connectivity": 508
   },
   "by_method": {
    "rule_based": 30,
    "fuzzed": 38,
-   "combined": 16
+   "combined": 16,
+   "mirror": 183,
+   "flavour": 38,
+   "polarity": 31,
+   "family": 17,
+   "gate": 41,
+   "rail": 56,
+   "short": 64,
+   "value_shape": 44,
+   "port_order": 149,
+   "combined_3": 24,
+   "subtle_single": 16,
+   "subtle_chain": 29,
+   "mismatch": 4
   },
   "by_fault_count": {
-   "1": 68,
-   "2": 16
+   "1": 711,
+   "2": 33,
+   "3": 36
   },
   "designs_by_split": {
    "held_out": 6,
    "development": 4
   },
   "instances_by_split": {
-   "held_out": 52,
-   "development": 32
+   "held_out": 505,
+   "development": 275
   },
+  "by_cohort": {
+   "instances.json": 84,
+   "expanded-instances.json": 443,
+   "expanded-wires.json": 165,
+   "expanded-values.json": 19,
+   "combined3-instances.json": 24,
+   "subtle-instances.json": 45
+  },
+  "spec_check_unavailable": 69,
   "manifest_checksum_failures": 0
  }
 }

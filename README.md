@@ -49,23 +49,30 @@ Built by `release-build/build.py` from the frozen dataset. `release-build/BUILD-
 
 ## The dataset
 
-10 circuits, 84 verified fault instances, frozen 28 November. A further 69 instances were added
-on 2 December and are **not** part of the frozen set — see "The subtlety extension" below.
+10 circuits, 780 verified fault instances. The first 84 were frozen on
+28 November; the subtlety, three-fault and December widening passes brought it to
+780, and all of them are in `dataset-release/`. There is one dataset: the cohorts
+sit in separate files on disk because each records a different generation run, not because they
+are different datasets.
 
 | | |
 |---|---|
-| Families | two-stage op-amp, multi-stage amplifier, active filter, bias/voltage reference |
-| Split | 4 designs development / 6 held-out; 32 / 52 instances (redrawn 30 Nov, before any held-out run) |
-| Categories | 30 structural, 23 parameter, 16 combined, 15 connectivity |
-| Methods | 30 rule-based (81% accepted), 38 fuzzed (59% accepted), 16 combined (53% accepted) |
-| Difficulty | 42 easy, 23 medium, 19 hard |
-| Fault count | 68 single-fault, 16 double-fault |
+| Families | two-stage op-amp, multi-stage amplifier, active filter, bias reference, voltage reference |
+| Categories | 116 structural, 87 parameter, 69 combined, 508 connectivity |
+| Methods | 16 generation methods; largest are mirror 183 (71%), port_order 149 (79%), short 64 (90%), rail 56 (79%). Full table in `DATASET-MANIFEST.json`. |
+| Difficulty | 366 easy, 232 medium, 182 hard |
+| Fault count | 711 single-fault, 33 double-fault, 36 triple-fault |
+
+There is no development / held-out split in the released dataset. The 10 circuits were assigned
+to one or the other while the benchmark was being built, and the build record keeps that, but no
+released instance carries a split label and results are reported over all 780.
 
 Every retained instance: starts from a reference that passes all nine supply/temperature
 points, measurably fails at least one visible spec after mutation, and reverses to a
 byte-identical copy of the reference. Combined faults are hash-chained patch pairs and
 reverse the same way. Rejected candidates are kept with their reasons. Independently
-re-verified by `audit/verify_dataset.py`: 84/84 reversible, 0 problems.
+re-verified by `audit/verify_dataset.py`: 780/780 reversible, 0
+problems — which `dataset-release/verify.py` reproduces independently by a different code path.
 
 ## Prerequisites
 
@@ -131,7 +138,7 @@ legal + every visible spec + every hidden test.
 ## The subtlety extension
 
 Trial 1 put all three conditions at the ceiling, and the explanation is that the damage was
-visible by reading: every fault in the frozen set is a 4–10x scaling, a deletion, a type swap or
+visible by reading: every fault in the original 84 is a 4–10x scaling, a deletion, a type swap or
 a rewiring. 69 instances were added on 2 December to test that explanation.
 
 | | |
@@ -142,7 +149,8 @@ a rewiring. 69 instances were added on 2 December to test that explanation.
 Built by `stage4-faults/subtle.py` and `stage4-faults/combine.py`. Every one was oracle-verified
 before being scored: the exact inverse patch verified 69/69, the unchanged netlist 0/69.
 
-These are **not** in `dataset-release/`, which remains the frozen 84.
+These **are** in `dataset-release/`. An earlier version of this file said they were not;
+that was true only in the days between building them and the release rebuild.
 
 ## Honest status
 

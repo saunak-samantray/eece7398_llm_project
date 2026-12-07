@@ -1,0 +1,48 @@
+Pratosh, Jingshu - change of plan, could you both start your trial-2 runs tonight?
+
+I'd been running all 10 circuits on my machine. It works, but the bottleneck isn't the
+computer, it's the 5-hour usage window on one account - my chain died on a quota limit
+at 18:16 and sat idle. Three accounts = three windows, so it's close to 3x faster. I've
+stopped my machine after my 3rd circuit, so your circuits are yours alone, nothing is
+being run here twice.
+
+Two checks first, ~30 seconds each:
+
+  claude --version          -> must print exactly 2.1.326
+  tools/ngspice-45.2/bin/ngspice --version
+
+If your CLI is newer, run: claude install 2.1.326
+Don't go the other way and upgrade - 2.1.333 changed how --allowedTools takes multiple
+values and agents.py passes it that way, so a newer CLI may just not launch.
+
+Then git pull and follow dataset-build/stage5-eval/TRIAL2-HANDOFF.md, your section.
+Pull first - I pushed two fixes tonight:
+  - Jingshu: fan_smc was listed first even though the note says run it last. It's now
+    last. (One task, but ~46 min of CPU to grade.)
+  - The usage-limit section was wrong about what --resume re-runs. Now correct, and the
+    code behind it is fixed too.
+
+Three things from running 70 of these so far:
+
+1. Some runs WILL hit the 900s limit - 8 of my 54, all on subtle parameter faults.
+   That's expected. Please don't change the limit: my circuits already ran at 900s and
+   if yours don't, the results aren't comparable and we can't state one limit in the
+   paper. Of the 46 that weren't cut off the longest was 816s, median 206s - nobody is
+   being cut off mid-solve, they're stuck.
+
+2. Costs more than I said. Circuit 1 (easy) was 23c/run, circuit 2 (hard op-amp) was
+   90c/run. Blended ~51c, and that's a floor. Budget $35-50 of quota for your share.
+
+3. Don't merge circuits into one command and don't add --resume to a first run. Both
+   explained in the handoff - --instances filters by name across all circuits named and
+   the names repeat, so merging silently pulls in tasks nobody chose.
+
+Sending results back: commit trial2-p*.json and trial2-p*.json.jsonl on your branch and
+push. merge_trial2.py joins them and refuses to merge different models or CLI versions
+rather than hiding it - which is why the version check matters.
+
+Where it is now: 70/228 graded. bias_B1 27/27, lb_opamp_43_9 27/27, ref_R1_bandgap
+finishing. Early, don't quote it, but across the first 18 complete tasks: A 14, B 15,
+C 16 verified. The conditions do separate and it's not a ceiling.
+
+Yang - nothing changes for you, the rating materials are the right call.

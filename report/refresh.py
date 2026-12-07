@@ -11,7 +11,6 @@ exec(compile(Path(__file__).read_text().split("# ---8<---")[1],'gen','exec')) if
 sys.path.insert(0,str(R))
 d=json.loads((R.parent/'dataset-release/dataset.json').read_text()); T=d['totals']
 m={'nCircuits':T['circuits'],'nInstances':T['instances'],
-   'nDev':T['by_split']['development'],'nHeld':T['by_split']['held_out'],
    'nStructural':T['by_category']['structural'],'nParameter':T['by_category']['parameter'],
    'nConnectivity':T['by_category']['connectivity'],'nCombined':T['by_category']['combined'],
    'nRuleBased':T['by_method']['rule_based'],'nFuzzed':T['by_method']['fuzzed'],
