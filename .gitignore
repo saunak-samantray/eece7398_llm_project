@@ -47,6 +47,10 @@ dataset-release.tar.gz
 dataset-build/stage5-eval/runs-aborted-*/
 dataset-build/stage5-eval/*.log
 dataset-build/stage5-eval/*.json.jsonl
+# ...but trial 2 journals ARE the record: one line per attempt, including retries and
+# rows later overwritten, which the summary .json cannot show. TRIAL2-HANDOFF.md tells
+# everyone to commit them, and `git add trial2-p*.json*` was silently skipping them.
+!dataset-build/stage5-eval/trial2-p*.json.jsonl
 
 # LibreOffice lock files, created while a deck is open
 .~lock.*#
