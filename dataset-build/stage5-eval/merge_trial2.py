@@ -54,7 +54,7 @@ def main():
     if not files:
         sys.exit(f'no files matched {a.glob}')
 
-    rows, source, pins_seen, env_seen = {}, {}, {}, []
+    rows, source, pins_seen, env_seen, overlap = {}, {}, {}, [], {}
     for f in files:
         d = json.loads(Path(f).read_text())
         env = d.get('environment') or {}
@@ -62,8 +62,25 @@ def main():
         pins_seen[Path(f).name] = tuple(pf.get(k) for k in PINNED)
         env_seen.append((Path(f).name, env.get('claude_code'), env.get('ngspice')))
         for r in d.get('rows', []):
-            rows[key(r)] = r                    # last wins, as the journal does
-            source[key(r)] = Path(f).name
+            k = key(r)
+            if k in rows and source[k] != Path(f).name:
+                overlap.setdefault((source[k], Path(f).name), []).append(k)
+            rows[k] = r                         # last wins, as the journal does
+            source[k] = Path(f).name
+
+    # Two files describing the same task is never a merge, it is a choice - and taking the
+    # last one silently is how a sensitivity variant ends up in a table nobody chose. The
+    # reconciled lb_opamp_8_7 file and its unreconciled original are exactly this case: both
+    # match the default glob, and '-reconciled' sorts BEFORE '.json', so the original would
+    # quietly win. Refuse and make the caller name the file they mean with --glob.
+    if overlap:
+        print('REFUSING TO MERGE: these files describe the same tasks, so one would silently')
+        print('overwrite the other. Pick one with --glob, or move the other aside.')
+        for (a_name, b_name), keys in sorted(overlap.items()):
+            print(f'  {a_name}  and  {b_name}  share {len(keys)} task(s), e.g.:')
+            for k in sorted(keys)[:3]:
+                print(f'      {k[0]} / {k[1]} / {k[2]}')
+        sys.exit(2)
 
     # One results file must describe one agent. Refuse to hide a mismatch inside a merge.
     distinct = set(pins_seen.values())
