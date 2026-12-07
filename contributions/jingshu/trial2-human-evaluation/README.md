@@ -1,0 +1,12 @@
+# Trial 2 human explanation validity
+
+Prepared against github/main be1842d4d93b80f5b18a3f79d752b6e10c71065e. This is an unscored preparation package. The sources below are relative to the project root.
+
+| Requirement and source | Existing evidence | Remaining work |
+|---|---|---|
+| Final proposal, Evaluating Diagnosis and Reasoning; docs/proposal-reference.tex, line 68 | Two human raters, stratified sample, correct/partial/incorrect, Cohen's kappa, repair-success cross-tab. No numerical sample size specified. The final English PDF was checked at pp. 2–3 (SHA-256 53562f2350ccdef5421479e5607d9da5dd75005c365c54ba6d480d3b1b0a48d0). | Approve the prospective sampling and missingness rules; assign actual raters. |
+| PR #1, original commit 834ad91, contributions/jingshu/diagnosis-evaluation/ | PROTOCOL.md, RUBRIC.md, blank/R1.csv, blank/R2.csv and evaluate.py. Both the PR commit and reviewed main have Git tree 346ff8418f15b2c638d947fbff975ab26b025b58. Trial 1 protocol uses 30 first explanations (10 per condition), frozen Trial 1 bytes and a Trial 1 release lookup. | Keep Trial 1 separate. Do not point its generator at Trial 2 or reuse its IDs. This audit did not inspect any returned human labels. |
+| report/main.tex, Diagnosis scoring and Diagnosis validity | Automatic localization, category and diagnosis-edit consistency are described. Human explanation agreement and success-by-validity table remain marked pending. | Insert prospective METHODS.tex after team review; after lock add sample flow, two-human table, agreement, exclusions and adjudicated cross-tab. Update tense and actual N. |
+| Trial 2 edition | Frozen 76-task manifest, 228 planned runs. A committed 27-slot bias circuit batch and its configuration exist. The later TRIAL2-START-MESSAGE.md describes further local progress (70/228 at the time of writing); its narrative is not a row-level input or a final release. | Obtain complete signed-off coverage and config provenance from Saunak. The partial batch has not been converted into any rater packet. |
+
+Start with COORDINATOR.md. Give RATING_RUBRIC.md and RATER_INSTRUCTIONS.md to the raters. The two header-only CSVs in templates/ deliberately contain no IDs, explanations, human judgments or outcomes. Use prepare.py after data lock, then kappa.py after independent returns. Store actual packets, individual returns, condition keys and adjudication logs privately outside Git. No scores, consensus, or published results are included here. VERSIONS.md documents the separate tooling question.
