@@ -48,6 +48,10 @@ def main():
     # trial2-p*.json also matched trial2-partial-TEST.json, which would have been merged
     # in as if it were a circuit. The tags are always p<digit>..., so require the digit,
     # and exclude the -diagnosis.json sidecar a scoring run leaves beside a results file.
+    # -cost.json and -sample.json are excluded for the same reason: they sit in this folder
+    # under a trial2-*.json name but hold no rows and no pins, so a widened --glob pulls them
+    # in and the merge then refuses on a pins or auth mismatch that is not real. Found on
+    # 2026-12-07 when trial2-tier-*-cost.json broke 'trial2-[pt]*.json'.
     ap.add_argument('--glob', default='trial2-p[0-9]*.json',
                     help='per-circuit result files to merge (default: trial2-p[0-9]*.json)')
     ap.add_argument('--out', default='trial2-complete.json')
@@ -61,7 +65,8 @@ def main():
 
     files = sorted(p for p in glob.glob(str(HERE / a.glob))
                    if not p.endswith(('.jsonl', '.lock', '.schedule.json',
-                                      '.experiment.json', '-diagnosis.json'))
+                                      '.experiment.json', '-diagnosis.json',
+                                      '-cost.json', '-sample.json'))
                    and Path(p).name != a.out)
     if not files:
         sys.exit(f'no files matched {a.glob}')
