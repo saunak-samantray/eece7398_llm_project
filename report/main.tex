@@ -4,6 +4,8 @@
 
 % Numbers about the dataset come from dataset.json via refresh.py. Run it before compiling.
 \input{numbers}
+% Numbers about the results come from report/results_tables.py. Regenerate after every analysis.
+\input{results-macros}
 
 % Anything still waiting on the held-out run. Nothing else in this document is a placeholder.
 \newcommand{\PENDING}[1]{\textcolor{red}{\textbf{[PENDING: #1]}}}
@@ -131,13 +133,15 @@ measured all along. H5 bounds the drift of a reference quantity across the grid.
 derived from each reference's own worst case relaxed by a fixed factor, not chosen.
 
 \subsection{Diagnosis scoring}
-Before each candidate edit the agent emits suspected elements, fault category, a
-symptom-to-cause explanation and the intended edit. Localization, category and
+Each submitted candidate carries a diagnosis: suspected elements, fault category, a
+symptom-to-cause explanation and the intended change. Localization, category and
 diagnosis-edit consistency are scored automatically against the recorded fault.
 \PENDING{explanation validity: two raters, Cohen's kappa}
 
 \section{Results}
 \PENDING{everything in this section}
+
+\input{results-tables}
 
 \begin{table}[t]\caption{Fuzzing yield by generation method}\label{tab:yield}
 \centering\begin{tabular}{lrrr}\toprule
@@ -198,6 +202,10 @@ It cannot rule out that a proprietary model has seen a public source circuit.
 
 \section{Conclusion}
 \PENDING{written last}
+
+\appendix
+\section{Verified repair by generation method}
+\input{results-appendix}
 
 \begin{thebibliography}{8}
 \bibitem{vera} VERA, ``Training Beyond Reach: Recursive Self-Improvement with Verifiable
