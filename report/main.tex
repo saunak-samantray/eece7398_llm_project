@@ -155,6 +155,15 @@ checkpoint, with the candidate's checksum verified against the submission, and t
 with its interruption recorded. Where it had submitted nothing, there is no measurement at all,
 and the task was re-run from scratch in a fresh workspace rather than counted as a failure.
 
+The asymmetry is deliberate, and it is the reason the first group is not simply re-run as well.
+Re-running a task that already produced a graded submission would give that cell a second
+attempt and keep the second result. The interruptions fell almost entirely in one condition, so
+granting second attempts there while the other conditions had one attempt each would bias the
+comparison in favour of the very condition being measured. A cell that produced nothing has had
+no attempt, so re-running it is its first; a cell that produced a graded submission has had one,
+and gets no more. The harness enforces this directly: it writes a marker before invoking the
+agent and refuses to start a second paid attempt on a task that carries one.
+
 Recovered runs are kept in the primary analysis. This is the conservative choice in the
 direction that matters: those agents still had budget left when they were cut off, so counting
 them as finished understates the condition they fall in. Because the interruptions were not
