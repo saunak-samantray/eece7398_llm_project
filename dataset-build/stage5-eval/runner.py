@@ -354,6 +354,22 @@ def _compromised(r):
     status = r.get('status')
     if status == 'unresolved' and r.get('agent_status') == 'not_completed':
         return True
+    # A quota limit refused before the agent ran leaves nothing to protect: no turns, no
+    # tokens, no candidate. Re-running that is the FIRST attempt at the task, not a second
+    # one, and without this branch --resume never retries it - the real-agent guard below
+    # returns False and the row stays an infrastructure failure for good.
+    #
+    # But a limit can also arrive AFTER the agent has worked. agents.py:197 sets
+    # partial=bool(tokens_total) for exactly that case, and on 2026-12-06 three runs
+    # written off as empty had in fact spent $4.79 across 18 turns. Re-running one of
+    # those would pay twice and overwrite a real measurement, which is what the
+    # model-attempt.started marker exists to prevent. So retry only a row that shows no
+    # work was done. Tested in audit/test_compromised.py.
+    if r.get('usage_limited'):
+        meta = r.get('agent_meta') or {}
+        did_work = bool(meta.get('turns') or meta.get('tokens_total')
+                        or r.get('edits') or r.get('candidate_id'))
+        return not did_work
     if r.get('agent') in agents.REAL_AGENTS or r.get('agent_status') in ('agent_failure','agent_timeout'):
         return False
     return status == 'infrastructure_failure'
