@@ -366,10 +366,15 @@ def _compromised(r):
     # model-attempt.started marker exists to prevent. So retry only a row that shows no
     # work was done. Tested in audit/test_compromised.py.
     if r.get('usage_limited'):
+        # Test SPEND, not turns. A refusal is itself reported as turns=1 with zero tokens
+        # and zero cost, so counting turns as work left those tasks stuck as permanent
+        # infrastructure failures - the opposite of what this branch is for. Seen on
+        # 2026-12-06: three rows with turns=1, tokens_total=0, cost_usd=0, no candidate,
+        # beside three real ones that had spent $0.78, $1.31 and $0.34.
         meta = r.get('agent_meta') or {}
-        did_work = bool(meta.get('turns') or meta.get('tokens_total')
-                        or r.get('edits') or r.get('candidate_id'))
-        return not did_work
+        spent = bool(meta.get('tokens_total') or meta.get('cost_usd')
+                     or r.get('edits') or r.get('candidate_id'))
+        return not spent
     if r.get('agent') in agents.REAL_AGENTS or r.get('agent_status') in ('agent_failure','agent_timeout'):
         return False
     return status == 'infrastructure_failure'

@@ -10,6 +10,12 @@ that case, and on 2026-12-06 three runs written off as empty had in fact spent $
 across 18 turns. Re-running one of those pays twice and overwrites a real measurement,
 which is what the model-attempt.started marker exists to prevent.
 
+The gate therefore tests SPEND, not turns. A refusal is itself reported as turns=1 with
+zero tokens and zero cost: on 2026-12-06 lb_opamp_8_7 came back with three such rows
+sitting beside three real ones that had spent $0.78, $1.31 and $0.34. Counting turns as
+work left the three refusals stuck as permanent infrastructure failures, which is the
+opposite of what the branch exists for.
+
     python3 audit/test_compromised.py
 """
 import importlib.util, sys
@@ -36,6 +42,9 @@ CASES = [
     ('quota limit refused before the agent ran - nothing to protect, retry it',
      {**LIMITED, 'agent_meta': {'turns': None, 'tokens_total': 0},
       'edits': 0, 'candidate_id': None}, True),
+    ('quota limit reported as one turn but nothing spent - a refusal, retry it',
+     {**LIMITED, 'agent_meta': {'turns': 1, 'tokens_total': 0, 'cost_usd': 0},
+      'edits': 0, 'candidate_id': 0}, True),
     ('quota limit after 18 turns of real work - keep it, do not pay twice',
      {**LIMITED, 'agent_meta': {'turns': 18, 'tokens_total': 240000},
       'edits': 1, 'candidate_id': 2}, False),
