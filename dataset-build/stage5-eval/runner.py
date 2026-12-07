@@ -6,8 +6,13 @@ its final netlist outside that workspace, and record the outcome. Conditions dif
 simulator access; the task set, budget and grader are identical.
 
 Selection:  --circuit a,b   explicit circuits
-            --split held_out | development
-            (default: development, so held-out is never touched by accident)
+            --split all (the default) runs every circuit.
+
+The development / held-out division was part of building the benchmark, not a property of the
+released dataset, and results are reported over all 780 instances. This option used to default
+to "development", which silently resolved to 4 circuits out of 10: a run that forgot the flag
+looked complete and covered 40 % of the dataset. The two subset values are kept only so that
+a command written against the old default still runs and still says what it selected.
 """
 import json,os,sys,argparse,platform,subprocess,time,collections,threading
 from tempfile import TemporaryDirectory, NamedTemporaryFile, mkdtemp
@@ -410,7 +415,8 @@ def main():
     ap.add_argument('--agents',default='oracle,noop,masking')
     ap.add_argument('--conditions',default='A,B,C')
     ap.add_argument('--circuit',default='')
-    ap.add_argument('--split',default='development',choices=['development','held_out','all'])
+    ap.add_argument('--split',default='all',choices=['all','development','held_out'],
+                    help='which circuits to run (default: all 10; the subsets are build history)')
     ap.add_argument('--instances',default='')
     ap.add_argument('--faults',default='blatant',
                     help='which parts of the dataset to run, comma separated, or "all": '

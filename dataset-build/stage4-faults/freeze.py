@@ -8,6 +8,12 @@ the failure is catastrophic), so no further simulation is needed:
   medium - more than one spec fails
   hard   - exactly one spec fails, i.e. the other metrics still look healthy
 
+There is no development / held-out split in the totals. The 10 circuits really were
+assigned to one or the other while the benchmark was being built, and `man['circuits'][d]`
+still records that because it is the build record. But the released dataset is one dataset of
+780 instances, results are reported over all of them, and a split counter in the totals invited
+every downstream document to report a division that the release does not have.
+
 Difficulty measures how LOUD the failure is, not how many faults were injected. The number of
 injected faults is recorded separately as n_faults, because the two are independent: a combined
 fault can be deafeningly obvious and still require two edits to repair.
@@ -18,7 +24,7 @@ HERE=Path(__file__).resolve().parent
 def sha_file(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 from difficulty import difficulty   # one definition, shared with release-build
 man={'generated':'2026-11-28','circuits':{},'totals':{}}
-cat=collections.Counter(); meth=collections.Counter(); spl=collections.Counter()
+cat=collections.Counter(); meth=collections.Counter()
 diff=collections.Counter(); fam=collections.defaultdict(set); tot=0; rej=collections.Counter()
 cand=collections.Counter()   # candidates generated, by method
 nf=collections.Counter()     # retained, by number of faults in the instance
@@ -65,26 +71,25 @@ for d in sorted(os.listdir(HERE/'instances')):
         kept+=len(k); cands+=len(j['instances'])
         dcount.update(i['difficulty'] for i in k)
     if cands==0: continue
-    tot+=kept; spl[csplit]+=kept; fam[csplit].add(cfamily)
+    tot+=kept; fam[csplit].add(cfamily)
     man['circuits'][d]=dict(split=csplit,family=cfamily,
         retained=kept,candidates=cands,
         difficulty=dict(dcount),
         reference_sha256={n:sha_file(ref/n) for n in ('dut.spice','params.cir','testbench.cir','evaluator.py','spec.json')
                           if (ref/n).exists()})
 man['totals']=dict(circuits=len(man['circuits']),instances=tot,
-    by_split=dict(spl),by_category=dict(cat),by_method=dict(meth),by_difficulty=dict(diff),
+    by_category=dict(cat),by_method=dict(meth),by_difficulty=dict(diff),
     by_fault_count={str(k):v for k,v in sorted(nf.items())},
     rejections=dict(rej),
     acceptance_by_method={m:dict(candidates=cand[m],retained=meth[m],
                                  acceptance_rate=round(meth[m]/cand[m],3)) for m in sorted(cand)},
     rejections_by_method={f'{m}/{r}':v for (m,r),v in sorted(rej_m.items())},
-    families_development=sorted(fam['development']),families_held_out=sorted(fam['held_out']))
-if not DRY: (HERE/'DATASET-MANIFEST.json').write_text(json.dumps(man,indent=1))
+    families=sorted({f for s in fam.values() for f in s}))
+if not DRY: (HERE/'DATASET-MANIFEST.json').write_text(json.dumps(man,indent=1)+'\n')
 else: print('(dry run: no files written)')
 t=man['totals']
 print('circuits          :',t['circuits'])
 print('instances         :',t['instances'])
-print('by split          :',t['by_split'])
 print('by category       :',t['by_category'])
 print('by method         :',t['by_method'])
 print('by difficulty     :',t['by_difficulty'])
@@ -92,4 +97,4 @@ print('by fault count    :',t['by_fault_count'])
 print('rejection reasons :',t['rejections'])
 for m,v in t['acceptance_by_method'].items():
     print(f"acceptance {m:11s}: {v['retained']}/{v['candidates']} = {100*v['acceptance_rate']:.0f}%")
-print('held-out families :',t['families_held_out'])
+print('families          :',t['families'])

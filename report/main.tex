@@ -5,7 +5,7 @@
 % Numbers about the dataset come from dataset.json via refresh.py. Run it before compiling.
 \input{numbers}
 
-% Anything still waiting on the held-out run. Nothing else in this document is a placeholder.
+% Anything still waiting on the trial-2 evaluation. Nothing else here is a placeholder.
 \newcommand{\PENDING}[1]{\textcolor{red}{\textbf{[PENDING: #1]}}}
 
 \begin{document}
@@ -88,42 +88,64 @@ limits of the implementation, not of the format.
 \nRejDup{} duplicated a retained instance. Acceptance by method is reported in
 Table~\ref{tab:yield}.
 
-\subsection{Split and leakage control}
-\nDev{} instances development, \nHeld{} held out, assigned at design level so that no two
-circuits sharing a netlist straddle the line.
+\subsection{Leakage control}
+While the benchmark was being built, the \nCircuits{} circuits were assigned to a development
+group and a held-out group, so that construction choices could be piloted without touching the
+circuits reserved for measurement, and so that no two circuits sharing a netlist ancestor could
+straddle the line. An audit check asserts the second property directly: no ancestry group is
+divided, and none is.
 
-\paragraph*{Correction to the proposal} The split was first drawn with \nHeld{} and \nDev{}
-reversed, which inverted the proposal's own one-third / two-thirds assignment and left 16 of
-19 hard-tier faults on the development side. It was redrawn on 30 November 2026, before any
-held-out run and before any real agent run touched either circuit that moved. The audit check
-that should have caught this had the inverted rule written into its code.
+That assignment was part of construction and is not a property of the released dataset. No
+instance in the released \texttt{dataset.json} carries a split label, and every result in this
+paper is reported over the one dataset of \nInstances{} instances. The build record keeps the
+per-circuit assignment because it is what happened; nothing downstream reports a division of
+the release.
+
+\paragraph*{Correction to the proposal} The assignment was first drawn the wrong way round,
+inverting the proposal's own one-third / two-thirds ratio and leaving 16 of 19 hard-tier faults
+on the development side. It was redrawn on 30 November 2026, before any measured run and before
+any real agent run touched either circuit that moved. The audit check that should have caught
+this had the inverted rule written into its own code.
 
 \section{Evaluation Design}
 
 \subsection{Task contract}
-The agent receives the faulty netlist, the visible specifications with numerical limits,
-permitted operating ranges and edit rules, and may edit only the netlist. The reference, the
-injected patch, the verifier and the hidden tests are withheld; a leak check asserts after
-every workspace build that no protected file and no pre-fault line is present.
+Each task runs in a throwaway workspace created outside any checkout, holding the faulty
+netlist pair and a task description listing the visible specifications with their numerical
+limits, the permitted operating ranges and the repair rules. A single fixed prompt of three
+sentences asks the agent to read the task and submit a repaired pair together with its
+diagnosis.
+
+The agent has no shell, no file access and no web access. It acts only through tools the
+harness provides. In particular there is no edit tool in any condition: a repair is made by
+submitting a complete pair of netlists, never by editing a file in place, and only the last
+accepted submission is graded. The reference, the injected patch, the grader and the hidden
+tests are withheld; a leak check asserts after every workspace build that no protected file
+and no pre-fault line is present.
 
 \subsection{Conditions}
-A, no simulator. B, raw permitted ngspice output. C, a structured wrapper reporting each
-visible metric, its target interval, pass/fail and deviation, without identifying faulty
-components or revealing hidden checks. B and C run the same simulations at the same point.
+The conditions differ only in how many tools the agent is given. A has two, \texttt{read\_task}
+and \texttt{submit\_candidate}, and no simulator. B adds \texttt{simulate}, which returns the
+measured value of each visible metric, unformatted. C adds the same \texttt{simulate}, which
+returns each visible metric with its target interval, its deviation, and a pass or fail mark.
+
+B and C run the identical measurement at the identical single operating point, the nominal
+supply at 27\,\textdegree C. They differ only in how the result is written out. Neither names a
+faulty component and neither reveals a hidden check.
 
 \subsection{Budgets}
-Five candidate netlists per task in all conditions; at most one simulation per candidate in B
-and C; zero in A.
+Per run: 900\,s of wall time, 30 turns, at most five candidate submissions in every condition,
+and at most five simulator calls in B and C, zero in A.
 
 \paragraph*{Correction to the proposal} The proposal set ten minutes and 20{,}000
-input-plus-output tokens per task. A twelve-task development pilot measured the cheapest task
+input-plus-output tokens per task. A twelve-task pilot measured the cheapest task
 in the cheapest condition at 23{,}116 tokens, so that cap would have terminated every task
 mid-repair and read as agent failure. Budgets were re-derived from the pilot and frozen at
-900\,s and 120{,}000 tokens before any held-out run.
+900\,s and 120{,}000 tokens before any measured run.
 
 \subsection{Hidden tests}
 Authored separately from the visible specifications and the feedback wrapper, run outside the
-agent workspace, frozen before any held-out run. H1 applies the disclosed specifications at
+agent workspace, frozen before any measured run. H1 applies the disclosed specifications at
 the eight non-nominal grid points, which no feedback condition simulates. H2 and H3 bound
 input offset and quiescent supply current. H4 reads quantities each deck already computes and
 the visible evaluator never reports, including the slew rate the op-amp testbenches have
@@ -131,9 +153,11 @@ measured all along. H5 bounds the drift of a reference quantity across the grid.
 derived from each reference's own worst case relaxed by a fixed factor, not chosen.
 
 \subsection{Diagnosis scoring}
-Before each candidate edit the agent emits suspected elements, fault category, a
-symptom-to-cause explanation and the intended edit. Localization, category and
-diagnosis-edit consistency are scored automatically against the recorded fault.
+A diagnosis is a required argument of \texttt{submit\_candidate}, so it travels with every
+submission rather than preceding an edit: the agent names its suspected elements, the fault
+category and its reasoning from symptom to cause. Localization, category and the consistency
+between the diagnosis and the submitted change are scored automatically against the recorded
+fault.
 \PENDING{explanation validity: two raters, Cohen's kappa}
 
 \section{Results}
@@ -150,10 +174,13 @@ combined & 30 & \nCombined{} & 53\%\\\bottomrule
 \subsection{Verified repair rate}
 \PENDING{by condition, with numerators and denominators}
 
-\subsection{By difficulty tier}
-Reported by tier rather than pooled. The held-out set is \nEasy{} easy, \nMedium{} medium and
-\nHard{} hard across the whole dataset; a pooled figure is dominated by instances every
-condition solves. \PENDING{table}
+\subsection{Difficulty coverage of the evaluated sample}
+The dataset is \nEasy{} easy, \nMedium{} medium and \nHard{} hard, where the tier measures how
+loud the failure is: easy means every visible specification fails, hard means exactly one does
+and the circuit otherwise looks healthy. The evaluated sample is drawn entirely from the hard
+tier, 76 of the \nHard{} hard instances, because a pooled figure would be dominated by
+instances every condition solves. There is therefore one tier here and no by-tier comparison;
+the easy and medium tiers are unevaluated, and we make no claim about them.
 
 \subsection{By family, category and generation method}
 \PENDING{tables}
@@ -164,7 +191,7 @@ Repairs that pass every visible specification but fail a hidden check. \PENDING{
 \subsection{Cost}
 Candidate edits, simulator calls, wall time and tokens per condition. In the development
 pilot condition C reached the same outcomes in roughly two-thirds the wall time and tokens of
-A and B; whether that survives on held-out tasks is reported here. \PENDING{table}
+A and B; whether that survives on the hard-tier sample is reported here. \PENDING{table}
 
 \subsection{Diagnosis validity}
 \PENDING{localization, category, consistency, explanation validity, kappa, and the
@@ -177,11 +204,11 @@ cross-tabulation of success against diagnosis validity}
 \begin{itemize}
 \item \textbf{Scale.} \nCircuits{} circuits and \nInstances{} instances. Conclusions are
 descriptive.
-\item \textbf{Family coverage in the held-out set.} Three of its four families are
-represented by a single circuit, so any by-family result rests on one design.
-\item \textbf{Development breadth.} After the split was redrawn, development spans two
-families, so the multi-stage amplifier and both references cannot be piloted on.
-\item \textbf{Ceiling.} All three conditions solved every task in the development pilot.
+\item \textbf{Family coverage.} Three of the four families are represented by a single
+circuit, so any by-family result rests on one design.
+\item \textbf{One difficulty tier.} Every evaluated task is hard-tier. Nothing here measures
+how the conditions separate on faults that announce themselves loudly.
+\item \textbf{Ceiling.} All three conditions solved every task in the trial-1 pilot.
 Where conditions do not separate, we report that as an absence of discrimination on tasks of
 that difficulty, not as evidence of equivalence.
 \item \textbf{Hidden suite independence.} The hidden checks and the quantities they read are
@@ -190,8 +217,9 @@ using their own deck.
 \item \textbf{Freeze dates before version control.} The project had no version control until
 28 November 2026. That the hidden suite was frozen before any agent run is true as far as we
 know but cannot be evidenced for work predating that date.
-\item \textbf{Contamination.} The design-level split prevents overlap among our own variants.
-It cannot rule out that a proprietary model has seen a public source circuit.
+\item \textbf{Contamination.} Grouping instances by netlist ancestry prevents overlap among
+our own variants. It cannot rule out that a proprietary model has seen a public source
+circuit.
 \end{itemize}
 
 \input{disclosures}

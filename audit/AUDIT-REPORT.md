@@ -17,23 +17,23 @@ Total claims checked: 45
 | # | claim | verdict | evidence |
 |---|---|---|---|
 | A1 | 8-12 reference designs | **PASS** | 10 circuits |
-| A2 | Four families covered | **PASS** | held-out families: active_filter, bias_reference, multi_stage_opamp, two_stage_opamp, voltage_reference |
+| A2 | Four families covered | **PASS** | families: active_filter, bias_reference, multi_stage_opamp, two_stage_opamp, voltage_reference |
 | A3 | Candidates from LOADBench, SGAnalog, Analog Design Bench and HF schematic_images | **FAIL** | Of the four sources the proposal names, only LOADBench delivered: 5 circuits. SGAnalog, Analog Design Bench and the Hugging Face set delivered none. One circuit (fan_smc) comes from AnalogGym, which the proposal never names, and 4 are project-authored. Provenance is recorded per circuit and the proposal does allow project-authored fallbacks, so the dataset is defensible; the sentence listing the sources is not, and must be corrected in the report. |
 | A4 | Every reference passes verification before fault injection | **PASS** | 10/10 references pass all 9 points |
 | A5 | References verified at supply and temperature variations | **PASS** | 3 supplies x 3 temperatures = 9 points, enforced by generate.py as a gate |
-| A6 | Three fault categories | **PASS** | {'parameter': 23, 'structural': 30, 'combined': 16, 'connectivity': 15} |
-| A7 | Combined faults once single faults validated | **PASS** | 16 combined (multi-fault) instances |
+| A6 | Three fault categories | **PASS** | {'parameter': 87, 'structural': 116, 'combined': 69, 'connectivity': 508} |
+| A7 | Combined faults once single faults validated | **PASS** | 69 combined (multi-fault) instances |
 | A8 | Seeded, reproducible generator | **PASS** | every circuit regenerated with the shipped code; dataset matches the generator |
 | A9 | Fuzzer is netlist-aware | **PASS** | generate.py builds mutations from parsed device lines and real node names; it cannot name a device or node that does not exist. |
-| A10 | ~3 rule-based + 2-3 fuzzed per design | **PARTIAL** | {'rule_based': 30, 'fuzzed': 38, 'combined': 16} overall; some designs sit outside the stated band |
-| A11 | Every mutation a reversible JSON patch | **PASS** | 84/84 instances reverse byte-for-byte |
+| A10 | ~3 rule-based + 2-3 fuzzed per design | **PARTIAL** | {'rule_based': 30, 'fuzzed': 38, 'combined': 16, 'mirror': 183, 'flavour': 38, 'polarity': 31, 'family': 17, 'gate': 41, 'rail': 56, 'short': 64, 'value_shape': 44, 'port_order': 149, 'combined_3': 24, 'subtle_single': 16, 'subtle_chain': 29, 'mismatch': 4} overall; some designs sit outside the stated band |
+| A11 | Every mutation a reversible JSON patch | **PASS** | 780/780 instances reverse byte-for-byte |
 | A13 | Each instance measurably fails | **PASS** | failing specs recomputed from stored metrics for every instance |
 | A15 | Instances distinct | **PASS** | duplicate candidates are rejected and recorded |
-| A16 | Rejections recorded with reasons | **PASS** | {'still passes every spec': 17, 'does not simulate': 26, 'duplicate': 4} |
-| A17 | Acceptance rate per generation method | **PASS** | combined 16/30; fuzzed 38/64; rule_based 30/37 |
+| A16 | Rejections recorded with reasons | **PASS** | {'still passes every spec': 305, 'does not simulate': 107, 'duplicate': 15} |
+| A17 | Acceptance rate per generation method | **PASS** | combined 16/30; combined_3 24/24; family 17/17; flavour 38/62; fuzzed 38/64; gate 41/74; mirror 183/258; mismatch 4/56; polarity 31/40; port_order 149/188; rail 56/71; rule_based 30/37; short 64/71; subtle_chain 29/29; subtle_single 16/16; value_shape 44/170 |
 | A18 | Instance record carries the required fields | **PASS** | checked on every retained instance |
 | A19 | Agent-visible inputs separated from reference and verifier | **PASS** | task_builder.leak_check asserts no testbench, evaluator, grader, hidden tests or instances file in the workspace, and that no pre-fault line appears as a line in any readable file. |
-| A20 | Split: development about one-third, held-out about two-thirds | **PASS** | 4/10 development (40%); the proposal asks for about one-third |
+| A20 | Split: development about one-third, held-out about two-thirds | **PASS** | 4/10 development (40%); the proposal asks for about one-third. This assignment was made while the benchmark was being built and is not carried into the released dataset: no released instance has a split label, and results are reported over all 780 instances. |
 | A21 | No variants of one design cross the split | **PASS** | no ancestry group straddles the split |
 | A22 | Dataset analysis covers the required topics | **PASS** | DATASET-ANALYSIS.md has coverage, difficulty, solvability, verification, yield, split, limits. |
 | B1 | Runner invokes Claude Code non-interactively in a fresh directory | **PASS** | agents.claude_code runs `claude -p` with cwd set to the task workspace. |

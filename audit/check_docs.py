@@ -17,7 +17,6 @@ T=MAN['totals']
 
 def facts():
     f={'circuits':T['circuits'],'instances':T['instances']}
-    f.update({f'split_{k}':v for k,v in T['by_split'].items()})
     f.update({f'cat_{k}':v for k,v in T['by_category'].items()})
     f.update({f'meth_{k}':v for k,v in T['by_method'].items()})
     f.update({f'diff_{k}':v for k,v in T['by_difficulty'].items()})

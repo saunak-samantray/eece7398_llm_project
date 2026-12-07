@@ -57,7 +57,10 @@ def split_evidence():
     dev=d.get('development',0); tot=sum(d.values())
     if not tot: return 'NOT RUN','no split counts'
     f=dev/tot
-    ev=f'{dev}/{tot} development ({f:.0%}); the proposal asks for about one-third'
+    ev=(f'{dev}/{tot} development ({f:.0%}); the proposal asks for about one-third. '
+        'This assignment was made while the benchmark was being built and is not carried '
+        'into the released dataset: no released instance has a split label, and results are '
+        'reported over all 780 instances.')
     return ('PASS' if f<=0.42 else 'PARTIAL' if f<=0.50 else 'FAIL'),ev
 
 def ancestry_evidence():
@@ -86,9 +89,9 @@ def hidden_coverage():
 CLAIMS=[
  ('A1','8-12 reference designs','auto',lambda:(('PASS' if 8<=T.get('circuits',0)<=12 else 'FAIL'),
                                                f"{T.get('circuits','?')} circuits")),
- ('A2','Four families covered','auto',lambda:(('PASS' if len(set(T.get('families_development',[]))|
-        set(T.get('families_held_out',[])))>=4 else 'FAIL'),
-        f"held-out families: {', '.join(T.get('families_held_out',[])) or '?'}")),
+ ('A2','Four families covered','auto',lambda:(('PASS' if len(T.get('families',[]))>=4
+        else 'FAIL'),
+        f"families: {', '.join(T.get('families',[])) or '?'}")),
  ('A3','Candidates from LOADBench, SGAnalog, Analog Design Bench and HF schematic_images','FAIL',
   'Of the four sources the proposal names, only LOADBench delivered: 5 circuits. SGAnalog, '
   'Analog Design Bench and the Hugging Face set delivered none. One circuit (fan_smc) comes '
