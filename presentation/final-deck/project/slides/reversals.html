@@ -15,20 +15,22 @@
       <p style="margin-bottom:16px">We went looking for a run where the agent had real measurements,
       had budget left, and still reasoned its way to the wrong answer. That would have said a
       simulator can mislead.</p>
-      <p style="margin-bottom:16px">It is not there. <b>All five losing runs hit the 900-second wall.</b>
-      Every submission was legal; none exhausted its five simulator calls — the losers used 1, 2, 2, 2
-      and 3.</p>
+      <p style="margin-bottom:16px">It is not there. <b>Every losing run hit the 900-second wall.</b>
+      Every submission was legal; none exhausted its five simulator calls — the four losing runs
+      used 1, 2, 2 and 3.</p>
       <p>So feedback never made the agent <i>wrong</i>. It made it <i>slow</i>, and the budget did
       the rest.</p>
     </div>
   </div>
+  <p class="footnote">Five reversals over three tasks: the first task is lost by both B and C,
+  so the five reversals are carried by four distinct losing runs.</p>
   <aside>About 55 seconds. This slide changed shape when we checked it, so tell that story — it is the most honest thing in the deck.
 
 Until two days ago we had a cleaner headline: on the first half of the data there was not one reversal. No task was ever solved by a less-informed condition and missed by a better-informed one. The rest of the data killed it. There are five.
 
 So we went and looked at each one, expecting to find the interesting case — an agent that had real measurements in front of it, had time left, and reasoned its way to the wrong answer anyway. That would have been a genuine finding: a simulator can mislead.
 
-It is not there. Every single one of the five losing runs hit the nine-hundred-second wall. Every submission was legal. Not one of them ran out of simulator calls — they used one, two, two, two and three of their five.
+It is not there. Every one of the losing runs hit the nine-hundred-second wall. Every submission was legal. Not one of them ran out of simulator calls — the four losing runs used one, two, two and three of their five. Five reversals, three tasks: the first task is lost by both B and C.
 
 So the honest reading is narrower and, I think, more useful. Feedback never made the agent wrong. It made it slower, and the clock did the rest.
 
