@@ -1,0 +1,29 @@
+<section id="benchmark">
+  <p class="eyebrow">PART 1 · THE BENCHMARK</p>
+  <h2 class="title">780 reversible faults in ten verified circuits.</h2>
+  <div class="tiles" style="margin-top:40px">
+    <div class="tile"><p class="stat stat-lg">10</p><p class="stat-label">circuits — op-amps, a bandgap
+    reference, a beta-multiplier bias, two active filters, a fan controller</p></div>
+    <div class="tile"><p class="stat stat-lg">780</p><p class="stat-label">fault instances kept, from
+    1207 generated candidates</p></div>
+    <div class="tile"><p class="stat stat-lg">9</p><p class="stat-label">supply-and-temperature points
+    every circuit passes <i>before</i> any fault is injected</p></div>
+    <div class="tile"><p class="stat stat-lg">780<span style="font-size:34px">/780</span></p>
+    <p class="stat-label">patches that apply and reverse exactly, re-checked on every build</p></div>
+  </div>
+  <p class="lede" style="margin-top:44px">The order matters. We verify the healthy circuit against
+  its full specification at all nine corners <b>first</b>, then inject. So a failure after injection
+  is caused by the fault, not inherited from a design that never worked.</p>
+  <p class="footnote">ngspice 45.2 with the KLU solver, SKY130 models. Sources: LOADBench and
+  AnalogGym. <span class="num">audit/verify_dataset.py</span> and
+  <span class="num">dataset-release/verify.py</span> both re-derive 780/780 by different code paths.</p>
+  <aside>About 75 seconds. This is a Methods slide and Methods is the heaviest block on the rubric, so do not rush it.
+
+Ten circuits, chosen to span families rather than to be easy: five operational amplifiers of different topologies, a bandgap voltage reference, a beta-multiplier bias generator, two active filters, and a fan controller.
+
+Seven hundred and eighty fault instances, filtered down from twelve hundred and seven candidates. The ones we threw away are as important as the ones we kept — we rejected any fault that still passed every specification, because that is not a fault, and any fault that stopped the circuit simulating at all, because that is too easy.
+
+The number to emphasise is the nine. Every circuit is verified against its complete specification at three supply voltages crossed with three temperatures BEFORE we break it. That ordering is what makes the benchmark trustworthy. If you inject first and verify after, you cannot tell a fault you caused from a weakness the design always had.
+
+And every patch is reversible. Apply it and the circuit breaks; reverse it and you get the original back, byte for byte. Two independent verifiers re-check all seven hundred and eighty on every build.</aside>
+</section>

@@ -1,0 +1,37 @@
+<section id="cost">
+  <p class="eyebrow">WHAT IT COSTS</p>
+  <h2 class="title">The simulator doubles the clock, not the thinking.</h2>
+  <div class="row" style="margin-top:38px">
+    <div class="col grow">
+      <table>
+        <tr class="rule-top"><th>per run, median</th><th class="num">A</th><th class="num">B</th><th class="num">C</th></tr>
+        <tr class="rule-top"><td>agent wall time</td><td class="num">149 s</td><td class="num">305 s</td><td class="num">431 s</td></tr>
+        <tr><td>recorded spend, total</td><td class="num">$50.59</td><td class="num">$46.53</td><td class="num">$45.14</td></tr>
+        <tr><td>hit the 900 s wall</td><td class="num good">5</td><td class="num">9</td><td class="num bad">11</td></tr>
+      </table>
+      <p class="lede" style="font-size:29px;margin-top:26px">Paired per task, A is faster than B by a
+      median <b>70 s</b> <span class="num">[−229, −0.8]</span> — but A uses <i>more</i> tokens than C,
+      a median <b>+1,721</b> <span class="num">[+804, +2,558]</span>. The extra time is the simulator
+      running, not the agent thinking harder.</p>
+    </div>
+    <div class="card" style="width:600px;flex:none">
+      <h3>Two honest caveats</h3>
+      <p style="margin-bottom:16px"><b>$142.27 is a lower bound.</b> A run killed at the 900-second
+      wall is terminated before the tool writes its usage record, so 25 of 228 runs report no cost
+      at all — and those are the expensive ones.</p>
+      <p><b>The clock binds hardest on the best condition.</b> Eleven of C's runs hit the wall against
+      five of A's — and all five reversals on the next slide are timeouts.</p>
+    </div>
+  </div>
+  <aside>About 50 seconds. Keep this brisk, but the last line sets up the next slide, so do not drop it.
+
+Median wall time: a hundred and fifty seconds without a simulator, three hundred with raw values, four hundred and thirty with the pass-fail table. Paired per task, A is faster than B by about seventy seconds, and that interval excludes zero.
+
+Now the sentence underneath, which is the interesting one. Paired per task, condition A uses MORE tokens than condition C — a median of about seventeen hundred more. The agent without a simulator does more of its own reasoning. So the extra wall clock in B and C is not the agent thinking harder; it is the simulator running.
+
+That is worth knowing if you are costing this out. You are buying wall clock, not inference. Total recorded spend, a hundred and forty-two dollars.
+
+Two caveats. The total is a lower bound: a run killed at the wall is terminated before the tool writes its usage record, so twenty-five runs report no cost at all, and a run that burned the full clock is the most expensive kind.
+
+And the one that matters. Eleven of condition C's runs hit the wall against five of A's. The budget binds hardest on the condition that scores best. Hold that thought, because the next slide is entirely about it.</aside>
+</section>

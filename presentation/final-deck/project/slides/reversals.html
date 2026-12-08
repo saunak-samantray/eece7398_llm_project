@@ -1,0 +1,36 @@
+<section id="reversals">
+  <p class="eyebrow">WHERE MORE INFORMATION LOST</p>
+  <h2 class="title">Five reversals — and every one is a clock, not a mistake.</h2>
+  <div class="row" style="margin-top:38px">
+    <div class="col grow">
+      <table>
+        <tr class="rule-top"><th>task</th><th>won</th><th>lost</th><th>how the loser ended</th></tr>
+        <tr class="rule-top"><td class="num" style="font-size:24px">lb_opamp_33_7 /<br>vs-transpose_0-…Nmos1-0047</td><td class="good">A</td><td class="bad">B, C</td><td class="num bad" style="font-size:24px">900 s wall</td></tr>
+        <tr><td class="num" style="font-size:24px">lb_opamp_47_9 /<br>vs-decade_up-…Nmos3</td><td class="good">A, B</td><td class="bad">C</td><td class="num bad" style="font-size:24px">900 s wall</td></tr>
+        <tr><td class="num" style="font-size:24px">lb_opamp_47_9 /<br>vs-transpose_0-…Nmos3</td><td class="good">B</td><td class="bad">C</td><td class="num bad" style="font-size:24px">900 s wall</td></tr>
+      </table>
+    </div>
+    <div class="card" style="width:680px;flex:none">
+      <h3>We expected to find the opposite</h3>
+      <p style="margin-bottom:16px">We went looking for a run where the agent had real measurements,
+      had budget left, and still reasoned its way to the wrong answer. That would have said a
+      simulator can mislead.</p>
+      <p style="margin-bottom:16px">It is not there. <b>All five losing runs hit the 900-second wall.</b>
+      Every submission was legal; none exhausted its five simulator calls — the losers used 1, 2, 2, 2
+      and 3.</p>
+      <p>So feedback never made the agent <i>wrong</i>. It made it <i>slow</i>, and the budget did
+      the rest.</p>
+    </div>
+  </div>
+  <aside>About 55 seconds. This slide changed shape when we checked it, so tell that story — it is the most honest thing in the deck.
+
+Until two days ago we had a cleaner headline: on the first half of the data there was not one reversal. No task was ever solved by a less-informed condition and missed by a better-informed one. The rest of the data killed it. There are five.
+
+So we went and looked at each one, expecting to find the interesting case — an agent that had real measurements in front of it, had time left, and reasoned its way to the wrong answer anyway. That would have been a genuine finding: a simulator can mislead.
+
+It is not there. Every single one of the five losing runs hit the nine-hundred-second wall. Every submission was legal. Not one of them ran out of simulator calls — they used one, two, two, two and three of their five.
+
+So the honest reading is narrower and, I think, more useful. Feedback never made the agent wrong. It made it slower, and the clock did the rest.
+
+That connects straight back to the previous slide: eleven of condition C's runs hit the wall against five of A's. Every reversal we have is a budget artefact. Raise the budget and we would expect them to disappear — which is a prediction, and a cheap one to test.</aside>
+</section>

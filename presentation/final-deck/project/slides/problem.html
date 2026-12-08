@@ -1,0 +1,32 @@
+<section id="problem">
+  <p class="eyebrow">THE PROBLEM</p>
+  <h2 class="title">A circuit that simulates is not a circuit that works.</h2>
+  <div class="rule"></div>
+  <p class="lede">An analog netlist with a single wrong transistor width still parses, still simulates,
+  and still produces curves. It fails only when you measure the thing it was built for — gain, phase
+  margin, offset — and often only at one corner of supply and temperature.</p>
+  <div class="tiles">
+    <div class="tile">
+      <h3>Why it is hard for a person</h3>
+      <p>The symptom appears far from the cause. A mirror reference one length out of step rescales
+      every current in the block at once.</p>
+    </div>
+    <div class="tile">
+      <h3>Why it is hard to benchmark</h3>
+      <p>"Did it fix it?" has no cheap oracle. You need the original design, a specification it
+      provably met, and a way to re-measure.</p>
+    </div>
+    <div class="tile">
+      <h3>Why an LLM might help</h3>
+      <p>The reasoning is symbolic — topology, mirrors, bias blocks — even though the evidence is
+      numerical.</p>
+    </div>
+  </div>
+  <aside>About 60 seconds.
+
+The point to land: in digital, a wrong gate usually breaks loudly. In analog, a wrong width is silent. The netlist runs. You get waveforms. They are just the wrong waveforms, and sometimes only at minus forty degrees.
+
+That is also why this is hard to benchmark. To say "the agent fixed it" you need a circuit that provably met a specification before you broke it, and you need to re-measure after. Most code benchmarks get their oracle for free from unit tests. We had to build ours.
+
+And the reason to think a language model is relevant at all: the diagnostic reasoning here is structural. Which devices share a bias block, which mirror sets the reference, which node lost its path to the rail. That is the kind of reasoning these models do well, even when the evidence arriving is a table of numbers.</aside>
+</section>

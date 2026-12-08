@@ -1,0 +1,41 @@
+<section id="faults">
+  <p class="eyebrow">PART 1 · WHAT A FAULT LOOKS LIKE</p>
+  <h2 class="title">Four categories, three difficulty tiers.</h2>
+  <div class="row" style="margin-top:36px">
+    <div class="col grow" style="gap:18px">
+      <table>
+        <tr class="rule-top"><th>category</th><th class="num">n</th><th>what is changed</th></tr>
+        <tr><td><b>connectivity</b></td><td class="num">508</td><td>a terminal moved — drain and gate
+        transposed, a bulk tied to the wrong rail, a gate shorted to a node</td></tr>
+        <tr><td><b>structural</b></td><td class="num">116</td><td>a device deleted, duplicated, or
+        swapped for the opposite polarity</td></tr>
+        <tr><td><b>parameter</b></td><td class="num">87</td><td>a width, length or value scaled —
+        the hardest to see by eye</td></tr>
+        <tr><td><b>combined</b></td><td class="num">69</td><td>two or three faults at once, in one
+        category or across categories</td></tr>
+      </table>
+      <p class="lede" style="font-size:30px;margin-top:22px">Difficulty is labelled from how far the
+      symptom sits from the cause: <b>366 easy, 232 medium, 182 hard</b>.</p>
+    </div>
+    <div class="card" style="width:600px;flex:none">
+      <h3>An example, in words</h3>
+      <p style="margin-bottom:16px">In a folded-cascode amplifier, every MOSFET matches the
+      current-density of the diode on its gate to six digits. Scale one width by 1.4 and that
+      invariant breaks for exactly one pair.</p>
+      <p style="margin-bottom:16px">The netlist still simulates. Gain drops a few decibels. At the
+      cold, low-supply corner, phase margin goes under specification.</p>
+      <p>Nothing in the file says "this is wrong". You have to know what the circuit was <i>for</i>.</p>
+    </div>
+  </div>
+  <aside>About 60 seconds.
+
+Four categories. Connectivity dominates at five hundred and eight because there are simply more ways to move a wire than to change a number.
+
+The difficulty label is not about how big the number changed. It is about distance between the symptom and the cause. An easy fault shows up as an obvious failure next to the thing that broke. A hard fault shows up three stages away, at one corner only.
+
+Take the example on the right, because it is the clearest one. In a folded-cascode amplifier there is an invariant: every transistor matches the current density of the diode biasing its gate, to six significant figures. That is not written anywhere in the netlist. It is a property of how the circuit was designed.
+
+Scale one width by one point four. The invariant breaks for exactly one pair of devices. The file still simulates. Gain falls a few dB. And at the cold corner with low supply, phase margin crosses the line.
+
+To find that, you have to reconstruct what the designer intended. That is the task.</aside>
+</section>

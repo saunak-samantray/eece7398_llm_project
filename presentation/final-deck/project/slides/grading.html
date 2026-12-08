@@ -1,0 +1,42 @@
+<section id="grading">
+  <p class="eyebrow">PART 2 · HOW A REPAIR IS GRADED</p>
+  <h2 class="title">Three gates, and the third one is hidden.</h2>
+  <div class="tiles" style="margin-top:40px">
+    <div class="tile">
+      <h3>1 · legal</h3>
+      <p>The submission parses, simulates, and changes only what a repair is allowed to change.</p>
+    </div>
+    <div class="tile">
+      <h3>2 · visible pass</h3>
+      <p>It meets every specification the agent was shown, at all nine supply-and-temperature
+      points.</p>
+    </div>
+    <div class="tile">
+      <h3>3 · hidden pass</h3>
+      <p>It also meets a second suite the agent never sees — slew rate, power-supply and
+      common-mode rejection, internal node probes.</p>
+    </div>
+  </div>
+  <p class="lede" style="margin-top:44px"><b>verified repair = all three.</b> The hidden suite exists
+  for one reason: an agent shown the specifications it is judged on can optimise them directly.
+  Without a hidden check we could not tell a repair from a specification-shaped guess.</p>
+  <p class="footnote">Written by a different team member than the visible specifications, and not
+  shared with the feedback wrapper. Known limitation: the hidden suite currently shares one
+  simulation run with the visible evaluator — the checks are separate, the underlying simulation
+  is not.</p>
+  <aside>About 60 seconds. This slide sets up a result later, so plant it clearly.
+
+Three gates, and a repair has to pass all three to count.
+
+Legal: it parses, it simulates, and it only changed things a repair is allowed to change. You cannot delete the failing test.
+
+Visible pass: it meets every specification we showed the agent, at all nine corners. Not the nominal corner. All nine.
+
+And then the third gate, which is the interesting one. There is a second specification suite the agent is never shown. Slew rate, power supply rejection, common mode rejection, probes on internal nodes. The agent does not know those checks exist.
+
+Why bother? Because if you show an agent exactly what it will be graded on, the rational move is to optimise those numbers directly, whether or not the circuit is actually repaired. The hidden suite is how we tell a real repair from a specification-shaped guess.
+
+One honest limitation, and I will come back to it: the hidden checks and the visible checks are separate, but they currently share one underlying simulation run. The quantities extracted are independent. The simulation is not.
+
+Hold on to this slide. It pays off in three minutes.</aside>
+</section>

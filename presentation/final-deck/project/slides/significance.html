@@ -1,0 +1,36 @@
+<section id="significance" class="dark tight">
+  <p class="eyebrow">IS IT REAL?</p>
+  <h2 class="title">A versus C survives every way we cut it.</h2>
+  <table style="margin-top:38px">
+    <tr class="rule-top"><th>comparison</th><th>difference</th><th>95% bootstrap over circuits</th><th>exact McNemar</th></tr>
+    <tr class="rule-top"><td><b>A vs C</b> — simulator or not</td><td class="num">−12.0 points</td><td class="num">[−23.6, −2.3]</td><td class="num good" style="font-size:32px">p = 0.0225</td></tr>
+    <tr><td>A vs B</td><td class="num">−7.0 points</td><td class="num">[−14.1, 0.0]</td><td class="num">p = 0.125</td></tr>
+    <tr><td>B vs C — format only</td><td class="num">−2.8 points</td><td class="num">[−11.3, +6.7]</td><td class="num">p = 0.6875</td></tr>
+  </table>
+  <div class="row" style="margin-top:46px">
+    <div class="card grow"><h3>Pre-registered, not fished</h3>
+    <p>These are the 76 tasks frozen before any run. We had added six more tasks after seeing an
+    earlier p of 0.0625 — the honest worry was that the result depended on them. It does not. On
+    the original sample alone it is p = 0.0225; adding the extra tasks moves it to 0.0129, in the
+    same direction.</p></div>
+    <div class="card grow"><h3>Identical in both arms</h3>
+    <p>Three runs were cut off after submitting and their grades recovered from checkpoints.
+    Keeping them or dropping them changes condition B by 5.7 points — and changes A versus C
+    by nothing at all. Both arms give p = 0.0225.</p></div>
+  </div>
+  <aside>About 90 seconds. This is the most important slide in the deck. Slow down.
+
+Top row. A versus C: twelve points, interval from minus twenty-four to minus two — it does not contain zero — and exact McNemar at p equals zero point zero two two five.
+
+Bottom row. B versus C: p of zero point six nine. Nothing.
+
+Now the two boxes, because a p-value on its own is worth very little and I want to tell you why this one is worth something.
+
+Left box. Two days ago this comparison sat at p equals zero point zero six two five, and we added six more tasks, after which it crossed zero point zero five. That is optional stopping. A p-value is not protected against it and we knew that was a real problem with our own result.
+
+So we removed those six tasks and re-ran the analysis on the original pre-registered seventy-six alone. It is p equals zero point zero two two five. The result does not depend on the data we added after looking. Adding them back moves it further in the same direction, to zero point zero one two nine. That is the answer to the objection, and we would not have it if we had not gone looking.
+
+Right box. There was a second judgement call: three runs were cut off by a rate limit after the agent had already submitted, and we recovered their grades from verified checkpoints. Keeping or dropping those moves condition B by nearly six points. It moves A versus C by nothing. Both arms give the same p.
+
+So the one comparison we are leaning on is the one that does not depend on either judgement call.</aside>
+</section>

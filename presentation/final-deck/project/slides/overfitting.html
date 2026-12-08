@@ -1,0 +1,34 @@
+<section id="overfitting">
+  <p class="eyebrow">WHAT THE HIDDEN SUITE CAUGHT</p>
+  <h2 class="title">Three repairs passed every visible check and were still broken.</h2>
+  <div class="strike" style="margin-top:40px">
+    <div class="strike-item"><p class="strike-claim"><span class="num">lb_opamp_1_1</span> ·
+    <span class="num">vs-decade_down-odeTransistorNmos1-0034</span> · <b>condition B</b></p>
+    <p class="strike-verdict">HIDDEN FAIL</p></div>
+    <div class="strike-item"><p class="strike-claim"><span class="num">lb_opamp_1_1</span> ·
+    <span class="num">vs-decade_down-odeTransistorNmos1-0034</span> · <b>condition C</b></p>
+    <p class="strike-verdict">HIDDEN FAIL</p></div>
+    <div class="strike-item"><p class="strike-claim"><span class="num">filter_F2_tow_thomas</span> ·
+    <span class="num">sb7-subtle-2</span> · <b>condition B</b> — passed all nine corners, then failed
+    the internal node probes</p><p class="strike-verdict">HIDDEN FAIL</p></div>
+  </div>
+  <p class="lede" style="margin-top:42px"><b>Zero in A. Two in B. One in C.</b> Every case is in a
+  condition that could see the specifications through a simulator — which is the direction the
+  hidden suite was built to catch.</p>
+  <p class="footnote">Three of 223 graded runs, so this is a signal and not yet a rate. But it is the
+  predicted failure mode, and without a hidden suite all three would have been scored as successful
+  repairs.</p>
+  <aside>About 60 seconds. Call back to the grading slide explicitly.
+
+Remember the third gate. Here is what it caught.
+
+Three repairs passed every specification we showed the agent, at all nine corners, and were still broken — caught only by checks the agent never saw.
+
+Look at where they are. Zero in condition A. Two in B. One in C. All three are in conditions that could see the specification through a simulator.
+
+That is exactly the failure mode the hidden suite was designed for. Give an agent a simulator and the visible specification, and you have given it a target to optimise. Sometimes what comes back is a repair. Sometimes what comes back is a netlist shaped like a passing test.
+
+Be careful about how strongly we claim this. Three out of two hundred and twenty-three graded runs. The direction is right and the mechanism is the one we predicted, but this is a signal to follow, not a rate to quote.
+
+The part that is not in doubt: without the hidden suite, all three of these would be sitting in our results as successful repairs, and our headline numbers would be wrong in the direction that flatters us.</aside>
+</section>

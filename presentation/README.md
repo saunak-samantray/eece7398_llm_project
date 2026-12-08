@@ -5,7 +5,8 @@ kept here so they survive and so the next edit starts from the real source.
 
 | folder | published as | what it is |
 |---|---|---|
-| `short-deck/` | Slides artifact | 9 slides, the 12-minute talk |
+| `final-deck/` | Slides artifact | **16 slides, the 9 December final talk — the only deck with Part 2 results** |
+| `short-deck/` | Slides artifact | 9 slides, the 12-minute progress-review talk. Superseded: its fourth section argues the conditions did not separate, which the full experiment contradicts |
 | `full-deck/` | Slides artifact | 33 slides, every design decision, with schematics |
 | `dataset-deck/` | Slides artifact | 30 slides, the dataset and the implementation, with real code |
 | `plain-deck/` | Slides artifact | 47 slides, the plain-language explainer: no shortened words, one idea a page |

@@ -1,0 +1,30 @@
+<section id="conditions" class="tight">
+  <p class="eyebrow">PART 2 · THE HARNESS</p>
+  <h2 class="title">What the agent can do, and what it costs.</h2>
+  <div class="kv">
+    <div class="kv-row"><p class="kv-k">tools, all conditions</p>
+      <p class="kv-v"><span class="num">read_task</span> — the task statement, the visible specification, the broken netlist pair.<br>
+      <span class="num">submit_candidate</span> — a complete netlist pair plus a written diagnosis. <b>There is no edit tool.</b></p></div>
+    <div class="kv-row"><p class="kv-k">tools, B and C only</p>
+      <p class="kv-v"><span class="num">simulate</span> — runs the circuit and returns either raw measured values (B) or a pass/fail table (C). Same simulation, two renderings.</p></div>
+    <div class="kv-row"><p class="kv-k">budget</p>
+      <p class="kv-v">900 seconds of wall clock · 30 turns · 5 candidate submissions · 5 simulator calls in B and C</p></div>
+    <div class="kv-row"><p class="kv-k">agent, pinned</p>
+      <p class="kv-v"><span class="num">claude-opus-5</span>, CLI <span class="num">2.1.326</span>, effort high, thinking on — recorded with the binary's SHA-256 in every result file, and the merge refuses if two files disagree</p></div>
+    <div class="kv-row"><p class="kv-k">isolation</p>
+      <p class="kv-v">Each run gets a fresh workspace and a fresh home directory. No run can see another's files, notes or history.</p></div>
+  </div>
+  <p class="footnote">The diagnosis is a required argument of <span class="num">submit_candidate</span>,
+  so an explanation always travels with the repair it belongs to.</p>
+  <aside>About 75 seconds. Implementation detail is eight rubric points; this is the slide that earns them.
+
+Start with what the agent cannot do, because people assume the opposite. There is no edit tool. The agent never patches a line. To repair a circuit it submits a complete netlist pair — the device file and the parameter file — and that submission is atomic. That removes a whole class of ambiguity about partial edits.
+
+The diagnosis is not optional and not separate. It is a required argument of the submit call, so every repair arrives with the agent's own account of what it thought was wrong. That is what lets us score reasoning and repair against each other later.
+
+In B and C there is a third tool, simulate. And this is the design decision the whole B-versus-C comparison rests on: it is the same simulation underneath. We render the result two ways. B gets measured numbers. C gets those numbers already judged against the specification.
+
+Budget: nine hundred seconds, thirty turns, five submissions, five simulator calls. Measured from a pilot, then frozen before the real runs.
+
+The agent is pinned down to the SHA-256 of the binary, and recorded in every result file. If two result files disagree about the model or the CLI version, the merge tool refuses to combine them. That is not politeness; it is the thing that stops a silent version drift from becoming our result.</aside>
+</section>
