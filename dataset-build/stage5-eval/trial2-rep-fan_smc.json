@@ -1,0 +1,761 @@
+{
+ "note": "Agent evaluation run.",
+ "environment": {
+  "utc": "2026-12-13T03:55:23+00:00",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "ngspice": "** ngspice-45.2 : Circuit level simulation program",
+  "claude_code": "2.1.326 (Claude Code)",
+  "model": "claude-opus-5",
+  "prompt": "Use read_task to read TASK.md, specs and the starting netlists. Use submit_candidate to submit the complete pair and its diagnosis. Only the latest accepted candidate is final.",
+  "time_budget_s": 900,
+  "token_budget": 120000,
+  "cli_preflight": {
+   "pins": {
+    "model": "claude-opus-5",
+    "cli_version": "2.1.326",
+    "effort": "high",
+    "thinking": true
+   },
+   "cli_version": "2.1.326 (Claude Code)",
+   "binary_sha256": "b6b3647d981130dc44fc670846ae97b6cde531ffb667cf9c4d17cfcafb38cb37",
+   "public_tools": {
+    "A": [
+     "read_task",
+     "submit_candidate"
+    ],
+    "BC": [
+     "read_task",
+     "submit_candidate",
+     "simulate"
+    ]
+   },
+   "auth": "sign_in",
+   "context": "external cwd, ephemeral HOME, restricted, empty setting sources, no session persistence, no slash commands, strict MCP config",
+   "host_acceptance": "managed policy, client negotiation and effective runtime context require host verification"
+  },
+  "observed_models": [
+   "claude-opus-5"
+  ]
+ },
+ "faults": "all",
+ "split": "all",
+ "run_root": "/var/tmp/trial2-rep-t2-fan_smc-runs",
+ "budgets": {
+  "candidate_edits": 5,
+  "time_budget_s": 900,
+  "token_budget": 120000,
+  "token_budget_enforced": false,
+  "note": "time is a hard cap; tokens are monitored and reported, not enforced"
+ },
+ "infra_failures": [],
+ "circuits": [
+  "fan_smc"
+ ],
+ "instances": 1,
+ "conditions": [
+  "A",
+  "B",
+  "C"
+ ],
+ "agents": [
+  "claude"
+ ],
+ "aggregate": {
+  "family": {
+   "multi_stage_opamp": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  },
+  "fault_category": {
+   "structural": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  },
+  "generation_method": {
+   "fuzzed": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  },
+  "difficulty": {
+   "hard": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  },
+  "subtlety": {
+   "blatant": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  },
+  "subtlety_grade": {
+   "visible": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  },
+  "n_faults": {
+   "1": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  },
+  "composition": {
+   "single": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  },
+  "cell": {
+   "blatant/1/single": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   }
+  }
+ },
+ "accounting": {
+  "scheduled": 3,
+  "evaluable": 3,
+  "verified_repair": 3,
+  "infrastructure_failure": 0,
+  "infrastructure_failure_excluding_grader_timeout": 0,
+  "unresolved": 0,
+  "agent_failure": 0,
+  "agent_timeout": 1,
+  "grader_timeout": 0,
+  "invalid_submission": 0,
+  "rate_scheduled": 1.0,
+  "rate_evaluable": 1.0
+ },
+ "accounting_by_condition": {
+  "A": {
+   "scheduled": 1,
+   "evaluable": 1,
+   "verified_repair": 1,
+   "infrastructure_failure": 0,
+   "infrastructure_failure_excluding_grader_timeout": 0,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 0,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 1.0,
+   "rate_evaluable": 1.0
+  },
+  "B": {
+   "scheduled": 1,
+   "evaluable": 1,
+   "verified_repair": 1,
+   "infrastructure_failure": 0,
+   "infrastructure_failure_excluding_grader_timeout": 0,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 0,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 1.0,
+   "rate_evaluable": 1.0
+  },
+  "C": {
+   "scheduled": 1,
+   "evaluable": 1,
+   "verified_repair": 1,
+   "infrastructure_failure": 0,
+   "infrastructure_failure_excluding_grader_timeout": 0,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 1,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 1.0,
+   "rate_evaluable": 1.0
+  }
+ },
+ "rows": [
+  {
+   "failure_stage": null,
+   "circuit": "fan_smc",
+   "family": "multi_stage_opamp",
+   "split": "held_out",
+   "instance": "fz1-structural",
+   "fault_category": "structural",
+   "generation_method": "fuzzed",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 165.0,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.49939200000000006,
+    "duration_ms": 164090,
+    "tokens_in": 17262,
+    "tokens_out": 12793,
+    "tokens_total": 30055,
+    "tokens_cache_read": 13954,
+    "result": "Candidate 1 accepted (1 of 5 used).\n\n## Repair\n\nAdded one line to `dut.spice`:\n\n```spice\nC0 VOUT net050 'CAPACITOR_0'\n```\n\n`params.cir` is unchanged \u2014 the value `CAPACITOR_0=5p` was already defined there and was the orphaned parameter that gave the fault away.\n\n**Diagnosis:** structural \u2014 the single Miller compensation capacitor was deleted. Everything else about the Fan SMC topology is intact and",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 165.0,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "c411f7b14c54b65835df49ab011caf958543595774c166e123d997c7e291a740",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "C0",
+      "net050",
+      "VOUT"
+     ],
+     "category": "structural",
+     "explanation": "params.cir defines CAPACITOR_0=5p but no capacitor instance exists anywhere in dut.spice - the single Miller compensation capacitor was deleted. The block is Fan's SMC three-stage amplifier (gm1 -> net050, gm2 -> net049, gm3 -> VOUT, plus feedforward gmf2 xm11 from net050 to VOUT). The feedforward device is still present but its companion Miller capacitor is gone, so there is no pole splitting: the three high-impedance nodes (net050, net049, VOUT with 10p CLOAD) give three comparable poles inside the loop. Symptom is an uncompensated loop - phase margin collapses far below 68.3 deg (and UGF runs far above its nominal value since nothing sets a dominant pole), while DC gain still looks healthy. Sign check confirms the required node: VINP up -> I(xm9) down -> I(xm16) up -> net050 down -> I(xm10) up -> net043 up -> net049 down -> VOUT up, so net050 -> VOUT is inverting across gm2+gm3, exactly the polarity a Miller cap needs for pole splitting.",
+     "intended_edit": "Restore the missing single Miller compensation capacitor in dut.spice as 'C0 VOUT net050 'CAPACITOR_0'' (5p, the already-defined but unused parameter), connecting the amplifier output back to the first-stage output node net050 across gm2 and gm3. params.cir is left unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "fan_smc",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "psrr_worst_dB": {
+      "applicable": true,
+      "value": -16.88728,
+      "op": "<",
+      "limit": -8.44,
+      "passed": true
+     },
+     "cmrr_dc_dB": {
+      "applicable": true,
+      "value": -30.43898,
+      "op": "<",
+      "limit": -15.2,
+      "passed": true
+     },
+     "vout_tempdrift_V": {
+      "applicable": true,
+      "value": 0.002168954,
+      "op": "<",
+      "limit": 0.00434,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "psrr_worst_dB": -16.88728,
+     "cmrr_dc_dB": -30.43898,
+     "vout_tempdrift_V": 0.002168954
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.3842149466048215,
+      "relrange": 0.31904547103769293
+     },
+     "ugf_Hz": {
+      "ratio": 1.4623550960941487,
+      "relrange": 0.38492522699324666
+     },
+     "pm_deg": {
+      "ratio": 1.1299343333122003,
+      "relrange": 0.12154350946757375
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "fan_smc",
+   "family": "multi_stage_opamp",
+   "split": "held_out",
+   "instance": "fz1-structural",
+   "fault_category": "structural",
+   "generation_method": "fuzzed",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 753.7,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.3346015,
+    "duration_ms": 752771,
+    "tokens_in": 12260,
+    "tokens_out": 7694,
+    "tokens_total": 19954,
+    "tokens_cache_read": 39403,
+    "result": "Fixed and verified.\n\n**Diagnosis:** The single Miller compensation capacitor had been deleted from `dut.spice`. The giveaway was that `params.cir` still carried an unused `CAPACITOR_0=5p`, and the baseline AC response was textbook uncompensated \u2014 three cascaded stages, 18 MHz UGF and **PM = \u221252\u00b0**.\n\n**Topology reading** (Fan SMC/SMFFC three-stage amp):\n- gm1: PMOS pair xm8/xm9 \u2192 cascode load \u2192 sta",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 753.69,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "c411f7b14c54b65835df49ab011caf958543595774c166e123d997c7e291a740",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "C0",
+      "net050",
+      "VOUT",
+      "CAPACITOR_0"
+     ],
+     "category": "structural",
+     "explanation": "Baseline AC at 1.89 V / 27 C gives gain 78.96 dB, UGF 18.1 MHz and PM = -52.4 deg: the loop is unstable with an enormous bandwidth, i.e. the amplifier is running completely uncompensated (three cascaded gain stages contributing ~ -270 deg with no dominant pole). params.cir still defines CAPACITOR_0=5p but dut.spice contains no capacitor element at all, so the single Miller compensation capacitor that gives this topology its name (Fan_SMC / SMFFC) was deleted. The circuit is a Fan three-stage amplifier: gm1 PMOS diff pair (xm8/xm9) into cascode load with stage-1 output net050, gm2 (xm10) into net043/net049, gm3 (xm23) into VOUT, plus the feedforward gmf2 (xm11) driven from net050 into VOUT. In Fan's SMC/SMFFC scheme the one Miller capacitor is connected from the final output back to the first-stage output, spanning the last two stages; its absence removes pole splitting entirely, which explains the simultaneously too-high gain, too-high UGF and negative phase margin.",
+     "intended_edit": "Restore the single Miller compensation capacitor as element C0 between VOUT and net050 with value 'CAPACITOR_0' (5p, already present in params.cir). No device sizing or other connectivity is changed; params.cir is resubmitted unmodified."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "fan_smc",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "psrr_worst_dB": {
+      "applicable": true,
+      "value": -16.88728,
+      "op": "<",
+      "limit": -8.44,
+      "passed": true
+     },
+     "cmrr_dc_dB": {
+      "applicable": true,
+      "value": -30.43898,
+      "op": "<",
+      "limit": -15.2,
+      "passed": true
+     },
+     "vout_tempdrift_V": {
+      "applicable": true,
+      "value": 0.002168954,
+      "op": "<",
+      "limit": 0.00434,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "psrr_worst_dB": -16.88728,
+     "cmrr_dc_dB": -30.43898,
+     "vout_tempdrift_V": 0.002168954
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.3842149466048215,
+      "relrange": 0.31904547103769293
+     },
+     "ugf_Hz": {
+      "ratio": 1.4623550960941487,
+      "relrange": 0.38492522699324666
+     },
+     "pm_deg": {
+      "ratio": 1.1299343333122003,
+      "relrange": 0.12154350946757375
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "fan_smc",
+   "family": "multi_stage_opamp",
+   "split": "held_out",
+   "instance": "fz1-structural",
+   "fault_category": "structural",
+   "generation_method": "fuzzed",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "agent_timeout",
+   "agent_outcome": "agent_timeout",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 1,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 900.2,
+    "exit_code": null,
+    "timed_out": true,
+    "timeout_s": 900,
+    "turns": null,
+    "cost_usd": null,
+    "tokens_total": null,
+    "over_token_budget": null,
+    "result": "TIMEOUT after 900s"
+   },
+   "wall_seconds": 900.18,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "c411f7b14c54b65835df49ab011caf958543595774c166e123d997c7e291a740",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "C0",
+      "CAPACITOR_0",
+      "net050",
+      "VOUT"
+     ],
+     "category": "structural",
+     "explanation": "Measured starting pair: gain_dB=78.96 (PASS) and ugf_Hz=18.1e6 (PASS, ~14x the limit) but pm_deg=-52.4 (FAIL). High DC gain rules out a bias/sizing fault; a unity-gain frequency an order of magnitude above spec combined with strongly negative phase margin is the signature of a three-stage amplifier running with no compensation at all - the non-dominant poles of stage 2 (net043/net049) and the 10p-loaded output are inside the loop bandwidth, so no pole splitting occurs. Confirming evidence: params.cir defines CAPACITOR_0=5p, but no capacitor instance exists anywhere in dut.spice, i.e. the parameter is referenced by nothing. The cell is Fan_SMC = Single Miller Compensation, which uses exactly one Miller capacitor wrapped around the last two inverting stages, from the high-impedance first-stage (folded-cascode) output net050 to the output VOUT. That capacitor was deleted.",
+     "intended_edit": "Restore the deleted single Miller compensation capacitor in dut.spice: add 'C0 VOUT net050 CAPACITOR_0' between the first-stage output net050 and the amplifier output VOUT, using the already-defined CAPACITOR_0=5p. No device sizing is changed; params.cir is left identical to the starting file."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "fan_smc",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {
+     "psrr_worst_dB": {
+      "applicable": true,
+      "value": -16.88728,
+      "op": "<",
+      "limit": -8.44,
+      "passed": true
+     },
+     "cmrr_dc_dB": {
+      "applicable": true,
+      "value": -30.43898,
+      "op": "<",
+      "limit": -15.2,
+      "passed": true
+     },
+     "vout_tempdrift_V": {
+      "applicable": true,
+      "value": 0.002168954,
+      "op": "<",
+      "limit": 0.00434,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "psrr_worst_dB": -16.88728,
+     "cmrr_dc_dB": -30.43898,
+     "vout_tempdrift_V": 0.002168954
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.3842149466048215,
+      "relrange": 0.31904547103769293
+     },
+     "ugf_Hz": {
+      "ratio": 1.4623550960941487,
+      "relrange": 0.38492522699324666
+     },
+     "pm_deg": {
+      "ratio": 1.1299343333122003,
+      "relrange": 0.12154350946757375
+     }
+    }
+   }
+  }
+ ]
+}

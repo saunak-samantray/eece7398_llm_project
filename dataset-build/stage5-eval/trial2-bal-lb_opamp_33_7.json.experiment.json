@@ -1,0 +1,42 @@
+{
+ "identity": {
+  "preflight": {
+   "pins": {
+    "model": "claude-opus-5",
+    "cli_version": "2.1.326",
+    "effort": "high",
+    "thinking": true
+   },
+   "cli_version": "2.1.326 (Claude Code)",
+   "binary_sha256": "b6b3647d981130dc44fc670846ae97b6cde531ffb667cf9c4d17cfcafb38cb37",
+   "public_tools": {
+    "A": [
+     "read_task",
+     "submit_candidate"
+    ],
+    "BC": [
+     "read_task",
+     "submit_candidate",
+     "simulate"
+    ]
+   },
+   "auth": "sign_in",
+   "context": "external cwd, ephemeral HOME, restricted, empty setting sources, no session persistence, no slash commands, strict MCP config",
+   "host_acceptance": "managed policy, client negotiation and effective runtime context require host verification"
+  },
+  "run_root": "/var/tmp/trial2-bal-lb_opamp_33_7-runs",
+  "time_budget": 900,
+  "token_threshold": 120000,
+  "faults": "all",
+  "split": "all",
+  "max_turns": 30,
+  "prompt": "Use read_task to read TASK.md, specs and the starting netlists. Use submit_candidate to submit the complete pair and its diagnosis. Only the latest accepted candidate is final."
+ },
+ "repo": [
+  {
+   "commit": "192377729356a9e75e3d962d87d117ff4d5e555f",
+   "dirty": true,
+   "at": "2026-12-10T18:12:44+00:00"
+  }
+ ]
+}

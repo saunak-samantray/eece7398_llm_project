@@ -1,0 +1,4827 @@
+{
+ "note": "Agent evaluation run.",
+ "environment": {
+  "utc": "2026-12-11T03:38:19+00:00",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "ngspice": "** ngspice-45.2 : Circuit level simulation program",
+  "claude_code": "2.1.326 (Claude Code)",
+  "model": "claude-opus-5",
+  "prompt": "Use read_task to read TASK.md, specs and the starting netlists. Use submit_candidate to submit the complete pair and its diagnosis. Only the latest accepted candidate is final.",
+  "time_budget_s": 900,
+  "token_budget": 120000,
+  "cli_preflight": {
+   "pins": {
+    "model": "claude-opus-5",
+    "cli_version": "2.1.326",
+    "effort": "high",
+    "thinking": true
+   },
+   "cli_version": "2.1.326 (Claude Code)",
+   "binary_sha256": "b6b3647d981130dc44fc670846ae97b6cde531ffb667cf9c4d17cfcafb38cb37",
+   "public_tools": {
+    "A": [
+     "read_task",
+     "submit_candidate"
+    ],
+    "BC": [
+     "read_task",
+     "submit_candidate",
+     "simulate"
+    ]
+   },
+   "auth": "sign_in",
+   "context": "external cwd, ephemeral HOME, restricted, empty setting sources, no session persistence, no slash commands, strict MCP config",
+   "host_acceptance": "managed policy, client negotiation and effective runtime context require host verification"
+  },
+  "observed_models": [
+   "claude-opus-5"
+  ]
+ },
+ "faults": "all",
+ "split": "all",
+ "run_root": "/var/tmp/trial2-rep-t2-lb_opamp_43_9-runs",
+ "budgets": {
+  "candidate_edits": 5,
+  "time_budget_s": 900,
+  "token_budget": 120000,
+  "token_budget_enforced": false,
+  "note": "time is a hard cap; tokens are monitored and reported, not enforced"
+ },
+ "infra_failures": [
+  {
+   "circuit": "lb_opamp_43_9",
+   "instance": "wr-rail-bulk-XNormalTransistorNmos12-sourcePmos",
+   "condition": "C",
+   "trial": 2,
+   "infra_error": "CLI reported an account limit"
+  }
+ ],
+ "circuits": [
+  "lb_opamp_43_9"
+ ],
+ "instances": 9,
+ "conditions": [
+  "A",
+  "B",
+  "C"
+ ],
+ "agents": [
+  "claude"
+ ],
+ "aggregate": {
+  "family": {
+   "two_stage_opamp": {
+    "A": {
+     "verified": 5,
+     "tasks": 9,
+     "rate": 0.556
+    },
+    "B": {
+     "verified": 5,
+     "tasks": 9,
+     "rate": 0.556
+    },
+    "C": {
+     "verified": 7,
+     "tasks": 9,
+     "rate": 0.778
+    }
+   }
+  },
+  "fault_category": {
+   "combined": {
+    "A": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   },
+   "connectivity": {
+    "A": {
+     "verified": 5,
+     "tasks": 5,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 5,
+     "tasks": 5,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 5,
+     "tasks": 5,
+     "rate": 1.0
+    }
+   },
+   "parameter": {
+    "A": {
+     "verified": 0,
+     "tasks": 3,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 3,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 2,
+     "tasks": 3,
+     "rate": 0.667
+    }
+   }
+  },
+  "generation_method": {
+   "gate": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   },
+   "mirror": {
+    "A": {
+     "verified": 3,
+     "tasks": 3,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 3,
+     "tasks": 3,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 3,
+     "tasks": 3,
+     "rate": 1.0
+    }
+   },
+   "rail": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   },
+   "subtle_chain": {
+    "A": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   },
+   "subtle_single": {
+    "A": {
+     "verified": 0,
+     "tasks": 3,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 3,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 2,
+     "tasks": 3,
+     "rate": 0.667
+    }
+   }
+  },
+  "difficulty": {
+   "hard": {
+    "A": {
+     "verified": 5,
+     "tasks": 9,
+     "rate": 0.556
+    },
+    "B": {
+     "verified": 5,
+     "tasks": 9,
+     "rate": 0.556
+    },
+    "C": {
+     "verified": 7,
+     "tasks": 9,
+     "rate": 0.778
+    }
+   }
+  },
+  "subtlety": {
+   "blatant": {
+    "A": {
+     "verified": 5,
+     "tasks": 5,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 5,
+     "tasks": 5,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 5,
+     "tasks": 5,
+     "rate": 1.0
+    }
+   },
+   "subtle": {
+    "A": {
+     "verified": 0,
+     "tasks": 4,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 4,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 2,
+     "tasks": 4,
+     "rate": 0.5
+    }
+   }
+  },
+  "subtlety_grade": {
+   "invisible": {
+    "A": {
+     "verified": 0,
+     "tasks": 4,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 4,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 2,
+     "tasks": 4,
+     "rate": 0.5
+    }
+   },
+   "visible": {
+    "A": {
+     "verified": 5,
+     "tasks": 5,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 5,
+     "tasks": 5,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 5,
+     "tasks": 5,
+     "rate": 1.0
+    }
+   }
+  },
+  "n_faults": {
+   "1": {
+    "A": {
+     "verified": 5,
+     "tasks": 8,
+     "rate": 0.625
+    },
+    "B": {
+     "verified": 5,
+     "tasks": 8,
+     "rate": 0.625
+    },
+    "C": {
+     "verified": 7,
+     "tasks": 8,
+     "rate": 0.875
+    }
+   },
+   "2": {
+    "A": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "composition": {
+   "same_type": {
+    "A": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   },
+   "single": {
+    "A": {
+     "verified": 5,
+     "tasks": 8,
+     "rate": 0.625
+    },
+    "B": {
+     "verified": 5,
+     "tasks": 8,
+     "rate": 0.625
+    },
+    "C": {
+     "verified": 7,
+     "tasks": 8,
+     "rate": 0.875
+    }
+   }
+  },
+  "cell": {
+   "blatant/1/single": {
+    "A": {
+     "verified": 5,
+     "tasks": 5,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 5,
+     "tasks": 5,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 5,
+     "tasks": 5,
+     "rate": 1.0
+    }
+   },
+   "subtle/1/single": {
+    "A": {
+     "verified": 0,
+     "tasks": 3,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 3,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 2,
+     "tasks": 3,
+     "rate": 0.667
+    }
+   },
+   "subtle/2/same_type": {
+    "A": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  }
+ },
+ "accounting": {
+  "scheduled": 27,
+  "evaluable": 27,
+  "verified_repair": 17,
+  "infrastructure_failure": 1,
+  "infrastructure_failure_excluding_grader_timeout": 1,
+  "unresolved": 0,
+  "agent_failure": 0,
+  "agent_timeout": 9,
+  "grader_timeout": 0,
+  "invalid_submission": 0,
+  "rate_scheduled": 0.6296296296296297,
+  "rate_evaluable": 0.6296296296296297
+ },
+ "accounting_by_condition": {
+  "A": {
+   "scheduled": 9,
+   "evaluable": 9,
+   "verified_repair": 5,
+   "infrastructure_failure": 0,
+   "infrastructure_failure_excluding_grader_timeout": 0,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 2,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 0.5555555555555556,
+   "rate_evaluable": 0.5555555555555556
+  },
+  "B": {
+   "scheduled": 9,
+   "evaluable": 9,
+   "verified_repair": 5,
+   "infrastructure_failure": 0,
+   "infrastructure_failure_excluding_grader_timeout": 0,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 4,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 0.5555555555555556,
+   "rate_evaluable": 0.5555555555555556
+  },
+  "C": {
+   "scheduled": 9,
+   "evaluable": 9,
+   "verified_repair": 7,
+   "infrastructure_failure": 1,
+   "infrastructure_failure_excluding_grader_timeout": 1,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 3,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 0.7777777777777778,
+   "rate_evaluable": 0.7777777777777778
+  }
+ },
+ "rows": [
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "sb1-subtle-1",
+   "fault_category": "parameter",
+   "generation_method": "subtle_single",
+   "difficulty": "hard",
+   "subtlety": "subtle",
+   "subtlety_grade": "invisible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "subtle/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "electrical_failure",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 355.6,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 1.1106539999999998,
+    "duration_ms": 354662,
+    "tokens_in": 38853,
+    "tokens_out": 28593,
+    "tokens_total": 67446,
+    "tokens_cache_read": 14658,
+    "result": "Submitted and accepted (candidate 1). Here's the analysis.\n\n## Diagnosis\n\n**Fault: `param_wDiodeTransistorNmos1` = 681.35 \u00b5m \u2192 should be 3.32 \u00b5m** (parameter fault, single device).\n\n**How I found it without the simulator:** the netlist's sizing is self-documenting through its L-groups. Every device that shares an L value belongs to one mirror/replica group, and in every group except one the replic",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 355.59,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "282aa1b280b307b4e94bbd1e6a572c261803a287e52f8bd0ac6bc0c1b5de36c3",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XDiodeTransistorNmos1",
+      "param_wDiodeTransistorNmos1",
+      "inputVoltageBiasXXnXX2"
+     ],
+     "category": "parameter",
+     "explanation": "XDiodeTransistorNmos1 is the cascode-bias replica device of the n2 VoltageBias stack (P13 -> N1 diode -> N4 diode), and its gate/drain node inputVoltageBiasXXnXX2 drives the gates of the folded-cascode devices N8/N9. Every other L-matched sizing group in this netlist keeps one consistent replica:real width ratio (N2:N7 = N12:N3 = 334.6:734.38 = 1:2.195; N4:N10/N11 = 91.02:203.46 = 1:2.235), but the group {N1, N8, N9} is 681.35:7.42 = 92:1, i.e. N1 is ~205x too wide and is the sole outlier. At W=681.35/L=1.66 the replica runs at a ~200x lower current density than intended, so Vgs(N1) collapses to roughly a threshold drop and the cascode gate bias inputVoltageBiasXXnXX2 sits ~0.4-0.5 V too low. That squeezes the drain voltages of the first-stage tail mirrors N10/N11 (nodes FirstStageYsourceGCC1/2) toward their saturation edge, cutting their output resistance and hence the cascoded first-stage gain - matching the symptom of an op amp that still biases up and simulates but loses the ~6 dB of gain margin (and its worst-case headroom at 1.62 V / 125 C). gm, the tail current and the 1.8 pF Miller cap are untouched, so ugf/pm/swing are essentially unaffected, consistent with a gain-only failure.",
+     "intended_edit": "Set param_wDiodeTransistorNmos1 from 681.35 to 3.32 um, restoring the design's replica:real width ratio for the n2 cascode bias group (W_N1 = W_N8 * W_N4 / W_N10 = 7.42 * 91.02 / 203.46 = 3.32). No connectivity or device changes; dut.spice is resubmitted unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "gain_dB",
+     "swing_V"
+    ],
+    "1.62_27": [
+     "gain_dB",
+     "swing_V"
+    ],
+    "1.62_125": [
+     "gain_dB",
+     "ugf_Hz"
+    ],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "gain_dB",
+       "swing_V"
+      ],
+      "1.62_27": [
+       "gain_dB",
+       "swing_V"
+      ],
+      "1.62_125": [
+       "gain_dB",
+       "ugf_Hz"
+      ],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000111864,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000264278,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 4431760.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000111864,
+     "idd_abs_A": 0.000264278,
+     "slew_min_Vs": 4431760.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.7042599179502318,
+      "relrange": 0.4790190901525525
+     },
+     "ugf_Hz": {
+      "ratio": 2.5720624441092426,
+      "relrange": 0.901956615459643
+     },
+     "pm_deg": {
+      "ratio": 1.1527130947689959,
+      "relrange": 0.1444759585443118
+     },
+     "swing_V": {
+      "ratio": 2.5595572863855907,
+      "relrange": 0.8264787835433953
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "sb2-subtle-1",
+   "fault_category": "parameter",
+   "generation_method": "subtle_single",
+   "difficulty": "hard",
+   "subtlety": "subtle",
+   "subtlety_grade": "invisible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "subtle/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "electrical_failure",
+   "agent_status": "agent_timeout",
+   "agent_outcome": "agent_timeout",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 900.1,
+    "exit_code": null,
+    "timed_out": true,
+    "timeout_s": 900,
+    "turns": null,
+    "cost_usd": null,
+    "tokens_total": null,
+    "over_token_budget": null,
+    "result": "TIMEOUT after 900s"
+   },
+   "wall_seconds": 900.14,
+   "edits": 0,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "initial_fallback",
+   "candidate_id": 0,
+   "candidate_sha256": "0577083fc486e7fdbf2460be14b93c15338629a7c17bd0a03ebfa50b53a63fc5",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 0,
+   "diagnosis_records": [],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [
+     "ugf_Hz"
+    ],
+    "1.62_125": [
+     "ugf_Hz"
+    ],
+    "1.8_-40": [
+     "ugf_Hz"
+    ],
+    "1.8_27": [
+     "ugf_Hz"
+    ],
+    "1.8_125": [
+     "ugf_Hz"
+    ],
+    "1.98_-40": [
+     "ugf_Hz"
+    ],
+    "1.98_27": [
+     "ugf_Hz"
+    ],
+    "1.98_125": [
+     "ugf_Hz"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [
+       "ugf_Hz"
+      ],
+      "1.62_125": [
+       "ugf_Hz"
+      ],
+      "1.8_-40": [
+       "ugf_Hz"
+      ],
+      "1.8_125": [
+       "ugf_Hz"
+      ],
+      "1.98_-40": [
+       "ugf_Hz"
+      ],
+      "1.98_27": [
+       "ugf_Hz"
+      ],
+      "1.98_125": [
+       "ugf_Hz"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000261649,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000375301,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": null,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000261649,
+     "idd_abs_A": 0.000375301
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.027183517900524,
+      "relrange": 0.026773384802099506
+     },
+     "ugf_Hz": {
+      "ratio": 6.750176651327857,
+      "relrange": 2.273640841950116
+     },
+     "pm_deg": {
+      "ratio": 1.2406636610444475,
+      "relrange": 0.2048837843672489
+     },
+     "swing_V": {
+      "ratio": 1.3847593351331053,
+      "relrange": 0.32156663660962914
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "sb3-subtle-1",
+   "fault_category": "parameter",
+   "generation_method": "subtle_single",
+   "difficulty": "hard",
+   "subtlety": "subtle",
+   "subtlety_grade": "invisible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "subtle/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "electrical_failure",
+   "agent_status": "agent_timeout",
+   "agent_outcome": "agent_timeout",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 900.2,
+    "exit_code": null,
+    "timed_out": true,
+    "timeout_s": 900,
+    "turns": null,
+    "cost_usd": null,
+    "tokens_total": null,
+    "over_token_budget": null,
+    "result": "TIMEOUT after 900s"
+   },
+   "wall_seconds": 900.22,
+   "edits": 0,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "initial_fallback",
+   "candidate_id": 0,
+   "candidate_sha256": "b3be152b2c22b6435420f20d862dbc09f61017598ca23d53e003cf329db3b110",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 0,
+   "diagnosis_records": [],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "ugf_Hz"
+    ],
+    "1.62_27": [
+     "ugf_Hz"
+    ],
+    "1.62_125": [
+     "ugf_Hz"
+    ],
+    "1.8_-40": [
+     "ugf_Hz"
+    ],
+    "1.8_27": [
+     "ugf_Hz"
+    ],
+    "1.8_125": [
+     "ugf_Hz"
+    ],
+    "1.98_-40": [
+     "ugf_Hz"
+    ],
+    "1.98_27": [
+     "ugf_Hz"
+    ],
+    "1.98_125": [
+     "ugf_Hz"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "ugf_Hz"
+      ],
+      "1.62_27": [
+       "ugf_Hz"
+      ],
+      "1.62_125": [
+       "ugf_Hz"
+      ],
+      "1.8_-40": [
+       "ugf_Hz"
+      ],
+      "1.8_125": [
+       "ugf_Hz"
+      ],
+      "1.98_-40": [
+       "ugf_Hz"
+      ],
+      "1.98_27": [
+       "ugf_Hz"
+      ],
+      "1.98_125": [
+       "ugf_Hz"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000275583,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000275486,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": null,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000275583,
+     "idd_abs_A": 0.000275486
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0258600679287528,
+      "relrange": 0.02550648583999759
+     },
+     "ugf_Hz": {
+      "ratio": 4.723488961029072,
+      "relrange": 1.7199816804887813
+     },
+     "pm_deg": {
+      "ratio": 1.1597910647523775,
+      "relrange": 0.14403387826566338
+     },
+     "swing_V": {
+      "ratio": 1.3815114293379789,
+      "relrange": 0.3187118202450175
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "sb11-subtle-2",
+   "fault_category": "combined",
+   "generation_method": "subtle_chain",
+   "difficulty": "hard",
+   "subtlety": "subtle",
+   "subtlety_grade": "invisible",
+   "n_faults": 2,
+   "composition": "same_type",
+   "cell": "subtle/2/same_type",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "electrical_failure",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 544.2,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 1.560206,
+    "duration_ms": 543248,
+    "tokens_in": 51871,
+    "tokens_out": 41368,
+    "tokens_total": 93239,
+    "tokens_cache_read": 14652,
+    "result": "Submitted and accepted as candidate 1 (the latest accepted pair is final).\n\n**Diagnosis:** parameter fault \u2014 `param_wDiodeTransistorNmos1 = 681.35` \u00b5m, restored to **6.09** \u00b5m. `dut.spice` is byte-for-byte unchanged; `params.cir` differs only in that one line.\n\n**Why that device:** M1 is the diode generating the NMOS cascode gate bias `inputVoltageBiasXXnXX2`, stacked on the bottom-bias diode M4. ",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 544.16,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "50fa06278d30a4615741e1391ce105600e067dc4052e22c5e895e8cb04af54b5",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XDiodeTransistorNmos1",
+      "param_wDiodeTransistorNmos1",
+      "inputVoltageBiasXXnXX2",
+      "FirstStageYsourceGCC1",
+      "FirstStageYsourceGCC2"
+     ],
+     "category": "parameter",
+     "explanation": "XDiodeTransistorNmos1 is the diode that generates the NMOS cascode gate bias inputVoltageBiasXXnXX2 for the folded-cascode devices M8/M9; it is stacked on the bottom-bias diode M4. Every other mirror leg in this design shares L with its diode and has W ratio exactly equal to its current ratio (M4:M10/M11 = 2.2351 = I ratio; M2:M7 = M12:M3 = 2.1949; M6:M15 = 1:1 as required by node balance at outFirstStage). M1 violates this badly: it carries I13 while M8/M9 carry I10-I17 = 1.2181*I13, so W1 should be 7.42/1.2181 = 6.09 um, but it is 681.35 um (112x too wide). With W1 = 681.35 the diode runs deep in weak inversion, so Vgs1 collapses by ~0.25 V and the cascode gate bias V(inputVoltageBiasXXnXX2) = Vgs1+Vgs4 drops accordingly. The folding nodes then sit at V(GCC) = Vgs4 + (Vgs1 - Vgs9) ~ 60 mV instead of ~Vgs4 (~0.3 V), pushing the tail sinks M10/M11 out of saturation into triode. Their r_o collapses, so the cascoded impedance gm8*ro8*ro11 loading the first-stage output node collapses too and the open-loop gain falls well below the 75.1 dB limit (with UGF/PM also degraded by the shifted first-stage bias). The DC solution still exists, so it simulates. W8 = W9 = 7.42 are identical, so the cascode pair cannot be the single injected edit - M1's W is.",
+     "intended_edit": "In params.cir set param_wDiodeTransistorNmos1 from 681.35 to 6.09 um (= 7.42/1.2181), restoring equal current density / equal Vgs between the bias diode M1 and the cascode devices M8/M9 so that the folding nodes return to ~Vgs4 and M10/M11 operate in saturation. dut.spice connectivity is unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "gain_dB",
+     "swing_V"
+    ],
+    "1.62_27": [
+     "gain_dB",
+     "swing_V"
+    ],
+    "1.62_125": [
+     "gain_dB",
+     "swing_V"
+    ],
+    "1.8_-40": [
+     "gain_dB",
+     "pm_deg"
+    ],
+    "1.8_27": [
+     "gain_dB",
+     "pm_deg"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "pm_deg"
+    ],
+    "1.98_-40": [
+     "pm_deg"
+    ],
+    "1.98_27": [
+     "gain_dB",
+     "pm_deg"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "pm_deg"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "gain_dB",
+       "swing_V"
+      ],
+      "1.62_27": [
+       "gain_dB",
+       "swing_V"
+      ],
+      "1.62_125": [
+       "gain_dB",
+       "swing_V"
+      ],
+      "1.8_-40": [
+       "gain_dB",
+       "pm_deg"
+      ],
+      "1.8_125": [
+       "gain_dB",
+       "pm_deg"
+      ],
+      "1.98_-40": [
+       "pm_deg"
+      ],
+      "1.98_27": [
+       "gain_dB",
+       "pm_deg"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "pm_deg"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.0214043,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000737307,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 108929000.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.0214043,
+     "idd_abs_A": 0.000737307,
+     "slew_min_Vs": 108929000.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.4105106615882959,
+      "relrange": 0.3609881888127695
+     },
+     "ugf_Hz": {
+      "ratio": 1.6299584765629023,
+      "relrange": 0.4747251714469549
+     },
+     "pm_deg": {
+      "ratio": 1.1394166799049368,
+      "relrange": 0.13192446462000207
+     },
+     "swing_V": {
+      "ratio": 2.0099887388354203,
+      "relrange": 0.7059922732802115
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "mr-diode-XNormalTransistorNmos10",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 137.6,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.541308,
+    "duration_ms": 136708,
+    "tokens_in": 20872,
+    "tokens_out": 12958,
+    "tokens_total": 33830,
+    "tokens_cache_read": 17336,
+    "result": "Candidate 1 accepted; it is the latest, and therefore the final, submitted pair.\n\n**Fix:** one terminal in `dut.spice` \u2014\n\n```\nXNormalTransistorNmos10 FirstStageYsourceGCC1 FirstStageYsourceGCC1 sourceNmos sourceNmos ...   (faulted)\nXNormalTransistorNmos10 FirstStageYsourceGCC1 outSourceVoltageBiasXXnXX2 sourceNmos sourceNmos ...   (repaired)\n```\n\n`params.cir` was resubmitted byte-identical \u2014 the s",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 137.57,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "771d98d0788eae9af93f79453820886c47ae14408c15835746b64f08d9873ad0",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos10",
+      "FirstStageYsourceGCC1",
+      "outSourceVoltageBiasXXnXX2"
+     ],
+     "category": "connectivity",
+     "explanation": "XNormalTransistorNmos10 is the left-branch NMOS current-source load of the PMOS input pair, the mirror twin of XNormalTransistorNmos11 (identical w=203.46/l=0.43, same l=0.43 family as the reference diode XDiodeTransistorNmos4). Its gate was re-wired to its own drain (FirstStageYsourceGCC1) instead of the bias node outSourceVoltageBiasXXnXX2, making a 'NormalTransistor' diode-connected. Two consequences: (1) DC - a diode-connected Nmos10 sinks exactly the half-tail current from Pmos17, so the cascode Nmos9 delivers ~no current to the diode PMOS mirror reference Pmos6; Pmos6/Pmos15 (matched 1:1, l=7.87 w=65.16) turn nearly off, so Pmos15 cannot supply Nmos11's mirrored current (Nmos4 ratio 203.46/91.02 x Pmos13 133.15/20.71) and outFirstStage collapses toward sourceNmos, starving/mis-biasing the Pmos14 second stage and crushing output swing. In the correct wiring the branch currents close exactly: I(Pmos6)=I(Nmos10)-Itail/2 and I(Nmos11)=I(Pmos15)+Itail/2=I(Nmos10). (2) AC - node FirstStageYsourceGCC1 is loaded by 1/gm10 instead of ro10, shunting the left-half signal current away from the Pmos6/Pmos15 mirror, losing the mirror's current doubling: roughly 6 dB of gain and ~2x of UGF, matching the spec's 81.1 dB -> 75.1 dB margin and the ugf/pm shortfalls.",
+     "intended_edit": "In dut.spice, change the gate terminal of XNormalTransistorNmos10 from FirstStageYsourceGCC1 to outSourceVoltageBiasXXnXX2, so it mirrors XDiodeTransistorNmos4 identically to its twin XNormalTransistorNmos11. Drain stays FirstStageYsourceGCC1, source/bulk stay sourceNmos. No device sizes changed; params.cir is resubmitted unmodified."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000161398,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000340066,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000161398,
+     "idd_abs_A": 0.000340066,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071213
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600814
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717005
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.4171547909146592
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "mr-diode-XNormalTransistorPmos13",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 147.0,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.571114,
+    "duration_ms": 146133,
+    "tokens_in": 21672,
+    "tokens_out": 13830,
+    "tokens_total": 35502,
+    "tokens_cache_read": 17348,
+    "result": "Candidate 1 accepted (ID `771d98d0\u2026`), and it is the latest accepted pair, so it stands as final unless I submit again.\n\n**The fault:** `XNormalTransistorPmos13` had its gate tied to its own drain instead of to `ibias`.\n\n**The fix:**\n```\n- XNormalTransistorPmos13 inputVoltageBiasXXnXX2 inputVoltageBiasXXnXX2 sourcePmos sourcePmos ...\n+ XNormalTransistorPmos13 inputVoltageBiasXXnXX2 ibias          ",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 147.04,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "771d98d0788eae9af93f79453820886c47ae14408c15835746b64f08d9873ad0",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorPmos13",
+      "inputVoltageBiasXXnXX2"
+     ],
+     "category": "connectivity",
+     "explanation": "XNormalTransistorPmos13 is wired gate-to-drain (diode-connected) at inputVoltageBiasXXnXX2, which contradicts the netlist's naming convention (all DiodeTransistor* devices are diode-connected, all NormalTransistor* are not) and its sizing (L=2.77 places it in the ibias mirror family with M5 diode w=20.71, M16 w=860.81, M19 w=406.24). As a self-biased diode it no longer mirrors ibias; instead the M13/M1/M4 stack sets its own current from VDD - (|Vgs13|+Vgs1+Vgs4), which is strongly supply- and temperature-dependent and uncorrelated with the tail current M19. That mis-sets the NMOS cascode gate bias inputVoltageBiasXXnXX2 and, via diode M4, the M10/M11 folding-node sink currents, so the folded-cascode branch current deviates from its intended 4.6*Ib, pushing devices out of saturation and degrading gain, UGF and phase margin together.",
+     "intended_edit": "Reconnect the gate of XNormalTransistorPmos13 from inputVoltageBiasXXnXX2 to ibias, making it a proper 6.43:1 mirror of the ibias diode M5 (drain stays at inputVoltageBiasXXnXX2, source/bulk at sourcePmos). No parameter changes; params.cir unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000161398,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000340066,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000161398,
+     "idd_abs_A": 0.000340066,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071213
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600814
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717005
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.4171547909146592
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "mr-diode-XNormalTransistorPmos19",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 148.3,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.573118,
+    "duration_ms": 147388,
+    "tokens_in": 21945,
+    "tokens_out": 13801,
+    "tokens_total": 35746,
+    "tokens_cache_read": 17346,
+    "result": "Candidate 1 accepted and is the current final pair.\n\n**Diagnosis:** connectivity fault on `XNormalTransistorPmos19` \u2014 the input-pair tail PMOS had its gate shorted to its drain (`FirstStageYsourceTransconductance`), orphaning the first stage from the `ibias` mirror and shunting the tail node with a 1/gm diode.\n\n**Repair:** one terminal change, gate \u2192 `ibias`. `params.cir` resubmitted byte-identica",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 148.3,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "771d98d0788eae9af93f79453820886c47ae14408c15835746b64f08d9873ad0",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorPmos19",
+      "FirstStageYsourceTransconductance"
+     ],
+     "category": "connectivity",
+     "explanation": "XNormalTransistorPmos19 is the tail current source of the PMOS input pair (Pmos17/18) in the folded-cascode first stage. Its gate is wired to its own drain (FirstStageYsourceTransconductance), making it diode-connected - the only device in the netlist whose connectivity contradicts its generator name prefix (all XDiodeTransistor* devices are diode-connected, and every other XNormalTransistor* has an independent gate). This disconnects the input stage tail from the ibias PMOS mirror (DiodeTransistorPmos5 -> Pmos13/16/19) and replaces the high-impedance tail with a low-impedance 1/gm diode. With W/L = 406.24/2.77 the diode tail delivers far more current than 2x the Nmos10/11 sink current, so the fold nodes FirstStageYsourceGCC1/2 are pushed up, the Nmos8/9 cascodes starve, the Pmos6/Pmos15 mirror load loses its signal current and the first-stage transconductance/output resistance collapse. Symptom: circuit still converges but open-loop gain_dB and ugf_Hz fall far short (and output swing degrades as outFirstStage is driven toward the rail, turning Pmos14 hard on). Device sizing is self-consistent with the intended mirror ratios (Nmos2:Nmos7 and Nmos12:Nmos3 both 2.195x, Nmos10/11 = 2.235x Nmos4, Pmos6 = Pmos15), so params.cir is not implicated.",
+     "intended_edit": "In dut.spice, change the gate terminal of XNormalTransistorPmos19 from FirstStageYsourceTransconductance to ibias, so the tail device mirrors the reference current from XDiodeTransistorPmos5 (ratio 406.24/20.71 = 19.6x) and presents a high output impedance at the input-pair source node. No other device, node, or parameter is changed; params.cir is resubmitted unmodified."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000161398,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000340066,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000161398,
+     "idd_abs_A": 0.000340066,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071213
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600814
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717005
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.4171547909146592
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "wr-rail-bulk-XNormalTransistorNmos12-sourcePmos",
+   "fault_category": "connectivity",
+   "generation_method": "rail",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 133.3,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.5314715000000001,
+    "duration_ms": 132349,
+    "tokens_in": 20456,
+    "tokens_out": 12731,
+    "tokens_total": 33187,
+    "tokens_cache_read": 17333,
+    "result": "Candidate 1 accepted, with the single-line repair as the latest (and therefore final) pair.\n\n**The fix:** `XNormalTransistorNmos12` bulk changed from `sourcePmos` \u2192 `sourceNmos`.\n\n```\nXNormalTransistorNmos12 VoltageBiasXXnXX1Yinner outSourceVoltageBiasXXnXX1 sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt ...\n```\n\n`params.cir` was resubmitted byte-identical \u2014 I found no sizing fault.\n\n**Why this",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 133.27,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "771d98d0788eae9af93f79453820886c47ae14408c15835746b64f08d9873ad0",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos12",
+      "bulk terminal / node sourcePmos",
+      "VoltageBiasXXnXX1Yinner"
+     ],
+     "category": "connectivity",
+     "explanation": "XNormalTransistorNmos12 is an NMOS whose bulk is wired to sourcePmos (VDD) while its source is sourceNmos (ground); every other NMOS in the netlist (Nmos1,2,3,4,7,8,9,10,11) ties its bulk to its own source node, so Nmos12 is the lone outlier. With Vbs = +VDD its body-source and body-drain junctions are forward-biased, injecting large junction current into VoltageBiasXXnXX1Yinner and collapsing Vth through the body effect. Nmos12 is the replica leg that, together with diode Nmos2 under PMOS16, generates outInputVoltageBiasXXnXX1 - the gate bias of the stage-2 cascode Nmos7 above diode Nmos3. The corrupted replica no longer tracks the Nmos7/Nmos3 stack, so the second-stage cascode current sink is mis-biased: its output resistance at node out drops (gain_dB falls), the available output headroom shrinks (swing_V falls), and the stage-2 pole/output-stage gm shifts, degrading ugf_Hz and pm_deg. The circuit still converges, matching the 'simulates but fails spec' symptom. Device sizing is self-consistent and shows no injected parameter fault: matched pairs Nmos8/Nmos9, Nmos10/Nmos11, Pmos17/Pmos18 and Pmos6/Pmos15 are identical, all ibias-mirror PMOS (5,13,16,19) share L=2.77, cascode gate-bias Nmos1 shares L=1.66 with Nmos8/9, Nmos4 shares L=0.43 with Nmos10/11, and the replica ratio is consistent (Nmos12/Nmos2 w=334.6 vs Nmos3/Nmos7 w=734.38, 2.195x in both legs).",
+     "intended_edit": "In dut.spice, change the fourth (bulk) terminal of XNormalTransistorNmos12 from sourcePmos to sourceNmos, so it reads 'XNormalTransistorNmos12 VoltageBiasXXnXX1Yinner outSourceVoltageBiasXXnXX1 sourceNmos sourceNmos sky130_fd_pr__nfet_01v8_lvt ...'. No other connectivity, device or parameter is changed; params.cir is resubmitted unmodified."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000161398,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000340066,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000161398,
+     "idd_abs_A": 0.000340066,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071213
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600814
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717005
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.4171547909146592
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "wr-gate-XNormalTransistorNmos8-FirstStageYs",
+   "fault_category": "connectivity",
+   "generation_method": "gate",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 173.9,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.6401745000000001,
+    "duration_ms": 172923,
+    "tokens_in": 23631,
+    "tokens_out": 15809,
+    "tokens_total": 39440,
+    "tokens_cache_read": 17339,
+    "result": "Candidate accepted (ID 1). \n\n**Diagnosis:** connectivity fault \u2014 `XNormalTransistorNmos8`'s gate was tied to the signal node `FirstStageYsourceGCC1` instead of the cascode bias net `inputVoltageBiasXXnXX2`.\n\n**Fix (one line in `dut.spice`, `params.cir` untouched):**\n\n```\n-XNormalTransistorNmos8 outFirstStage FirstStageYsourceGCC1   FirstStageYsourceGCC2 ...\n+XNormalTransistorNmos8 outFirstStage in",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 173.93,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "771d98d0788eae9af93f79453820886c47ae14408c15835746b64f08d9873ad0",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos8",
+      "FirstStageYsourceGCC1",
+      "inputVoltageBiasXXnXX2"
+     ],
+     "category": "connectivity",
+     "explanation": "The first stage is a cascoded current-mirror OTA: PMOS17/18 drive FirstStageYsourceGCC1/2, each loaded by a fixed NMOS sink (NMOS10/11 gated from outSourceVoltageBiasXXnXX2) with a matched NMOS cascode above it (NMOS9 -> FirstStageYout1, NMOS8 -> outFirstStage), and PMOS6/PMOS15 mirror the GCC1-side current so both signal currents sum at outFirstStage. The dedicated cascode bias chain PMOS13 -> DiodeNmos1 -> DiodeNmos4 generates inputVoltageBiasXXnXX2, but it only reaches NMOS9's gate. NMOS8 -- an identical device (w=7.42, l=1.66) and the symmetric counterpart of NMOS9 -- has its gate tied instead to the signal node FirstStageYsourceGCC1. Since GCC1 and GCC2 sit at nearly the same DC potential, Vgs8 ~ 0, so NMOS8 is driven deep into subthreshold: the in2-side signal path into outFirstStage collapses, the cascode's output-impedance boost at that node is lost, and outFirstStage is dragged toward sourcePmos by PMOS15, starving the PMOS14 second stage. That explains the simultaneous loss of open-loop gain and UGF and the degraded DC output swing, while the circuit still converges.",
+     "intended_edit": "Reconnect the gate of XNormalTransistorNmos8 from FirstStageYsourceGCC1 to the cascode bias node inputVoltageBiasXXnXX2, restoring symmetry with XNormalTransistorNmos9. No other connectivity changes; params.cir is left exactly as given."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000161398,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000340066,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000161398,
+     "idd_abs_A": 0.000340066,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071213
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600814
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717005
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.4171547909146592
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "sb1-subtle-1",
+   "fault_category": "parameter",
+   "generation_method": "subtle_single",
+   "difficulty": "hard",
+   "subtlety": "subtle",
+   "subtlety_grade": "invisible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "subtle/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "electrical_failure",
+   "agent_status": "agent_timeout",
+   "agent_outcome": "agent_timeout",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 1,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 900.2,
+    "exit_code": null,
+    "timed_out": true,
+    "timeout_s": 900,
+    "turns": null,
+    "cost_usd": null,
+    "tokens_total": null,
+    "over_token_budget": null,
+    "result": "TIMEOUT after 900s"
+   },
+   "wall_seconds": 900.22,
+   "edits": 2,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 2,
+   "candidate_sha256": "55c43fb974588e76b2f9420543558bfcb55077d7b9d83d5051a2763cd7463917",
+   "sim_calls": 3,
+   "budget_max": 5,
+   "diagnoses": 2,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Capacitor2",
+      "param_cCapacitor2"
+     ],
+     "category": "parameter",
+     "explanation": "Measured nominal: gain 89.7 dB (pass), swing 1.507 V (pass), PM 76.5 deg (far above the 56 deg the original was verified at), but UGF 4.21 MHz vs required 14.75 MHz. Bias point, gain and swing are intact, so this is not a connectivity/bias fault. UGF = gm_in/(2*pi*Cc) and gm_in is fixed by the Pmos19 tail; the tail cannot be ~6x larger because Nmos10/11 (mirroring Pmos13/Nmos4) would no longer sink the folded-cascode current and the first stage would collapse, which it clearly has not. The only remaining term is the Miller capacitor: an oversized Cc simultaneously divides UGF and inflates phase margin, exactly the observed signature (over-compensation). param_cCapacitor2=1.8e-12 is also the lone round-numbered value in an otherwise optimizer-generated (2-decimal) parameter set.",
+     "intended_edit": "Reduce param_cCapacitor2 from 1.8e-12 to 0.3e-12 (factor 6), restoring UGF to ~25 MHz while trading back the excess phase margin. No connectivity changes."
+    },
+    {
+     "suspected": [
+      "XNormalTransistorPmos13",
+      "param_wNormalTransistorPmos13",
+      "FirstStageYsourceGCC1",
+      "FirstStageYsourceGCC2"
+     ],
+     "category": "parameter",
+     "explanation": "Symptom: gain 89.7 dB and swing 1.51 V healthy, but UGF 4.21 MHz (5.6x low) with PM inflated to 76.5 deg. A Cc sweep (1.8p -> 0.3p) gave UGF 21.4 MHz at only 47.8 deg PM, proving a ~25 MHz parasitic pole in the signal path and ruling out over-compensation: no Cc reproduces the original's verified 23.6 MHz UGF at 56 deg PM. Cause: the folded-cascode current budget is starved. All mirror devices share L with their reference, so W ratios set currents: tail Pmos19 = 406.24/20.71 = 19.62*Iref (9.81*Iref per input leg), while the sinks Nmos10/11 = (203.46/91.02)*(88.77/20.71) = 9.58*Iref. The cascode branch current I_casc = 9.58 - 9.81 is essentially zero/negative, so Nmos8/Nmos9 sit in deep subthreshold. Their tiny gm makes 1/gm8 at nodes FirstStageYsourceGCC1/2 comparable to the node impedance, so the input pair's signal current bleeds off instead of reaching outFirstStage: effective first-stage Gm drops ~5.6x (UGF collapses, PM rises) while DC gain stays high because starved devices have huge r_o. Pmos13 sets that sink current through Nmos4 -> Nmos10/11 and is the single width that is too small.",
+     "intended_edit": "Restore param_cCapacitor2 to the original 1.8e-12 and set param_wNormalTransistorPmos13 from 88.77 to 177.54 (x2). This doubles the Nmos10/11 sink current to ~19.2*Iref, giving I_casc ~ I_tail/2 (the textbook folded-cascode split), un-starving Nmos8/9 and restoring full first-stage Gm. It also lifts inputVoltageBiasXXnXX2 slightly, which helps drive the narrow cascodes. No connectivity changes."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [
+     "gain_dB"
+    ],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [
+     "gain_dB"
+    ],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": [
+     "gain_dB"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [
+       "gain_dB"
+      ],
+      "1.8_-40": [],
+      "1.8_125": [
+       "gain_dB"
+      ],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": [
+       "gain_dB"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000663924,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00042455,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 42787600.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000663924,
+     "idd_abs_A": 0.00042455,
+     "slew_min_Vs": 42787600.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.295197402885384,
+      "relrange": 0.25247524300200674
+     },
+     "ugf_Hz": {
+      "ratio": 2.7545152722707535,
+      "relrange": 0.8950658680812413
+     },
+     "pm_deg": {
+      "ratio": 1.1092059241694505,
+      "relrange": 0.10512881704457877
+     },
+     "swing_V": {
+      "ratio": 1.6397165780765466,
+      "relrange": 0.48159789004710774
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "sb2-subtle-1",
+   "fault_category": "parameter",
+   "generation_method": "subtle_single",
+   "difficulty": "hard",
+   "subtlety": "subtle",
+   "subtlety_grade": "invisible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "subtle/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "electrical_failure",
+   "agent_status": "agent_timeout",
+   "agent_outcome": "agent_timeout",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 900.2,
+    "exit_code": null,
+    "timed_out": true,
+    "timeout_s": 900,
+    "turns": null,
+    "cost_usd": null,
+    "tokens_total": null,
+    "over_token_budget": null,
+    "result": "TIMEOUT after 900s"
+   },
+   "wall_seconds": 900.22,
+   "edits": 0,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "initial_fallback",
+   "candidate_id": 0,
+   "candidate_sha256": "0577083fc486e7fdbf2460be14b93c15338629a7c17bd0a03ebfa50b53a63fc5",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 0,
+   "diagnosis_records": [],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [
+     "ugf_Hz"
+    ],
+    "1.62_125": [
+     "ugf_Hz"
+    ],
+    "1.8_-40": [
+     "ugf_Hz"
+    ],
+    "1.8_27": [
+     "ugf_Hz"
+    ],
+    "1.8_125": [
+     "ugf_Hz"
+    ],
+    "1.98_-40": [
+     "ugf_Hz"
+    ],
+    "1.98_27": [
+     "ugf_Hz"
+    ],
+    "1.98_125": [
+     "ugf_Hz"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [
+       "ugf_Hz"
+      ],
+      "1.62_125": [
+       "ugf_Hz"
+      ],
+      "1.8_-40": [
+       "ugf_Hz"
+      ],
+      "1.8_125": [
+       "ugf_Hz"
+      ],
+      "1.98_-40": [
+       "ugf_Hz"
+      ],
+      "1.98_27": [
+       "ugf_Hz"
+      ],
+      "1.98_125": [
+       "ugf_Hz"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000261649,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000375301,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": null,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000261649,
+     "idd_abs_A": 0.000375301
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.027183517900524,
+      "relrange": 0.026773384802099506
+     },
+     "ugf_Hz": {
+      "ratio": 6.750176651327857,
+      "relrange": 2.273640841950116
+     },
+     "pm_deg": {
+      "ratio": 1.2406636610444475,
+      "relrange": 0.2048837843672489
+     },
+     "swing_V": {
+      "ratio": 1.3847593351331053,
+      "relrange": 0.32156663660962914
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "sb3-subtle-1",
+   "fault_category": "parameter",
+   "generation_method": "subtle_single",
+   "difficulty": "hard",
+   "subtlety": "subtle",
+   "subtlety_grade": "invisible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "subtle/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "electrical_failure",
+   "agent_status": "agent_timeout",
+   "agent_outcome": "agent_timeout",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 900.2,
+    "exit_code": null,
+    "timed_out": true,
+    "timeout_s": 900,
+    "turns": null,
+    "cost_usd": null,
+    "tokens_total": null,
+    "over_token_budget": null,
+    "result": "TIMEOUT after 900s"
+   },
+   "wall_seconds": 900.18,
+   "edits": 2,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 2,
+   "candidate_sha256": "0ba7b4bc182387507733cf75d41107681e338ac4fbbdb5173c18f76aa958bdec",
+   "sim_calls": 3,
+   "budget_max": 5,
+   "diagnoses": 2,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Capacitor2",
+      "param_cCapacitor2"
+     ],
+     "category": "parameter",
+     "explanation": "Starting pair measures gain 89.81 dB (pass), swing 1.499 V (pass), PM 75.2 deg (pass, unusually high) but UGF only 5.246 MHz vs the 14.75 MHz limit. A deficit confined to UGF with simultaneously elevated DC gain and phase margin is the signature of an oversized Miller compensation capacitor, not a bias/connectivity error: UGF = gm1/(2*pi*Cc) scales as 1/Cc while DC gain is independent of Cc and extra pole splitting raises PM. All device sizing is self-consistent (matched pairs M8/M9, M10/M11, M17/M18, M6/M15; shared channel lengths across each bias chain), so no sizing or wiring anomaly exists elsewhere. Scaling: 5.2455 MHz * (1.8 pF / 0.4 pF) = 23.6048 MHz, matching the spec's verified 23604683 Hz to ~5 ppm, which pins the intended value of the compensation cap at 0.4 pF; the fault inflated it 4.5x to 1.8 pF.",
+     "intended_edit": "In params.cir set param_cCapacitor2 from 1.8e-12 back to 0.4e-12; dut.spice left unchanged."
+    },
+    {
+     "suspected": [
+      "XDiodeTransistorPmos5",
+      "param_wDiodeTransistorPmos5",
+      "ibias"
+     ],
+     "category": "parameter",
+     "explanation": "Symptom: only ugf fails (5.2455 MHz vs 14.75 MHz limit), while gain (89.81 dB), phase margin (75.23 deg) and swing (1.499 V) are all FAR ABOVE the golden worst-case basis values (81.1 dB, 56.0 deg, 0.964 V). A fault that only slowed the amplifier down while simultaneously improving gain, PM and headroom is the fingerprint of a global bias-current deficit, not of a compensation or connectivity error: with the input pair and output devices in weak/moderate inversion, scaling every branch current by k scales gm1 (hence ugf = gm1/2.pi.Cc), p2 = gm2/CL and the RHP zero gm2/Cc all by k, leaving the loop shape (PM) and gm.ro (gain) essentially unchanged, and widening the output headroom. Indeed 5.2455 MHz x 4.5 = 23.6048 MHz reproduces the spec's verified 23604683 Hz to 5 ppm. Candidate 1 (shrinking the Miller cap to 0.4 pF) confirmed the alternative is wrong: it reached only 20.68 MHz with PM collapsing to 52.49 deg, i.e. a nominal PM below the golden WORST-CASE PM of 55.98 deg and a nominal ugf below the golden worst-case ugf, which the true circuit cannot be. Cause: the reference diode M5 (XDiodeTransistorPmos5) sets every mirror ratio, I_x = I_ref*(W_x/L_x)/(W5/L5), and M5/M13/M16/M19 all share L = 2.77. Its width was inflated ~4.5x to 20.71 um, dividing the tail current (M19), the folded-cascode sources (M13->M1/M4->M10/M11) and the output-stage branch (M16->M2/M12->M3/M7) all by the same factor. It is the only single parameter whose change scales all branch currents together; the per-branch W ratios in the netlist are mutually consistent and the Miller cap is untouched.",
+     "intended_edit": "In params.cir restore param_wDiodeTransistorPmos5 from 20.71 to 4.602 (= 20.71/4.5), raising every mirrored branch current ~4.5x so ugf scales from 5.25 MHz to ~23.6 MHz; param_cCapacitor2 is returned to its original 1.8e-12 and dut.spice is unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "gain_dB",
+     "swing_V"
+    ],
+    "1.62_27": [
+     "gain_dB",
+     "swing_V"
+    ],
+    "1.62_125": [
+     "gain_dB",
+     "swing_V"
+    ],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "gain_dB",
+       "swing_V"
+      ],
+      "1.62_27": [
+       "gain_dB",
+       "swing_V"
+      ],
+      "1.62_125": [
+       "gain_dB",
+       "swing_V"
+      ],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000356396,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00120007,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 7091960.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000356396,
+     "idd_abs_A": 0.00120007,
+     "slew_min_Vs": 7091960.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.5629554208121839,
+      "relrange": 0.4238064346005425
+     },
+     "ugf_Hz": {
+      "ratio": 5.238115217256428,
+      "relrange": 1.4458835672312953
+     },
+     "pm_deg": {
+      "ratio": 1.27057465423431,
+      "relrange": 0.24419528857404918
+     },
+     "swing_V": {
+      "ratio": 3.4270135688696124,
+      "relrange": 1.0553023104512926
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "sb11-subtle-2",
+   "fault_category": "combined",
+   "generation_method": "subtle_chain",
+   "difficulty": "hard",
+   "subtlety": "subtle",
+   "subtlety_grade": "invisible",
+   "n_faults": 2,
+   "composition": "same_type",
+   "cell": "subtle/2/same_type",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "electrical_failure",
+   "agent_status": "agent_timeout",
+   "agent_outcome": "agent_timeout",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 900.1,
+    "exit_code": null,
+    "timed_out": true,
+    "timeout_s": 900,
+    "turns": null,
+    "cost_usd": null,
+    "tokens_total": null,
+    "over_token_budget": null,
+    "result": "TIMEOUT after 900s"
+   },
+   "wall_seconds": 900.14,
+   "edits": 2,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 2,
+   "candidate_sha256": "0271e3639fdb5a718f530cb3e0d6e74a6a8c44e9dabf7d3490fb7466ac8f91c3",
+   "sim_calls": 3,
+   "budget_max": 5,
+   "diagnoses": 2,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XDiodeTransistorNmos1",
+      "param_wDiodeTransistorNmos1",
+      "inputVoltageBiasXXnXX2"
+     ],
+     "category": "parameter",
+     "explanation": "Nominal measurement shows gain 72.05 dB (9-10 dB below the healthy ~82 dB) while UGF stays high at 35.6 MHz and swing/PM are only marginally degraded -> the input-stage gm and all bias currents are intact, so the loss is purely first-stage output resistance, not a current-scaling fault. The folded-cascode NMOS bias stack (Nmos1 over diode Nmos4) is designed as a scaled replica of the main branch (Nmos8/9 cascode over Nmos10/11 sink): Nmos4/Nmos10 = 91.02/203.46 = 0.4474 at matched L=0.43, and the analogous block for the output stage uses a uniform 0.4556 scale (Nmos2/Nmos7 = Nmos12/Nmos3 = 334.6/734.38) at matched L. Nmos1 has the correct replica L (1.66, same as Nmos8/9) but W=681.35, a ratio of 91.8x instead of 0.4474x. Nmos8 and Nmos9 are still a matched pair at 7.42, so they cannot be the single injected edit; Nmos1's width is. With W1 = 681.35 the diode's Vgs collapses, so the cascode gate bias inputVoltageBiasXXnXX2 = Vgs1 + Vgs4 is far too low, node FirstStageYsourceGCC1/2 is pulled below the saturation voltage of the tail sinks Nmos10/11, their ro collapses into triode, and the first-stage load resistance (and hence DC gain) drops ~3x, with small secondary hits to PM and swing.",
+     "intended_edit": "Restore the replica scaling of the cascode bias diode: set param_wDiodeTransistorNmos1 from 681.35 to 3.32 (= 7.42 x 91.02/203.46), leaving L=1.66 and every other device and all connectivity unchanged."
+    },
+    {
+     "suspected": [
+      "XDiodeTransistorPmos5",
+      "param_lDiodeTransistorPmos5",
+      "ibias"
+     ],
+     "category": "parameter",
+     "explanation": "Symptom: gain 72.05 dB (9+ dB below healthy), UGF high at 35.6 MHz, PM 55.82 and swing 0.949 both just below the documented healthy worst case. Higher gm with lower ro and squeezed headroom across the whole amplifier is the signature of a global bias-current increase, not a local device change. Every current-mirror group in this netlist shares its channel length between the diode and the mirrored devices (Pmos6/Pmos15 both 7.87, Nmos4/Nmos10/Nmos11 all 0.43, Nmos1/Nmos8/Nmos9 all 1.66, Nmos2/Nmos7 both 0.18, Nmos12/Nmos3 both 0.15). The ibias reference diode Pmos5 violates this: L=4.16 while all three of its mirror outputs Pmos13/Pmos16/Pmos19 use L=2.77. A longer reference diode has a smaller W/L, so for the externally forced ibias it develops a larger |Vsg|, and every L=2.77 mirror output (tail Pmos19, bias branches Pmos13/Pmos16) over-conducts by roughly the L ratio. That raises gm (UGF up), drops ro (gain down ~9 dB) and eats headroom (PM and swing slightly down). Candidate 1 confirmed the fault is not the cascode-bias diode width: narrowing Nmos1 to the replica value 3.32 raised the cascode gate bias and, with the inflated branch currents, drove Nmos8/Nmos9 into triode, collapsing gain to 55.2 dB. So W1=681.35 is the healthy value and the single injected edit is Pmos5's length.",
+     "intended_edit": "Restore param_wDiodeTransistorNmos1 to its original 681.35 and set param_lDiodeTransistorPmos5 from 4.16 to 2.77 so the ibias reference diode matches the length of its mirror outputs Pmos13/Pmos16/Pmos19. No connectivity or other sizing changes."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "swing_V"
+    ],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz"
+    ],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "swing_V"
+      ],
+      "1.8_-40": [],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz"
+      ],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00113277,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00045861,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 40470900.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.00113277,
+     "idd_abs_A": 0.00045861,
+     "slew_min_Vs": 40470900.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.3879256565453164,
+      "relrange": 0.31835260931027926
+     },
+     "ugf_Hz": {
+      "ratio": 3.474159555972228,
+      "relrange": 1.0538115958214491
+     },
+     "pm_deg": {
+      "ratio": 1.1615009022972695,
+      "relrange": 0.15240479703713847
+     },
+     "swing_V": {
+      "ratio": 1.7583324693533973,
+      "relrange": 0.5418991099932589
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "mr-diode-XNormalTransistorNmos10",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 165.1,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.5515295000000001,
+    "duration_ms": 164076,
+    "tokens_in": 20850,
+    "tokens_out": 12903,
+    "tokens_total": 33753,
+    "tokens_cache_read": 40989,
+    "result": "All four metrics pass at nominal with margin, and the values line up with the spec's stated golden-design worst cases (which are taken across supply/temperature corners):\n\n| metric | measured (1.8 V, 27 \u00b0C) | requirement | golden worst case |\n|---|---|---|---|\n| gain_dB | 86.85 | > 75.106 | 81.106 |\n| ugf_Hz | 32.40 M | > 14.75 M | 23.60 M |\n| pm_deg | 56.36 | > 50.283 | 55.983 |\n| swing_V | 1.194",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 165.1,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "771d98d0788eae9af93f79453820886c47ae14408c15835746b64f08d9873ad0",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos10",
+      "FirstStageYsourceGCC1"
+     ],
+     "category": "connectivity",
+     "explanation": "M10 and M11 are the matched bottom current sinks of the first stage (identical w=203.46/l=0.43) and must both be gate-biased from outSourceVoltageBiasXXnXX2, the diode M4 reference fed by M13. Instead M10's gate is tied to its own drain (FirstStageYsourceGCC1), making it diode-connected despite being a 'NormalTransistor' (true diodes are named DiodeTransistorNmos1-4). This clamps node GCC1 at 1/gm10, so the signal current from input device M17 is shunted to ground instead of flowing through cascode M9 into the M6 diode, and the M6->M15 mirror delivers almost no signal to the summing node outFirstStage. Result: first-stage transconductance gain collapses, so gain_dB and ugf fall short. The DC budget confirms the intended wiring: tail M19 = 19.6*Iref (9.8 per input device), M13 = 6.43*Iref through diode M4 (w=91.02), so a 203.46-wide sink draws 14.37*Iref; M9 then carries 14.37-9.8 = 4.57*Iref into M6, and M15 (1:1 with M6) supplies exactly the 4.57*Iref that M8 needs. That balance only holds when M10 is gate-driven, not diode-connected.",
+     "intended_edit": "Rewire XNormalTransistorNmos10's gate from FirstStageYsourceGCC1 to outSourceVoltageBiasXXnXX2, making it a matched current sink identical to XNormalTransistorNmos11. Drain/source/bulk and all device sizes are unchanged; params.cir is unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000161398,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000340066,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000161398,
+     "idd_abs_A": 0.000340066,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071213
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600814
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717005
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.4171547909146592
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "mr-diode-XNormalTransistorPmos13",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 235.1,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.726165,
+    "duration_ms": 234199,
+    "tokens_in": 25690,
+    "tokens_out": 17855,
+    "tokens_total": 43545,
+    "tokens_cache_read": 45860,
+    "result": "Repaired and verified. Candidate 1 is accepted and measured.\n\n**Fault:** `XNormalTransistorPmos13` had its gate tied to its own drain (`inputVoltageBiasXXnXX2`) instead of to `ibias` \u2014 a diode-connection where a mirrored current source belongs.\n\n**Fix:** one node change, no resizing:\n\n```\n-XNormalTransistorPmos13 inputVoltageBiasXXnXX2 inputVoltageBiasXXnXX2 sourcePmos sourcePmos ...\n+XNormalTrans",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 235.12,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "771d98d0788eae9af93f79453820886c47ae14408c15835746b64f08d9873ad0",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorPmos13",
+      "inputVoltageBiasXXnXX2"
+     ],
+     "category": "connectivity",
+     "explanation": "Pmos13 is the PMOS current source that feeds the self-cascode NMOS bias stack (Nmos1 diode over Nmos4 diode) which generates inputVoltageBiasXXnXX2 (cascode gate bias for Nmos8/Nmos9) and outSourceVoltageBiasXXnXX2 (gate bias for the folded-cascode sinks Nmos10/Nmos11). Its gate was shorted to its own drain (inputVoltageBiasXXnXX2), turning it into a diode-connected device instead of an ibias-mirrored current source. Two symptoms confirm this: (1) it is the only device named 'NormalTransistor' that is wired gate=drain, whereas every other current source in this netlist (Pmos16, Pmos19) takes its gate from ibias and every gate=drain device is explicitly named 'DiodeTransistor'; (2) the device width ratios only close if Pmos13 mirrors ibias: Pmos13/Pmos5 = 133.15/20.71 = 6.43*Iref into the bias stack, Nmos10/Nmos4 = 203.46/91.02 = 2.235 gives 14.4*Iref in each sink, against a half tail of (406.24/20.71)/2 = 9.81*Iref, leaving ~4.6*Iref in the cascode/mirror branch. As a self-biased diode the branch current is set only by the VDD-Vsg13-Vgs1-Vgs4 loop, so the sink current no longer tracks the tail current; the folded-cascode nodes GCC1/GCC2 are mis-biased, pushing Nmos9/Nmos8/Nmos10/Nmos11 and the Pmos6/Pmos15 load out of saturation, which collapses the first-stage output resistance and transconductance and hence gain_dB/ugf_Hz (and degrades pm_deg and swing_V through the shifted second-stage drive).",
+     "intended_edit": "Reconnect the gate of XNormalTransistorPmos13 from inputVoltageBiasXXnXX2 to ibias, so it becomes a current source mirroring the ibias reference diode Pmos5. No device sizing is changed; params.cir is resubmitted unmodified."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000161398,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000340066,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000161398,
+     "idd_abs_A": 0.000340066,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071213
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600814
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717005
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.4171547909146592
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "mr-diode-XNormalTransistorPmos19",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 247.6,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.7514795,
+    "duration_ms": 246705,
+    "tokens_in": 26290,
+    "tokens_out": 18616,
+    "tokens_total": 44906,
+    "tokens_cache_read": 46439,
+    "result": "Repair verified. One edit, one simulation call.\n\n**Fault:** `XNormalTransistorPmos19` \u2014 the input pair's PMOS tail current source had its gate shorted to its own drain, making it a self-biased diode instead of a mirror leg off `ibias`.\n\n**Fix:** gate node `FirstStageYsourceTransconductance` \u2192 `ibias`. `params.cir` unchanged.\n\n**Nominal results (1.8 V, 27 \u00b0C) vs. spec:**\n\n| metric | requirement | m",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 247.62,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "771d98d0788eae9af93f79453820886c47ae14408c15835746b64f08d9873ad0",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorPmos19",
+      "FirstStageYsourceTransconductance",
+      "ibias"
+     ],
+     "category": "connectivity",
+     "explanation": "XNormalTransistorPmos19 is the PMOS tail current source for the input pair M17/M18. Its gate is shorted to its own drain (FirstStageYsourceTransconductance), turning the tail into a diode-connected device instead of a mirrored current source. Two independent lines of evidence: (1) the netlist uses a strict naming convention where every intentionally diode-connected device is named DiodeTransistorN (M1-M6 all have gate=drain) and every NormalTransistorN has gate != drain; M19 is the only NormalTransistor violating this. (2) M19 has L=2.77, identical to the ibias mirror family M5 (ref, W=20.71), M13 (W=133.15) and M16 (W=860.81), so it is sized as a member of that mirror. With gate on ibias the W-ratios give a coherent bias partition: tail = 19.6*Iref so each input device carries 9.8*Iref, while the NMOS sinks M10/M11 carry (203.46/91.02)*(133.15/20.71) = 14.3*Iref, leaving ~4.5*Iref through cascodes M8/M9 into the M6/M15 mirror. As a diode, the tail instead self-biases to an unintended current, shifting input-pair gm and the first-stage operating point, which degrades gain_dB, ugf_Hz and phase margin. Note M8/M9 (W=7.42) look small but are an exactly matched pair, consistent with original optimizer sizing rather than injected damage; no sizing was altered.",
+     "intended_edit": "In dut.spice, change the gate node of XNormalTransistorPmos19 from FirstStageYsourceTransconductance to ibias, so the tail PMOS is driven by the ibias mirror reference. params.cir is left completely unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000161398,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000340066,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000161398,
+     "idd_abs_A": 0.000340066,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071213
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600814
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717005
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.4171547909146592
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "wr-rail-bulk-XNormalTransistorNmos12-sourcePmos",
+   "fault_category": "connectivity",
+   "generation_method": "rail",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 266.1,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.7624695,
+    "duration_ms": 265104,
+    "tokens_in": 26663,
+    "tokens_out": 18528,
+    "tokens_total": 45191,
+    "tokens_cache_read": 65379,
+    "result": "Repaired and verified. Candidate 1 is accepted and is the final pair.\n\n**Fault:** `XNormalTransistorNmos12` had its bulk tied to `sourcePmos` (VDD) instead of its own source `sourceNmos` \u2014 a single mis-wired terminal, and the only NMOS in the design violating the bulk-to-source convention. The forward-biased body junction of that 334.6 \u00b5m device corrupted the output-stage bias chain.\n\n**Fix:** one",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 266.07,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "771d98d0788eae9af93f79453820886c47ae14408c15835746b64f08d9873ad0",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos12",
+      "sourcePmos"
+     ],
+     "category": "connectivity",
+     "explanation": "Starting pair measures gain 65.2 dB (spec >75.1) and swing 0.763 V while UGF (27.5 MHz) and PM (63.2 deg) are healthy -> input-stage gm and Cc are intact, so the loss is DC bias / output resistance, not frequency compensation. Every NMOS in the netlist ties its bulk to its own source except XNormalTransistorNmos12, whose 4th terminal is tied to sourcePmos (VDD). With a 334.6 um wide device, that forward-biases the body-source/body-drain junctions, injecting current into VoltageBiasXXnXX1Yinner. That pushes outInputVoltageBiasXXnXX1 high, over-biases the output sink NMOS7/NMOS3, and forces outFirstStage low so the first-stage mirror PMOS15 (and the output devices) leave saturation -> ~16 dB gain loss and reduced output swing with unchanged UGF. Device sizing is internally self-consistent (all mirror partners share L, all matched pairs identical), so the fault is connectivity, not a parameter.",
+     "intended_edit": "Reconnect the bulk of XNormalTransistorNmos12 from sourcePmos to sourceNmos, matching its own source and the bulk convention of every other NMOS. No parameter changes."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000161398,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000340066,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000161398,
+     "idd_abs_A": 0.000340066,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071213
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600814
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717005
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.4171547909146592
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "wr-gate-XNormalTransistorNmos8-FirstStageYs",
+   "fault_category": "connectivity",
+   "generation_method": "gate",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 244.6,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.6666885,
+    "duration_ms": 243742,
+    "tokens_in": 23780,
+    "tokens_out": 16006,
+    "tokens_total": 39786,
+    "tokens_cache_read": 57577,
+    "result": "Fixed and verified. Candidate 1 is accepted and is the latest (final) pair.\n\n## Diagnosis\n\n**Fault:** `XNormalTransistorNmos8` gate was wired to `FirstStageYsourceGCC1` instead of the cascode bias node `inputVoltageBiasXXnXX2`.\n\n**Reasoning:** Nmos8/Nmos9 are the matched first-stage cascode pair \u2014 identical sizing (w=7.42, l=1.66), sources on the two folded nodes `FirstStageYsourceGCC2`/`GCC1`. Nm",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 244.62,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "771d98d0788eae9af93f79453820886c47ae14408c15835746b64f08d9873ad0",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos8",
+      "FirstStageYsourceGCC1",
+      "inputVoltageBiasXXnXX2"
+     ],
+     "category": "connectivity",
+     "explanation": "Nmos8 and Nmos9 are the matched cascode pair of the first stage (identical w=7.42/l=1.66, sources on FirstStageYsourceGCC2 and GCC1 respectively), so their gates must share the cascode bias node inputVoltageBiasXXnXX2 generated by the Nmos1/Nmos4/Pmos13 diode chain. Nmos8's gate was instead wired to FirstStageYsourceGCC1, the source node of its twin. That makes Nmos8's gate-source bias V(GCC1)-V(GCC2) instead of Vbias-V(GCC2), dragging GCC2 roughly one V_GS below GCC1 and pushing the tail sink Nmos11 out of saturation toward triode. The low ro of a triode Nmos11 shunts the in2-branch signal current to ground, so only the in1 branch (through Nmos9 and the Pmos6/Pmos15 mirror) reaches outFirstStage. Measured symptoms match exactly: effective input transconductance halved -> ugf 11.65 MHz instead of ~23 MHz (fails >14.75 MHz) and gain 6 dB low at 89.2 dB, while phase margin (58 deg) and swing are essentially untouched because the pole/zero structure and output stage are unaffected.",
+     "intended_edit": "Reconnect the gate of XNormalTransistorNmos8 from FirstStageYsourceGCC1 to inputVoltageBiasXXnXX2, matching its twin XNormalTransistorNmos9. No parameter changes."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000161398,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000340066,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000161398,
+     "idd_abs_A": 0.000340066,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071213
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600814
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717005
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.4171547909146592
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "sb1-subtle-1",
+   "fault_category": "parameter",
+   "generation_method": "subtle_single",
+   "difficulty": "hard",
+   "subtlety": "subtle",
+   "subtlety_grade": "invisible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "subtle/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "agent_timeout",
+   "agent_outcome": "agent_timeout",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 900.1,
+    "exit_code": null,
+    "timed_out": true,
+    "timeout_s": 900,
+    "turns": null,
+    "cost_usd": null,
+    "tokens_total": null,
+    "over_token_budget": null,
+    "result": "TIMEOUT after 900s"
+   },
+   "wall_seconds": 900.13,
+   "edits": 2,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 2,
+   "candidate_sha256": "cd11dc42f420b06976b4d37a84a3ddfb50c988e4f4da2f7c0279648d1b40a50e",
+   "sim_calls": 3,
+   "budget_max": 5,
+   "diagnoses": 2,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorPmos13",
+      "param_wNormalTransistorPmos13",
+      "FirstStageYout1"
+     ],
+     "category": "parameter",
+     "explanation": "UGF is 3.5x low (4.21 MHz) while gain (89.7 dB) and PM (76.5 deg) are ABOVE the design basis (81 dB / 56 deg) - the signature of a starved folded-cascode branch, not of over-compensation. Mirror-ratio audit: tail Pmos19 = 19.62*Iref so each input device carries 9.81*Iref, while the folding sinks Nmos10/11 mirror Nmos4 by 203.46/91.02 = 2.235 from the VoltageBias2 branch Pmos13 = 4.286*Iref, giving only 9.58*Iref. The sinks cannot absorb the tail current, so the fold current I(Pmos6) = I(Nmos10) - I(Pmos17) collapses to ~0: gm9/gm8 become negligible, the input signal current is lost into ro10 instead of entering the cascode (effective first-stage Gm, hence UGF, down ~5.6x), while ro15 ~ 1/I_fold blows up (inflated gain) and the Pmos6 mirror pole falls to ~17 MHz (inflated PM). Pmos13's W was reduced, starving the VoltageBias2 branch.",
+     "intended_edit": "Increase param_wNormalTransistorPmos13 from 88.77 to 133.16 (x1.5), raising the VoltageBias2 branch current so I(Nmos10/11) = 2.235*6.43*Iref = 14.4*Iref > 9.81*Iref and the folded branch carries ~4.6*Iref. This also lifts inputVoltageBias2/outSourceVoltageBias2 so the cascodes Nmos8/9 have the gate drive for the restored fold current. No connectivity changes."
+    },
+    {
+     "suspected": [
+      "XNormalTransistorPmos13",
+      "param_wNormalTransistorPmos13"
+     ],
+     "category": "parameter",
+     "explanation": "Confirmed by measurement: Pmos13's W is too small, starving the VoltageBias2 branch. Mirror audit vs the Pmos5 reference: tail Pmos19 = 19.62*Iref (9.81*Iref per input device) while the folding sinks Nmos10/11 mirror Nmos4 by 203.46/91.02 = 2.235 from Pmos13 = 4.286*Iref, yielding only 9.58*Iref - less than the tail delivers, so the folded branch Pmos6/Nmos9/Nmos8/Pmos15 collapses and Nmos10/11 are driven into triode. The shunting triode ro10/ro11 steals the input signal current from the cascode, so the effective first-stage Gm and hence UGF fall 7.7x (4.21 MHz), while the starved branch inflates ro15 (gain 89.7 dB) and pushes the nondominant poles down relative to UGF (PM 76.5 deg) - exactly the measured symptom set. Scaling Pmos13 by 1.5 restored all four metrics (gain 86.8 dB, UGF 32.4 MHz, PM 56.4 deg, swing 1.19 V), but at 1.5x the fold current is larger than the original design intent: nominal PM lands at 56.4 deg, equal to the design basis WORST case, leaving no corner headroom, while UGF carries 2.2x more margin than required.",
+     "intended_edit": "Set param_wNormalTransistorPmos13 = 115.4 (1.3x the faulted 88.77) instead of 133.16. This keeps the folding sinks at 2.235*5.57 = 12.45*Iref, a robust 27% overhead above the 9.81*Iref delivered by the tail (the overhead is a ratio of like-type mirror devices, so it tracks across supply and temperature), while reducing the fold current trades surplus UGF back for phase margin. No connectivity changes; all other parameters remain at their original values."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 2.83993e-05,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000302644,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 17853800.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 2.83993e-05,
+     "idd_abs_A": 0.000302644,
+     "slew_min_Vs": 17853800.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0503903722708845,
+      "relrange": 0.04913858933960789
+     },
+     "ugf_Hz": {
+      "ratio": 1.613523663046111,
+      "relrange": 0.4703716718649155
+     },
+     "pm_deg": {
+      "ratio": 1.0250582513583224,
+      "relrange": 0.024721946922349556
+     },
+     "swing_V": {
+      "ratio": 1.5186676928447909,
+      "relrange": 0.41335005128731356
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "sb2-subtle-1",
+   "fault_category": "parameter",
+   "generation_method": "subtle_single",
+   "difficulty": "hard",
+   "subtlety": "subtle",
+   "subtlety_grade": "invisible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "subtle/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "electrical_failure",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 860.2,
+    "timed_out": false,
+    "over_token_budget": true,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 7,
+    "cost_usd": 2.4133739999999992,
+    "duration_ms": 859342,
+    "tokens_in": 69792,
+    "tokens_out": 63983,
+    "tokens_total": 133775,
+    "tokens_cache_read": 231898,
+    "result": "Candidate 2 is the one I'll leave as final. Measured at nominal:\n\n| metric | value | target | margin |\n|---|---|---|---|\n| gain_dB | 89.95 | > 75.106 | +19.8% |\n| ugf_Hz | 21.52 M | > 14.75 M | +45.9% |\n| pm_deg | 57.53 | > 50.283 | +7.2\u00b0 |\n| swing_V | 1.493 | > 0.734 | +103.3% |\n\n**Diagnosis \u2014 parameter fault on the Miller capacitor.** `param_cCapacitor2` was inflated from ~4.5e-13 to 1.8e-12 (4\u00d7",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 860.25,
+   "edits": 2,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 2,
+   "candidate_sha256": "2521a781f1082d3be71a071a69271e33da871907f7d168ac17bbba4a9af089ac",
+   "sim_calls": 3,
+   "budget_max": 5,
+   "diagnoses": 2,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Capacitor2",
+      "param_cCapacitor2"
+     ],
+     "category": "parameter",
+     "explanation": "Baseline nominal: gain 89.95 dB (pass), swing 1.49 V (pass), pm 75.46 deg (pass, abnormally high), ugf 6.33 MHz (fail, 2.3x below the 14.75 MHz limit). A deficit confined to bandwidth while DC gain, swing and bias-dependent metrics are healthy rules out a connectivity/bias fault in the gain path: the folded-cascode first stage and the cascoded output sink must be operating correctly to produce 90 dB. In a Miller-compensated two-stage amp UGF = gm_in/(2*pi*Cc), so an oversized Cc lowers UGF in direct proportion while leaving DC gain and output swing untouched and leaving the amplifier over-damped, which is exactly the observed signature (PM 75 deg versus the ~56 deg the design is documented to target). param_cCapacitor2=1.8e-12 is also the only round, non-optimizer-looking number in an otherwise finely-tuned parameter set (1.66, 681.35, 7.87, ...), marking it as the injected edit. Cc was inflated roughly 4-5x from its design value.",
+     "intended_edit": "Restore the Miller compensation capacitor: set param_cCapacitor2 from 1.8e-12 back to 4.0e-13 (about 4.5x smaller), raising UGF by the same factor to roughly 28 MHz nominal while keeping the RHP zero gm2/(2*pi*Cc) scaled with it so phase margin stays above the 50.3 deg limit. No connectivity or device-sizing change; dut.spice is unchanged."
+    },
+    {
+     "suspected": [
+      "Capacitor2",
+      "param_cCapacitor2"
+     ],
+     "category": "parameter",
+     "explanation": "Symptom (candidate 0, nominal): ugf 6.33 MHz FAIL (2.3x under the 14.75 MHz limit) while gain 89.95 dB, pm 75.46 deg and swing 1.49 V all pass, with pm abnormally HIGH versus the ~56 deg this design is documented to target. Low bandwidth combined with excess phase margin is the unique signature of an over-sized Miller capacitor: in a two-stage Miller-compensated amp UGF = gm_in/(2*pi*Cc), so inflating Cc scales UGF down inversely and leaves the loop over-damped, while DC gain, bias point and output swing are untouched (confirmed: gain and swing are bit-identical between Cc=1.8pF and Cc=0.4pF). A connectivity or bias fault in the gain path is excluded because 90 dB of DC gain means the folded-cascode first stage, its mirror load and the cascoded output sink are all biased and operating correctly. param_cCapacitor2=1.8e-12 is also the only round, hand-set-looking number among otherwise optimizer-generated values (1.66, 681.35, 7.87, 0.43, ...), identifying it as the injected edit. Two-point characterisation confirms the model and sizes the repair: Cc=1.8pF -> ugf 6.33 MHz/pm 75.46 deg, Cc=0.40pF -> ugf 25.10 MHz/pm 52.10 deg. UGF tracks 1/Cc as predicted, and the 23.4 deg of phase given up while the RHP zero gm2/(2*pi*Cc) moved out proportionally exposes a Cc-independent non-dominant (output) pole at about 39 MHz, which sets the UGF/phase-margin trade. Cc=0.40pF restores bandwidth but leaves only 1.8 deg of pm margin, too thin for the 1.62-1.98 V / -40 to 125 C corner set; Cc near 1.8pF/4 is the balance point.",
+     "intended_edit": "Restore the Miller compensation capacitor to its design value: param_cCapacitor2 from 1.8e-12 to 4.8e-13 (3.75x smaller). Predicted nominal ugf ~21 MHz (1.45x the limit) and pm ~55 deg (4.6 deg of margin), which balances the two risks across corners: all transconductances scale together with temperature so UGF/pole ratios - and hence pm - are nearly corner-invariant, while UGF itself derates about 25% at 125 C, leaving wc ugf ~16 MHz above the 14.75 MHz limit. dut.spice is unchanged - connectivity and device sizing are correct as given."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "pm_deg"
+    ],
+    "1.62_27": [],
+    "1.62_125": [
+     "ugf_Hz"
+    ],
+    "1.8_-40": [
+     "pm_deg"
+    ],
+    "1.8_27": [],
+    "1.8_125": [
+     "ugf_Hz"
+    ],
+    "1.98_-40": [
+     "pm_deg"
+    ],
+    "1.98_27": [],
+    "1.98_125": [
+     "ugf_Hz"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "pm_deg"
+      ],
+      "1.62_27": [],
+      "1.62_125": [
+       "ugf_Hz"
+      ],
+      "1.8_-40": [
+       "pm_deg"
+      ],
+      "1.8_125": [
+       "ugf_Hz"
+      ],
+      "1.98_-40": [
+       "pm_deg"
+      ],
+      "1.98_27": [],
+      "1.98_125": [
+       "ugf_Hz"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000261649,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000375301,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": null,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000261649,
+     "idd_abs_A": 0.000375301
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0271829890307356,
+      "relrange": 0.026772871973629184
+     },
+     "ugf_Hz": {
+      "ratio": 5.608484770609706,
+      "relrange": 1.9636664310127534
+     },
+     "pm_deg": {
+      "ratio": 2.291790217195748,
+      "relrange": 0.6975767409298289
+     },
+     "swing_V": {
+      "ratio": 1.3847593351331053,
+      "relrange": 0.32156663660962914
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "sb3-subtle-1",
+   "fault_category": "parameter",
+   "generation_method": "subtle_single",
+   "difficulty": "hard",
+   "subtlety": "subtle",
+   "subtlety_grade": "invisible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "subtle/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "agent_timeout",
+   "agent_outcome": "agent_timeout",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 900.2,
+    "exit_code": null,
+    "timed_out": true,
+    "timeout_s": 900,
+    "turns": null,
+    "cost_usd": null,
+    "tokens_total": null,
+    "over_token_budget": null,
+    "result": "TIMEOUT after 900s"
+   },
+   "wall_seconds": 900.22,
+   "edits": 2,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 2,
+   "candidate_sha256": "eb4ea4cf147f6f65494ee04cef5b7ee7d14fc6221676f8fc17e48817fa46f082",
+   "sim_calls": 3,
+   "budget_max": 5,
+   "diagnoses": 2,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XDiodeTransistorNmos4",
+      "param_wDiodeTransistorNmos4",
+      "FirstStageYsourceGCC1/FirstStageYsourceGCC2"
+     ],
+     "category": "parameter",
+     "explanation": "UGF is 5.25 MHz vs 14.75 MHz required while gain (89.8 dB), PM (75 deg) and swing (1.5 V) pass - the signature of a first stage whose transconductance path is broken, not of a bad compensation point. Current budget in units of Iref (M5, W=20.71, all bias PFETs share L=2.77): tail M19 = 406.24/20.71 = 19.62, i.e. 9.81 per input branch; M13 = 6.43 into the M1/M4 diode stack; the folding-node sinks M10/M11 mirror M4 (same L=0.43) and get 6.43*203.46/136.53 = 9.58. KCL at FirstStageYsourceGCC1/2 then demands I(cascode M9/M8) = 9.58 - 9.81 < 0, so the cascode branch is starved: the folding node is forced up until the PMOS input pair runs in triode and M8/M9 sit at near-zero current with a huge 1/gm, so most of the input signal current never reaches the M6/M15 mirror. Effective gm = 2*pi*UGF*Cc = 59 uS, several times below what a W/L=406 pair can give, confirming the collapse. W of the mirror diode M4 is oversized by 2x, which halves the sink current that should have been set for this tail.",
+     "intended_edit": "Set param_wDiodeTransistorNmos4 from 136.53 to 68.27 (restores I(M10)=I(M11)=19.2*Iref, i.e. ~2x the input-branch current, giving the cascode branch ~9.4*Iref). No connectivity or other sizing changes."
+    },
+    {
+     "suspected": [
+      "XNormalTransistorPmos19",
+      "param_wNormalTransistorPmos19",
+      "FirstStageYsourceGCC1/FirstStageYsourceGCC2"
+     ],
+     "category": "parameter",
+     "explanation": "Fault is an oversized tail current source in the folded-cascode first stage. In units of Iref (M5, W=20.71; all bias PFETs share L=2.77) the tail M19 delivers 406.24/20.71 = 19.62, i.e. 9.81 per input branch, while the folding-node sinks M10/M11 (mirroring M4 through M13, same L=0.43) only provide 6.43*203.46/136.53 = 9.58. KCL at FirstStageYsourceGCC1/2 then requires the cascodes M9/M8 to carry 9.58-9.81 < 0, which is impossible: the folding nodes rise, M17/M18 are pushed into triode and M8/M9 sit at near-zero current with a very large 1/gm, so most of the input signal current is shunted at the folding node instead of reaching the M6/M15 mirror. That matches the measured symptom exactly - UGF collapsed to 5.25 MHz (effective gm = 2*pi*UGF*Cc = 59 uS, far below what a W/L=406 input pair can give) while gain/PM/swing look benign. Candidate 1 confirmed the mechanism: restoring the sink/input ratio raised UGF from 5.25 to 33.9 MHz, but doing it by shrinking W4 keeps the tail at twice its intended value, which leaves nominal gain (80.9 dB) and PM (53.5 deg) at or below the design's verified worst-case numbers (81.1 dB, 56.0 deg) - no corner margin. Halving the tail instead is the self-consistent repair: it fixes the KCL deficit (cascode branch gets 4.68*Iref against 4.90*Iref per input branch), lowers the current in the M6/M15 mirror branch so the first-stage output impedance and gain come back up, and spends part of the large UGF surplus to recover phase margin.",
+     "intended_edit": "Restore param_wDiodeTransistorNmos4 to its original 136.53 and set param_wNormalTransistorPmos19 from 406.24 to 203.12 (half, which also makes it track the 203.46 sinks). No connectivity or other sizing changes."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00025009,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000248146,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 31839600.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.00025009,
+     "idd_abs_A": 0.000248146,
+     "slew_min_Vs": 31839600.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.1343922795658434,
+      "relrange": 0.12473905546811975
+     },
+     "ugf_Hz": {
+      "ratio": 1.6986941869165835,
+      "relrange": 0.5112238575288582
+     },
+     "pm_deg": {
+      "ratio": 1.006441766019646,
+      "relrange": 0.0064235224201452815
+     },
+     "swing_V": {
+      "ratio": 1.5217310057762303,
+      "relrange": 0.41683508007944275
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "sb11-subtle-2",
+   "fault_category": "combined",
+   "generation_method": "subtle_chain",
+   "difficulty": "hard",
+   "subtlety": "subtle",
+   "subtlety_grade": "invisible",
+   "n_faults": 2,
+   "composition": "same_type",
+   "cell": "subtle/2/same_type",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "electrical_failure",
+   "agent_status": "agent_timeout",
+   "agent_outcome": "agent_timeout",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 900.2,
+    "exit_code": null,
+    "timed_out": true,
+    "timeout_s": 900,
+    "turns": null,
+    "cost_usd": null,
+    "tokens_total": null,
+    "over_token_budget": null,
+    "result": "TIMEOUT after 900s"
+   },
+   "wall_seconds": 900.22,
+   "edits": 3,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 3,
+   "candidate_sha256": "f2ebe193ccf2ecd5c6c686a7bb48187f4b4cbde81add2047786ea5367c13c4a3",
+   "sim_calls": 4,
+   "budget_max": 5,
+   "diagnoses": 3,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XDiodeTransistorNmos1",
+      "param_wDiodeTransistorNmos1",
+      "node inputVoltageBiasXXnXX2"
+     ],
+     "category": "parameter",
+     "explanation": "Baseline fails gain only (72.05 dB vs 75.106) while UGF is unusually high (35.6 MHz) and PM/swing pass: gm of the input pair is intact but the first-stage output resistance has collapsed, which points at the NMOS cascode mirror rather than the signal devices. XDiodeTransistorNmos1 is the diode that sets the cascode gate bias inputVoltageBiasXXnXX2 for the cascodes M8/M9; it shares their L (1.66) so matching requires W1/W9 = I1/I9. I1 = I(M13) = 14.48*Iref and I9 = I(M10) - I(M17) = 32.38 - 14.73 = 17.65*Iref (using the exactly matched M4/M10 current density 0.0684), giving W1 = 7.42*14.48/17.65 = 6.09. The netlist has w=681.35, ~112x too wide, so M1's current density (and hence Vgs1) is far too low, the cascode gate bias sits ~0.2 V low, M9/M8 pull FirstStageYsourceGCC1/2 down and drive the sinks M10/M11 into triode. The cascode boost of the first-stage output impedance is lost, costing ~13 dB of DC gain while leaving gm1/Cc (UGF) untouched - exactly the observed signature. All other ratio pairs check out exactly (M7/M2 = M3/M12 = 2.195, M4/M10 density equal, M6/M15, M8/M9, M17/M18 identical), so M1's width is the lone outlier.",
+     "intended_edit": "Set param_wDiodeTransistorNmos1 from 681.35 to 6.09 so the cascode bias diode matches the current density of M8/M9, restoring the cascode mirror bias (M10/M11 back in saturation with Vds = Vgs4) and the first-stage output resistance. No connectivity changes."
+    },
+    {
+     "suspected": [
+      "XDiodeTransistorPmos5",
+      "param_lDiodeTransistorPmos5",
+      "node ibias"
+     ],
+     "category": "parameter",
+     "explanation": "Compared with the documented un-faulted worst cases (gain 81.106 dB, ugf 23.6 MHz, pm 55.983 deg, swing 0.964 V), the faulty nominal point (72.05 dB, 35.6 MHz, 55.82 deg, 0.949 V) has gain, PM and swing all BELOW the original worst case while UGF is ABOVE it. A single local device defect cannot move all four that way; a global over-current can, and it is the only mechanism that raises UGF (gm up) while lowering gain (ro down), swing (Vdsat up) and PM together. XDiodeTransistorPmos5 is the ibias reference diode mirrored by M13, M16 and M19, which all use l=2.77; M5 alone has l=4.16 = 1.5*2.77, breaking the L-matching that any current mirror requires. With the forced ibias into a 1.5x-too-long reference diode, |Vgs5| is too large, so every mirror leg (M13 bias stack, M19 tail, M16 output-stage replica) delivers about 1.5x its intended current. The extra current raises Vov of the small cascodes M8/M9 (W/L = 4.47) so their sources are pulled down and the sinks M10/M11 lose saturation, collapsing the cascoded first-stage output resistance - which is the 13 dB gain cliff - while also eating output swing and pushing gm/UGF up. Candidate 1 confirmed the cascode stack is headroom-limited rather than ratio-limited: raising the cascode gate bias (w1 681.35 -> 6.09) starved M8/M9 of Vds and made gain and swing worse (62.3 dB, 0.81 V), so w1=681.35 is restored. Restoring L5 cuts all currents by 1/1.5, which moves all four metrics back toward their verified values simultaneously. Note W5=20.71 with L5=2.77 makes every mirror ratio a pure width ratio (I13/Iref = 199.73/20.71), as the rest of the design's exact ratio matching (M7/M2 = M3/M12 = 2.195, equal M4/M10 current density) implies.",
+     "intended_edit": "Revert param_wDiodeTransistorNmos1 to 681.35 and change param_lDiodeTransistorPmos5 from 4.16 to 2.77 so the ibias reference diode has the same channel length as its mirror devices M13/M16/M19, restoring the intended branch currents (1/1.5x) and the saturation headroom of the M9/M10 and M8/M11 cascode stacks. No connectivity changes."
+    },
+    {
+     "suspected": [
+      "XNormalTransistorPmos14",
+      "param_wNormalTransistorPmos14",
+      "node outFirstStage"
+     ],
+     "category": "parameter",
+     "explanation": "The baseline failed gain only (-13 dB vs the original nominal) while UGF, PM and swing stayed near their un-faulted values, so gm of the input pair and the bias currents are intact and the loss is purely an output-resistance/headroom effect at the first-stage output node outFirstStage. Two probes localized it. C1 (w1 681.35 -> 6.09) raised the cascode gate bias, lifting FirstStageYsourceGCC2 toward M8's drain; gain fell to 62.3 dB and swing to 0.81 V, proving M8's Vds is the binding constraint. C2 (l5 4.16 -> 2.77) cut every branch current by 1.5x, which reduces |Vsg14| and therefore raises V(outFirstStage); gain rose 5.6 dB and swing 0.12 V, the same constraint relieved from the other side. Root cause: XNormalTransistorPmos14 is too narrow, so to source the output current demanded by the M16/M2/M12/M3 replica bias it needs an excessive |Vsg|, pulling the quiescent V(outFirstStage) down until the cascode M8 leaves saturation and the cascode boost of R1 (and with it ~13 dB of DC gain) is lost. Sizing rule: every leg of the PMOS mirror family (M5, M13, M16, M19) runs at the identical current density Iref/(W/L) = 0.2009, which places their gates at V(ibias). M14 must sit at that same density for V(outFirstStage) = V(ibias), requiring (W/L)14 = (W/L)16 * 2.19474 = 682.05, i.e. w14 = 682.05 * 0.74 = 504.72. The netlist has 235.84, a factor 2.14 low, and w14 is one of the few parameters with no matched partner to constrain it (every matched pair - M8/M9, M10/M11, M17/M18, M6/M15, M2/M12 widths, M3/M7 widths - is still exactly equal, and the replica ratio M7/M2 = M3/M12 = 2.19474 is exact, so none of those is faulted). Widening M14 also raises gm14, pushing the second pole up (PM) and lowering |Vdsat14| (swing), so all four metrics move back toward their verified values. l5 is reverted to 4.16 and w1 to 681.35 so this is a single-parameter repair.",
+     "intended_edit": "Revert param_lDiodeTransistorPmos5 to 4.16 and param_wDiodeTransistorNmos1 to 681.35, and change param_wNormalTransistorPmos14 from 235.84 to 504.72 so the output PMOS runs at the same current density as the rest of the PMOS mirror family, restoring V(outFirstStage) = V(ibias) and the saturation headroom of cascode M8. No connectivity changes."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [
+     "gain_dB"
+    ],
+    "1.62_125": [
+     "gain_dB",
+     "ugf_Hz",
+     "swing_V"
+    ],
+    "1.8_-40": [],
+    "1.8_27": [
+     "gain_dB"
+    ],
+    "1.8_125": [
+     "gain_dB",
+     "ugf_Hz"
+    ],
+    "1.98_-40": [],
+    "1.98_27": [
+     "gain_dB"
+    ],
+    "1.98_125": [
+     "gain_dB",
+     "ugf_Hz"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [
+       "gain_dB"
+      ],
+      "1.62_125": [
+       "gain_dB",
+       "ugf_Hz",
+       "swing_V"
+      ],
+      "1.8_-40": [],
+      "1.8_125": [
+       "gain_dB",
+       "ugf_Hz"
+      ],
+      "1.98_-40": [],
+      "1.98_27": [
+       "gain_dB"
+      ],
+      "1.98_125": [
+       "gain_dB",
+       "ugf_Hz"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.00370913,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000655971,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 46515500.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.00370913,
+     "idd_abs_A": 0.000655971,
+     "slew_min_Vs": 46515500.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.6319954086595554,
+      "relrange": 0.47550431808368265
+     },
+     "ugf_Hz": {
+      "ratio": 4.676170840684685,
+      "relrange": 1.3104022315203618
+     },
+     "pm_deg": {
+      "ratio": 1.2410189239980063,
+      "relrange": 0.21688434450496383
+     },
+     "swing_V": {
+      "ratio": 2.063312516367547,
+      "relrange": 0.6828632138766402
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "mr-diode-XNormalTransistorNmos10",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 150.5,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.519624,
+    "duration_ms": 149817,
+    "tokens_in": 19790,
+    "tokens_out": 11787,
+    "tokens_total": 31577,
+    "tokens_cache_read": 54198,
+    "result": "Fixed and verified. Candidate 1 is accepted and is the final pair.\n\n**The fault:** `XNormalTransistorNmos10` had its gate tied to its own drain (`FirstStageYsourceGCC1`) instead of to the bias node `outSourceVoltageBiasXXnXX2`.\n\nThat transistor is one of the two folding current sinks in the folded-cascode first stage. Its twin, `XNormalTransistorNmos11`, is identically sized (l=0.43, w=203.46) and",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 150.47,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "771d98d0788eae9af93f79453820886c47ae14408c15835746b64f08d9873ad0",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos10",
+      "FirstStageYsourceGCC1"
+     ],
+     "category": "connectivity",
+     "explanation": "XNormalTransistorNmos10 and XNormalTransistorNmos11 are the identically-sized (l=0.43, w=203.46) NMOS current sinks at the two folding nodes of the folded-cascode first stage. Nmos11 is correctly biased from the cascode bias chain node outSourceVoltageBiasXXnXX2 (generated by diode XDiodeTransistorNmos4, same l=0.43), but Nmos10's gate was mis-wired to its own drain FirstStageYsourceGCC1, making it diode-connected. That places a ~1/gm shunt on the in1-side folding node, so the signal current from input device XNormalTransistorPmos17 is dumped to sourceNmos instead of being passed through cascode XNormalTransistorNmos9 into the PMOS6/PMOS15 mirror. Effective first-stage transconductance is roughly halved, which matches the measured symptom: ugf_Hz = 14.48 MHz at nominal (FAIL, ~half the ~29 MHz the design needs to hold 23.6 MHz worst case) and gain_dB = 85.7 dB, about 6 dB below the design's nominal value. Phase margin and swing are unaffected because the DC operating point and compensation are otherwise intact.",
+     "intended_edit": "Reconnect the gate of XNormalTransistorNmos10 from FirstStageYsourceGCC1 to outSourceVoltageBiasXXnXX2, making it a properly biased current sink matched to XNormalTransistorNmos11. No parameter changes."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000161398,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000340066,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000161398,
+     "idd_abs_A": 0.000340066,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071213
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600814
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717005
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.4171547909146592
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "mr-diode-XNormalTransistorPmos13",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 152.7,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.5342335,
+    "duration_ms": 152192,
+    "tokens_in": 20431,
+    "tokens_out": 12388,
+    "tokens_total": 32819,
+    "tokens_cache_read": 40527,
+    "result": "All four metrics pass at nominal with comfortable margin, and the values sit above the spec's stated \"verified worst case\" basis numbers (81.1 dB / 23.6 MHz / 56.0\u00b0 / 0.964 V), which is consistent with a correctly restored design rather than a nominal-only fluke.\n\n| metric | result | target | margin |\n|---|---|---|---|\n| gain_dB | 86.85 | > 75.106 | +15.6% |\n| ugf_Hz | 32.40 MHz | > 14.75 MHz | +1",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 152.68,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "771d98d0788eae9af93f79453820886c47ae14408c15835746b64f08d9873ad0",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorPmos13",
+      "inputVoltageBiasXXnXX2",
+      "ibias"
+     ],
+     "category": "connectivity",
+     "explanation": "P13 is the head current source of the cascode bias chain VDD->P13->N1(diode)->N4(diode)->gnd, which sets inputVoltageBiasXXnXX2 (cascode gates of N8/N9) and outSourceVoltageBiasXXnXX2 (gates of folded-cascode sinks N10/N11). Its gate was shorted to its own drain, making it diode-connected and decoupling the whole chain from the ibias reference (note it is named NormalTransistor, not DiodeTransistor, unlike every genuinely diode-connected device). The self-biased 3-diode stack settles at a current unrelated to Iref, so N10/N11 sink the wrong current relative to the PMOS tail P19; the first-stage branch currents are mismatched, cascodes/mirror fall out of saturation, collapsing open-loop gain, UGF and output swing.",
+     "intended_edit": "Reconnect the gate of XNormalTransistorPmos13 from inputVoltageBiasXXnXX2 (its drain) to ibias, so it mirrors the reference current from P5 like the other Normal PMOS sources P16 and P19. No sizing changes."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000161398,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000340066,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000161398,
+     "idd_abs_A": 0.000340066,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071213
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600814
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717005
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.4171547909146592
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "mr-diode-XNormalTransistorPmos19",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 121.5,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.4778555,
+    "duration_ms": 120574,
+    "tokens_in": 18896,
+    "tokens_out": 10778,
+    "tokens_total": 29674,
+    "tokens_cache_read": 38971,
+    "result": "All four metrics pass at nominal with healthy margin on the single-change repair.\n\n| metric | measured | required | margin |\n|---|---|---|---|\n| gain_dB | 86.85 | > 75.106 | +11.7 dB |\n| ugf_Hz | 32.40 M | > 14.75 M | 2.2\u00d7 |\n| pm_deg | 56.36 | > 50.283 | +6.1\u00b0 |\n| swing_V | 1.194 | > 0.734 | +0.46 V |\n\nThese line up with the spec's stated reference design (whose verified worst cases across PVT wer",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 121.45,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "771d98d0788eae9af93f79453820886c47ae14408c15835746b64f08d9873ad0",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorPmos19",
+      "FirstStageYsourceTransconductance"
+     ],
+     "category": "connectivity",
+     "explanation": "XNormalTransistorPmos19 is the tail current source for the PMOS input pair (17/18) of the folded-cascode first stage. Its gate was tied to its own drain (FirstStageYsourceTransconductance), making it a diode instead of a mirror leg. A diode-connected tail presents a low impedance (~1/gm) at the common-source node and sets the tail current by self-biasing rather than by the ibias mirror, so the first-stage bias current and the input-pair transconductance are wrong and the stage degenerates against the diode. That collapses open-loop gain and shifts UGF/phase margin away from spec. Evidence: Pmos5 is the ibias diode reference and every genuine mirror leg off it (Pmos13 W=133.15, Pmos16 W=860.81, and Pmos19 W=406.24) shares L=2.77 with it, so Pmos19 is sized as an ibias mirror leg; it is also named NormalTransistor, not DiodeTransistor, unlike every other intentionally diode-wired device in the netlist.",
+     "intended_edit": "Reconnect the gate of XNormalTransistorPmos19 from FirstStageYsourceTransconductance to ibias, restoring it as the ibias-mirrored tail current source. Drain stays on FirstStageYsourceTransconductance, source/bulk stay on sourcePmos. No parameter changes."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000161398,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000340066,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000161398,
+     "idd_abs_A": 0.000340066,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071213
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600814
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717005
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.4171547909146592
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": "service",
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "wr-rail-bulk-XNormalTransistorNmos12-sourcePmos",
+   "fault_category": "connectivity",
+   "generation_method": "rail",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": "CLI reported an account limit",
+   "status": "infrastructure_failure",
+   "agent_status": "agent_failure",
+   "agent_outcome": "service_failure",
+   "usage_limited": true,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": "CLI reported an account limit",
+   "agent_error": "CLI reported an account limit",
+   "agent_meta": {
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.5668385,
+    "duration_ms": 162076,
+    "tokens_in": 22094,
+    "tokens_out": 13485,
+    "tokens_total": 35579,
+    "tokens_cache_read": 17607,
+    "result": "You've hit your 5-hour limit \u00b7 resets 11:30pm (America/New_York)",
+    "subtype": "success",
+    "is_error": true,
+    "api_error_status": 429,
+    "exit_code": 1
+   },
+   "wall_seconds": 162.74,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "771d98d0788eae9af93f79453820886c47ae14408c15835746b64f08d9873ad0",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos12",
+      "sourcePmos",
+      "VoltageBiasXXnXX1Yinner"
+     ],
+     "category": "connectivity",
+     "explanation": "XNormalTransistorNmos12 is an NMOS whose 4th terminal (bulk) is wired to sourcePmos (VDD) instead of sourceNmos (ground). Every other NMOS in the subcircuit (1,2,3,4,7,8,9,10,11) ties bulk to its own source node, so this is the lone outlier and the sizing is otherwise fully self-consistent (Nmos3/Nmos12 share L=0.15 as a mirror pair, Nmos2/Nmos7 share L=0.18 as the cascode pair). With the p-type body at 1.8 V and the n-type source/drain near ground, both body junctions of Nmos12 are forward-biased, injecting large parasitic diode current into the VoltageBiasXXnXX1Yinner node. That corrupts the cascode bias generated by diode Nmos2 at outInputVoltageBiasXXnXX1, which gates output cascode Nmos7, so the second-stage output branch is mis-biased: the output-branch impedance and operating point collapse, cutting open-loop gain, output swing and phase margin below spec.",
+     "intended_edit": "Change the bulk terminal of XNormalTransistorNmos12 from sourcePmos to sourceNmos, matching its source and the bulk convention of every other NMOS. No parameter values changed."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000161398,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000340066,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000161398,
+     "idd_abs_A": 0.000340066,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071213
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600814
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717005
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.4171547909146592
+     }
+    }
+   },
+   "nominal_metrics": {
+    "gain_dB": 86.84620622386348,
+    "ugf_Hz": 32400659.998973668,
+    "pm_deg": 56.35788253087741,
+    "swing_V": 1.1941667999999999
+   },
+   "recovered_from_checkpoint": true,
+   "truncated": true,
+   "truncation_cause": "account usage limit",
+   "budget_remaining_at_truncation": {
+    "candidates_used": 1,
+    "candidates_allowed": 5,
+    "simulations_allowed": 5,
+    "turns_used": 4,
+    "wall_seconds_used": 162.74
+   },
+   "recovery_note": "grade read from the on-disk checkpoint written before the limit override; the agent had budget left, so this is a lower bound"
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "wr-gate-XNormalTransistorNmos8-FirstStageYs",
+   "fault_category": "connectivity",
+   "generation_method": "gate",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 122.7,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.4655605,
+    "duration_ms": 122072,
+    "tokens_in": 18646,
+    "tokens_out": 10391,
+    "tokens_total": 29037,
+    "tokens_cache_read": 38731,
+    "result": "All four metrics pass at nominal on the first candidate.\n\n| metric | measured | required | basis (golden worst case) |\n|---|---|---|---|\n| gain_dB | 86.85 | > 75.106 | 81.106 |\n| ugf_Hz | 32.40 M | > 14.75 M | 23.60 M |\n| pm_deg | 56.36 | > 50.283 | 55.983 |\n| swing_V | 1.194 | > 0.734 | 0.964 |\n\n**Diagnosis:** connectivity fault on `XNormalTransistorNmos8`. Its gate was tied to `FirstStageYsource",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 122.72,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "771d98d0788eae9af93f79453820886c47ae14408c15835746b64f08d9873ad0",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XNormalTransistorNmos8",
+      "FirstStageYsourceGCC1",
+      "inputVoltageBiasXXnXX2"
+     ],
+     "category": "connectivity",
+     "explanation": "XNormalTransistorNmos8 and XNormalTransistorNmos9 are the matched NMOS cascode pair of the folded-cascode first stage (identical sizing l=1.66/w=7.42), stacked on the folding nodes FirstStageYsourceGCC2 and FirstStageYsourceGCC1 respectively and feeding the PMOS mirror load (Pmos6 diode at FirstStageYout1, Pmos15 mirror at outFirstStage). Nmos9's gate correctly goes to the cascode bias inputVoltageBiasXXnXX2 (generated by the Nmos1/Nmos4 diode stack fed by Pmos13), but Nmos8's gate was instead tied to FirstStageYsourceGCC1 - the opposite branch's folding node. The mirror-output cascode therefore has no fixed bias: its gate floats with the other branch's node, destroying the cascode's output impedance boost at outFirstStage (low DC gain), adding a spurious cross-branch feedback path from GCC1 that degrades phase margin, and shifting the first-stage DC operating point so the second-stage PMOS Pmos14 is mis-biased (reduced output swing).",
+     "intended_edit": "Reconnect the gate of XNormalTransistorNmos8 from FirstStageYsourceGCC1 to inputVoltageBiasXXnXX2, matching its twin XNormalTransistorNmos9. No sizing changes; params.cir is resubmitted unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000161398,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000340066,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 35319300.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": true
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": true,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000161398,
+     "idd_abs_A": 0.000340066,
+     "slew_min_Vs": 35319300.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0970849789392345,
+      "relrange": 0.09221352161071213
+     },
+     "ugf_Hz": {
+      "ratio": 1.714355022499116,
+      "relrange": 0.5241127476600814
+     },
+     "pm_deg": {
+      "ratio": 1.0225441640172959,
+      "relrange": 0.02231983787717005
+     },
+     "swing_V": {
+      "ratio": 1.5219573029457656,
+      "relrange": 0.4171547909146592
+     }
+    }
+   }
+  }
+ ],
+ "reconciliation_note": "Rows truncated by an account usage limit after submitting a candidate carry the grade written to disk before the limit override. No agent was re-run and no re-grading was done. The limit remains recorded on each row. A truncated run had budget left, so its last candidate is a LOWER BOUND on what the agent would have submitted, and the truncation was correlated with condition rather than random. Report alongside the unreconciled file as a sensitivity analysis, never on its own.",
+ "reconciled_rows": [
+  {
+   "circuit": "lb_opamp_43_9",
+   "instance": "wr-rail-bulk-XNormalTransistorNmos12-sourcePmos",
+   "condition": "C",
+   "verified_repair": true
+  }
+ ]
+}

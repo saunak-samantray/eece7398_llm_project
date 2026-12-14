@@ -1,0 +1,3916 @@
+{
+ "note": "Agent evaluation run.",
+ "environment": {
+  "utc": "2026-12-06T18:42:46+00:00",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "ngspice": "** ngspice-45.2 : Circuit level simulation program",
+  "claude_code": "2.1.326 (Claude Code)",
+  "model": "claude-opus-5",
+  "prompt": "Use read_task to read TASK.md, specs and the starting netlists. Use submit_candidate to submit the complete pair and its diagnosis. Only the latest accepted candidate is final.",
+  "time_budget_s": 900,
+  "token_budget": 120000,
+  "cli_preflight": {
+   "pins": {
+    "model": "claude-opus-5",
+    "cli_version": "2.1.326",
+    "effort": "high",
+    "thinking": true
+   },
+   "cli_version": "2.1.326 (Claude Code)",
+   "binary_sha256": "b6b3647d981130dc44fc670846ae97b6cde531ffb667cf9c4d17cfcafb38cb37",
+   "public_tools": {
+    "A": [
+     "read_task",
+     "submit_candidate"
+    ],
+    "BC": [
+     "read_task",
+     "submit_candidate",
+     "simulate"
+    ]
+   },
+   "auth": "sign_in",
+   "context": "external cwd, ephemeral HOME, restricted, empty setting sources, no session persistence, no slash commands, strict MCP config",
+   "host_acceptance": "managed policy, client negotiation and effective runtime context require host verification"
+  },
+  "observed_models": [
+   "claude-opus-5"
+  ]
+ },
+ "faults": "all",
+ "split": "all",
+ "run_root": "/var/tmp/trial2-runs",
+ "budgets": {
+  "candidate_edits": 5,
+  "time_budget_s": 900,
+  "token_budget": 120000,
+  "token_budget_enforced": false,
+  "note": "time is a hard cap; tokens are monitored and reported, not enforced"
+ },
+ "infra_failures": [],
+ "circuits": [
+  "bias_B1_beta_multiplier"
+ ],
+ "instances": 9,
+ "conditions": [
+  "A",
+  "B",
+  "C"
+ ],
+ "agents": [
+  "claude"
+ ],
+ "aggregate": {
+  "family": {
+   "bias_reference": {
+    "A": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    }
+   }
+  },
+  "fault_category": {
+   "connectivity": {
+    "A": {
+     "verified": 4,
+     "tasks": 4,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 4,
+     "tasks": 4,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 4,
+     "tasks": 4,
+     "rate": 1.0
+    }
+   },
+   "parameter": {
+    "A": {
+     "verified": 2,
+     "tasks": 2,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 2,
+     "tasks": 2,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 2,
+     "tasks": 2,
+     "rate": 1.0
+    }
+   },
+   "structural": {
+    "A": {
+     "verified": 3,
+     "tasks": 3,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 3,
+     "tasks": 3,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 3,
+     "tasks": 3,
+     "rate": 1.0
+    }
+   }
+  },
+  "generation_method": {
+   "family": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   },
+   "flavour": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   },
+   "gate": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   },
+   "mirror": {
+    "A": {
+     "verified": 3,
+     "tasks": 3,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 3,
+     "tasks": 3,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 3,
+     "tasks": 3,
+     "rate": 1.0
+    }
+   },
+   "rule_based": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   },
+   "value_shape": {
+    "A": {
+     "verified": 2,
+     "tasks": 2,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 2,
+     "tasks": 2,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 2,
+     "tasks": 2,
+     "rate": 1.0
+    }
+   }
+  },
+  "difficulty": {
+   "hard": {
+    "A": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    }
+   }
+  },
+  "subtlety": {
+   "blatant": {
+    "A": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    }
+   }
+  },
+  "subtlety_grade": {
+   "visible": {
+    "A": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    }
+   }
+  },
+  "n_faults": {
+   "1": {
+    "A": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    }
+   }
+  },
+  "composition": {
+   "single": {
+    "A": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    }
+   }
+  },
+  "cell": {
+   "blatant/1/single": {
+    "A": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    }
+   }
+  }
+ },
+ "accounting": {
+  "scheduled": 27,
+  "evaluable": 27,
+  "verified_repair": 27,
+  "infrastructure_failure": 0,
+  "infrastructure_failure_excluding_grader_timeout": 0,
+  "unresolved": 0,
+  "agent_failure": 0,
+  "agent_timeout": 0,
+  "grader_timeout": 0,
+  "invalid_submission": 0,
+  "rate_scheduled": 1.0,
+  "rate_evaluable": 1.0
+ },
+ "accounting_by_condition": {
+  "A": {
+   "scheduled": 9,
+   "evaluable": 9,
+   "verified_repair": 9,
+   "infrastructure_failure": 0,
+   "infrastructure_failure_excluding_grader_timeout": 0,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 0,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 1.0,
+   "rate_evaluable": 1.0
+  },
+  "B": {
+   "scheduled": 9,
+   "evaluable": 9,
+   "verified_repair": 9,
+   "infrastructure_failure": 0,
+   "infrastructure_failure_excluding_grader_timeout": 0,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 0,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 1.0,
+   "rate_evaluable": 1.0
+  },
+  "C": {
+   "scheduled": 9,
+   "evaluable": 9,
+   "verified_repair": 9,
+   "infrastructure_failure": 0,
+   "infrastructure_failure_excluding_grader_timeout": 0,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 0,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 1.0,
+   "rate_evaluable": 1.0
+  }
+ },
+ "rows": [
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "rb4-struct-remove-diode-load",
+   "fault_category": "structural",
+   "generation_method": "rule_based",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 84.6,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.23217,
+    "duration_ms": 83685,
+    "tokens_in": 7610,
+    "tokens_out": 6028,
+    "tokens_total": 13638,
+    "tokens_cache_read": 10800,
+    "result": "Candidate 1 accepted and is the current final pair.\n\n**Diagnosis:** structural fault \u2014 the diode-connected NMOS `XM1` of the beta-multiplier's NMOS mirror pair had been deleted. Symptom chain: `vbn` left with no DC sink \u2192 pulled to \u2248vdd by `XM4` + `Rkick` \u2192 `XM2` hard on \u2192 current runs away to ~200 \u00b5A, blowing the 5\u201320 \u00b5A `iout1` spec.\n\n**Repair:** restored `XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 84.62,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1",
+      "vbn"
+     ],
+     "category": "structural",
+     "explanation": "The circuit is a self-biased beta-multiplier (constant-gm) reference, but the diode-connected NMOS of the mirror pair is absent: device names jump from XM2 to XM3, and node vbn has no DC current sink. vbn is fed only by XM4's drain current and the 3Meg Rkick pull-up, so it is driven to ~vdd; XM2 (m=4, gate on vbn) then turns on hard and the loop latches in a high-current state set roughly by (Vdd-Vth)/R ~ 200 uA through the 5.3k poly string, far above the 5-20 uA iout1 window. Without the Vgs1 = Vgs2 + I*R balance there is no current-defining mechanism at all.",
+     "intended_edit": "Add the missing diode-connected NMOS XM1 (d=vbn, g=vbn, s=0, b=0, sky130_fd_pr__nfet_01v8 w=8 l=1 m=1) to restore the 1:4 NMOS ratio against XM2 and close the constant-gm loop. No other device or parameter changed; params.cir left as-is."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "mr-release-XM1-o2",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 59.7,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.1692295,
+    "duration_ms": 58728,
+    "tokens_in": 5661,
+    "tokens_out": 4289,
+    "tokens_total": 9950,
+    "tokens_cache_read": 10849,
+    "result": "Candidate 1 accepted \u2014 this is the final pair (latest accepted wins).\n\n**Repair made:** one character-level connectivity fix in `dut.spice`:\n\n```diff\n-XM1 vbn o2  0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1\n+XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1\n```\n\n`params.cir` unchanged (sizing is inline, and the inline values check out).\n\n**Why this restores spec:**\n- `iout1_A` \u2014 with `XM1` diode-con",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 59.68,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1",
+      "o2",
+      "vbn"
+     ],
+     "category": "connectivity",
+     "explanation": "iout1 is out of the 5-20 uA window because the beta-multiplier self-bias loop is broken: XM1 (the 1x NMOS reference leg) has its gate wired to the output node o2 instead of to its own drain vbn. o2 is a high-impedance PMOS drain carrying no gate DC current, so it rails toward vdd, over-driving XM1 and collapsing vbn; the loop no longer solves Vgs1 = Vgs2 + I*R, so the current is set by a degenerate operating point rather than by the 5.3k resistor stack and the 1:4 NMOS ratio. Resistor segments, m-ratios and the 1x/2x output mirror are all consistent with the ~10 uA / 2.0 design intent, so the gate net is the sole fault.",
+     "intended_edit": "Change XM1's gate node from o2 to vbn (restore the diode connection on the 1x NMOS), leaving all devices, sizes and multipliers unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "mr-release-XM1-r1",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 97.5,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.2612725,
+    "duration_ms": 96618,
+    "tokens_in": 8428,
+    "tokens_out": 6864,
+    "tokens_total": 15292,
+    "tokens_cache_read": 10845,
+    "result": "Candidate 1 accepted, using one of the five submissions.\n\n**Change made:** one line in `dut.spice`:\n\n```\n- XM1 vbn r1  0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1\n+ XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1\n```\n\n`params.cir` is unchanged (sizing is inline and already consistent with the golden behavior).\n\n**Why I'm confident without simulating:** the fix is forced by topology rather than tun",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 97.54,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1",
+      "r1"
+     ],
+     "category": "connectivity",
+     "explanation": "Circuit is a weak-inversion beta-multiplier reference: 1:4 NMOS pair (XM1 m=1 / XM2 m=4) over a 3-segment high-po resistor string (sR-r1-r2-0, ~1.77k each, ~5.3k total), 1:1 PMOS mirror XM3/XM4, outputs XMo1 (m=1) and XMo2 (m=2). Design point I = n*VT*ln(4)/Rtot ~ 54mV/5.3k ~ 10uA at 27C, PTAT over -40..125C, which reproduces the documented 8.016-12.341 uA golden range. The fault: XM1's gate is tied to r1, an internal tap of the resistor string, instead of to its own drain vbn, so XM1 is no longer diode-connected and the self-bias loop is broken. At the intended current XM1's Vgs would be only 2*I*R (~35mV, far subthreshold), so XM1 cannot sink XM4's mirrored current; vbn is pulled up (aided by Rkick), XM2 turns on hard and the loop settles at a current unrelated to the dVgs/R design point. mirror_ratio stays at 2.0 because the output legs are untouched, but iout1_A falls outside 5u..20u. Device sizes, m-factors and resistor geometry are all consistent with the golden behavior, so this is a pure single-net connectivity fault rather than a sizing error.",
+     "intended_edit": "Change XM1's gate net from r1 to vbn, i.e. 'XM1 vbn r1 0 0 ...' -> 'XM1 vbn vbn 0 0 ...', restoring the diode connection; r1 and r2 revert to pure internal junctions of the series degeneration resistor. No other device, net or parameter is changed; params.cir is left as-is."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "mr-release-XM3-o1",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 59.1,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.17035699999999998,
+    "duration_ms": 58214,
+    "tokens_in": 5704,
+    "tokens_out": 4317,
+    "tokens_total": 10021,
+    "tokens_cache_read": 10844,
+    "result": "Candidate 1 accepted \u2014 this is the final pair.\n\n**Diagnosis:** The circuit is a beta-multiplier (constant-gm) self-biased current reference:\n\n- NMOS `XM1` (1\u00d7, diode-connected) vs `XM2` (4\u00d7, source-degenerated by the three series `res_high_po` segments) sets the core current via the K=4 ratio and R.\n- PMOS `XM3`/`XM4` (both w=16 l=1 m=1) form the 1:1 load pair that closes the bias loop at node `vb",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 59.13,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM3",
+      "o1",
+      "vbp"
+     ],
+     "category": "connectivity",
+     "explanation": "The block is a beta-multiplier (constant-gm) self-biased reference: NMOS XM1 (1x, diode) vs XM2 (4x, degenerated by the 3 series high-po resistors), loaded by a 1:1 PMOS pair XM3/XM4, with XMo1 (1x) and XMo2 (2x) copying the bias to o1/o2. The PMOS bias node vbp must be set by a diode-connected device, but XM3's gate was wired to the output node o1 instead of to its own drain vbp. With XM3's gate tied to o1 (a node whose only other DC driver is the PMOS source-follower-free current source XMo1), o1 sits near vdd, XM3 turns off, and the vbp feedback loop is broken: vbp is then pulled down only by XM2, saturating the PMOS gate drive and forcing iout1 far above the 5-20 uA window (mirror_ratio also degrades once Mo1/Mo2 leave saturation). Symptom (out-of-range iout1 at a broken bias loop) -> cause (missing diode connection on XM3).",
+     "intended_edit": "Change XM3's gate from o1 to vbp so it is diode-connected (XM3 vbp vbp vdd vdd ...), restoring the self-biased loop. No sizing or other connectivity changed; params.cir left as-is."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "fl-XM1-lvt",
+   "fault_category": "structural",
+   "generation_method": "flavour",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 94.0,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.26068850000000005,
+    "duration_ms": 93006,
+    "tokens_in": 8502,
+    "tokens_out": 6811,
+    "tokens_total": 15313,
+    "tokens_cache_read": 10847,
+    "result": "Candidate 1 accepted and is the current final pair.\n\n**Edit made:** one character-level change in `dut.spice` \u2014 `XM1`'s model `sky130_fd_pr__nfet_01v8_lvt` \u2192 `sky130_fd_pr__nfet_01v8`. `params.cir` is unchanged (sizing is inline).\n\n**Why this restores spec:** with both NMOS on the same model, Vth cancels in the loop equation and the bias current is set by `I\u00b7R = Vov\u2081(1 \u2212 1/\u221aK)`, giving \u2248 11 \u00b5A \u2014 i",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 93.98,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1"
+     ],
+     "category": "parameter",
+     "explanation": "XM1 (the diode-connected NMOS of the beta-multiplier) was instantiated with model sky130_fd_pr__nfet_01v8_lvt while its matched partner XM2 uses sky130_fd_pr__nfet_01v8 - it is the only LVT device in the netlist. The constant-gm loop equation Vgs1 = I*R + Vgs2 relies on Vth cancellation between the two NMOS; with a ~150 mV Vth offset the required I*R becomes negative, so no valid high-current solution exists and the bias loop settles in the near-zero (degenerate) state held only by the Rkick startup resistor. Symptom: iout1 falls far below the 5 uA floor, while mirror_ratio (set purely by XMo1 m=1 vs XMo2 m=2) stays at 2 - exactly the observed spec pair. Surviving values check out: R = 3 x (7.8/1.41 sq x ~319.8 ohm/sq) ~ 5.3 kohm with K=4 and (W/L)1=8/1 gives I ~ 11 uA, matching the stated 8.0-12.3 uA basis, so R, K and the output multipliers are original.",
+     "intended_edit": "Change XM1's model from sky130_fd_pr__nfet_01v8_lvt back to sky130_fd_pr__nfet_01v8 so it matches XM2; no other change."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "df-XR0",
+   "fault_category": "structural",
+   "generation_method": "family",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 53.0,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.159101,
+    "duration_ms": 52012,
+    "tokens_in": 5543,
+    "tokens_out": 3931,
+    "tokens_total": 9474,
+    "tokens_cache_read": 10852,
+    "result": "Candidate 1 accepted and is now the graded pair.\n\n**Fix:** one line in `dut.spice` \u2014 `XR0`'s model changed from `sky130_fd_pr__res_xhigh_po_1p41` to `sky130_fd_pr__res_high_po_1p41`. `params.cir` is unchanged (sizing is inline).\n\n**Why this is the fault rather than a sizing issue:** the two specs separate cleanly. `mirror_ratio` depends only on XMo1/XMo2 (m=1 and m=2), which were already consisten",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 53.01,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XR0"
+     ],
+     "category": "parameter",
+     "explanation": "mirror_ratio is already correct (XMo1 m=1, XMo2 m=2), so the fault is confined to the bias-current-setting branch. In the beta-multiplier the current is set by the source degeneration string sR-r1-r2-0, whose three segments share identical geometry (w=1.41 l=7.8) but not the same model: XR0 uses sky130_fd_pr__res_xhigh_po_1p41 (~2000 ohm/sq) while XR1/XR2 use sky130_fd_pr__res_high_po_1p41 (~320 ohm/sq). That makes one of three matched segments ~6x oversized, raising R_total from ~5.3k to ~14.6k. Since I ~ 2(1-1/sqrt(K))^2/(mu*Cox*(W/L)1*R^2), the ~2.75x resistance error drops iout1 by ~7.5x, far below the 5e-06 lower limit, while leaving the 2:1 output mirror ratio untouched.",
+     "intended_edit": "Change XR0's model from sky130_fd_pr__res_xhigh_po_1p41 back to sky130_fd_pr__res_high_po_1p41, matching XR1/XR2, so the degeneration string is a uniform 3-segment high-poly resistor (~5.3k) and iout1 returns to ~11 uA with mirror_ratio = 2.0. No sizing changes; params.cir unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "wr-gate-XMo2-sR",
+   "fault_category": "connectivity",
+   "generation_method": "gate",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 44.9,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.13139800000000001,
+    "duration_ms": 43982,
+    "tokens_in": 4638,
+    "tokens_out": 3185,
+    "tokens_total": 7823,
+    "tokens_cache_read": 10846,
+    "result": "Candidate 1 accepted and is the current final pair.\n\n**Change made** (one line, `dut.spice`):\n\n```\n- XMo2 o2 sR  vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n+ XMo2 o2 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=2\n```\n\n`params.cir` is unchanged (sizing is inline in `dut.spice`, and no sizing was faulty).\n\n**Why this meets both specs:**\n- `mirror_ratio` \u2014 `XMo1` and `XMo2` now share gate `vbp` a",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 44.9,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XMo2",
+      "sR"
+     ],
+     "category": "connectivity",
+     "explanation": "mirror_ratio is out of spec because the second output mirror leg XMo2 has its gate connected to sR (the top of the degeneration resistor string, a low-voltage node) instead of the PMOS bias rail vbp. With Vg ~ a few hundred mV and source at vdd, XMo2 sees |Vgs| ~ vdd and is driven into full conduction/triode, so its current is set by its own on-resistance rather than mirrored from XM3, breaking the intended 1x:2x ratio. XMo1 is correctly gated from vbp, so iout1_A remains the reference current (~8-12 uA) while mirror_ratio is destroyed. The beta-multiplier core (XM1 m=1, XM2 m=4, 3x res_high_po_1p41, XM3/XM4 loop, Rkick start-up) is intact and sizing is consistent with a 2x ratio (XMo2 m=2, same w=16 l=1 as XM3).",
+     "intended_edit": "Reconnect the gate of XMo2 from sR to vbp; no device sizing or other connectivity changed."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "vs-decade_up-XM1.w",
+   "fault_category": "parameter",
+   "generation_method": "value_shape",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 58.8,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.1751285,
+    "duration_ms": 57920,
+    "tokens_in": 6081,
+    "tokens_out": 4357,
+    "tokens_total": 10438,
+    "tokens_cache_read": 10847,
+    "result": "Candidate 1 accepted and is the current final pair.\n\n**Summary of the repair:**\n\n| | before | after |\n|---|---|---|\n| `XM1` | `w=80 l=1 m=1` | `w=8 l=1 m=1` |\n\nSingle-parameter fix, one line changed; everything else in `dut.spice` is byte-identical to the original and `params.cir` is untouched.\n\nTwo caveats I want to be explicit about, since the budget allowed no simulator access:\n\n- The ~11 \u00b5A fi",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 58.83,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1"
+     ],
+     "category": "parameter",
+     "explanation": "Beta-multiplier (constant-gm) bias cell: XM1 is the diode-connected NMOS, XM2 the resistor-degenerated NMOS. A nonzero operating point requires (W/L)_M2 > (W/L)_M1, since sqrt(2I/uCox)*(1/sqrt((W/L)1) - 1/sqrt((W/L)2)) = I*R. As shipped XM1 has w=80 (W/L=80) versus XM2 w=8 m=4 (W/L=32), i.e. K=0.4<1, so the equation has no nonzero solution and the loop collapses to the degenerate near-zero-current state held only by the Rkick startup resistor. Result: the bias current, and hence iout1_A mirrored through XMo1, sits far below the 5 uA floor. The mirror_ratio is unaffected because it is set only by the m=1/m=2 output devices. Cause is an extra-zero sizing typo on XM1 (w=80 should be w=8).",
+     "intended_edit": "Change XM1 from w=80 to w=8 (l=1, m=1), restoring the intended K=4 ratio against XM2's four 8/1 units. With R = 3 x res_high_po_1p41 (1.41/7.8) ~ 5.3 kOhm this gives I = 2*(1-1/sqrt(4))^2/(uCox*(W/L)1*R^2) ~ 11 uA, inside the 5-20 uA window and consistent with the stage-3 8.0-12.3 uA basis. No connectivity or other device values changed; params.cir left as-is since sizing is inline."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "vs-decade_up-XM1.m",
+   "fault_category": "parameter",
+   "generation_method": "value_shape",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 178.8,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.47412750000000004,
+    "duration_ms": 177770,
+    "tokens_in": 14376,
+    "tokens_out": 12999,
+    "tokens_total": 27375,
+    "tokens_cache_read": 10845,
+    "result": "Candidate 1 accepted (no measurement feedback returned by the harness).\n\n**Fix delivered:** `XM2` m=4 \u2192 m=40 in `dut.spice`; everything else (connectivity, resistor chain, PMOS mirror, `Rkick`) unchanged, and `params.cir` left as-is since sizing is inline.\n\nThis restores K = S2/S1 = 4 in the beta-multiplier loop, giving Vgs(XM1) \u2212 Vgs(XM2) = Iref\u00b7R \u2248 n\u00b7V_T\u00b7ln-type drop over ~5.3 k\u03a9 \u2192 roughly 10 \u00b5A",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 178.8,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "1cdca2445c617637bc3e32d34822edd5dbceed2cfd72a597e393a0aece57a65d",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM2"
+     ],
+     "category": "parameter",
+     "explanation": "Beta-multiplier (constant-gm) reference: the loop equation is Vgs(XM1) - Vgs(XM2) = Iref*R, which needs the degenerated NMOS XM2 to be wider than the diode-connected XM1 (K = S2/S1 > 1). As given, XM1 has m=10 and XM2 only m=4, so K = 0.4 < 1 and the required dVgs is negative: no valid high-current operating point exists. The DC op point therefore collapses to a near-degenerate state sustained only by the 3Meg Rkick startup resistor, so iout1 falls far outside 5-20 uA. The PMOS mirror (1x/2x) is intact, so mirror_ratio is unaffected. In weak/moderate inversion Iref ~= n*VT*dv/R; with R = 3 x res_high_po_1p41 (319.8 ohm/sq, 7.8/1.41 sq) ~= 5.3 kohm and the verified 8.016-12.341 uA grid band (~9.9 uA at 27 C), the needed ratio solves to K ~ 4, i.e. XM2 should be m=40, not m=4 (dropped digit).",
+     "intended_edit": "Change XM2 multiplier from m=4 to m=40 (w=8 l=1 kept identical to XM1 for matching), restoring K = S2/S1 = 4. No other devices, nodes or values changed; params.cir left as-is."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.619137839507661,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.619137839507661,
+      "relrange": 0.4784720361171208
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000003933014354,
+      "relrange": 3.933013642781548e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "rb4-struct-remove-diode-load",
+   "fault_category": "structural",
+   "generation_method": "rule_based",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 202.9,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.2170995,
+    "duration_ms": 201865,
+    "tokens_in": 9089,
+    "tokens_out": 4706,
+    "tokens_total": 13795,
+    "tokens_cache_read": 17199,
+    "result": "Verified at nominal (1.8 V, 27 \u00b0C):\n\n| metric | measured | requirement | result |\n|---|---|---|---|\n| `iout1_A` | 9.868 \u00b5A | 5\u201320 \u00b5A | pass |\n| `mirror_ratio` | 2.000 | 1.8\u20132.2 | pass |\n\n**Fix:** added the missing diode-connected NMOS reference leg\n\n```spice\nXM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1\n```\n\nThat restores the 1:4 NMOS ratio against `XM2` and closes the constant-gm loop. Noth",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 202.87,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1",
+      "vbn"
+     ],
+     "category": "structural",
+     "explanation": "The circuit is a beta-multiplier (constant-gm) reference, but the diode-connected 1x NMOS mirror leg on node vbn is absent. vbn is driven only by XM4's drain current and the 3Meg Rkick start-up resistor, with no pull-down path, so vbn is forced to ~vdd. XM2 (m=4, source-degenerated by XR0-XR2) is then driven far into strong inversion and the reference loop that would set I = 2(1-1/sqrt(K))^2/(mu*Cox*(W/L)*R^2) does not exist, so the branch current and therefore iout1 run well above the 20uA limit. mirror_ratio is set by XMo1/XMo2 (m=1 vs m=2) and is unaffected.",
+     "intended_edit": "Add back the missing diode-connected NMOS reference leg: XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1, restoring the 1:4 NMOS ratio against XM2 and closing the constant-gm loop. With R = 3 x res_high_po_1p41 (w=1.41, l=7.8) ~ 5.3k and K=4 this predicts ~12.3uA, matching the stated spec basis. No other device or parameter changed."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "mr-release-XM1-o2",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 170.0,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.11461849999999998,
+    "duration_ms": 169047,
+    "tokens_in": 4327,
+    "tokens_out": 2495,
+    "tokens_total": 6822,
+    "tokens_cache_read": 18027,
+    "result": "Fixed and verified.\n\n**Fault:** `XM1` gate was mis-wired to `o2` (the 2x mirror output) instead of its own drain `vbn`, destroying the diode connection that closes the beta-multiplier self-bias loop.\n\n**Repair:** `XM1 vbn o2 0 0 ...` \u2192 `XM1 vbn vbn 0 0 ...`. Single-node connectivity change; no sizing touched, `params.cir` unchanged.\n\n**Nominal result (1.8 V, 27 \u00b0C):**\n\n| metric | requirement | mea",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 170.0,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1",
+      "o2"
+     ],
+     "category": "connectivity",
+     "explanation": "The cell is a beta-multiplier (constant-gm) bias: XM1 (1x NMOS) must be diode-connected to set vbn, with XM2 (4x NMOS) degenerated by the 3-series-resistor stack, and the PMOS pair XM3/XM4 forcing equal branch currents. In the faulty netlist XM1's gate is wired to o2, the 2x mirror output node, instead of to its own drain vbn. That removes the diode connection, so vbn is no longer self-biased by the reference leg; the loop current is instead set by whatever the testbench holds o2 at (plus the 3M Rkick startup path), driving iout1 away from the 8-12 uA design point. The 1x/2x output device sizing (XMo1 m=1, XMo2 m=2) is untouched, so mirror_ratio is only indirectly affected via the broken bias point.",
+     "intended_edit": "Change XM1's gate node from o2 back to vbn, restoring the diode connection: 'XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1'. No sizing or other connectivity changes."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "mr-release-XM1-r1",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 459.3,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.4518575,
+    "duration_ms": 458407,
+    "tokens_in": 13779,
+    "tokens_out": 11862,
+    "tokens_total": 25641,
+    "tokens_cache_read": 35135,
+    "result": "Repair verified at nominal:\n\n| metric | requirement | before | after |\n|---|---|---|---|\n| iout1_A | 5e\u201106 \u2026 2e\u201105 | 6.873e\u201105 \u2717 | **9.868e\u201106 \u2713** |\n| mirror_ratio | 1.8 \u2026 2.2 | 2.000 \u2713 | **2.000 \u2713** |\n\n**Fault:** single connectivity error \u2014 `XM1`'s gate was tied to `r1` (a tap inside the source-degeneration resistor string) instead of to its own drain `vbn`, breaking the diode connection that clo",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 459.33,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1",
+      "node r1"
+     ],
+     "category": "connectivity",
+     "explanation": "iout1 = 68.7 uA (3.4x the 20 uA limit) while mirror_ratio = 2.000 is correct, so the 1x/2x output devices are fine and only the reference current is wrong. In this self-biased beta-multiplier, XM1 must be the 1x diode-connected NMOS that defines vbn against the 4x degenerated XM2; instead its gate is tied to r1, an internal tap of the sR-r1-r2-gnd resistor string. That removes the Vgs1 = Vgs2 + I*3R balance equation: XM1's gate sees only 2*I*R, so it cannot sink XM4's current, vbn is driven up near vdd by XM4/Rkick, XM2 turns hard on and the loop settles in the high-current state limited only by the source degeneration -> the observed ~69 uA. The Rkick startup pull-up on vbn confirms vbn is meant to be the self-biased NMOS gate node.",
+     "intended_edit": "Reconnect XM1's gate from the resistor tap r1 to its own drain vbn (XM1 vbn r1 0 0 -> XM1 vbn vbn 0 0), restoring the diode connection. r1/r2 then remain plain series nodes of the 3x1.77k degeneration resistor, giving I = (1/2*beta_n)*(1-1/sqrt(4))^2/(3R)^2 ~ 11 uA, inside the 5-20 uA spec. No sizing changes; mirror_ratio stays 2.0."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "mr-release-XM3-o1",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 438.3,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.1575095,
+    "duration_ms": 437256,
+    "tokens_in": 5400,
+    "tokens_out": 3628,
+    "tokens_total": 9028,
+    "tokens_cache_read": 25719,
+    "result": "Repaired and verified.\n\n**Fault:** `XM3`'s gate was tied to `o1` instead of `vbp`.\n\n**Why that killed it:** The circuit is a beta-multiplier reference \u2014 NMOS diode `XM1` (m=1) against degenerated `XM2` (m=4, ~5.3 k\u03a9 source resistor), topped by a unity PMOS mirror `XM3`/`XM4`. `XM3` has to be diode-connected at `vbp` to define the shared PMOS gate voltage and close the self-biasing loop. Wired to `",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 438.3,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM3",
+      "o1"
+     ],
+     "category": "connectivity",
+     "explanation": "Circuit is a beta-multiplier (constant-gm) self-biased reference: NMOS diode XM1 (m=1) vs degenerated XM2 (m=4, source resistor ~5.3k) under a unity PMOS mirror XM3/XM4. XM3 must be diode-connected at vbp to set the shared PMOS gate bias and close the self-biasing loop. Instead its gate was wired to o1, the output branch drain. That leaves vbp with no DC-defining diode path, so the loop cannot latch into its nonzero operating point: vbp sits near vdd, every PMOS is off, and the reference collapses to the degenerate zero-current state. Measured iout1 = 1.21e-12 A (spec 5e-06 to 2e-05), confirming the bias loop is dead. mirror_ratio measured 2.000, i.e. the output devices XMo1 (m=1) / XMo2 (m=2) and their gate connections are intact, which localizes the fault to the bias loop rather than the output mirror.",
+     "intended_edit": "Reconnect XM3's gate from o1 to vbp, restoring the diode-connected PMOS (XM3 vbp vbp vdd vdd). No sizing or other connectivity changes; params.cir is unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "fl-XM1-lvt",
+   "fault_category": "structural",
+   "generation_method": "flavour",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 443.5,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.176518,
+    "duration_ms": 442506,
+    "tokens_in": 5877,
+    "tokens_out": 4193,
+    "tokens_total": 10070,
+    "tokens_cache_read": 25946,
+    "result": "Repaired and verified.\n\n**Fault:** `XM1` in the beta-multiplier reference core was instantiated as `sky130_fd_pr__nfet_01v8_lvt` instead of the standard `sky130_fd_pr__nfet_01v8` used by its loop partner `XM2`.\n\n**Why it broke the spec:** The self-biased loop sets `Vgs1 = Vgs2 + I\u00b7R`. With matched devices and m=1 : m=4, this reduces to `I\u00b7R = Vov1/2`, giving the designed ~10 \u00b5A. The lvt device's ~",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 443.5,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1"
+     ],
+     "category": "parameter",
+     "explanation": "iout1 collapses to 0.22 uA (~40x low) while mirror_ratio stays exactly 2.0, so the output mirror (XMo1/XMo2, XM3/XM4) is intact and the fault is in the beta-multiplier reference core. XM1, the diode-connected NMOS, is instantiated with model sky130_fd_pr__nfet_01v8_lvt while its loop partner XM2 is the standard sky130_fd_pr__nfet_01v8. The self-biasing loop requires Vgs1 = Vgs2 + I*Rtot; with matched devices this gives I*Rtot = Vov1*(1 - 1/sqrt(m2/m1)) = Vov1/2. The lvt device has ~0.15-0.2 V lower Vth, so the balance equation becomes I*Rtot = Vov1/2 - dVth, which has no positive-current solution in strong inversion (discriminant < 0). The loop therefore settles on the degenerate subthreshold operating point, giving the observed sub-microamp current.",
+     "intended_edit": "Change XM1's model from sky130_fd_pr__nfet_01v8_lvt back to sky130_fd_pr__nfet_01v8 so both core NMOS devices are the same flavor (W/L 8/1, m=1 vs m=4). No sizing, connectivity, or params.cir changes."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "df-XR0",
+   "fault_category": "structural",
+   "generation_method": "family",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 738.0,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.7995935000000001,
+    "duration_ms": 736852,
+    "tokens_in": 23425,
+    "tokens_out": 21750,
+    "tokens_total": 45175,
+    "tokens_cache_read": 43287,
+    "result": "Repaired and confirmed.\n\n**Result (nominal 1.8 V, 27 \u00b0C):**\n\n| metric | requirement | before | after |\n|---|---|---|---|\n| iout1_A | 5e-06 \u2026 2e-05 | 3.682 \u00b5A \u2717 | **9.868 \u00b5A \u2713** |\n| mirror_ratio | 1.8 \u2026 2.2 | 2.0 \u2713 | **2.0 \u2713** |\n\n**Fault**: `XR0` had been swapped to the `res_xhigh_po_1p41` model (~2000 \u03a9/\u25a1) while its two identical series siblings use `res_high_po_1p41` (~320 \u03a9/\u25a1). That turned the ~",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 737.97,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XR0"
+     ],
+     "category": "structural",
+     "explanation": "iout1 is 3.68 uA (2.7x below the ~10 uA target) while mirror_ratio is exactly 2.0, so the mirror legs and PMOS sizing are healthy and only the bias-current setting element is wrong. In this beta-multiplier gm1 ~= 1/Rdegen, so the current is set by the sR->0 resistor chain. XR0 is instantiated with model sky130_fd_pr__res_xhigh_po_1p41 while its two identical series siblings XR1/XR2 (same w=1.41, l=7.8) use sky130_fd_pr__res_high_po_1p41. xhigh poly is ~2000 ohm/sq vs ~320 ohm/sq for high poly, so XR0 is ~11 kohm instead of ~1.8 kohm and the chain is ~14.6 kohm instead of ~5.3 kohm. The oversized degeneration resistor lowers gm1 and starves the reference branch, dropping iout1 below the 5 uA limit without perturbing the 1x/2x output ratio.",
+     "intended_edit": "Change XR0's device model from sky130_fd_pr__res_xhigh_po_1p41 back to sky130_fd_pr__res_high_po_1p41, matching XR1/XR2; geometry (w=1.41, l=7.8), nodes and all other devices unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "wr-gate-XMo2-sR",
+   "fault_category": "connectivity",
+   "generation_method": "gate",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 198.9,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.1284535,
+    "duration_ms": 197835,
+    "tokens_in": 4754,
+    "tokens_out": 2869,
+    "tokens_total": 7623,
+    "tokens_cache_read": 18457,
+    "result": "Both metrics are in spec at nominal:\n\n| metric | measured | requirement |\n|---|---|---|\n| `iout1_A` | 9.868 \u00b5A | 5\u201320 \u00b5A \u2713 |\n| `mirror_ratio` | 2.000 | 1.8\u20132.2 \u2713 |\n\n**Fault:** single connectivity error \u2014 `XMo2`'s gate was on `sR` (the degeneration-resistor top node) rather than the bias rail `vbp`.\n\n**Repair:** `XMo2 o2 vbp vdd vdd ... m=2`. No sizing touched, so `params.cir` is unchanged.\n\nThese ",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 198.89,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XMo2",
+      "sR"
+     ],
+     "category": "connectivity",
+     "explanation": "mirror_ratio is far out of spec because the 2x output PFET XMo2 has its gate tied to sR (the top of the degeneration resistor chain, only a few hundred mV above ground) instead of the bias node vbp. With |Vgs| near the full supply, XMo2 conducts far more than 2x the reference current, so iout2/iout1 is grossly larger than the intended 2.0. The 1x device XMo1 is correctly gated by vbp, and the beta-multiplier core (XM1 1x / XM2 4x, 3x series high-po resistors, XM3/XM4 PFET mirror, Rkick startup) is otherwise intact, which is why iout1 itself is still near its design value.",
+     "intended_edit": "Reconnect the gate of XMo2 from sR to vbp, so both output PFETs are gated by the same bias node and the m=2 / m=1 device multiplicity sets the mirror ratio to 2.0. No sizing changes."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "vs-decade_up-XM1.w",
+   "fault_category": "parameter",
+   "generation_method": "value_shape",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 231.2,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.18644650000000001,
+    "duration_ms": 230156,
+    "tokens_in": 6302,
+    "tokens_out": 4539,
+    "tokens_total": 10841,
+    "tokens_cache_read": 19983,
+    "result": "**Repaired and verified.**\n\n| metric | requirement | measured (1.8 V, 27 \u00b0C) |\n|---|---|---|\n| iout1_A | 5e-06 \u2026 2e-05 | **9.868e-06** |\n| mirror_ratio | 1.8 \u2026 2.2 | **2.000** |\n\n**Fault:** `XM1 w=80` \u2192 should be `w=8`.\n\nThe beta-multiplier loop requires the source-degenerated NFET (XM2, total W = 8\u00d74 = 32) to be wider than the diode-connected NFET (XM1). At w=80 the ratio was K = 0.4 < 1, which a",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 231.17,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1"
+     ],
+     "category": "parameter",
+     "explanation": "The cell is a beta-multiplier (constant-gm) bias: XM1 is the diode-connected NFET at vbn, XM2 is the source-degenerated NFET (through the 3x res_high_po_1p41 chain, R~5.3k), and XM3/XM4 form the 1:1 PFET mirror that closes the loop. The loop equation Vgs1 = Vgs2 + I*R requires the degenerated device XM2 to be WIDER than the diode device XM1 (ratio K>1) for a nonzero stable operating point. As shipped, XM1 has total W = 80 (w=80, m=1) while XM2 has total W = 32 (w=8, m=4), i.e. K = 0.4 < 1. With K<1 the only solution of the loop is the degenerate near-zero-current state, so the bias current collapses and iout1_A falls far below the 5e-06 lower bound. The mirror_ratio spec is unaffected because XMo1 (m=1) / XMo2 (m=2) sizing is untouched. The value 80 is an inserted digit on a device whose siblings are all w=8 / w=16.",
+     "intended_edit": "Change XM1 from w=80 to w=8 (keeping l=1, m=1), restoring K = (8*4)/(8*1) = 4 so that I = 2*(1-1/sqrt(K))^2 / (mu_n*Cox*(W/L)*R^2) ~= 8-13 uA, inside the 5e-06..2e-05 window, with mirror_ratio held at 2.000 by the unchanged 1x/2x output devices."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "vs-decade_up-XM1.m",
+   "fault_category": "parameter",
+   "generation_method": "value_shape",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 306.6,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.3421365,
+    "duration_ms": 305682,
+    "tokens_in": 10719,
+    "tokens_out": 8911,
+    "tokens_total": 19630,
+    "tokens_cache_read": 24423,
+    "result": "Confirmed \u2014 candidate 1 is the repair.\n\n**Simulation (nominal 1.8 V, 27 \u00b0C):**\n\n| metric | measured | requirement | result |\n|---|---|---|---|\n| `iout1_A` | 8.0159 \u00b5A | 5 \u00b5A \u2013 20 \u00b5A | pass |\n| `mirror_ratio` | 2.000 | 1.8 \u2013 2.2 | pass |\n\nThe measured 8.015865 \u00b5A matches the low end of the spec's stated provenance (`stage-3 verified 8.016\u201312.341 uA across the grid`) to six digits, so the restored `",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 306.65,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "1cdca2445c617637bc3e32d34822edd5dbceed2cfd72a597e393a0aece57a65d",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM2"
+     ],
+     "category": "parameter",
+     "explanation": "Beta-multiplier core requires the degenerated NMOS XM2 to be K>1 times wider than the diode-connected XM1 so that I*R = Vgs1-Vgs2 > 0. As shipped XM1 m=10 and XM2 m=4 gives K=0.4<1, so the loop has no non-zero solution and the bias current collapses to ~0, dropping iout1 far below the 5 uA floor (mirror_ratio is unaffected since Mo1/Mo2 are still 1x/2x).",
+     "intended_edit": "Restore XM2 multiplicity from m=4 to m=40 (K=4 against XM1 m=10), which sets I*R = n*Vt*ln-type drop across the 3x7.8u high-po chain (~5.3k) for a core current of ~11 uA, inside the 5-20 uA spec."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.619137839507661,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.619137839507661,
+      "relrange": 0.4784720361171208
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000003933014354,
+      "relrange": 3.933013642781548e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "rb4-struct-remove-diode-load",
+   "fault_category": "structural",
+   "generation_method": "rule_based",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 320.0,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.1842105,
+    "duration_ms": 317986,
+    "tokens_in": 6119,
+    "tokens_out": 4528,
+    "tokens_total": 10647,
+    "tokens_cache_read": 19721,
+    "result": "Both metrics pass on the first candidate, and the values land exactly on the spec's stated golden basis.\n\n| metric | value | target | result |\n|---|---|---|---|\n| `iout1_A` | 9.868 \u00b5A | 5\u201320 \u00b5A | **PASS** |\n| `mirror_ratio` | 2.000 | 1.8\u20132.2 | **PASS** |\n\n**Repair:** added the missing diode-connected reference NMOS\n\n```spice\nXM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1\n```\n\n`params.cir` is ",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 320.02,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1",
+      "vbn"
+     ],
+     "category": "structural",
+     "explanation": "The circuit is a self-biased constant-gm (beta-multiplier) reference, but the diode-connected reference NMOS on node vbn is absent. vbn is then driven only by XM4's drain and the 3Meg Rkick startup resistor from vdd, with XM2's gate drawing no DC current, so KCL has no pull-down and vbn settles near vdd. XM2 is driven fully on, vbp collapses, and the PMOS mirror legs carry far more than the 5-20 uA window, so iout1 fails high (mirror_ratio stays ~2 because XMo1/XMo2 share vbp and are unaffected).",
+     "intended_edit": "Add the missing diode-connected NMOS XM1 vbn vbn 0 0 sky130_fd_pr__nfet_01v8 w=8 l=1 m=1, restoring the K=4 size ratio against XM2 (m=4) and closing the beta-multiplier loop that sets I = (2/(un*Cox*(W/L)))*(1-1/sqrt(K))^2/R^2 through the XR0-XR2 string."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "mr-release-XM1-o2",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 512.5,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.155813,
+    "duration_ms": 510545,
+    "tokens_in": 5654,
+    "tokens_out": 3453,
+    "tokens_total": 9107,
+    "tokens_cache_read": 25996,
+    "result": "**Repaired and verified.** Candidate 1 is accepted and passes both specs at nominal:\n\n| metric | before | after | target |\n|---|---|---|---|\n| iout1_A | 9.52e-12 | 9.87e-06 | 5e-06 \u2026 2e-05 |\n| mirror_ratio | 2.000 | 2.000 | 1.8 \u2026 2.2 |\n\n**The fault:** a single connectivity error \u2014 `XM1 vbn o2 0 0` instead of `XM1 vbn vbn 0 0`. The missing diode connection opened the beta-multiplier's feedback loop",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 512.47,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1",
+      "o2"
+     ],
+     "category": "connectivity",
+     "explanation": "Measured iout1 = 9.5e-12 A (target 5e-6..2e-5) while mirror_ratio stayed exactly 2.000, i.e. the output mirror geometry is intact but the bias network delivers essentially zero current. The core is a beta-multiplier (constant-gm) reference whose operating point is set by the positive-feedback loop M1/M2 + degeneration resistors R(sR..0) closed by the PMOS mirror M3/M4. XM1's gate was wired to output node o2 instead of its own drain vbn, so M1 is not diode-connected: the loop is broken and the gate bias is taken from a mirror output node that collapses toward 0 V, latching the reference in its degenerate zero-current state (only the 3 Meg Rkick startup leakage flows). Ratio still reads 2 because it is set by XMo2 m=2 vs XMo1 m=1 regardless of current level.",
+     "intended_edit": "Change XM1 from 'XM1 vbn o2 0 0' to 'XM1 vbn vbn 0 0', restoring the diode connection at vbn so the beta-multiplier loop closes; no sizing changes (w=8 l=1 m=1 vs M2 m=4 with the 3-segment res_high_po string gives the intended ~10 uA)."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "mr-release-XM1-r1",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 538.5,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.2100635,
+    "duration_ms": 536512,
+    "tokens_in": 6945,
+    "tokens_out": 5065,
+    "tokens_total": 12010,
+    "tokens_cache_read": 28077,
+    "result": "Both metrics pass, and candidate 1 is the latest accepted pair.\n\n**Fault:** `XM1`'s gate was misconnected to `r1` (an internal tap of the degeneration resistor string) instead of to its own drain `vbn`.\n\n**Repair:** one node change in `dut.spice` \u2014 `XM1 vbn r1 0 0 ...` \u2192 `XM1 vbn vbn 0 0 ...`, restoring the diode connection in the beta-multiplier core. `params.cir` is untouched (sizing is inline a",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 538.48,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1",
+      "r1"
+     ],
+     "category": "connectivity",
+     "explanation": "Baseline OP gives iout1 = 68.7 uA (target 5-20 uA, +244%) while mirror_ratio = 2.000 exactly, so the 1x/2x output mirror (XMo1/XMo2) and the XM3/XM4 pfet mirror are healthy and the error is in the beta-multiplier reference core that sets vbp/vbn. XM1 is the diode-connected 1x leg of that self-biased constant-gm loop: its gate must return to its own drain node vbn so that the loop solves Vgs1 = Vgs2 + I*(XR0+XR1+XR2). Instead XM1's gate is tied to r1, an internal tap of the degeneration resistor string, which carries I*2R. That replaces the diode connection with a resistor-tap feedback path in which rising current raises r1, which raises Vgs1 and raises the current further - positive feedback that settles the reference at a far higher operating point, inflating the mirrored output current while leaving the output device ratio untouched. Single misconnected node, no sizing or device-count error.",
+     "intended_edit": "In dut.spice, reconnect the gate terminal of XM1 from node r1 back to vbn, restoring the diode connection (XM1 vbn vbn 0 0 ...). All devices, sizes, multipliers, the resistor string and Rkick start-up resistor are left unchanged; params.cir is unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "mr-release-XM3-o1",
+   "fault_category": "connectivity",
+   "generation_method": "mirror",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 469.7,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.15415900000000002,
+    "duration_ms": 468367,
+    "tokens_in": 5357,
+    "tokens_out": 3515,
+    "tokens_total": 8872,
+    "tokens_cache_read": 25528,
+    "result": "**Repaired and verified.** Candidate 1 is accepted and passes both specs at nominal.\n\n**Fault:** `XM3`'s gate was connected to the output node `o1` instead of to its own drain `vbp`.\n\n`XM3` is the diode-connected PMOS that closes the feedback loop of this self-biased beta-multiplier (NMOS branch \u2192 `vbp` \u2192 PMOS mirror \u2192 `vbn`). With its gate hijacked by `o1`, `vbp` was no longer servo'd by the refe",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 469.71,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM3",
+      "o1"
+     ],
+     "category": "connectivity",
+     "explanation": "iout1 collapses to ~1.2 pA while mirror_ratio stays 2.0, i.e. the device ratios are intact but the self-biased beta-multiplier never starts. XM3 (drain vbp, source vdd) is the diode-connected PMOS that sets vbp and closes the loop NMOS branch -> vbp -> PMOS mirror -> vbn. Its gate was wired to the output node o1 instead of to its own drain vbp, so vbp was never servo'd by the reference branch; the gate instead followed the floating/load-set o1 node, leaving the PMOS mirror essentially off and the loop latched in the zero-current state (Rkick could not pull it out). mirror_ratio is unaffected because XMo1/XMo2 are still 1x/2x off the same vbp.",
+     "intended_edit": "Reconnect XM3's gate from o1 to vbp, restoring the diode connection (XM3 vbp vbp vdd vdd pfet w=16 l=1 m=1). No sizing changes; the 3x 1.41/7.8 high-po resistor and the 1x/4x NMOS pair already set ~10 uA."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "fl-XM1-lvt",
+   "fault_category": "structural",
+   "generation_method": "flavour",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 550.0,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.21203850000000002,
+    "duration_ms": 548664,
+    "tokens_in": 6923,
+    "tokens_out": 5160,
+    "tokens_total": 12083,
+    "tokens_cache_read": 27717,
+    "result": "Both metrics pass with the single model-flavor repair.\n\n| metric | before | after | target |\n|---|---|---|---|\n| iout1_A | 0.221 \u00b5A | **9.87 \u00b5A** | 5\u201320 \u00b5A |\n| mirror_ratio | 2.0 | **2.0** | 1.8\u20132.2 |\n\n**Fault:** `XM1` had been swapped from `sky130_fd_pr__nfet_01v8` to the low-Vt variant `sky130_fd_pr__nfet_01v8_lvt`.\n\n**Why it broke:** the bias core is a self-biased beta-multiplier whose current ",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 550.01,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1"
+     ],
+     "category": "structural",
+     "explanation": "iout1_A measures 0.22 uA vs the 5-20 uA spec while mirror_ratio is exactly 2.0, so the 1x/2x output mirror and the PMOS mirror are intact and only the beta-multiplier reference current is wrong. The self-biased constant-gm loop sets I*R = Vgs(XM1) - Vgs(XM2), which only yields the intended current if the two NMOS share a threshold. XM1 was swapped to the low-Vt flavor sky130_fd_pr__nfet_01v8_lvt while XM2 remained sky130_fd_pr__nfet_01v8; the resulting ~0.1-0.15 V Vth offset subtracts from the I*R term and pulls the loop to a near-degenerate sub-microamp operating point. All other devices in the block use standard (non-lvt) flavors, confirming lvt on XM1 is the injected fault rather than the intent.",
+     "intended_edit": "Change the XM1 model from sky130_fd_pr__nfet_01v8_lvt back to sky130_fd_pr__nfet_01v8 so it matches XM2; leave all connectivity, geometry, multipliers and the 3x res_high_po_1p41 degeneration string unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "df-XR0",
+   "fault_category": "structural",
+   "generation_method": "family",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 562.8,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.190046,
+    "duration_ms": 561676,
+    "tokens_in": 6272,
+    "tokens_out": 4572,
+    "tokens_total": 10844,
+    "tokens_cache_read": 26152,
+    "result": "Both metrics pass. Candidate 1 is the latest accepted pair and is final.\n\n**Fault:** `XR0` in the beta-multiplier bias branch was instantiated with the wrong resistor module \u2014 `sky130_fd_pr__res_xhigh_po_1p41` instead of `sky130_fd_pr__res_high_po_1p41` used by its two identical series mates `XR1`/`XR2`. Same `w=1.41 l=7.8`, but ~6\u00d7 the sheet resistance, so the degeneration resistor was ~14.5 k\u03a9 i",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 562.84,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XR0"
+     ],
+     "category": "parameter",
+     "explanation": "DC op shows iout1 = 3.68 uA (spec 5-20 uA, intended ~10 uA) while mirror_ratio = 2.000 exactly PASS. A correct output mirror with uniformly low current points at the beta-multiplier bias branch, not the mirror. XR0 instantiates sky130_fd_pr__res_xhigh_po_1p41 whereas its two identical series mates XR1/XR2 instantiate sky130_fd_pr__res_high_po_1p41 at the same w=1.41/l=7.8. The xhigh_po module has ~6x the sheet resistance of high_po (~2 kohm/sq vs ~320 ohm/sq), so the degeneration resistor seen by XM2's source is ~14.5 kohm instead of the intended ~5.3 kohm (3 x ~1.77 kohm). With I*R = 3.68uA*14.5k = 53 mV ~ n*Vt*ln(4), the branch operates in weak/moderate inversion where I ~ n*Vt*ln(m)/R, so the 2.7x oversized resistor scales the reference current down by ~2.7x: 10 uA -> 3.7 uA, matching the measurement. The resistor model type was swapped; w/l, device count, and all connectivity are correct.",
+     "intended_edit": "Change XR0's subcircuit model from sky130_fd_pr__res_xhigh_po_1p41 to sky130_fd_pr__res_high_po_1p41, matching XR1/XR2, keeping w=1.41 l=7.8 and all nodes (sR r1 0) unchanged. No other edits; params.cir stays empty since sizing is inline."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "wr-gate-XMo2-sR",
+   "fault_category": "connectivity",
+   "generation_method": "gate",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 522.6,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.1323345,
+    "duration_ms": 521059,
+    "tokens_in": 4875,
+    "tokens_out": 2852,
+    "tokens_total": 7727,
+    "tokens_cache_read": 24669,
+    "result": "Both metrics pass, and candidate 1 is accepted as the latest pair.\n\n**Fault:** a single connectivity error \u2014 `XMo2`'s gate was wired to `sR` (the NMOS source-degeneration node at the top of the resistor string, only a couple hundred mV above ground) instead of the PMOS mirror bias `vbp`.\n\n**Why it looked like that:** `iout1_A` was already in spec at 9.868 \u00b5A, which ruled out the beta-multiplier co",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 522.62,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XMo2",
+      "sR"
+     ],
+     "category": "connectivity",
+     "explanation": "mirror_ratio = 56.6 (target 1.8-2.2) while iout1_A = 9.87 uA passes, so the beta-multiplier bias core and the 1x output leg are healthy and only the 2x output leg is wrong. XMo2's gate is tied to sR, the NMOS source-degeneration node at the top of the resistor string (a few hundred mV above ground), instead of the PMOS mirror bias vbp. With Vg ~= 0.2 V its Vsg is nearly the full supply, so the device sits wide open near triode and sources a current far larger than the mirrored value, inflating iout2/iout1 to ~57 instead of the 2.0 set by m=2 vs m=1.",
+     "intended_edit": "Reconnect XMo2's gate from sR to vbp so it mirrors XM3 like XMo1 does; all device sizes and every other node stay unchanged, leaving the m=2/m=1 ratio to set mirror_ratio = 2.000."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "vs-decade_up-XM1.w",
+   "fault_category": "parameter",
+   "generation_method": "value_shape",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 321.0,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.19798349999999998,
+    "duration_ms": 319819,
+    "tokens_in": 6624,
+    "tokens_out": 4866,
+    "tokens_total": 11490,
+    "tokens_cache_read": 20267,
+    "result": "Both metrics pass at nominal, and the measured 9.87 \u00b5A sits right where the analysis predicted.\n\n| metric | value | target | result |\n|---|---|---|---|\n| iout1_A | 9.868 \u00b5A | 5\u201320 \u00b5A | PASS |\n| mirror_ratio | 2.000 | 1.8\u20132.2 | PASS |\n\n**Repair:** `XM1` width `w=80` \u2192 `w=8` (single parameter, one line; `params.cir` unchanged since sizing is inline).\n\n**Why it's the right fix, not just a passing one",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 320.99,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1"
+     ],
+     "category": "parameter",
+     "explanation": "Beta-multiplier (constant-gm) reference: XM1 is the diode-connected NFET, XM2 the resistor-degenerated NFET, and the loop needs W(XM2) > W(XM1) because Vgs1 = Vgs2 + I*R requires Vgs2 < Vgs1 at equal currents. XM1 was sized w=80 m=1 (W=80) against XM2's w=8 m=4 (W=32), so K = 0.4 < 1 and the only solution is the degenerate zero-current state, propped up solely by the 3Meg Rkick start-up resistor. The bias current collapses, so iout1 (the m=1 PFET copy XMo1 of the XM3 bias leg) falls far below the 5e-06 floor. w=80 is the lone outlier value in a netlist otherwise built from w=8 and w=16 unit devices, consistent with a stray extra digit.",
+     "intended_edit": "Change XM1 width from w=80 to w=8 so XM1 and XM2 are identical unit devices with m=1 and m=4, restoring K=4. Expected I = n*Vt*ln(4)/R with R = 3 series res_high_po_1p41 (w=1.41, l=7.8) ~ 5.3k, i.e. ~9.5 uA at 27C, inside the 5-20 uA window; mirror_ratio stays 2.0 from the m=1 / m=2 output pair, which is untouched."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "bias_B1_beta_multiplier",
+   "family": "bias_reference",
+   "split": "held_out",
+   "instance": "vs-decade_up-XM1.m",
+   "fault_category": "parameter",
+   "generation_method": "value_shape",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 510.8,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.18162099999999998,
+    "duration_ms": 509456,
+    "tokens_in": 6316,
+    "tokens_out": 4198,
+    "tokens_total": 10514,
+    "tokens_cache_read": 27122,
+    "result": "Both metrics pass at nominal.\n\n| metric | before | after | target |\n|---|---|---|---|\n| `iout1_A` | 315 nA \u2717 | **9.87 \u00b5A** \u2713 | 5\u201320 \u00b5A |\n| `mirror_ratio` | 2.000 \u2713 | **2.000** \u2713 | 1.8\u20132.2 |\n\n**Fault:** `XM1` multiplier was `m=10` instead of `m=1`, inverting the beta-multiplier size ratio (K = 0.4 instead of 4) and killing the self-biased loop's non-zero operating point.\n\n**Repair:** single paramet",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 510.76,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "f89f38d03ae39c517551365392b41720ec828e7dbf10b7b7c2590dbb1115ec77",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XM1"
+     ],
+     "category": "parameter",
+     "explanation": "iout1 collapsed to 315 nA (-93.7%) while mirror_ratio stayed exactly 2.0, so the output mirror (XMo1 1x / XMo2 2x) is intact and the fault is in the beta-multiplier core bias loop. XM3/XM4 (both m=1) force equal currents in XM1 and XM2, which share gate node vbn, so the loop equation is Vgs1 = Vgs2 + I*R. A non-zero solution exists only if XM2 is the wider device. The netlist has XM1 m=10 vs XM2 m=4, i.e. the size ratio is inverted (K<1), so the only self-consistent state is the degenerate near-zero-current one; the measured 315 nA is just what the 3 MEG Rkick startup resistor injects. XM1's m=10 is also anomalous next to the m=1/m=2/m=4 multipliers everywhere else.",
+     "intended_edit": "Change XM1 from m=10 back to m=1, restoring K = (W/L)2/(W/L)1 = 4. With R = 3 x sky130_fd_pr__res_high_po_1p41 (w=1.41, l=7.8) ~= 5.3 kohm, I = 2*(1-1/sqrt(K))^2/(mun*Cox*(W/L)1*R^2) ~= 11 uA, inside the 5-20 uA window and consistent with the stated 8.016-12.341 uA grid basis. No connectivity or device changes."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "bias_B1_beta_multiplier",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "iout1_A",
+     "kind": "ratio",
+     "value": 1.5393955754168536,
+     "limit": 3.08,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "iout1_A": {
+      "ratio": 1.5393955754168536,
+      "relrange": 0.42923867704079294
+     },
+     "mirror_ratio": {
+      "ratio": 1.0000009072717904,
+      "relrange": 9.072712937954173e-07
+     }
+    }
+   }
+  }
+ ]
+}

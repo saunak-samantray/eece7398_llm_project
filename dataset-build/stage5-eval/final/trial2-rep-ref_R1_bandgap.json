@@ -1,0 +1,3903 @@
+{
+ "note": "composed by supersede.py: cells never measured were replaced by their re-runs; no graded row was replaced",
+ "environment": {
+  "utc": "2026-12-12T17:24:07+00:00",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "ngspice": "** ngspice-45.2 : Circuit level simulation program",
+  "claude_code": "2.1.326 (Claude Code)",
+  "model": "claude-opus-5",
+  "prompt": "Use read_task to read TASK.md, specs and the starting netlists. Use submit_candidate to submit the complete pair and its diagnosis. Only the latest accepted candidate is final.",
+  "time_budget_s": 900,
+  "token_budget": 120000,
+  "cli_preflight": {
+   "pins": {
+    "model": "claude-opus-5",
+    "cli_version": "2.1.326",
+    "effort": "high",
+    "thinking": true
+   },
+   "cli_version": "2.1.326 (Claude Code)",
+   "binary_sha256": "b6b3647d981130dc44fc670846ae97b6cde531ffb667cf9c4d17cfcafb38cb37",
+   "public_tools": {
+    "A": [
+     "read_task",
+     "submit_candidate"
+    ],
+    "BC": [
+     "read_task",
+     "submit_candidate",
+     "simulate"
+    ]
+   },
+   "auth": "sign_in",
+   "context": "external cwd, ephemeral HOME, restricted, empty setting sources, no session persistence, no slash commands, strict MCP config",
+   "host_acceptance": "managed policy, client negotiation and effective runtime context require host verification"
+  },
+  "observed_models": [
+   "claude-opus-5"
+  ]
+ },
+ "faults": "all",
+ "split": "all",
+ "run_root": "/var/tmp/trial2-rep-t2-ref_R1_bandgap-runs",
+ "budgets": {
+  "candidate_edits": 5,
+  "time_budget_s": 900,
+  "token_budget": 120000,
+  "token_budget_enforced": false,
+  "note": "time is a hard cap; tokens are monitored and reported, not enforced"
+ },
+ "infra_failures": [
+  {
+   "circuit": "ref_R1_bandgap",
+   "instance": "fz2-structural",
+   "condition": "A",
+   "trial": 2,
+   "infra_error": "FatalRunError: incomplete model attempt already recorded; preserve and adjudicate offline"
+  },
+  {
+   "circuit": "ref_R1_bandgap",
+   "instance": "np-xmp1",
+   "condition": "A",
+   "trial": 2,
+   "infra_error": "FatalRunError: incomplete model attempt already recorded; preserve and adjudicate offline"
+  },
+  {
+   "circuit": "ref_R1_bandgap",
+   "instance": "np-xmp2",
+   "condition": "A",
+   "trial": 2,
+   "infra_error": "FatalRunError: incomplete model attempt already recorded; preserve and adjudicate offline"
+  }
+ ],
+ "circuits": [
+  "ref_R1_bandgap"
+ ],
+ "instances": 9,
+ "conditions": [
+  "A",
+  "B",
+  "C"
+ ],
+ "agents": [
+  "claude"
+ ],
+ "aggregate": {
+  "family": {
+   "voltage_reference": {
+    "A": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    }
+   }
+  },
+  "fault_category": {
+   "structural": {
+    "A": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    }
+   }
+  },
+  "generation_method": {
+   "family": {
+    "A": {
+     "verified": 3,
+     "tasks": 3,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 3,
+     "tasks": 3,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 3,
+     "tasks": 3,
+     "rate": 1.0
+    }
+   },
+   "flavour": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   },
+   "fuzzed": {
+    "A": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 1,
+     "tasks": 1,
+     "rate": 1.0
+    }
+   },
+   "polarity": {
+    "A": {
+     "verified": 4,
+     "tasks": 4,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 4,
+     "tasks": 4,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 4,
+     "tasks": 4,
+     "rate": 1.0
+    }
+   }
+  },
+  "difficulty": {
+   "hard": {
+    "A": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    }
+   }
+  },
+  "subtlety": {
+   "blatant": {
+    "A": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    }
+   }
+  },
+  "subtlety_grade": {
+   "visible": {
+    "A": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    }
+   }
+  },
+  "n_faults": {
+   "1": {
+    "A": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    }
+   }
+  },
+  "composition": {
+   "single": {
+    "A": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    }
+   }
+  },
+  "cell": {
+   "blatant/1/single": {
+    "A": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "B": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    },
+    "C": {
+     "verified": 9,
+     "tasks": 9,
+     "rate": 1.0
+    }
+   }
+  }
+ },
+ "accounting": {
+  "scheduled": 27,
+  "evaluable": 27,
+  "verified_repair": 27,
+  "infrastructure_failure": 0,
+  "infrastructure_failure_excluding_grader_timeout": 0,
+  "unresolved": 0,
+  "agent_failure": 0,
+  "agent_timeout": 0,
+  "grader_timeout": 0,
+  "invalid_submission": 0,
+  "rate_scheduled": 1.0,
+  "rate_evaluable": 1.0
+ },
+ "accounting_by_condition": {
+  "A": {
+   "scheduled": 9,
+   "evaluable": 9,
+   "verified_repair": 9,
+   "infrastructure_failure": 0,
+   "infrastructure_failure_excluding_grader_timeout": 0,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 0,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 1.0,
+   "rate_evaluable": 1.0
+  },
+  "B": {
+   "scheduled": 9,
+   "evaluable": 9,
+   "verified_repair": 9,
+   "infrastructure_failure": 0,
+   "infrastructure_failure_excluding_grader_timeout": 0,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 0,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 1.0,
+   "rate_evaluable": 1.0
+  },
+  "C": {
+   "scheduled": 9,
+   "evaluable": 9,
+   "verified_repair": 9,
+   "infrastructure_failure": 0,
+   "infrastructure_failure_excluding_grader_timeout": 0,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 0,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 1.0,
+   "rate_evaluable": 1.0
+  }
+ },
+ "rows": [
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "fz2-structural",
+   "fault_category": "structural",
+   "generation_method": "fuzzed",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 56.0,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.2035585,
+    "duration_ms": 55179,
+    "tokens_in": 7679,
+    "tokens_out": 4827,
+    "tokens_total": 12506,
+    "tokens_cache_read": 12247,
+    "result": "Candidate 1 accepted, using 1 of the 5 allowed netlists.\n\n**What was wrong:** a single missing element. The R_B divider string is written as twelve identical `res_high_po_1p41` segments `Xrb0`\u2026`Xrb11` chaining `vref \u2192 rb0 \u2192 \u2026 \u2192 rb10 \u2192 qp3`, but `Xrb6` had been deleted. Nodes `rb5` and `rb6` were each left with exactly one resistor terminal attached \u2014 an open circuit in the middle of the ladder. Th",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 55.95,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Xrb6",
+      "rb5",
+      "rb6"
+     ],
+     "category": "connectivity",
+     "explanation": "The R_B ladder from vref to qp3 is built as 12 series segments named Xrb0..Xrb11, but the segment Xrb6 (rb5 -> rb6) was deleted. That leaves an open between node rb5 and node rb6, so there is no DC path from vref through R_B into Q3's emitter. The PTAT current from xmp3 then has nowhere to flow and vref is pulled up toward the supply rail instead of settling at VBE(Q3) + I*R_B (~1.15 V), failing the 1.1-1.22 V vref_V spec; the Q3 leg also carries no current. Nodes rb5 and rb6 each have only one resistor terminal attached, which is the signature of a single removed series element rather than a sizing error.",
+     "intended_edit": "Re-insert the missing series resistor segment 'Xrb6 rb5 rb6 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25', identical in geometry to its 11 siblings, restoring the continuous 12-segment R_B string vref->rb0->...->rb10->qp3 (R_B ~ 27.9 kOhm). No other device or parameter changed."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   },
+   "supersedes": {
+    "file": "trial2-rep-ref_R1_bandgap.json",
+    "status": "infrastructure_failure",
+    "agent_status": "not_completed",
+    "infra_error": "FatalRunError: incomplete model attempt already recorded; preserve and adjudicate offline",
+    "candidate_id": null
+   },
+   "superseded_from": "trial2-redo-ref_R1_bandgap.json"
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "np-xmp1",
+   "fault_category": "structural",
+   "generation_method": "polarity",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 43.6,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.1667765,
+    "duration_ms": 42806,
+    "tokens_in": 6563,
+    "tokens_out": 3801,
+    "tokens_total": 10364,
+    "tokens_cache_read": 12303,
+    "result": "Submitted and accepted as candidate 1.\n\n## Diagnosis\n\n**Fault: `xmp1` used an NFET model in a PMOS mirror slot.**\n\nThe core is a self-biased mirror pair. Devices `xmp2` and `xmp3` are `sky130_fd_pr__pfet_01v8_lvt` with source and bulk tied to `vdd`, sized `l=16 w=40 m=4`. `xmp1` had identical pin ordering and identical sizing \u2014 drain `net1`, gate `net2`, source/bulk `vdd` \u2014 but instantiated `sky13",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 43.57,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "xmp1"
+     ],
+     "category": "parameter",
+     "explanation": "xmp1 is the first leg of the self-biased PMOS current mirror (drain net1, gate net2, source+bulk vdd), but it instantiates sky130_fd_pr__nfet_01v8_lvt instead of the pfet used by its siblings xmp2/xmp3. With an NFET in that slot, source and bulk sit at vdd and the gate (net2) is below vdd, so Vgs<=0: the device is off / acts as a reverse-biased parasitic path. The net1 leg therefore carries essentially no mirrored current, the Q1 branch current collapses, the NMOS mirror can no longer force V(q1)=V(q2), the PTAT loop (I*R_A = dVBE) does not establish, and both vref_V and iq_A fall out of their windows.",
+     "intended_edit": "Change the model of xmp1 from sky130_fd_pr__nfet_01v8_lvt to sky130_fd_pr__pfet_01v8_lvt, keeping identical pins and sizing (l=16 w=40 m=4) so it matches the matched mirror devices xmp2 and xmp3."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   },
+   "supersedes": {
+    "file": "trial2-rep-ref_R1_bandgap.json",
+    "status": "infrastructure_failure",
+    "agent_status": "not_completed",
+    "infra_error": "FatalRunError: incomplete model attempt already recorded; preserve and adjudicate offline",
+    "candidate_id": null
+   },
+   "superseded_from": "trial2-redo-ref_R1_bandgap.json"
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "np-xmp2",
+   "fault_category": "structural",
+   "generation_method": "polarity",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 62.8,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.22069049999999998,
+    "duration_ms": 62029,
+    "tokens_in": 8417,
+    "tokens_out": 5216,
+    "tokens_total": 13633,
+    "tokens_cache_read": 12301,
+    "result": "**Candidate 1 accepted** \u2014 submitted on the first of five allowed netlists, with four remaining.\n\n**The repair:** one character-class change in `dut.spice` line 3 \u2014 `xmp2`'s model goes from `sky130_fd_pr__nfet_01v8_lvt` back to `sky130_fd_pr__pfet_01v8_lvt`. Terminals (`net2 net2 vdd vdd`) and sizing (`l=16 w=40 m=4`) are untouched and now match its mirror slaves `xmp1`/`xmp3` exactly. `params.cir",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 62.79,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "xmp2",
+      "net2"
+     ],
+     "category": "structural",
+     "explanation": "xmp2 is the diode-connected master of the top current mirror (g=d=net2, s=b=vdd) that feeds xmp1 (core branch 1), xmp3 (vref output branch) and the startup cell. It was instantiated with the NFET model sky130_fd_pr__nfet_01v8_lvt instead of sky130_fd_pr__pfet_01v8_lvt, while its two slave devices xmp1/xmp3 remain PFETs. For an NFET tied this way the effective source is net2 (the lower-potential terminal), so V_GS = 0 and the device only passes subthreshold leakage instead of acting as a diode-connected mirror reference. The loop therefore still converges (circuit simulates) but settles at a current far below the designed PTAT level set by dVBE/R_A, so iq falls under the 20 uA floor and vref = V_BE3 + I*R_B collapses below the 1.1 V floor. Hand-check of the untouched sizing confirms the rest of the design is correct: 8:1 BJT ratio gives dVBE ~53.8 mV at 27 C, R_A ~11.1 squares of res_high_po_1p41 (~3.5-3.9 kOhm) gives ~14-15 uA per branch and ~42 uA total over three branches, and R_B ~87 squares (~30 kOhm) adds ~0.42 V to V_BE3 ~0.73 V for vref ~1.15 V - both matching the spec's recorded golden values (40.5-41.6 uA, 1.1513-1.1664 V). No sizing change is needed.",
+     "intended_edit": "Change the device model of xmp2 from sky130_fd_pr__nfet_01v8_lvt to sky130_fd_pr__pfet_01v8_lvt, keeping its terminals (net2 net2 vdd vdd) and sizing (l=16 w=40 m=4) identical to the matched slaves xmp1/xmp3. No other device, node or parameter is modified; params.cir is unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   },
+   "supersedes": {
+    "file": "trial2-rep-ref_R1_bandgap.json",
+    "status": "infrastructure_failure",
+    "agent_status": "not_completed",
+    "infra_error": "FatalRunError: incomplete model attempt already recorded; preserve and adjudicate offline",
+    "candidate_id": null
+   },
+   "superseded_from": "trial2-redo-ref_R1_bandgap.json"
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "fl-xmp3-1v8",
+   "fault_category": "structural",
+   "generation_method": "flavour",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 76.4,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.275791,
+    "duration_ms": 75514,
+    "tokens_in": 11901,
+    "tokens_out": 6080,
+    "tokens_total": 17981,
+    "tokens_cache_read": 9622,
+    "result": "Candidate 1 accepted and is the current final pair.\n\n**Repair:** one token in `dut.spice` \u2014 `xmp3`'s model changed from `sky130_fd_pr__pfet_01v8` to `sky130_fd_pr__pfet_01v8_lvt`, matching `xmp1`/`xmp2`. Geometry, connectivity, and `params.cir` are untouched, so the netlist is now the consistent all-LVT mirror the design intends: all three legs share `net2` on the same device flavour, the output l",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 76.42,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "xmp3",
+      "net2"
+     ],
+     "category": "structural",
+     "explanation": "xmp3 is the output leg of the PMOS mirror whose gate node net2 is set by the diode-connected xmp2; xmp1/xmp2 are sky130_fd_pr__pfet_01v8_lvt but xmp3 was instantiated on the standard-Vt sky130_fd_pr__pfet_01v8 with otherwise identical geometry (l=16 w=40 m=4). net2 settles at the V_SG an LVT device needs for the ~15 uA PTAT current (about 0.5 V), which is at/below the standard-Vt PMOS threshold, so the output leg runs deep in subthreshold and mirrors only a tiny fraction of the reference current. With almost no current in the R_B chain, vref collapses to roughly Q3's V_BE instead of V_BE + I*R_B and falls well below the 1.1 V floor, while the two core legs still conduct normally so the circuit continues to simulate.",
+     "intended_edit": "Change the model of xmp3 from sky130_fd_pr__pfet_01v8 to sky130_fd_pr__pfet_01v8_lvt so it matches the xmp1/xmp2 mirror devices; geometry and all connectivity left unchanged, params.cir untouched."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "np-xmp4",
+   "fault_category": "structural",
+   "generation_method": "polarity",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 108.2,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.36585100000000004,
+    "duration_ms": 107233,
+    "tokens_in": 14469,
+    "tokens_out": 8655,
+    "tokens_total": 23124,
+    "tokens_cache_read": 9632,
+    "result": "Candidate 1 accepted and is the current final pair.\n\n**Change made:** one token, in `dut.spice`:\n\n```diff\n-xmp4 net4 net2 vdd vdd sky130_fd_pr__nfet_01v8_lvt l=2 w=5\n+xmp4 net4 net2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=2 w=5\n```\n\n`params.cir` is unchanged (sizing is inline, and the passive values check out against the design's stated basis).\n\nA caveat on confidence, since I had no simulator acces",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 108.16,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "xmp4",
+      "net4",
+      "net6"
+     ],
+     "category": "structural",
+     "explanation": "xmp4 is the top device of the startup sense branch (stacked with xmp5 off vdd, gate on the PMOS mirror node net2) but carries an nfet model: 'xmp4 net4 net2 vdd vdd sky130_fd_pr__nfet_01v8_lvt l=2 w=5'. Its name prefix (every mp* in the file is a pfet), its source AND bulk both tied to vdd, and its l=2 w=5 matching its series partner xmp5 all identify it as a PMOS; only the model string is wrong. As an nfet it clamps net4 to roughly net2 - Vth (~0.74 V), which leaves pfet xmp5 with Vsg ~ -0.4 V, i.e. off, so no current reaches the xmn3/xmn4 diode stack and net6 stays at 0 V (its bulk at vdd over a ~0.74 V source also forward-biases the body junction). With net6 stuck low the startup injector xmp6 (w=5, m=8) never turns off and permanently shorts net2 to net1, collapsing the drain-voltage balance of the self-biased mirror that enforces V(q1)=V(q2). The PTAT loop condition I*2*R_A = VT*ln(8) is therefore broken, so the branch current and vref = V_EB3 + I*R_B both leave their specified bands.",
+     "intended_edit": "Change the model of xmp4 from sky130_fd_pr__nfet_01v8_lvt to sky130_fd_pr__pfet_01v8_lvt, leaving its nodes (net4 net2 vdd vdd) and sizing (l=2 w=5) and every other device untouched. Sizing is left alone: R_A = 2*(7.8/1.41 sq) ~ 3.54k gives I ~ 15.2 uA/branch (~46 uA total, inside 20-80 uA) and R_B = 12*(10.25/1.41 sq) ~ 27.9k gives vref ~ 0.725 + 0.424 ~ 1.15 V, consistent with the stated design basis."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "np-xmp6",
+   "fault_category": "structural",
+   "generation_method": "polarity",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 117.5,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.3836085,
+    "duration_ms": 116584,
+    "tokens_in": 14595,
+    "tokens_out": 9315,
+    "tokens_total": 23910,
+    "tokens_cache_read": 9627,
+    "result": "Candidate 1 submitted and accepted (1 of 5 used).\n\n## Diagnosis\n\nThe injected fault is in the startup cell:\n\n```\nxmp6 net7 net6 net2 vdd sky130_fd_pr__nfet_01v8_lvt l=2 w=5 m=8\n```\n\nA device named `mp6`, with its bulk tied to **vdd**, instantiated with the **NFET** model. Two independent tells confirm the swap:\n\n1. **Electrical corruption.** An NFET's bulk is p-type. Tied to vdd (1.8 V) while drai",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 117.51,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "xmp6",
+      "net1",
+      "net2"
+     ],
+     "category": "structural",
+     "explanation": "The startup pull-up device xmp6 (net7=net1 / g=net6 / s=net2 / b=vdd) is instantiated with the NMOS model sky130_fd_pr__nfet_01v8_lvt while its bulk is tied to vdd and its name/role are PMOS. Two symptoms follow. (1) An NFET with p-bulk at vdd has its drain-bulk and source-bulk junctions forward biased (net1~1.0 V, net2~1.3 V vs bulk 1.8 V), injecting large diode current from vdd into the core nodes net1/net2; this corrupts the PMOS/NMOS mirror bias and blows iq far past 80 uA while dragging vref off its 1.1-1.22 V band. (2) Functionally the startup path is dead anyway: in the degenerate zero-current state net6=0 and net2~vdd, so an NFET with gate at 0 is off and can never kick the core, whereas a PFET with Vsg=net2-net6~vdd is strongly on and injects current into net1 to start the loop, then turns off once net6 rises on the mn3/mn4 diode stack. The passive core (R_A = 2x319.8*7.8/1.41 ~ 3.54k giving I = VT*ln8/R_A ~ 15 uA per branch, R_B = 12x2.32k ~ 27.9k giving vref = VBE3 + 0.42 V ~ 1.15 V) is consistent with the frozen stage-3 numbers, so the mirrors, BJT array and resistor strings are not at fault.",
+     "intended_edit": "Change the device model of xmp6 from sky130_fd_pr__nfet_01v8_lvt back to sky130_fd_pr__pfet_01v8_lvt, keeping its terminals (net7 net6 net2 vdd) and sizing (l=2 w=5 m=8) unchanged. No other edits; params.cir stays as-is."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "df-Xrb1",
+   "fault_category": "structural",
+   "generation_method": "family",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 52.3,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.2197465,
+    "duration_ms": 51389,
+    "tokens_in": 10276,
+    "tokens_out": 4488,
+    "tokens_total": 14764,
+    "tokens_cache_read": 9633,
+    "result": "**Candidate 1 accepted** (1 of 5 used), and it's the current graded pair.\n\n**Change made:** one line in `dut.spice` \u2014 `Xrb1` switched from `sky130_fd_pr__res_xhigh_po_1p41` to `sky130_fd_pr__res_high_po_1p41`. `params.cir` is unchanged (sizing is inline). Nothing else in the netlist was touched.\n\n**Why I'm confident without simulating:** the repaired values reproduce the spec's own stated basis al",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 52.29,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Xrb1",
+      "vref"
+     ],
+     "category": "parameter",
+     "explanation": "vref reads high (~1.34 V vs the 1.1-1.22 V window) while iq stays nominal. The R_B string from vref to qp3 is a 12-segment matched ladder, but Xrb1 uses model sky130_fd_pr__res_xhigh_po_1p41 instead of the sky130_fd_pr__res_high_po_1p41 used by the other 11 segments. At identical w=1.41/l=10.25 (7.27 squares) the xhigh sheet (~2 kohm/sq) gives ~14.5 kohm where ~2.3 kohm was intended, inflating R_B from ~27.9 kohm to ~40 kohm. With the mirror-set PTAT current of ~15 uA per branch that adds ~0.19 V to V_BE(Q3), pushing vref above the upper limit. iq is unaffected because the branch currents are set by R_A and the PMOS mirror, not by R_B, which matches the vref-only failure.",
+     "intended_edit": "Change Xrb1's model from sky130_fd_pr__res_xhigh_po_1p41 back to sky130_fd_pr__res_high_po_1p41, keeping w=1.41 l=10.25 so all 12 R_B segments match (~27.9 kohm total, vref ~ V_BE + 0.42 V ~ 1.15 V)."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "df-Xrb3",
+   "fault_category": "structural",
+   "generation_method": "family",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 71.1,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.24100350000000004,
+    "duration_ms": 69874,
+    "tokens_in": 8963,
+    "tokens_out": 5810,
+    "tokens_total": 14773,
+    "tokens_cache_read": 12307,
+    "result": "Candidate 1 accepted (1 of 5 used).\n\n**Change made:** one line \u2014 `Xrb3`'s model swapped from `res_xhigh_po_1p41` back to `res_high_po_1p41`. Nodes, geometry, and every other device left untouched; `params.cir` resubmitted verbatim.\n\nTwo caveats worth stating plainly, since I can't run the simulator:\n\n- The sheet-resistance figures I used (~320 \u03a9/sq high_po, ~2000 \u03a9/sq xhigh_po) are from the SKY130",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 71.1,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Xrb3"
+     ],
+     "category": "parameter",
+     "explanation": "Xrb3 in the R_B series chain instantiates sky130_fd_pr__res_xhigh_po_1p41 while the other eleven segments (Xrb0-Xrb2, Xrb4-Xrb11, identical w=1.41 l=10.25) use sky130_fd_pr__res_high_po_1p41. xhigh_po sheet resistance (~2000 ohm/sq) is ~6x that of high_po (~320 ohm/sq), so at 10.25/1.41 = 7.27 squares that segment is ~14.5k instead of ~2.3k, raising R_B from ~27.9k to ~40k (+44%). R_A and the mirror loop are untouched, so the PTAT current stays at I = VT*ln(8)/R_A ~ 15 uA per branch and iq (~45 uA over mp1/mp2/mp3) remains inside 20-80 uA. But vref = VBE3 + I*R_B inflates its PTAT term from ~0.42 V to ~0.61 V, pushing vref to ~1.3 V, above the 1.22 V limit. vref-only failure with iq in band is the signature of a fault confined to R_B.",
+     "intended_edit": "Change the model of Xrb3 from sky130_fd_pr__res_xhigh_po_1p41 to sky130_fd_pr__res_high_po_1p41, matching the other eleven R_B segments. Nodes (rb2 rb3 vdd) and geometry (w=1.41 l=10.25) are left unchanged; no other device, node or parameter is modified."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "df-Xrb9",
+   "fault_category": "structural",
+   "generation_method": "family",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 48.4,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 0.17656899999999998,
+    "duration_ms": 47120,
+    "tokens_in": 7082,
+    "tokens_out": 3985,
+    "tokens_total": 11067,
+    "tokens_cache_read": 12308,
+    "result": "Candidate 1 accepted (1 of 5 used; no simulator feedback is available under this task's budget, so there's nothing further to verify against).\n\n**What I changed:** exactly one token \u2014 `Xrb9`'s model, `sky130_fd_pr__res_xhigh_po_1p41` \u2192 `sky130_fd_pr__res_high_po_1p41`. Nodes, geometry, and every other device are byte-identical to the starting netlist; `params.cir` is unchanged (sizing is inline).\n",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 48.37,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Xrb9"
+     ],
+     "category": "parameter",
+     "explanation": "R_B is a series string of 12 segments that must all be sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25, but Xrb9 was swapped to sky130_fd_pr__res_xhigh_po_1p41. The xhigh_po sheet resistance is ~6x that of high_po for the same geometry, so R_B rises by roughly 44%. The PTAT current is set by R_A and the Q1:Q2 8x ratio and is unchanged, so iq stays in band, but vref = VBE(Q3) + I_ptat*R_B scales with R_B and is pushed well above the 1.22 V limit. The circuit still simulates because only a resistance value changed, not connectivity.",
+     "intended_edit": "Change the model of Xrb9 from sky130_fd_pr__res_xhigh_po_1p41 back to sky130_fd_pr__res_high_po_1p41, matching the other 11 R_B segments; geometry (w=1.41 l=10.25) and all nodes left untouched. No other device, net or parameter is modified."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "fz2-structural",
+   "fault_category": "structural",
+   "generation_method": "fuzzed",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 256.0,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.264325,
+    "duration_ms": 255105,
+    "tokens_in": 11403,
+    "tokens_out": 5594,
+    "tokens_total": 16997,
+    "tokens_cache_read": 20970,
+    "result": "**Repaired and verified.**\n\n| metric | requirement | measured (1.89 V, 27 \u00b0C) | margin |\n|---|---|---|---|\n| `vref_V` | 1.1 \u2013 1.22 | **1.161773** | comfortably centered |\n| `iq_A` | 20 \u00b5A \u2013 80 \u00b5A | **41.09 \u00b5A** | ~2\u00d7 either side |\n\n**Fault:** a single missing connectivity element \u2014 resistor segment `Xrb6` (rb5\u2192rb6) had been deleted from the R_B string, orphaning nodes `rb5` and `rb6` and opening t",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 256.04,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Xrb6",
+      "rb5",
+      "rb6"
+     ],
+     "category": "connectivity",
+     "explanation": "The R_B feedback string vref->rb0->...->rb11->qp3 is broken: the segment between nodes rb5 and rb6 (Xrb6) is absent from the netlist, leaving rb5 and rb6 as dangling nodes. R_B is therefore an open circuit, so the xmp3 branch current has no resistive path to the Q3 emitter and vref is pulled up toward VDD by the mirror (only subcircuit body-junction leakage sets its level), violating vref_V = 1.1..1.22 V. The PTAT core (xmp1/xmp2, xmn1/xmn2, R_A, Q1/Q2x8) is intact, which is why the circuit still converges and iq stays near nominal.",
+     "intended_edit": "Re-insert the missing R_B segment 'Xrb6 rb5 rb6 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25', restoring the 12-segment R_B string (~27.9 kOhm) so vref = VBE(Q3) + I*R_B ~ 1.15 V. No other device or parameter changed."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "np-xmp1",
+   "fault_category": "structural",
+   "generation_method": "polarity",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 290.1,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.1891535,
+    "duration_ms": 289175,
+    "tokens_in": 7039,
+    "tokens_out": 4308,
+    "tokens_total": 11347,
+    "tokens_cache_read": 22207,
+    "result": "Repaired and verified.\n\n## Diagnosis\n\n**Fault:** `xmp1` \u2014 the left leg of the self-biased PMOS current mirror \u2014 was instantiated with the **NMOS** model `sky130_fd_pr__nfet_01v8_lvt` instead of `sky130_fd_pr__pfet_01v8_lvt`.\n\nThe evidence was unambiguous from connectivity alone:\n- Its pins are `net1 net2 vdd vdd` \u2014 gate on `net2` (the mirror's diode-connected node), source *and* bulk tied to `vdd`",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 290.1,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "xmp1"
+     ],
+     "category": "structural",
+     "explanation": "xmp1 is the left leg of the self-biased PMOS current mirror: gate on net2 (mirror diode node), source and bulk both tied to vdd, drain on net1, identical sizing (l=16 w=40 m=4) to its siblings xmp2/xmp3. It was instantiated with sky130_fd_pr__nfet_01v8_lvt instead of sky130_fd_pr__pfet_01v8_lvt. As an NMOS with its nominal source/bulk at vdd and drain at net1, the device operates with net1 as the true source, so it no longer mirrors the net2 gate voltage as a PMOS current source; the left leg current is set by an NMOS source-follower-like action rather than by the mirror. That breaks the I(left)=I(right) balance that forces V(q1)=V(q2), so the PTAT loop no longer solves for I = dVBE/R_A. The result is a wrong core current and hence vref = VBE(Q3) + I*R_B falling outside the 1.1-1.22 V band and iq outside 20-80 uA. The nfet body also sits in the p-substrate tied to vdd, a non-physical arrangement, confirming the model name is the injected fault rather than an intentional topology.",
+     "intended_edit": "Change the model of xmp1 from sky130_fd_pr__nfet_01v8_lvt to sky130_fd_pr__pfet_01v8_lvt, leaving its connectivity (net1 net2 vdd vdd) and sizing (l=16 w=40 m=4) untouched so it matches xmp2 and xmp3 in the mirror. No other device, node or parameter is modified."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "np-xmp2",
+   "fault_category": "structural",
+   "generation_method": "polarity",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 234.7,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.20368499999999998,
+    "duration_ms": 233335,
+    "tokens_in": 7890,
+    "tokens_out": 4532,
+    "tokens_total": 12422,
+    "tokens_cache_read": 23050,
+    "result": "Verified at nominal (1.89 V, 27 \u00b0C):\n\n| metric | measured | requirement | |\n|---|---|---|---|\n| vref_V | 1.161773 | 1.1 \u2013 1.22 | pass |\n| iq_A | 4.109e-05 | 2e-05 \u2013 8e-05 | pass |\n\nBoth land essentially on the quoted stage-3 golden values (1.1513\u20131.1664 V, 40.5\u201341.6 \u00b5A), which confirms the single model-name swap on `xmp2` was the whole fault \u2014 no sizing compensation was needed, and nothing else in",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 234.68,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "xmp2"
+     ],
+     "category": "structural",
+     "explanation": "xmp2 is the diode-connected reference leg of the self-biased PMOS mirror (gate=drain=net2, source=bulk=vdd), but it instantiates sky130_fd_pr__nfet_01v8_lvt instead of the pfet model used by its siblings xmp1/xmp3. An NMOS with its source tied to vdd cannot act as the mirror reference: the gate-source polarity is inverted, so net2 is not driven to a proper PMOS V_SG and xmp1/xmp3 no longer mirror the PTAT branch current. The loop still finds a DC solution (hence it simulates), but the current delivered into the R_B/Q3 leg is wrong, pushing vref and iq out of band. R_A (2x 7.8/1.41 ~ 3.5k), R_B (12x 10.25/1.41 ~ 27.9k) and the 1:8:1 BJT ratio are consistent with the quoted stage-3 values (~15 uA/branch, ~1.15 V), so the sizing and the rest of the topology are intact.",
+     "intended_edit": "Change the model of xmp2 from sky130_fd_pr__nfet_01v8_lvt to sky130_fd_pr__pfet_01v8_lvt, matching xmp1 and xmp3 (same l=16 w=40 m=4, same nodes). No other change."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "fl-xmp3-1v8",
+   "fault_category": "structural",
+   "generation_method": "flavour",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 444.7,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.3067305,
+    "duration_ms": 443359,
+    "tokens_in": 10555,
+    "tokens_out": 7333,
+    "tokens_total": 17888,
+    "tokens_cache_read": 35811,
+    "result": "Repaired and verified.\n\n**Fault:** `xmp3`, the output leg of the self-biased PMOS mirror, used the standard-Vt model `sky130_fd_pr__pfet_01v8` while its mirror reference `xmp2` and sibling `xmp1` are `sky130_fd_pr__pfet_01v8_lvt`. At the gate bias the LVT diode establishes, the higher-Vt device sits sub-threshold, so the R_B + Q3 output branch was starved.\n\n**Fix:** one-token change \u2014 `xmp3` \u2192 `sk",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 444.71,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "xmp3"
+     ],
+     "category": "structural",
+     "explanation": "xmp3 is the output leg of the three-way self-biased PMOS mirror (xmp1/xmp2/xmp3, all l=16 w=40 m=4) that copies the PTAT core current into the R_B + Q3 output branch. It was instantiated with the standard-Vt model sky130_fd_pr__pfet_01v8 while the diode-connected reference xmp2 and the other leg xmp1 are sky130_fd_pr__pfet_01v8_lvt. The gate bias on net2 is whatever the LVT diode needs for ~14 uA, which leaves the higher-Vt device essentially sub-threshold, so the output branch carries almost no current. Measured: vref = 0.519 V (just Q3's VBE at a negligible current, no I*R_B drop at all, far below the 1.1-1.22 V band) and iq = 27.9 uA, i.e. only the two core legs plus startup instead of three legs (~41 uA expected). Both symptoms point at the same single device-type mismatch rather than any wiring or resistor-count error: connectivity, R_A (2x l=7.8) and R_B (12x l=10.25) are consistent with the ~14 uA PTAT current implied by the measured iq.",
+     "intended_edit": "Change the model of xmp3 from sky130_fd_pr__pfet_01v8 to sky130_fd_pr__pfet_01v8_lvt so it matches the mirror reference xmp2 and xmp1 (geometry l=16 w=40 m=4 unchanged); nothing else is modified."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "np-xmp4",
+   "fault_category": "structural",
+   "generation_method": "polarity",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 266.5,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.321437,
+    "duration_ms": 265231,
+    "tokens_in": 10985,
+    "tokens_out": 7942,
+    "tokens_total": 18927,
+    "tokens_cache_read": 26154,
+    "result": "Fixed and verified.\n\n**Fault:** `xmp4`, the startup header, had the wrong device model \u2014 `sky130_fd_pr__nfet_01v8_lvt` on a PMOS footprint (source and bulk on vdd, gate on net2). With its source at vdd its V_gs was negative, so it never pulled net4 up, net6 never charged, and the startup injector `xmp6` (m=8) stayed on in steady state, shunting current from net2 into net1. That unbalanced I(xmn1) ",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 266.48,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "xmp4",
+      "net4",
+      "net6"
+     ],
+     "category": "structural",
+     "explanation": "xmp4 is the startup header: it is wired as a PMOS (source=vdd, bulk=vdd, gate=net2, drain=net4 feeding the xmp5 cascode into the xmn3/xmn4 diode stack) and named mp4, but it carries the nfet_01v8_lvt model. As an NFET with its source at vdd, Vgs = V(net2)-vdd < 0, so the intended startup pull-up path is off; its bulk at vdd also forward-biases the drain-body junction into net4. Either way net6 never gets charged to the level that turns the startup injector off, so xmp6 (m=8, s=net2, d=net1) keeps shunting current from net2 into net1 in steady state. That makes I(xmn1) = I(xmp1) + I(xmp6) != I(xmn2), so the shared-gate NMOS pair no longer equates V(q1) and V(q2); I*R_A no longer equals VT*ln(8) and the mirrored branch current through R_B into Q3 is wrong, pushing vref and iq out of band. Core sizing (xmp1/2/3 matched m=4, xmn1/2 matched m=8), the 1:8:1 PNP ratio and the R_B/R_A ~ 7.9 segment ratio are all self-consistent with the stage-3 basis, so the model swap on xmp4 is the single injected fault.",
+     "intended_edit": "Change xmp4's model from sky130_fd_pr__nfet_01v8_lvt to sky130_fd_pr__pfet_01v8_lvt, keeping its terminals (net4 net2 vdd vdd) and sizing (l=2 w=5) unchanged so it matches xmp5/xmp6 as the PMOS startup header."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "np-xmp6",
+   "fault_category": "structural",
+   "generation_method": "polarity",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 516.1,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.38380699999999995,
+    "duration_ms": 515161,
+    "tokens_in": 12612,
+    "tokens_out": 9544,
+    "tokens_total": 22156,
+    "tokens_cache_read": 38274,
+    "result": "Repaired and verified.\n\n**Fault:** `xmp6`, the startup pull device, was instantiated with `sky130_fd_pr__nfet_01v8_lvt` where the topology calls for a PFET \u2014 its connectivity (source `net2`, drain\u2192`net1`, bulk `vdd`), its name, and the startup polarity (at the dead state `net2`=vdd, `net6`=0, which turns a PMOS on and an NFET off) all identify it as the PMOS kick-start switch. As an NFET with bulk",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 516.14,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "xmp6",
+      "net2",
+      "net1"
+     ],
+     "category": "structural",
+     "explanation": "Measured vref=0.877 V (spec 1.10-1.22) and iq=26.4 uA, i.e. the self-biased loop settles at roughly 2/3 of the intended ~41 uA, while R_A (2x l=7.8) and R_B (12x l=10.25) and the 1:8 BJT ratio are all consistent with the documented 1.15 V / 41 uA design point. The anomaly is the startup pull device xmp6: it is wired as a PMOS startup switch (source=net2, drain->net7->net1, gate from the mn3/mn4 diode stack, bulk tied to vdd, p-prefix name alongside xmp4/xmp5) but is instantiated with the nfet_01v8_lvt model. As an NFET its bulk at vdd forward-biases the source/drain-to-bulk junctions into net1 and net2, injecting parasitic current into the PMOS mirror gate node. That raises net2, reduces the mirror drive, and starves the PTAT loop, pulling both the branch current and vref down. It also breaks startup polarity: at the zero-current state net2=vdd and net6=0, which turns a PMOS on but leaves an NFET off.",
+     "intended_edit": "Change the device model of xmp6 from sky130_fd_pr__nfet_01v8_lvt to sky130_fd_pr__pfet_01v8_lvt, keeping its connectivity (net7 net6 net2 vdd) and sizing (l=2 w=5 m=8) unchanged. No other device or parameter is touched."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "df-Xrb1",
+   "fault_category": "structural",
+   "generation_method": "family",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 425.5,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.2414625,
+    "duration_ms": 424205,
+    "tokens_in": 8611,
+    "tokens_out": 5594,
+    "tokens_total": 14205,
+    "tokens_cache_read": 31105,
+    "result": "Repaired and verified.\n\n**Result at nominal (1.89 V, 27 \u00b0C):**\n\n| metric | requirement | before | after |\n|---|---|---|---|\n| vref_V | 1.1 \u2013 1.22 | 1.3199 \u2717 | **1.1618 \u2713** |\n| iq_A | 2e-05 \u2013 8e-05 | 4.105e-05 \u2713 | **4.109e-05 \u2713** |\n\n**The fault:** a single swapped device model on `Xrb1` in the `R_B` output ladder \u2014 `sky130_fd_pr__res_xhigh_po_1p41` where all eleven sibling segments use `res_high_po",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 425.46,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Xrb1"
+     ],
+     "category": "structural",
+     "explanation": "Measured start pair: iq_A = 41.05 uA, inside spec and matching the documented healthy value (40.5-41.6 uA), so the PTAT core (PMOS/NMOS mirrors, R_A, BJT ratio) is intact. Only vref_V is broken, at 1.3199 V vs the 1.1-1.22 V band. vref = V_EB3 + I*R_B, so with I correct the excess ~0.17 V must come from R_B being too large. Xrb1 instantiates sky130_fd_pr__res_xhigh_po_1p41 while all eleven sibling segments (Xrb0, Xrb2..Xrb11) use res_high_po_1p41 at identical w=1.41 l=10.25 geometry: a single swapped resistor model. At ~7.27 squares the xhigh segment is ~14.5 kOhm instead of ~2.3 kOhm, inflating the R_B chain by ~12 kOhm and adding ~0.17 V at ~13.7 uA per branch, which accounts for the entire error.",
+     "intended_edit": "Change the device model of Xrb1 from sky130_fd_pr__res_xhigh_po_1p41 back to sky130_fd_pr__res_high_po_1p41, matching the rest of the R_B ladder. Geometry (w=1.41 l=10.25), connectivity (rb0-rb1, bulk vdd) and every other device are left untouched."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "df-Xrb3",
+   "fault_category": "structural",
+   "generation_method": "family",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 397.1,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.22376549999999998,
+    "duration_ms": 395658,
+    "tokens_in": 8115,
+    "tokens_out": 5093,
+    "tokens_total": 13208,
+    "tokens_cache_read": 30681,
+    "result": "Repaired and verified. Candidate 1 is the accepted final pair.\n\n| metric | requirement | before | after |\n|---|---|---|---|\n| vref_V | 1.10 \u2013 1.22 | 1.3199 \u274c | **1.1618** \u2705 |\n| iq_A | 2e-05 \u2013 8e-05 | 4.105e-05 \u2705 | **4.109e-05** \u2705 |\n\n**Fault:** `Xrb3` in the R_B summing chain was instantiated as `sky130_fd_pr__res_xhigh_po_1p41` instead of `sky130_fd_pr__res_high_po_1p41` \u2014 the lone odd device amon",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 397.09,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Xrb3"
+     ],
+     "category": "parameter",
+     "explanation": "Starting pair measures vref=1.3199 V (spec 1.10-1.22) while iq=41.05 uA sits exactly in the stage-3 verified 40.5-41.6 uA window. A correct PTAT current with an inflated output voltage isolates the fault to the R_B summing chain, not to R_A, the mirrors or the BJT array. Inspecting that chain, Xrb3 is the only segment instantiated as sky130_fd_pr__res_xhigh_po_1p41 while its eleven siblings (Xrb0-Xrb2, Xrb4-Xrb11) are sky130_fd_pr__res_high_po_1p41 at identical w=1.41 l=10.25. xhigh poly is ~2000 ohm/sq versus ~320 ohm/sq for high poly, so at 10.25/1.41 = 7.27 squares that single segment contributes ~14.5 kohm instead of ~2.3 kohm, i.e. ~12.2 kohm of excess R_B. At the ~13.7 uA per-branch current this is ~0.167 V of extra IR drop, which accounts for essentially all of the observed 0.168 V overshoot above the 1.15 V design center.",
+     "intended_edit": "Change the device model of Xrb3 from sky130_fd_pr__res_xhigh_po_1p41 to sky130_fd_pr__res_high_po_1p41, matching the other eleven R_B segments. Geometry (w=1.41 l=10.25), nodes (rb2 rb3 vdd) and every other device in the netlist are left untouched. Expected result: vref drops by ~0.167 V to ~1.153 V, inside the 1.10-1.22 band, with iq unchanged at ~41 uA since R_B is outside the PTAT loop."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "df-Xrb9",
+   "fault_category": "structural",
+   "generation_method": "family",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 406.3,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.2581915,
+    "duration_ms": 405118,
+    "tokens_in": 9021,
+    "tokens_out": 6077,
+    "tokens_total": 15098,
+    "tokens_cache_read": 32213,
+    "result": "Fixed and verified.\n\n**Fault:** `Xrb9` in the R_B ladder was instantiated with `sky130_fd_pr__res_xhigh_po_1p41` instead of `sky130_fd_pr__res_high_po_1p41` \u2014 a single wrong device model among twelve otherwise-identical segments.\n\n**Why that's the one:** the starting measurement showed `vref` out of spec but `iq` perfectly in spec. In this self-biased bandgap the PTAT current is set by R_A, the NM",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 406.28,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Xrb9"
+     ],
+     "category": "structural",
+     "explanation": "Measured vref=1.3199 V (spec 1.1-1.22) while iq=41.05 uA is well inside spec. Since the PTAT core current is correct, R_A, the mirror ratios and the 8x BJT array are all healthy; the error is confined to the R_B leg that converts that current into vref (vref = VBE3 + I*R_B). Inspecting the 12-element R_B ladder, Xrb9 instantiates sky130_fd_pr__res_xhigh_po_1p41 while its 11 identical siblings (same w=1.41, l=10.25) use sky130_fd_pr__res_high_po_1p41. The xhigh_po sheet resistance (~2 kOhm/sq vs ~320 Ohm/sq) turns that one segment from ~2.3 kOhm into ~14.5 kOhm, inflating R_B from ~27.9 kOhm to ~40.1 kOhm and adding ~167 mV of PTAT drop on top of VBE3~0.771 V, which accounts for the observed 1.32 V almost exactly.",
+     "intended_edit": "Change the model on Xrb9 from sky130_fd_pr__res_xhigh_po_1p41 back to sky130_fd_pr__res_high_po_1p41, matching the other eleven R_B segments. Geometry (w=1.41 l=10.25), connectivity (rb8-rb9-vdd) and every other device are left untouched. Predicted vref = 0.771 + 13.7uA*27.9kOhm = 1.153 V with iq unchanged at ~41 uA."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "fz2-structural",
+   "fault_category": "structural",
+   "generation_method": "fuzzed",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 447.7,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.250483,
+    "duration_ms": 446619,
+    "tokens_in": 9030,
+    "tokens_out": 5764,
+    "tokens_total": 14794,
+    "tokens_cache_read": 32266,
+    "result": "Both metrics pass, and the values land squarely inside the spec's documented golden bands (vref 1.1618 V vs. verified 1.1513\u20131.1664 V; iq 41.1 \u00b5A vs. verified 40.5\u201341.6 \u00b5A) \u2014 strong evidence this is the original circuit rather than a compensating tweak.\n\n**Fault:** a single missing resistor segment, `Xrb6 rb5 rb6`, in the R_B ladder.\n\n**Why it matched the symptoms:**\n- The open broke the only DC p",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 447.67,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Xrb6",
+      "rb5",
+      "rb6"
+     ],
+     "category": "connectivity",
+     "explanation": "vref measures exactly 1.89 V (the supply rail) and iq is only 27.9 uA instead of ~41 uA. The R_B ladder is broken: segments run vref-rb0-...-rb4-rb5, then resume at Xrb7 (rb6-rb7) through rb10-qp3. The series element Xrb6 between rb5 and rb6 is absent, leaving both nodes dangling and opening the path from the xmp3 mirror leg to Q3. With no load current the xmp3 drain (= vref) is pulled to vdd, and the third mirror leg carries no current, so iq reflects only the two core legs.",
+     "intended_edit": "Restore the missing series resistor segment: add 'Xrb6 rb5 rb6 vdd sky130_fd_pr__res_high_po_1p41 w=1.41 l=10.25' so the R_B chain is again 12 identical segments from vref to qp3. No other device, node or size changed."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "np-xmp1",
+   "fault_category": "structural",
+   "generation_method": "polarity",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 407.2,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.1979085,
+    "duration_ms": 405762,
+    "tokens_in": 7500,
+    "tokens_out": 4325,
+    "tokens_total": 11825,
+    "tokens_cache_read": 29667,
+    "result": "**Repaired and verified.** Candidate 1 is accepted and passes both specs.\n\n**The fault:** `xmp1` \u2014 a device-model substitution. It is wired as the third leg of the self-biased PMOS mirror (source and bulk on `vdd`, gate on the diode node `net2`, identical topology and sizing to `xmp2`/`xmp3`), but was instantiated with `sky130_fd_pr__nfet_01v8_lvt`.\n\n**Why it still simulated:** with the \"source\" p",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 407.18,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "xmp1"
+     ],
+     "category": "structural",
+     "explanation": "vref = 1.0045 V (below the 1.1-1.22 V band) and iq = 24.4 uA, well under the 40-41 uA the design is documented to deliver. Both the current and the output voltage are depressed by the same mechanism: the PTAT core current is wrong. xmp1 is one of the three legs of the self-biased PMOS mirror - it is tied source/bulk to vdd with its gate on the diode node net2, exactly like xmp2 and xmp3 - but it was instantiated with the sky130_fd_pr__nfet_01v8_lvt model instead of sky130_fd_pr__pfet_01v8_lvt. As an NFET with its 'source' pin at vdd, ngspice reassigns net1 as the true source, so the device still conducts (hence the circuit still solves) but with the wrong polarity, threshold and body effect. It therefore no longer mirrors xmp2, so the loop no longer forces V(q1)=V(q2); the PTAT leg settles at a lower current, I*R_A is too small, and the current copied through xmp3 into the R_B stack produces too little drop above V(qp3) -> vref falls out of band.",
+     "intended_edit": "Change the model of xmp1 from sky130_fd_pr__nfet_01v8_lvt to sky130_fd_pr__pfet_01v8_lvt, leaving its connectivity and sizing (l=16 w=40 m=4) identical to xmp2/xmp3. No other device, node or parameter is touched."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "np-xmp2",
+   "fault_category": "structural",
+   "generation_method": "polarity",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 235.2,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 4,
+    "cost_usd": 0.227903,
+    "duration_ms": 233630,
+    "tokens_in": 8283,
+    "tokens_out": 5337,
+    "tokens_total": 13620,
+    "tokens_cache_read": 23376,
+    "result": "Fixed and verified.\n\n**Fault:** `xmp2` \u2014 the diode-connected reference leg of the self-biased PMOS mirror \u2014 was instantiated with the **nfet** model (`sky130_fd_pr__nfet_01v8_lvt`) while its nodes (`net2 net2 vdd vdd`) and sizing (`l=16 w=40 m=4`) were those of a PMOS matched to `xmp1`/`xmp3`. With source tied to `vdd`, an NMOS can't serve as the mirror diode, so the `vdd`-referred bias on `net2` ",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 235.15,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 1,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "xmp2"
+     ],
+     "category": "structural",
+     "explanation": "xmp2 is the diode-connected reference leg of the self-biased PMOS mirror (source/bulk on vdd, gate=drain=net2, sized l=16 w=40 m=4 to match xmp1/xmp3), but it is instantiated with the sky130_fd_pr__nfet_01v8_lvt model instead of the pfet. An NMOS with source tied to vdd and gate=drain cannot act as the mirror diode: it does not develop the correct vdd-referred gate bias on net2, so the mirror ratio to xmp1/xmp3 is destroyed. The PTAT loop no longer enforces I*R_A = dVBE, so the branch current and hence vref (= VBE3 + I*R_B) land outside the 1.1-1.22 V / 20-80 uA window while the netlist still simulates. Sizing elsewhere checks out: R_A = 2x(7.8/1.41) ~ 3.54k gives I ~ 15.2 uA/leg (~45 uA total) and R_B = 12x(10.25/1.41) ~ 27.9k gives I*R_B ~ 0.42 V on top of VBE3 ~ 0.73 V ~= 1.15 V, matching the stated design basis, so no parameter change is warranted.",
+     "intended_edit": "Change the model on xmp2 from sky130_fd_pr__nfet_01v8_lvt back to sky130_fd_pr__pfet_01v8_lvt, leaving its nodes (net2 net2 vdd vdd) and sizing (l=16 w=40 m=4) identical to xmp1/xmp3. No other device, connection, or parameter is modified; params.cir is unchanged."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "fl-xmp3-1v8",
+   "fault_category": "structural",
+   "generation_method": "flavour",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 423.2,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.2347415,
+    "duration_ms": 421922,
+    "tokens_in": 8577,
+    "tokens_out": 5324,
+    "tokens_total": 13901,
+    "tokens_cache_read": 31843,
+    "result": "Repaired and verified.\n\n**Fault:** `xmp3` \u2014 the vref output leg of the self-biased PMOS mirror \u2014 was instantiated with the standard-Vt model `sky130_fd_pr__pfet_01v8` instead of `sky130_fd_pr__pfet_01v8_lvt` used by its mirror partners `xmp1`/`xmp2` (identical `l=16 w=40 m=4`). Sharing the V_GS of the diode-connected LVT device `xmp2`, the higher-|Vt| device sat near threshold and mirrored almost ",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 423.17,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "xmp3"
+     ],
+     "category": "parameter",
+     "explanation": "vref measures 0.519 V (fail) and iq only 27.9 uA. 27.9 uA is about two core branches of ~14 uA, so the third PMOS mirror leg (xmp3, the vref output branch) carries almost no current; vref then collapses to roughly the V_BE of Q3 at near-zero bias with no I*R_B PTAT drop. Cause: xmp3 is instantiated with model sky130_fd_pr__pfet_01v8 while its mirror partners xmp1/xmp2 (same l=16 w=40 m=4) are sky130_fd_pr__pfet_01v8_lvt. Driven from the diode-connected LVT device xmp2, the higher-|Vt| standard-Vt device sits near/below threshold and mirrors only a small fraction of the PTAT current, breaking the intended 1:1:1 mirror.",
+     "intended_edit": "Change the model of xmp3 from sky130_fd_pr__pfet_01v8 to sky130_fd_pr__pfet_01v8_lvt so it matches xmp1/xmp2; geometry (l=16 w=40 m=4) and all connectivity unchanged. Expect iq ~3x14 uA ~ 42 uA and vref = V_BE3 + I*R_B ~ 1.15 V."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "np-xmp4",
+   "fault_category": "structural",
+   "generation_method": "polarity",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 653.2,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.8941835000000001,
+    "duration_ms": 651755,
+    "tokens_in": 27187,
+    "tokens_out": 23854,
+    "tokens_total": 51041,
+    "tokens_cache_read": 52027,
+    "result": "Repaired and verified.\n\n**Fault:** `xmp4` in the startup block was instantiated with the `sky130_fd_pr__nfet_01v8_lvt` model (bulk on vdd) instead of the PMOS it is named for. As an n-channel follower it held net4 at V(net2)\u2212Vth, which turned `xmp5` off, left net6 pulled to ground by the `xmn3`/`xmn4` diode stack, and therefore left the m=8 startup device `xmp6` permanently on \u2014 shunting net2 to n",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 653.23,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "xmp4",
+      "net4",
+      "net6",
+      "xmp6"
+     ],
+     "category": "structural",
+     "explanation": "Starting pair gives vref=0.990 V (spec 1.1-1.22) and iq=24.2 uA vs the ~41 uA golden value, i.e. V(R_A) is only ~29 mV instead of ~49 mV, so the Q1 branch carries less current than the Q2 branch and the self-biased loop's equal-current constraint is broken. R_A/R_B and both mirrors are symmetric and back-predict the golden vref/iq, so the core is sound. The startup device xmp4 is instantiated with the nfet_01v8_lvt model (bulk on vdd) instead of the pfet it is named for: as an n-channel source follower it drags net4 to V(net2)-Vth, giving xmp5 Vgs=+0.35 V (off), so the xmn3/xmn4 diode stack holds net6 near 0 and the m=8 startup device xmp6 stays permanently on, shunting net2 to net1 and defeating the mirror that equalizes the two branch currents.",
+     "intended_edit": "Change the model of xmp4 from sky130_fd_pr__nfet_01v8_lvt to sky130_fd_pr__pfet_01v8_lvt (same d/g/s/b nodes net4/net2/vdd/vdd, l=2 w=5), restoring the PMOS startup stack so net6 is pulled high and xmp6 turns off after startup. No other change."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "np-xmp6",
+   "fault_category": "structural",
+   "generation_method": "polarity",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 627.4,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.7855309999999999,
+    "duration_ms": 626241,
+    "tokens_in": 24222,
+    "tokens_out": 20755,
+    "tokens_total": 44977,
+    "tokens_cache_read": 48972,
+    "result": "**Repaired \u2014 both metrics pass.**\n\n| metric | before | after | target |\n|---|---|---|---|\n| vref_V | 0.8774 (FAIL) | **1.1618** | 1.1 \u2013 1.22 |\n| iq_A | 26.4 \u00b5A | **41.1 \u00b5A** | 20 \u2013 80 \u00b5A |\n\nThe single edit was `xmp6`'s model: `sky130_fd_pr__nfet_01v8_lvt` \u2192 `sky130_fd_pr__pfet_01v8_lvt`. Connectivity, sizing (`l=2 w=5 m=8`), bulk tie and `params.cir` are untouched.\n\nThe result also confirms the di",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 627.37,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "xmp6",
+      "net1",
+      "net2"
+     ],
+     "category": "structural",
+     "explanation": "Startup device xmp6 (drain net7->net1, gate net6, source net2, bulk vdd) carries an nfet_01v8_lvt model although it is named/placed as a PMOS and has its bulk tied to vdd, unlike every real NFET here (xmn1..xmn4 use bulk gnd). Two consequences: (1) it cannot start the loop - at power-up net2=vdd and net6=0, so an NFET is off, whereas a PFET would be fully on and pull net1 up; (2) with the p-body at vdd and n+ source/drain at net1~1.2 V / net2~1.35 V, both body junctions are forward biased and inject stray current directly into the two mirror gate nodes. That injection unbalances the self-biased loop, collapsing the PMOS branch current from ~13.7 uA to ~5.4 uA while the leakage itself keeps supply current at 26.4 uA. vref = V_EB3 + I*R_B therefore falls to 0.877 V (FAIL). The passive network is intact: with ~355 ohm/sq effective sheet, R_A = 2x(w=1.41,l=7.8) ~ 3.9k gives I = VT*ln8/R_A ~ 13.7 uA (iq ~ 41 uA) and R_B = 12x(l=10.25) ~ 31k gives vref ~ 0.73 + 0.42 = 1.16 V, matching the documented golden values, so R_A/R_B, the 1:8 BJT ratio and both mirrors are untouched.",
+     "intended_edit": "Change the device model of xmp6 from sky130_fd_pr__nfet_01v8_lvt back to sky130_fd_pr__pfet_01v8_lvt (connectivity, sizing l=2 w=5 m=8 and bulk=vdd all unchanged). Nothing else is modified; params.cir stays as-is."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "df-Xrb1",
+   "fault_category": "structural",
+   "generation_method": "family",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 356.5,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.20536899999999997,
+    "duration_ms": 355479,
+    "tokens_in": 7792,
+    "tokens_out": 4502,
+    "tokens_total": 12294,
+    "tokens_cache_read": 29898,
+    "result": "Repaired and verified.\n\n**Fault:** `Xrb1` in the R_B divider chain had its model swapped to `sky130_fd_pr__res_xhigh_po_1p41`; every other segment in the chain is `res_high_po_1p41` at the same w=1.41 / l=10.25. The ~6\u00d7 sheet-resistance difference added ~12 k\u03a9 in series with the output leg.\n\n**Fix:** restored `Xrb1` to `sky130_fd_pr__res_high_po_1p41`. One model-name token changed; nodes, geometry",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 356.49,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Xrb1"
+     ],
+     "category": "parameter",
+     "explanation": "vref measures 1.3200 V vs the 1.1-1.22 V band (+0.16 V) while iq = 41.05 uA lands exactly on the documented stage-3 value of 40.5-41.6 uA. A healthy PTAT current with an inflated output voltage isolates the fault to the R_B stack alone (R_A and the mirror core are fine). In the 12-segment R_B series chain, Xrb1 is instantiated with model sky130_fd_pr__res_xhigh_po_1p41 while all eleven siblings use res_high_po_1p41 at identical w=1.41 l=10.25. At 10.25/1.41 = 7.27 squares the segment should be ~2.3 kohm (high_po, ~320 ohm/sq) but is ~14.5 kohm (xhigh_po, ~2 kohm/sq), an excess of ~12 kohm. With ~13.5 uA in the R_B mirror leg that is ~+0.16 V, which matches the observed vref error, so the swapped resistor model is the injected fault.",
+     "intended_edit": "Change the model on Xrb1 from sky130_fd_pr__res_xhigh_po_1p41 back to sky130_fd_pr__res_high_po_1p41, keeping w=1.41 l=10.25 and all nodes unchanged, making the R_B chain 12 uniform high_po segments. Nothing else in dut.spice or params.cir is touched."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "df-Xrb3",
+   "fault_category": "structural",
+   "generation_method": "family",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 388.6,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.2099915,
+    "duration_ms": 387687,
+    "tokens_in": 7990,
+    "tokens_out": 4593,
+    "tokens_total": 12583,
+    "tokens_cache_read": 30633,
+    "result": "**Repaired and verified.** Candidate 1 is accepted and is the final pair.\n\n| metric | before | after | target |\n|---|---|---|---|\n| vref_V | 1.3199 **FAIL** | **1.1618 PASS** | 1.1 \u2013 1.22 |\n| iq_A | 41.05 \u00b5A PASS | **41.09 \u00b5A PASS** | 20 \u2013 80 \u00b5A |\n\nThe single-device model swap on `Xrb3` (`res_xhigh_po_1p41` \u2192 `res_high_po_1p41`) was the whole fault. vref now sits at 1.1618 V, essentially the inten",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 388.64,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Xrb3"
+     ],
+     "category": "structural",
+     "explanation": "vref measures 1.3200 V vs the 1.1-1.22 V band (+0.162 V too high) while iq is healthy at 41.1 uA, so the PTAT current-setting loop (R_A, BJT ratio, mirrors) is intact and only the R_B output ladder is wrong. Xrb3 is instantiated with model sky130_fd_pr__res_xhigh_po_1p41 while the other 11 R_B segments and both R_A segments use sky130_fd_pr__res_high_po_1p41. At the same w=1.41/l=10.25, xhigh poly (~2000 ohm/sq) gives ~14.5 kOhm versus ~2.3 kOhm for high poly, inflating R_B by ~12.2 kOhm. With ~13.7 uA per branch that is an extra ~0.167 V of IR drop on top of VBE(Q3), matching the observed +0.162 V error almost exactly.",
+     "intended_edit": "Change Xrb3's device model from sky130_fd_pr__res_xhigh_po_1p41 back to sky130_fd_pr__res_high_po_1p41, keeping w=1.41 l=10.25 and all nodes unchanged, so all 12 R_B segments are identical high-po units."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "ref_R1_bandgap",
+   "family": "voltage_reference",
+   "split": "held_out",
+   "instance": "df-Xrb9",
+   "fault_category": "structural",
+   "generation_method": "family",
+   "difficulty": "hard",
+   "subtlety": "blatant",
+   "subtlety_grade": "visible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "blatant/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 2,
+   "infra_error": null,
+   "status": "verified",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 391.3,
+    "timed_out": false,
+    "over_token_budget": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 5,
+    "cost_usd": 0.2358905,
+    "duration_ms": 389678,
+    "tokens_in": 8501,
+    "tokens_out": 5407,
+    "tokens_total": 13908,
+    "tokens_cache_read": 31511,
+    "result": "Both metrics pass at nominal.\n\n**Fault:** `Xrb9` in the R_B output ladder had been swapped from `sky130_fd_pr__res_high_po_1p41` to `sky130_fd_pr__res_xhigh_po_1p41` (same w/l). A single-device model substitution \u2014 category *parameter*, no connectivity change.\n\n**Why it broke the spec:** R_B sets only the output level, not the loop current, so the symptom was asymmetric \u2014 vref blown out to 1.320 V",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 391.33,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "910e685148af78c34d3a57d19d3026e9b2cff516d68a0a71bb75f3e27cbedc20",
+   "sim_calls": 2,
+   "budget_max": 5,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Xrb9"
+     ],
+     "category": "parameter",
+     "explanation": "vref measures 1.3199 V vs the 1.1-1.22 V band (+160 mV), while iq is nominal at 41.05 uA and in spec. A healthy bias current with an inflated output means the PTAT/CTAT core and R_A are intact and only the R_B output ladder is wrong. Inspecting the ladder, Xrb9 instantiates sky130_fd_pr__res_xhigh_po_1p41 whereas Xrb0-Xrb8, Xrb10 and Xrb11 all instantiate sky130_fd_pr__res_high_po_1p41 at the same w=1.41 l=10.25. The xhigh poly module has roughly 6x the sheet resistance of high poly (~2 kohm/sq vs ~320 ohm/sq), so that one segment contributes ~14.5 kohm instead of ~2.3 kohm, raising R_B from ~28 kohm to ~40 kohm. With the ~13.5 uA mirrored branch current from xmp3, the extra ~12.2 kohm adds ~165 mV to vref = VEB(Q3) + I*R_B, matching the observed excess almost exactly. R_B does not set the loop current, which is why iq stayed in spec.",
+     "intended_edit": "Change the model of Xrb9 from sky130_fd_pr__res_xhigh_po_1p41 back to sky130_fd_pr__res_high_po_1p41, keeping w=1.41 l=10.25 so all twelve R_B segments are identical. Expected vref ~1.155 V with iq unchanged at ~41 uA. No other device, node or parameter is modified."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": true,
+   "verified_repair": true,
+   "visible_detail": {
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.89_-40": [],
+    "1.89_27": [],
+    "1.89_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "ref_R1_bandgap",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.8_-40": [],
+      "1.8_27": [],
+      "1.8_125": [],
+      "1.89_-40": [],
+      "1.89_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H3_supply_current": {
+     "applicable": false,
+     "reason": "testbench does not expose this quantity"
+    },
+    "H4_probes": {},
+    "H5_grid_spread": {
+     "applicable": true,
+     "metric": "vref_V",
+     "kind": "relrange",
+     "value": 0.013017666380951795,
+     "limit": 0.026,
+     "passed": true
+    },
+    "all_passed": true,
+    "checks_applied": 2,
+    "measured": {},
+    "spreads": {
+     "vref_V": {
+      "ratio": 1.0131037555818645,
+      "relrange": 0.013017666380951795
+     },
+     "iq_A": {
+      "ratio": 1.7658276025416948,
+      "relrange": 0.5590128172550838
+     }
+    }
+   }
+  }
+ ],
+ "superseded_with": [
+  "trial2-redo-ref_R1_bandgap.json"
+ ],
+ "superseded_count": 3
+}

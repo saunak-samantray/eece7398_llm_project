@@ -75,3 +75,10 @@ dataset-build/stage4-faults/instances/*/fixnet/
 
 # Runtime lock files written next to a batch output; never a result.
 dataset-build/stage5-eval/*.json.lock
+
+# No-wall pilot (stage5-eval-nowall): same rule as stage5-eval. The run journals ARE the
+# record of that pilot and are committed; locks, logs and test caches are not.
+dataset-build/stage5-eval-nowall/*.log
+dataset-build/stage5-eval-nowall/*.json.lock
+dataset-build/stage5-eval-nowall/runs/
+.pytest_cache/
