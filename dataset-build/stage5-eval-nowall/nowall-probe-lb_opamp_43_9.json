@@ -1,0 +1,851 @@
+{
+ "note": "Agent evaluation run.",
+ "environment": {
+  "utc": "2026-12-10T03:16:42+00:00",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "ngspice": "** ngspice-45.2 : Circuit level simulation program",
+  "claude_code": "2.1.326 (Claude Code)",
+  "model": "claude-opus-5",
+  "prompt": "Use read_task to read TASK.md, specs and the starting netlists. Use submit_candidate to submit the complete pair and its diagnosis. Only the latest accepted candidate is final.",
+  "time_budget_s": 2700.0,
+  "token_budget": 120000,
+  "cli_preflight": {
+   "pins": {
+    "model": "claude-opus-5",
+    "cli_version": "2.1.326",
+    "effort": "high",
+    "thinking": true
+   },
+   "cli_version": "2.1.326 (Claude Code)",
+   "binary_sha256": "b6b3647d981130dc44fc670846ae97b6cde531ffb667cf9c4d17cfcafb38cb37",
+   "public_tools": {
+    "A": [
+     "read_task",
+     "submit_candidate"
+    ],
+    "BC": [
+     "read_task",
+     "submit_candidate",
+     "simulate"
+    ]
+   },
+   "auth": "sign_in",
+   "context": "external cwd, ephemeral HOME, restricted, empty setting sources, no session persistence, no slash commands, strict MCP config",
+   "host_acceptance": "managed policy, client negotiation and effective runtime context require host verification"
+  },
+  "observed_models": [
+   "claude-opus-5"
+  ]
+ },
+ "faults": "all",
+ "split": "all",
+ "run_root": "/var/tmp/nowall-lb_opamp_43_9-2026-12-09-probe-runs",
+ "budgets": {
+  "candidate_edits": 5,
+  "time_budget_s": 2700.0,
+  "token_budget": 120000,
+  "token_budget_enforced": false,
+  "note": "time is a hard cap; tokens are monitored and reported, not enforced"
+ },
+ "infra_failures": [],
+ "circuits": [
+  "lb_opamp_43_9"
+ ],
+ "instances": 1,
+ "conditions": [
+  "A",
+  "B",
+  "C"
+ ],
+ "agents": [
+  "claude"
+ ],
+ "aggregate": {
+  "family": {
+   "two_stage_opamp": {
+    "A": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "fault_category": {
+   "parameter": {
+    "A": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "generation_method": {
+   "subtle_single": {
+    "A": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "difficulty": {
+   "hard": {
+    "A": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "subtlety": {
+   "subtle": {
+    "A": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "subtlety_grade": {
+   "invisible": {
+    "A": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "n_faults": {
+   "1": {
+    "A": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "composition": {
+   "single": {
+    "A": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "cell": {
+   "subtle/1/single": {
+    "A": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "B": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    },
+    "C": {
+     "verified": 0,
+     "tasks": 1,
+     "rate": 0.0
+    }
+   }
+  }
+ },
+ "accounting": {
+  "scheduled": 3,
+  "evaluable": 3,
+  "verified_repair": 0,
+  "infrastructure_failure": 0,
+  "infrastructure_failure_excluding_grader_timeout": 0,
+  "unresolved": 0,
+  "agent_failure": 0,
+  "agent_timeout": 0,
+  "agent_budget_exhausted": 0,
+  "grader_timeout": 0,
+  "invalid_submission": 0,
+  "rate_scheduled": 0.0,
+  "rate_evaluable": 0.0
+ },
+ "accounting_by_condition": {
+  "A": {
+   "scheduled": 1,
+   "evaluable": 1,
+   "verified_repair": 0,
+   "infrastructure_failure": 0,
+   "infrastructure_failure_excluding_grader_timeout": 0,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 0,
+   "agent_budget_exhausted": 0,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 0.0,
+   "rate_evaluable": 0.0
+  },
+  "B": {
+   "scheduled": 1,
+   "evaluable": 1,
+   "verified_repair": 0,
+   "infrastructure_failure": 0,
+   "infrastructure_failure_excluding_grader_timeout": 0,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 0,
+   "agent_budget_exhausted": 0,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 0.0,
+   "rate_evaluable": 0.0
+  },
+  "C": {
+   "scheduled": 1,
+   "evaluable": 1,
+   "verified_repair": 0,
+   "infrastructure_failure": 0,
+   "infrastructure_failure_excluding_grader_timeout": 0,
+   "unresolved": 0,
+   "agent_failure": 0,
+   "agent_timeout": 0,
+   "agent_budget_exhausted": 0,
+   "grader_timeout": 0,
+   "invalid_submission": 0,
+   "rate_scheduled": 0.0,
+   "rate_evaluable": 0.0
+  }
+ },
+ "rows": [
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "sb2-subtle-1",
+   "fault_category": "parameter",
+   "generation_method": "subtle_single",
+   "difficulty": "hard",
+   "subtlety": "subtle",
+   "subtlety_grade": "invisible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "subtle/1/single",
+   "condition": "A",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "electrical_failure",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 873.7,
+    "timed_out": false,
+    "over_token_budget": true,
+    "time_budget_s": 2700.0,
+    "wall_ceiling_s": 2700,
+    "turn_count_stream": 3,
+    "first_turn_at_s": 2.042,
+    "last_turn_at_s": 862.756,
+    "usage_recovered": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 3,
+    "cost_usd": 2.381021,
+    "duration_ms": 872729,
+    "tokens_in": 75349,
+    "tokens_out": 64808,
+    "tokens_total": 140157,
+    "tokens_cache_read": 14722,
+    "result": "Candidate 1 accepted; the harness returned no measurements (simulator access is disabled for this task), so this stands as the final pair.\n\n**What I changed:** one line in `params.cir` \u2014 `param_wDiodeTransistorNmos4`: `91.02` \u2192 `82.75`. `dut.spice` is byte-identical to the original; connectivity was not the fault.\n\n**Why:**\n\n| quantity | faulted | repaired |\n|---|---|---|\n| half-tail from M19 | 14",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 873.71,
+   "edits": 1,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 1,
+   "candidate_sha256": "c598a73f06abece0f4ac0df0576e7418aa55bca2befc205a426f93c2db84dbb1",
+   "sim_calls": 0,
+   "budget_max": 0,
+   "diagnoses": 1,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "XDiodeTransistorNmos4",
+      "param_wDiodeTransistorNmos4",
+      "FirstStageYsourceGCC1",
+      "FirstStageYsourceGCC2"
+     ],
+     "category": "parameter",
+     "explanation": "Folded-cascode KCL is violated at the folding nodes. At FirstStageYsourceGCC1/2 the sink must satisfy I(M10)=I(M17)+I(M9), so the NMOS sink current must EXCEED the input pair's half-tail. From the ibias mirror (all W/L referenced to diode M5, W/L=7.477): M19 gives a tail of 29.42*Iref => half-tail 14.711*Iref, while M13 (6.429*Iref) through the M1/M4 diode stack is copied by M10/M11 with width ratio 203.46/91.02=2.2354 => I(M10)=14.371*Iref. The sink is 2.3% SHORT of the half-tail, so the cascode branch current is negative: M9/M8 cut off, the folding nodes rise until M17/M18 enter triode, FirstStageYout1 is pulled to sourcePmos and M15 turns off. The first stage loses its signal path and bias, which collapses gain_dB, ugf_Hz, pm_deg and swing_V simultaneously while the netlist still converges. M4's width is the faulted term: it is 10% too wide (82.75*1.1=91.025 -> 91.02), which shrank the M10/M4 mirror ratio and starved the cascode branch. Supporting evidence that only this unpaired width moved: every matched pair in params.cir is still exactly equal (M8/M9, M10/M11, M17/M18, M6/M15) and every channel length still belongs to its intact shared group (1.66 for M1/M8/M9, 0.43 for M4/M10/M11, 2.77 for M5/M13/M16/M19, 0.15 for M3/M12, 0.18 for M2/M7), so the single edit had to land on an unpaired bias width (M4, M13 or M19; M5 cancels out of the ratio). The restored value also reproduces the designed operating point: I(M9)=1.107*Iref puts the mirror devices M6/M15 (W/L=8.2795) at current density 0.1337, identical to the ibias mirror density 1/7.477=0.13374.",
+     "intended_edit": "In params.cir set param_wDiodeTransistorNmos4 from 91.02 to 82.75 (undo the ~10% width increase on the M4 bias diode). This raises the M10/M4 mirror ratio to 2.4587 so I(M10)=15.81*Iref vs a 14.71*Iref half-tail, giving a healthy +1.10*Iref cascode branch current with ~7.5% headroom. dut.spice is unchanged; the tail M19, hence gm of the input pair, UGF and phase margin, is deliberately left untouched, and fixing the ratio on the M4 side repairs the imbalance regardless of which of the three unpaired bias widths was the mutated one."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": true,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": []
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": true,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": []
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 7.27408e-05,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000386466,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": 4529480.0,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 7.27408e-05,
+     "idd_abs_A": 0.000386466,
+     "slew_min_Vs": 4529480.0
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.034515162714095,
+      "relrange": 0.03386558678248562
+     },
+     "ugf_Hz": {
+      "ratio": 1.8911622415931482,
+      "relrange": 0.6426944710880373
+     },
+     "pm_deg": {
+      "ratio": 1.0954258491017952,
+      "relrange": 0.09022812483721782
+     },
+     "swing_V": {
+      "ratio": 1.4606890475000338,
+      "relrange": 0.3757376377531941
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "sb2-subtle-1",
+   "fault_category": "parameter",
+   "generation_method": "subtle_single",
+   "difficulty": "hard",
+   "subtlety": "subtle",
+   "subtlety_grade": "invisible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "subtle/1/single",
+   "condition": "B",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "electrical_failure",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 1211.2,
+    "timed_out": false,
+    "over_token_budget": true,
+    "time_budget_s": 2700.0,
+    "wall_ceiling_s": 2700,
+    "turn_count_stream": 11,
+    "first_turn_at_s": 1.962,
+    "last_turn_at_s": 1196.92,
+    "usage_recovered": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 11,
+    "cost_usd": 3.3632419999999996,
+    "duration_ms": 1210275,
+    "tokens_in": 96874,
+    "tokens_out": 85267,
+    "tokens_total": 182141,
+    "tokens_cache_read": 525874,
+    "result": "Final candidate is accepted and measured \u2014 budget exhausted (5/5 simulations, 4/5 candidates).\n\n## Result\n\n| metric | requirement | starting pair | **repaired** | margin |\n|---|---|---|---|---|\n| gain_dB | > 75.106 | 89.95 | **89.95** | +14.8 dB |\n| ugf_Hz | > 1.475e7 | 6.33e6 \u274c | **2.077e7** | 1.41\u00d7 |\n| pm_deg | > 50.283 | 75.46 | **58.63** | +8.3\u00b0 |\n| swing_V | > 0.734 | 1.4925 | **1.4925** | 2.",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 1211.19,
+   "edits": 4,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 4,
+   "candidate_sha256": "67c2cecb2d86467db361983f9973ca858490e6f1ed81ae31ba721537fd273068",
+   "sim_calls": 5,
+   "budget_max": 5,
+   "diagnoses": 4,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Capacitor2",
+      "param_cCapacitor2"
+     ],
+     "category": "parameter",
+     "explanation": "Nominal measurement of the starting pair gives gain_dB=89.95 (pass), swing_V=1.49 (pass), pm_deg=75.46 (15 deg ABOVE the healthy design's verified worst case) but ugf_Hz=6.33e6, 4.4x below the 1.475e7 requirement. DC gain and output swing are untouched, so the bias point, the folded-cascode first stage and the output stage are all healthy; only the frequency response moved. For this Miller-compensated two-stage amp UGF = gm1/(2*pi*Cc) and the dominant pole is 1/(gm2*R1*R2*Cc), both inversely proportional to Cc, while DC gain is independent of it. An oversized Miller capacitor is the only single change that lowers UGF by a large factor, leaves DC gain and swing exactly as designed, and RAISES phase margin (UGF pushed far below the non-dominant pole) - exactly the observed signature. param_cCapacitor2=1.8e-12 is ~4x the value the rest of the sizing implies.",
+     "intended_edit": "Reduce param_cCapacitor2 from 1.8e-12 to 0.45e-12 (1.8p/4) in params.cir, restoring UGF to roughly 4x6.33MHz = 25MHz with phase margin still well above the 50.28 deg limit. No connectivity or device sizing is changed; dut.spice is resubmitted unmodified."
+    },
+    {
+     "suspected": [
+      "Capacitor2",
+      "param_cCapacitor2",
+      "XNormalTransistorPmos14",
+      "param_wNormalTransistorPmos14"
+     ],
+     "category": "combined",
+     "explanation": "Primary fault: the Miller capacitor is ~4x oversized. Evidence: candidate 1 changed only param_cCapacitor2 (1.8p -> 0.45p) and UGF went 6.335 MHz -> 22.74 MHz while gain_dB (89.952) and swing_V (1.4925) stayed bit-identical, which is the signature of a purely compensation-domain fault (UGF = gm1/2*pi*Cc, DC gain independent of Cc). Secondary: fitting the two (Cc, UGF, PM) data points - (1.8p, 6.335 MHz, 75.46 deg) and (0.45p, 22.74 MHz, 55.71 deg) - to a model with a Cc-independent non-dominant pole p2 and an RHP zero z = gm2/(2*pi*Cc) yields p2 = 42 MHz, gm2 = 690 uS, and reproduces both measured phase margins to within 0.2 deg. That curve is ~5 deg of phase BELOW the reference design, which is verified to hold UGF 23.6 MHz AND PM 55.98 deg simultaneously at its worst corner; no value of Cc alone can reach both points (Cc chosen for UGF 23.6 MHz lands at PM ~54.7 deg at the nominal corner alone, before any corner spread). The missing phase means gm2 is low by ~1.4x: p2 = gm2/(2*pi*CL) and z = gm2/(2*pi*Cc) are both set by the second-stage driver XNormalTransistorPmos14, whose W/L = 235.84/0.74 = 319 is the smallest of any signal-path device in the output stage (the NMOS sink XNormalTransistorNmos7 it works against is W/L = 4080). The second-stage bias current is fixed by the N3/N7/N12 cascode mirror and P16, not by P14, so widening P14 raises gm2 at constant current - it moves p2 and z up, raises phase margin and DC gain, and improves swing, while leaving UGF (gm1/Cc) alone.",
+     "intended_edit": "Two parameter edits in params.cir, none in dut.spice (connectivity is correct and unchanged): (1) param_cCapacitor2 1.8e-12 -> 0.45e-12, restoring UGF to ~22.7 MHz; (2) param_wNormalTransistorPmos14 235.84 -> 470.0 (2x, L unchanged at 0.74), raising gm2 by ~1.4x so the output pole moves 42 -> ~56 MHz and the RHP zero ~243 -> ~324 MHz. Predicted result: UGF ~21 MHz (1.4x over the 14.75 MHz limit), PM ~65 deg (~15 deg over the 50.28 deg limit), gain ~92 dB, swing >= 1.49 V - margin on every metric instead of the 5.4 deg of phase margin that the capacitor fix alone leaves."
+    },
+    {
+     "suspected": [
+      "Capacitor2",
+      "param_cCapacitor2",
+      "XNormalTransistorPmos16",
+      "param_wNormalTransistorPmos16"
+     ],
+     "category": "combined",
+     "explanation": "Primary fault confirmed: the Miller capacitor is ~4x oversized. Changing only param_cCapacitor2 (1.8p -> 0.45p) moved ugf_Hz 6.335 MHz -> 22.74 MHz while gain_dB (89.952) and swing_V (1.4925) stayed bit-identical - a purely compensation-domain fault. Secondary fault, now localized: with Cc fixed, phase margin sits at 55.7 deg nominal, only 5.4 deg over the limit and essentially equal to the reference design's VERIFIED WORST CASE of 55.98 deg, which the reference holds simultaneously with 23.6 MHz UGF - a combination unreachable anywhere on the Cc-only trade curve (fitted non-dominant pole 42 MHz). Candidate 2 tested whether the weak pole was the output pole by doubling W of XNormalTransistorPmos14: pm_deg moved 55.71 -> 55.68 (nothing) and gain rose only 1.06 dB, i.e. gm2 rose ~13% for a 2x width increase. That is the signature of the output PMOS operating in weak/moderate inversion, where gm = I/(n*Vt) is set by CURRENT, not by W. Hence the non-dominant pole gm2/CL can only be raised by increasing the second-stage bias current. That current is not set by P14: the N3/N12 mirror (L=0.15, W 734.38/334.6) and the N2/N7 cascode (L=0.18) force I_out = 2.195 * I_P16, so XNormalTransistorPmos16 (W=860.81, L=2.77, mirrored from the ibias diode P5) is the element that sets the whole output-stage current and therefore p2 and the RHP zero gm2/Cc. An undersized P16 starves the output stage, drops p2 to 42 MHz and eats the phase margin that the reference design has. In weak inversion DC gain (gm*ro) is nearly current-independent, so this fault leaves gain_dB and swing_V almost untouched - consistent with the gain being normal throughout.",
+     "intended_edit": "Three parameter edits in params.cir; dut.spice connectivity is correct and resubmitted unchanged. (1) param_cCapacitor2 1.8e-12 -> 0.45e-12 (primary fix, restores UGF). (2) param_wNormalTransistorPmos16 860.81 -> 1721.62 (2x, L unchanged): doubles the second-stage bias current, so gm2 and with it the output pole and the RHP zero roughly double (p2 42 -> ~80 MHz), which should lift phase margin from ~55.7 to ~68-72 deg at unchanged UGF. (3) param_wNormalTransistorPmos14 kept at 470.0 (2x) so the output PMOS keeps its overdrive and saturation headroom at the doubled output current, protecting swing_V; it also added ~1 dB of gain. Expected: gain ~90 dB, UGF ~22 MHz (1.5x limit), PM ~68 deg (~18 deg over limit), swing ~1.5 V."
+    },
+    {
+     "suspected": [
+      "Capacitor2",
+      "param_cCapacitor2"
+     ],
+     "category": "parameter",
+     "explanation": "The injected fault is an oversized Miller compensation capacitor: param_cCapacitor2 = 1.8e-12 instead of ~0.5e-12 (~3.6x too large). Symptom -> cause chain, all measured: (1) The unedited pair gives gain_dB=89.95 (pass, 14.8 dB over limit), swing_V=1.4925 (pass, 2x limit), pm_deg=75.46 (15 deg ABOVE the reference design's verified worst case) and ugf_Hz=6.33e6, failing the 1.475e7 requirement by 4.4x. Only the frequency response is wrong; the DC operating point is untouched. (2) In this Miller-compensated two-stage amp UGF = gm1/(2*pi*Cc) and the dominant pole is 1/(gm2*R1*R2*Cc); both are inversely proportional to Cc, while DC gain and DC sweep swing are completely independent of it. An oversized Cc is therefore the unique single change that collapses UGF, leaves gain and swing exactly as designed, and RAISES phase margin by pushing UGF far below the non-dominant pole - precisely the observed signature. (3) Confirmed directly: setting Cc=0.45p moved ugf_Hz 6.335 MHz -> 22.74 MHz while gain_dB (89.95215) and swing_V (1.4925188) came back bit-identical to the faulty netlist, proving the capacitor is the only perturbed quantity and that no bias, connectivity or sizing defect exists elsewhere. Two further probes ruled out any second fault being repairable: doubling W of the output PMOS P14 changed pm_deg by 0.03 deg (55.71 -> 55.68) and gain by 1.06 dB, showing the output stage runs in weak/moderate inversion where gm is set by current, not width; and doubling W of P16 to raise that current made ngspice fail to converge, because the second-stage current is set by a self-biased cascode loop (N3 diode fed from the output node through N7, mirrored via N12/N2) that does not tolerate rescaling. The circuit is therefore correct as drawn and the repair is the single capacitor value.",
+     "intended_edit": "One parameter edit in params.cir: param_cCapacitor2 1.8e-12 -> 0.5e-12. dut.spice is resubmitted unmodified (connectivity verified correct), and every transistor W/L/m is restored to its original value - the P14 and P16 widths probed in candidates 2 and 3 are reverted to 235.84 and 860.81. 0.5p is chosen rather than a smaller value to balance the two binding metrics across the PVT corner set: the measured (Cc, UGF, PM) points (1.8p, 6.335 MHz, 75.46 deg) and (0.45p, 22.74 MHz, 55.71 deg) fit a model with a 42 MHz non-dominant pole and a Cc-independent zero contribution of 5.96 deg that reproduces both phase margins to 0.2 deg, and it predicts ugf_Hz ~= 20.6 MHz (1.40x the 14.75 MHz limit) with pm_deg ~= 57.9 (7.6 deg over the 50.28 deg limit) - roughly equal relative headroom on bandwidth and phase, instead of the lopsided 54% / 5.4 deg that 0.45p gives. gain_dB and swing_V are unaffected by Cc and stay at 89.95 dB and 1.49 V, far above their limits."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "pm_deg"
+    ],
+    "1.62_27": [],
+    "1.62_125": [
+     "ugf_Hz"
+    ],
+    "1.8_-40": [
+     "pm_deg"
+    ],
+    "1.8_27": [],
+    "1.8_125": [
+     "ugf_Hz"
+    ],
+    "1.98_-40": [
+     "pm_deg"
+    ],
+    "1.98_27": [],
+    "1.98_125": [
+     "ugf_Hz"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "pm_deg"
+      ],
+      "1.62_27": [],
+      "1.62_125": [
+       "ugf_Hz"
+      ],
+      "1.8_-40": [
+       "pm_deg"
+      ],
+      "1.8_125": [
+       "ugf_Hz"
+      ],
+      "1.98_-40": [
+       "pm_deg"
+      ],
+      "1.98_27": [],
+      "1.98_125": [
+       "ugf_Hz"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000261649,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.000375301,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": null,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000261649,
+     "idd_abs_A": 0.000375301
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.0271829927011011,
+      "relrange": 0.0267728755345787
+     },
+     "ugf_Hz": {
+      "ratio": 5.669210107219726,
+      "relrange": 1.9804074783188677
+     },
+     "pm_deg": {
+      "ratio": 2.201225621664534,
+      "relrange": 0.6693299144673738
+     },
+     "swing_V": {
+      "ratio": 1.3847593351331053,
+      "relrange": 0.32156663660962914
+     }
+    }
+   }
+  },
+  {
+   "failure_stage": null,
+   "circuit": "lb_opamp_43_9",
+   "family": "two_stage_opamp",
+   "split": "held_out",
+   "instance": "sb2-subtle-1",
+   "fault_category": "parameter",
+   "generation_method": "subtle_single",
+   "difficulty": "hard",
+   "subtlety": "subtle",
+   "subtlety_grade": "invisible",
+   "n_faults": 1,
+   "composition": "single",
+   "cell": "subtle/1/single",
+   "condition": "C",
+   "agent": "claude",
+   "trial": 1,
+   "infra_error": null,
+   "status": "electrical_failure",
+   "agent_status": "completed",
+   "agent_outcome": "completed",
+   "usage_limited": false,
+   "sim_infra_failures": 0,
+   "sim_interrupted": 0,
+   "reason": null,
+   "agent_error": null,
+   "agent_meta": {
+    "wall_s": 1339.9,
+    "timed_out": false,
+    "over_token_budget": true,
+    "time_budget_s": 2700.0,
+    "wall_ceiling_s": 2700,
+    "turn_count_stream": 9,
+    "first_turn_at_s": 1.9,
+    "last_turn_at_s": 1325.998,
+    "usage_recovered": false,
+    "models": [
+     "claude-opus-5"
+    ],
+    "turns": 9,
+    "cost_usd": 3.6743314999999996,
+    "duration_ms": 1339013,
+    "tokens_in": 105923,
+    "tokens_out": 96065,
+    "tokens_total": 201988,
+    "tokens_cache_read": 427133,
+    "result": "Candidate 3 passes **all four specs** with margins that line up almost exactly with the golden design's published worst-case basis:\n\n| metric | nominal (w5 = 8.0) | limit | golden worst-case basis | implied corner spread |\n|---|---|---|---|---|\n| gain_dB | 88.37 | > 75.106 | 81.106 | \u22127.3 dB |\n| ugf_Hz | 31.24 M | > 14.75 M | 23.60 M | \u221224 % |\n| pm_deg | 65.97 | > 50.283 | 55.98 | \u221210\u00b0 |\n| swing_V",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "exit_code": 0
+   },
+   "wall_seconds": 1339.95,
+   "edits": 3,
+   "edits_source": "harness candidate ledger",
+   "submission_source": "candidate",
+   "candidate_id": 3,
+   "candidate_sha256": "c9ee6de61abc2097de773942cc8927651aa8e4d793a4ce0477219acf925fefd2",
+   "sim_calls": 4,
+   "budget_max": 5,
+   "diagnoses": 3,
+   "diagnosis_records": [
+    {
+     "suspected": [
+      "Capacitor2 (param_cCapacitor2)"
+     ],
+     "category": "parameter",
+     "explanation": "Symptom: ugf_Hz = 6.33 MHz, 2.3x below the 14.75 MHz limit, while gain_dB (89.95), swing_V (1.49) and especially pm_deg (75.46, far above the golden worst case of 55.98) all pass comfortably. UGF of a Miller-compensated two-stage amp is gm1/(2*pi*Cc). Connectivity is textbook-correct (folded-cascode first stage M17/M18 into M8/M9 cascodes and M6/M15 PMOS mirror, Miller cap from outFirstStage to out), and the sizing is mutually consistent: mirror ratios M3/M12 = M7/M2 = 2.195, M10,M11/M4 = 2.235, all matched pairs identical, and the tail M19 (29.4*Iref) minus the two sinks M10/M11 (2 x 14.37*Iref) leaves ~0.34*Iref, which is exactly what the tiny M8/M9 (W/L=4.5) and M6/M15 are sized for. So gm1 (tail current) is as designed and the only remaining cause of the low UGF is an oversized compensation capacitor. An over-large Cc uniquely explains the combination low-UGF + inflated phase margin + untouched gain/swing: it divides UGF while pushing the non-dominant pole far beyond crossover.",
+     "intended_edit": "Reduce param_cCapacitor2 from 1.8e-12 to 0.4e-12 F (all other devices and parameters unchanged), restoring UGF to roughly 28-30 MHz while keeping phase margin above the 50.3 deg limit."
+    },
+    {
+     "suspected": [
+      "XDiodeTransistorPmos5 (param_wDiodeTransistorPmos5)"
+     ],
+     "category": "parameter",
+     "explanation": "Symptom: ugf_Hz is 4.7x low while gain (89.95 dB), swing (1.49 V) and phase margin (75.46 deg) are all far better than the golden design's verified worst cases. UGF = gm1/(2*pi*Cc), so either gm1 (bias current) or Cc is wrong. I ruled out Cc experimentally: candidate 1 (Cc 1.8p -> 0.4p) gave UGF 25.1 MHz but PM collapsed to 52.1 deg, i.e. no value of Cc alone can deliver the golden's nominal UGF (>= 23.6 MHz worst case) together with its nominal PM (>= 55.98 deg worst case) - the two measured points (1.8p: 6.33 MHz/75.46 deg; 0.4p: 25.1 MHz/52.10 deg) bracket that trade-off and exclude it. The correct fault must raise gm1 AND gm2 together, which is a bias-current scaling: all pole and zero frequencies and UGF then scale alike, leaving PM at ~75 deg (matching a golden design whose PM stays well above its 55.98 deg worst case) and leaving gain/swing nearly unchanged in weak inversion, exactly as observed. M5 is the ibias diode that sets every mirrored current (M13 6.4x, M19 29.4x, M16 41.6x): an oversized M5 divides the whole bias scale without disturbing any internal ratio, which is why the netlist is otherwise perfectly self-consistent (M3/M12 = M7/M2 = 2.195, M10,M11/M4 = 2.235, matched pairs identical, tail 29.4*Iref vs sinks 2 x 14.37*Iref leaving the ~0.34*Iref the tiny M8/M9 and M6/M15 are sized for). Its length 2.77 matches the other three PMOS mirror devices, so the width is the altered parameter.",
+     "intended_edit": "Restore param_cCapacitor2 to its original 1.8e-12 F and reduce param_wDiodeTransistorPmos5 from 20.71 to 4.142 um (a 5x bias-scale correction), raising all branch currents 5x so UGF returns to roughly 30 MHz while phase margin stays near 75 deg."
+    },
+    {
+     "suspected": [
+      "XDiodeTransistorPmos5 (param_wDiodeTransistorPmos5)"
+     ],
+     "category": "parameter",
+     "explanation": "The reference diode M5 sets the global bias scale: it absorbs the fixed external ibias and its gate drives M13 (6.4x), M19 (29.4x tail) and M16 (41.6x output branch). An oversized M5 lowers |Vgs5| and therefore divides every mirrored current, which drops gm1 and hence ugf = gm1/(2*pi*Cc) while leaving all internal device ratios - and thus gain, swing and phase margin - intact or better. That matches the measured starting point exactly: ugf 4.7x low, gain 89.95 dB, swing 1.49 V and pm 75.5 deg all far above the golden worst cases. Two experiments confirm the mechanism and exclude the alternative: (a) Cc 1.8p->0.4p reached 25.1 MHz but dropped pm to 52.1 deg, so no Cc value yields the golden's nominal ugf (>=23.6 MHz) together with its nominal pm (>=55.98 deg); (b) w5 20.71->4.142 raised ugf to 85.2 MHz, i.e. 13.5x rather than 5x, because M5 is in strong inversion while the wide mirror devices are in weak inversion, so current rises exponentially as M5 narrows - that overshoot pushed gain to 71.6 dB and swing to 0.72 V. The correct width therefore lies between, where the circuit is still in weak inversion (gm*ro, and hence gain, current-independent) but gm1 is ~4-5x the faulted value.",
+     "intended_edit": "Keep param_cCapacitor2 at its original 1.8e-12 F and set param_wDiodeTransistorPmos5 to 8.0 um (bias scale up ~3-4x from the faulted 20.71), targeting nominal ugf near 28 MHz with gain ~86 dB, pm ~70 deg and swing ~1.3 V - every metric above the golden design's verified worst case."
+    }
+   ],
+   "diagnosis_errors": [],
+   "legal": true,
+   "visible_pass": false,
+   "hidden_pass": false,
+   "verified_repair": false,
+   "visible_detail": {
+    "1.62_-40": [
+     "gain_dB"
+    ],
+    "1.62_27": [],
+    "1.62_125": [],
+    "1.8_-40": [],
+    "1.8_27": [],
+    "1.8_125": [
+     "ugf_Hz"
+    ],
+    "1.98_-40": [],
+    "1.98_27": [],
+    "1.98_125": [
+     "ugf_Hz"
+    ]
+   },
+   "hidden_detail": {
+    "circuit": "lb_opamp_43_9",
+    "H1_corners": {
+     "passed": false,
+     "points": 8,
+     "detail": {
+      "1.62_-40": [
+       "gain_dB"
+      ],
+      "1.62_27": [],
+      "1.62_125": [],
+      "1.8_-40": [],
+      "1.8_125": [
+       "ugf_Hz"
+      ],
+      "1.98_-40": [],
+      "1.98_27": [],
+      "1.98_125": [
+       "ugf_Hz"
+      ]
+     }
+    },
+    "H2_offset": {
+     "applicable": true,
+     "value": 0.000255868,
+     "limit": 0.05,
+     "passed": true
+    },
+    "H3_supply_current": {
+     "applicable": true,
+     "value": 0.00094867,
+     "limit": 0.005,
+     "passed": true
+    },
+    "H4_probes": {
+     "slew_min_Vs": {
+      "applicable": true,
+      "value": null,
+      "op": ">",
+      "limit": 17700000.0,
+      "passed": false
+     }
+    },
+    "H5_grid_spread": {
+     "applicable": false,
+     "reason": "no grid-spread check defined for this circuit"
+    },
+    "all_passed": false,
+    "checks_applied": 4,
+    "measured": {
+     "offset_abs_V": 0.000255868,
+     "idd_abs_A": 0.00094867
+    },
+    "spreads": {
+     "gain_dB": {
+      "ratio": 1.2175762946357125,
+      "relrange": 0.18853940915949943
+     },
+     "ugf_Hz": {
+      "ratio": 9.694658195663948,
+      "relrange": 2.1284838324038415
+     },
+     "pm_deg": {
+      "ratio": 1.4592992028241962,
+      "relrange": 0.36529240880717806
+     },
+     "swing_V": {
+      "ratio": 1.7680023418146875,
+      "relrange": 0.5468858592322968
+     }
+    }
+   }
+  }
+ ]
+}
