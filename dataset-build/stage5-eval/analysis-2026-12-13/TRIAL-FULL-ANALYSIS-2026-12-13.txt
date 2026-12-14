@@ -1,0 +1,214 @@
+/usr/lib/python3/dist-packages/scipy/stats/_morestats.py:4088: UserWarning: Exact p-value calculation does not work if there are zeros. Switching to normal approximation.
+  warnings.warn("Exact p-value calculation does not work if there are "
+trial 1 : trial2-complete-228-balanced.json
+trial 2 : trial2-rep-final2.json
+tasks   : 76  fully graded in all 3 conditions in BOTH trials: 76
+
+==============================================================================
+A. PRIMARY OUTCOME  verified_repair
+==============================================================================
+
+--- A1. rate per condition, Wilson 95% CI -----------------------------------
+cond   trial 1                    trial 2                    pooled (152 runs)
+A      52/76  68.4% [57.3,77.8]   54/76  71.1% [60.0,80.0]   106/152  69.7% [62.0,76.5]
+B      58/76  76.3% [65.6,84.5]   57/76  75.0% [64.2,83.4]   115/152  75.7% [68.3,81.8]
+C      61/76  80.3% [70.0,87.7]   61/76  80.3% [70.0,87.7]   122/152  80.3% [73.2,85.8]
+
+--- A2. exact McNemar on each condition pair, per trial ---------------------
+trial 1  A vs B   +7.89 pp [ +1.3,+15.8]  B better  7, A better  1, tied 68   p=0.0703  OR=7.00 [0.90,315.48]
+trial 1  A vs C  +11.84 pp [ +2.6,+21.1]  C better 11, A better  2, tied 63   p=0.0225  OR=5.50 [1.20,51.07]
+trial 1  B vs C   +3.95 pp [ -2.6,+10.5]  C better  5, B better  2, tied 69   p=0.4531  OR=2.50 [0.41,26.25]
+trial 2  A vs B   +3.95 pp [ -3.9,+11.8]  B better  6, A better  3, tied 67   p=0.5078  OR=2.00 [0.43,12.36]
+trial 2  A vs C   +9.21 pp [ +0.0,+19.7]  C better 11, A better  4, tied 61   p=0.1185  OR=2.75 [0.81,11.84]
+trial 2  B vs C   +5.26 pp [ -2.6,+13.2]  C better  7, B better  3, tied 66   p=0.3438  OR=2.33 [0.53,13.98]
+
+--- A3. pooled across trials: per-task score 0/1/2, Wilcoxon signed-rank + sign test 
+A vs B   +5.92 pp [ +0.7,+11.2]   B better 11, A better  3, tied 62   sign p=0.0574   Wilcoxon p=0.0290
+A vs C  +10.53 pp [ +3.3,+18.4]   C better 15, A better  5, tied 56   sign p=0.0414   Wilcoxon p=0.0084
+B vs C   +4.61 pp [ -0.7, +9.9]   C better 10, B better  4, tied 62   sign p=0.1796   Wilcoxon p=0.0896
+
+--- A4. all three conditions jointly (paired) -------------------------------
+trial 1  Cochran's Q=9.000 df=2 p=0.0111    Friedman chi2=9.000 p=0.0111
+trial 2  Cochran's Q=4.353 df=2 p=0.1134    Friedman chi2=4.353 p=0.1134
+pooled   Friedman on per-task 0/1/2 scores: chi2=8.343 p=0.0154
+
+--- A5. Holm correction across the three pairwise tests ---------------------
+ per trial:
+   trial 1 A-B        p=0.0703  Holm-adjusted=0.3516 
+   trial 1 A-C        p=0.0225  Holm-adjusted=0.1348 
+   trial 1 B-C        p=0.4531  Holm-adjusted=1.0000 
+   trial 2 A-B        p=0.5078  Holm-adjusted=1.0000 
+   trial 2 A-C        p=0.1185  Holm-adjusted=0.4739 
+   trial 2 B-C        p=0.3438  Holm-adjusted=1.0000 
+ pooled:
+   pooled A-B         p=0.0574  Holm-adjusted=0.1242 
+   pooled A-C         p=0.0414  Holm-adjusted=0.1242 
+   pooled B-C         p=0.1796  Holm-adjusted=0.1796 
+
+==============================================================================
+B. TEST-RETEST RELIABILITY  (same task, same condition, two independent runs)
+==============================================================================
+cond   agreement                Cohen's kappa            trial effect (exact McNemar)
+A      70/76  92.1% [83.8,96.3]   0.813 [ 0.670, 0.957]   fail->pass 4, pass->fail 2, p=0.6875
+B      67/76  88.2% [79.0,93.6]   0.679 [ 0.481, 0.876]   fail->pass 4, pass->fail 5, p=1.0000
+C      66/76  86.8% [77.4,92.7]   0.585 [ 0.345, 0.825]   fail->pass 5, pass->fail 5, p=1.0000
+
+kappa reads: <0.40 poor, 0.40-0.60 moderate, 0.60-0.80 substantial, >0.80 almost perfect.
+The trial-effect column tests DRIFT: a significant p would mean trial 2 differs
+systematically from trial 1 for that condition, beyond symmetric noise.
+
+==============================================================================
+C. POWER  (what this design could and could not have detected)
+==============================================================================
+A vs B  discordance 0.086 / 0.026   power at n=76: 0.22   n for 80% power: 280
+A vs C  discordance 0.145 / 0.039   power at n=76: 0.49   n for 80% power: 130
+B vs C  discordance 0.079 / 0.033   power at n=76: 0.13   n for 80% power: 460
+
+Minimum detectable effect at n=76, 80% power, holding total discordance fixed:
+  total discordance 15%  ->  MDE 12.3 pp
+  total discordance 20%  ->  MDE 14.8 pp
+  total discordance 25%  ->  MDE 16.5 pp
+  total discordance 30%  ->  MDE 18.0 pp
+
+==============================================================================
+D. SECONDARY OUTCOMES
+==============================================================================
+
+--- D1. legality and the visible/hidden split (overfitting to the visible spec) 
+cond   legal          visible_pass   hidden_pass      P(hidden FAIL | visible pass)
+A      152/152 100.0%  106/152 69.7%  106/152  69.7%    0/106 =   0.0% [ 0.0, 3.5]
+B      149/152 98.0%  118/152 77.6%  115/152  75.7%    3/118 =   2.5% [ 0.9, 7.2]
+C      150/152 98.7%  123/152 80.9%  122/152  80.3%    1/123 =   0.8% [ 0.1, 4.5]
+
+If richer feedback caused overfitting, P(hidden fail | visible pass) would RISE from A to C.
+  A vs B  Fisher exact p=0.2488  OR=0.000
+  A vs C  Fisher exact p=1.0000  OR=0.000
+  B vs C  Fisher exact p=0.3617  OR=3.183
+
+--- D2. effort and cost per run (paired Wilcoxon on task means across both trials) 
+turns    A mean      3.0 med      3.0  B mean      5.0 med      5.0  C mean      5.3 med      5.0
+         A vs B  Wilcoxon p=0.0000  (n=69)
+         A vs C  Wilcoxon p=0.0000  (n=68)
+         B vs C  Wilcoxon p=0.1595  (n=67)
+tokens   A mean  43282.8 med  32624.0  B mean  41621.5 med  31763.8  C mean  43666.0 med  30349.2
+         A vs B  Wilcoxon p=0.2913  (n=69)
+         A vs C  Wilcoxon p=0.3343  (n=68)
+         B vs C  Wilcoxon p=0.1772  (n=67)
+cost $   A mean      0.7 med      0.5  B mean      0.7 med      0.6  C mean      0.8 med      0.5
+         A vs B  Wilcoxon p=0.9928  (n=69)
+         A vs C  Wilcoxon p=0.6958  (n=68)
+         B vs C  Wilcoxon p=0.1772  (n=67)
+wall s   A mean    271.0 med    153.6  B mean    427.8 med    383.9  C mean    441.2 med    422.9
+         A vs B  Wilcoxon p=0.0000  (n=76)
+         A vs C  Wilcoxon p=0.0000  (n=76)
+         B vs C  Wilcoxon p=0.8451  (n=76)
+
+--- D3. submissions used, simulator calls, timeouts -------------------------
+submissions used   A mean   0.98 med  1.0  B mean   1.25 med  1.0  C mean   1.36 med  1.0
+simulator calls    A mean   0.00 med  0.0  B mean   1.90 med  2.0  C mean   2.10 med  2.0
+edits              A mean   0.98 med  1.0  B mean   1.25 med  1.0  C mean   1.36 med  1.0
+diagnoses          A mean   0.98 med  1.0  B mean   1.25 med  1.0  C mean   1.36 med  1.0
+timed out at wall  A 10/152  6.6%  B 24/152 15.8%  C 26/152 17.1%
+
+--- D4. efficiency: cost and tokens per VERIFIED repair ---------------------
+A      total $  98.65 over 152 runs   106 verified   $ 0.93 per repair     55940 tokens per repair
+B      total $  86.51 over 152 runs   115 verified   $ 0.75 per repair     42994 tokens per repair
+C      total $  85.18 over 152 runs   122 verified   $ 0.70 per repair     40153 tokens per repair
+
+==============================================================================
+E. SUBGROUPS AND INTERACTIONS  (does the condition effect depend on the fault?)
+==============================================================================
+
+--- E. by subtlety ----------------------------------------------------------
+level                                 n   A                  B                  C                   A vs C (pooled)
+blatant                              56   92/112  82.1%      95/112  84.8%      94/112  83.9%        +1.79 pp  C+5 A+5  p=1.0000
+subtle                               20   14/40  35.0%       20/40  50.0%       28/40  70.0%        +35.00 pp  C+10 A+0  p=0.0020
+
+--- E. by fault_category ----------------------------------------------------
+level                                 n   A                  B                  C                   A vs C (pooled)
+connectivity                         26   45/52  86.5%       43/52  82.7%       44/52  84.6%         -1.92 pp  C+1 A+2  p=1.0000
+parameter                            26   29/52  55.8%       37/52  71.2%       39/52  75.0%        +19.23 pp  C+9 A+3  p=0.1460
+structural                           14   28/28 100.0%       28/28 100.0%       28/28 100.0%         +0.00 pp  C+0 A+0  p=1.0000
+combined                             10    4/20  20.0%        7/20  35.0%       11/20  55.0%        +35.00 pp  C+5 A+0  p=0.0625
+
+--- E. by family ------------------------------------------------------------
+level                                 n   A                  B                  C                   A vs C (pooled)
+two_stage_opamp                      45   50/90  55.6%       56/90  62.2%       60/90  66.7%        +11.11 pp  C+11 A+5  p=0.2101
+active_filter                        12   18/24  75.0%       21/24  87.5%       24/24 100.0%        +25.00 pp  C+4 A+0  p=0.1250
+bias_reference                        9   18/18 100.0%       18/18 100.0%       18/18 100.0%         +0.00 pp  C+0 A+0  p=1.0000
+voltage_reference                     9   18/18 100.0%       18/18 100.0%       18/18 100.0%         +0.00 pp  C+0 A+0  p=1.0000
+
+--- E. by circuit -----------------------------------------------------------
+level                                 n   A                  B                  C                   A vs C (pooled)
+bias_B1_beta_multiplier               9   18/18 100.0%       18/18 100.0%       18/18 100.0%         +0.00 pp  C+0 A+0  p=1.0000
+lb_opamp_1_1                          9   12/18  66.7%       15/18  83.3%       14/18  77.8%        +11.11 pp  C+1 A+0  p=1.0000
+lb_opamp_33_7                         9   10/18  55.6%        7/18  38.9%        8/18  44.4%        -11.11 pp  C+1 A+3  p=0.6250
+lb_opamp_43_9                         9   10/18  55.6%       11/18  61.1%       14/18  77.8%        +22.22 pp  C+2 A+0  p=0.5000
+lb_opamp_47_9                         9    9/18  50.0%       11/18  61.1%       11/18  61.1%        +11.11 pp  C+3 A+1  p=0.6250
+lb_opamp_8_7                          9    9/18  50.0%       12/18  66.7%       13/18  72.2%        +22.22 pp  C+4 A+1  p=0.3750
+ref_R1_bandgap                        9   18/18 100.0%       18/18 100.0%       18/18 100.0%         +0.00 pp  C+0 A+0  p=1.0000
+filter_F1_sallen_key_lp4              6   12/12 100.0%       12/12 100.0%       12/12 100.0%         +0.00 pp  C+0 A+0  p=1.0000
+filter_F2_tow_thomas                  6    6/12  50.0%        9/12  75.0%       12/12 100.0%        +50.00 pp  C+4 A+0  p=0.1250
+
+--- E. by composition -------------------------------------------------------
+level                                 n   A                  B                  C                   A vs C (pooled)
+single                               66   102/132  77.3%     108/132  81.8%     111/132  84.1%       +6.82 pp  C+10 A+5  p=0.3018
+same_type                            10    4/20  20.0%        7/20  35.0%       11/20  55.0%        +35.00 pp  C+5 A+0  p=0.0625
+
+--- E. by n_faults ----------------------------------------------------------
+level                                 n   A                  B                  C                   A vs C (pooled)
+1                                    66   102/132  77.3%     108/132  81.8%     111/132  84.1%       +6.82 pp  C+10 A+5  p=0.3018
+2                                     7    3/14  21.4%        4/14  28.6%        7/14  50.0%        +28.57 pp  C+3 A+0  p=0.2500
+3                                     3    1/ 6  16.7%        3/ 6  50.0%        4/ 6  66.7%        +50.00 pp  C+2 A+0  p=0.5000
+
+--- E. by split -------------------------------------------------------------
+level                                 n   A                  B                  C                   A vs C (pooled)
+held_out                             43   63/86  73.3%       69/86  80.2%       75/86  87.2%        +13.95 pp  C+9 A+1  p=0.0215
+development                          33   43/66  65.2%       46/66  69.7%       47/66  71.2%         +6.06 pp  C+6 A+4  p=0.7539
+
+--- E. by subtlety_grade ----------------------------------------------------
+level                                 n   A                  B                  C                   A vs C (pooled)
+visible                              56   92/112  82.1%      95/112  84.8%      94/112  83.9%        +1.79 pp  C+5 A+5  p=1.0000
+invisible                            20   14/40  35.0%       20/40  50.0%       28/40  70.0%        +35.00 pp  C+10 A+0  p=0.0020
+
+--- E. interaction test: is the A-vs-C gap the same across levels? ----------
+Breslow-Day-style check via Fisher on (helped by C) x (level), pooled over trials.
+  subtlety         {'blatant': [5, 51], 'subtle': [10, 10]}   Fisher p=0.0003  OR=0.098
+  fault_category   {'structural': [0, 14], 'connectivity': [1, 25], 'parameter': [9, 17], 'combined': [5, 5]}   chi2=17.002 df=3 p=0.0007
+  composition      {'single': [10, 56], 'same_type': [5, 5]}   Fisher p=0.0217  OR=0.179
+
+==============================================================================
+F. TASK STRUCTURE  (where the signal actually lives)
+==============================================================================
+
+--- F1. tasks by how many of their 6 runs were repaired ---------------------
+  0/6 repaired :  7 task(s)  #######
+  1/6 repaired :  7 task(s)  #######
+  2/6 repaired :  3 task(s)  ###
+  3/6 repaired :  4 task(s)  ####
+  4/6 repaired :  4 task(s)  ####
+  5/6 repaired :  4 task(s)  ####
+  6/6 repaired : 47 task(s)  ###############################################
+
+  always solved (6/6): 47   never solved (0/6):  7   informative: 22 of 76
+  Those 54 uninformative tasks contribute nothing to ANY paired comparison;
+  the effective sample carrying the result is 22 tasks.
+
+--- F2. condition-sensitive tasks (pooled score, both trials) ---------------
+  B>A on 11 tasks, A>B on  3, equal on 62
+  C>A on 15 tasks, A>C on  5, equal on 56
+  C>B on 10 tasks, B>C on  4, equal on 62
+
+--- F3. the tasks C solved and A did not (both trials) ----------------------
+  filter_F2_tow_thomas       sb7-subtle-2                                 A 0/2  C 2/2
+  filter_F2_tow_thomas       sb8-subtle-3                                 A 0/2  C 2/2
+  lb_opamp_1_1               vs-decade_up-odeTransistorPmos2-0040         A 0/2  C 2/2
+  lb_opamp_43_9              sb1-subtle-1                                 A 0/2  C 2/2
+  lb_opamp_43_9              sb3-subtle-1                                 A 0/2  C 2/2
+  lb_opamp_8_7               bmlit-DiodeTransistorNmos1-x1.6              A 0/2  C 2/2
+
+--- F4. the tasks A solved and C did not (both trials) ----------------------
+
+==============================================================================
+END
+==============================================================================
