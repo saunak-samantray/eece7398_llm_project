@@ -311,6 +311,19 @@ def main():
     m('ptFriedmanChi', f'{fr.statistic:.3f}')
     m('ptFriedmanP', f'{fr.pvalue:.4f}')
 
+    # ---------------------------------------------------------- the two arms
+    m.blank('Interrupted runs. Primary arm keeps a recovered run; the sensitivity arm')
+    m.out.append('% drops every run the account\'s usage limit cut short, which shrinks that')
+    m.out.append('% condition\'s denominator instead of counting the run as a failure.')
+    for tag, run in (('One', r1), ('Two', r2)):
+        for c in COND:
+            cut = [t for t in tasks if (run.get((t[0], t[1], c)) or {}).get('usage_limited')]
+            kept = [t for t in tasks if type(got(run, t, c)) is bool and t not in cut]
+            k = sum(1 for t in kept if got(run, t, c) is True)
+            m(f'ptCut{tag}{c}', len(cut))
+            m(f'ptDrop{tag}{c}', f'{k}/{len(kept)}')
+            m(f'ptDropPct{tag}{c}', f'{100 * k / len(kept):.1f}' if kept else '--')
+
     # ---------------------------------------------------------- test-retest
     m.blank('Test-retest agreement between the two passes, per condition.')
     for c in COND:
@@ -508,6 +521,42 @@ def main():
     m('ptRhoDiffTok', f'{stats.spearmanr(diff, dtok).statistic:.3f}')
     m('ptRhoDiffWall', f'{stats.spearmanr(diff, dwall).statistic:.3f}')
 
+    # ---------------------------------------------------------- diagnosis
+    # Scored automatically by dataset-build/stage5-eval/diagnosis.py against the
+    # recorded fault. Edit consistency needs each run's workspace, which lives under
+    # the run roots rather than beside the results, so it is reported as unavailable
+    # rather than guessed at.
+    diag = {}
+    for tag, src in (('One', RUN1), ('Two', RUN2)):
+        p = src.with_name(src.stem + '-diagnosis.json')
+        if p.exists():
+            for s in json.loads(p.read_text())['scores']:
+                diag[(tag, s['circuit'], s['instance'], s['condition'])] = s
+    diag_rows = []
+    if diag:
+        m.blank('Diagnosis quality, scored against the recorded fault.')
+        for c in COND:
+            sel = [s for (tg, ci, ii, cc), s in diag.items() if cc == c]
+            n = len(sel)
+            loc = sum(1 for s in sel if s.get('localization_hit'))
+            lcomp = sum(1 for s in sel if s.get('localization_complete'))
+            cat = sum(1 for s in sel if s.get('category_correct'))
+            m(f'ptLoc{c}', f'{loc}/{n}')
+            m(f'ptLocPct{c}', f'{100 * loc / n:.1f}')
+            m(f'ptLocComplete{c}', f'{lcomp}/{n}')
+            m(f'ptCat{c}', f'{cat}/{n}')
+            m(f'ptCatPct{c}', f'{100 * cat / n:.1f}')
+            # right fix / right reason, the cross-tab the proposal asked for
+            cells = {(1, 1): 0, (1, 0): 0, (0, 1): 0, (0, 0): 0}
+            for s in sel:
+                cells[(int(bool(s.get('verified_repair'))),
+                       int(bool(s.get('localization_hit'))))] += 1
+            for (fix, why), v in cells.items():
+                m(f'ptXt{"Fix" if fix else "NoFix"}{"Why" if why else "NoWhy"}{c}', v)
+            diag_rows.append(
+                f'{c} & {loc}/{n} & {lcomp}/{n} & {cat}/{n} & {cells[(1,1)]} & '
+                f'{cells[(1,0)]} & {cells[(0,1)]} & {cells[(0,0)]}\\\\')
+
     # ---------------------------------------------------------- tables
     tables = []
 
@@ -561,8 +610,8 @@ def main():
             + (f'{w.pvalue:.4f}' if w is not None else 'n/a')
             + f' & {holm_adj[f"{x}{y}"]:.4f}\\\\')
     table('comparison & \\multicolumn{2}{c}{run 1} & \\multicolumn{2}{c}{run 2} & '
-          '\\multicolumn{5}{c}{both passes, by task}\\\\\n'
-          '\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-10}\n'
+          '\\multicolumn{6}{c}{both passes, by task}\\\\\n'
+          '\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-11}\n'
           ' & disc. & $p$ & disc. & $p$ & gap pp & 95\\% CI & tasks & sign $p$ & '
           'Wilcoxon $p$ & Holm\\\\\\midrule\n'
           + '\n'.join(rows) + '\n',
@@ -570,7 +619,7 @@ def main():
           'discordant column reads (later wins):(earlier wins). Across both passes, each '
           'task is scored 0--2 by how many of its two passes the condition solved, and '
           'the two score vectors are compared directly.',
-          'tab:paired', 'lrrrrrrrrr',
+          'tab:paired', 'lrrrrrrrrrr',
           note='Pooling the two passes as 152 independent McNemar pairs would count every '
                'task twice; the task-level test is used instead. Holm is over the three '
                'sign tests. No comparison survives it.',
@@ -730,6 +779,19 @@ def main():
                                 int(bool(am.get('timed_out'))),
                                 num(am.get('tokens_total')), num(am.get('wall_s')),
                                 num(am.get('turns')), num(am.get('cost_usd')), solved])
+
+    if diag_rows:
+        table('condition & localized & fully localized & category & '
+              '\\multicolumn{4}{c}{fix $\\times$ reason}\\\\\n'
+              '\\cmidrule(lr){5-8}\n'
+              ' & & & & \\checkmark\\,\\checkmark & \\checkmark\\,$\\times$ & '
+              '$\\times$\\,\\checkmark & $\\times$\\,$\\times$\\\\\\midrule\n'
+              + '\n'.join(diag_rows) + '\n',
+              'Diagnosis quality, scored automatically against the recorded fault over '
+              'both passes. The last four columns cross verified repair against whether '
+              'the first diagnosis named the faulty part: right fix and right reason, '
+              'right fix and wrong reason, wrong fix and right reason, neither.',
+              'tab:diagnosis', 'lrrrrrrr', star=True)
 
     (HERE / 'part2-macros.tex').write_text(m.text(), encoding='utf-8')
     (HERE / 'part2-tables.tex').write_text(

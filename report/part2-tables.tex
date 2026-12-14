@@ -14,9 +14,9 @@ C --- pass/fail table & 61/76 & 80.3 & 61/76 & 80.3 & 122/152 & 80.3 & [73.2, 85
 \end{table*}
 
 \begin{table*}[t]\caption{Paired comparisons. Within a pass, exact McNemar over the 76 tasks; the discordant column reads (later wins):(earlier wins). Across both passes, each task is scored 0--2 by how many of its two passes the condition solved, and the two score vectors are compared directly.}\label{tab:paired}
-\centering\begin{tabular}{lrrrrrrrrr}\toprule
-comparison & \multicolumn{2}{c}{run 1} & \multicolumn{2}{c}{run 2} & \multicolumn{5}{c}{both passes, by task}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-10}
+\centering\begin{tabular}{lrrrrrrrrrr}\toprule
+comparison & \multicolumn{2}{c}{run 1} & \multicolumn{2}{c}{run 2} & \multicolumn{6}{c}{both passes, by task}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-11}
  & disc. & $p$ & disc. & $p$ & gap pp & 95\% CI & tasks & sign $p$ & Wilcoxon $p$ & Holm\\\midrule
 A vs B & 7:1 & 0.0703 & 6:3 & 0.5078 & +5.9 & [+0.7, +11.2] & 11:3 & 0.0574 & 0.0290 & 0.1242\\
 A vs C & 11:2 & 0.0225 & 11:4 & 0.1185 & +10.5 & [+3.3, +18.4] & 15:5 & 0.0414 & 0.0084 & 0.1242\\
@@ -139,3 +139,15 @@ C & 86.8 & 0.585 & [0.345, 0.825] & 10 & 1.0000\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{table*}[t]\caption{Diagnosis quality, scored automatically against the recorded fault over both passes. The last four columns cross verified repair against whether the first diagnosis named the faulty part: right fix and right reason, right fix and wrong reason, wrong fix and right reason, neither.}\label{tab:diagnosis}
+\centering\begin{tabular}{lrrrrrrr}\toprule
+condition & localized & fully localized & category & \multicolumn{4}{c}{fix $\times$ reason}\\
+\cmidrule(lr){5-8}
+ & & & & \checkmark\,\checkmark & \checkmark\,$\times$ & $\times$\,\checkmark & $\times$\,$\times$\\\midrule
+A & 123/152 & 110/152 & 106/152 & 103 & 3 & 20 & 26\\
+B & 122/152 & 106/152 & 113/152 & 111 & 4 & 11 & 26\\
+C & 122/152 & 106/152 & 110/152 & 113 & 9 & 9 & 21\\
+\bottomrule
+\end{tabular}
+\end{table*}
