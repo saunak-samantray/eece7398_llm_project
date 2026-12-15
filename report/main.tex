@@ -295,7 +295,7 @@ Table~\ref{tab:hidden} lists them with what each one can see that the agent cann
 
 \begin{table}[t]\caption{The hidden suite. No feedback condition simulates any of these:
 B and C measure the visible metrics at the nominal point only.}\label{tab:hidden}
-\centering\footnotesize\begin{tabular}{llp{0.46\columnwidth}}\toprule
+\centering\footnotesize\begin{tabular}{lp{0.38\columnwidth}p{0.38\columnwidth}}\toprule
  & measures & invisible to the agent because\\\midrule
 H1 & the disclosed specifications at the eight non-nominal grid points & no condition
 simulates any point but nominal\\
@@ -737,9 +737,16 @@ content and task isolation against the proposal, a grader regression suite over 
 evaluator-to-runner interface and budgets, and the protocol, rubric and blinded packets for
 the human diagnosis evaluation.
 
-\noindent\textbf{Pratosh Karthikeyan} --- circuit sourcing and evaluation runs: screening of
-candidate upstream datasets, testbench and schematic work, and execution of an assigned
-share of the evaluation circuits during the pre-registered trial.
+\noindent\textbf{Pratosh Karthikeyan} --- diagnosis scoring, analysis tooling and evaluation
+runs: screening of candidate upstream datasets, and testbench and schematic work; fixes to the
+diagnosis scorer (Cohen's kappa, parameter diffs, faulty baseline, combined categories,
+first-record-primary scoring); \texttt{diagnosis\_tables.py}, \texttt{failure\_analysis.py}
+(rule-based failure labels, equivalent-repair detection), \texttt{stats.py} (exact McNemar,
+Wilson and circuit-level cluster-bootstrap intervals) and \texttt{results\_tables.py}, which
+generates the appendix table; wiring generated results into the report; and 72 runs of the
+first pre-registered pass over \texttt{filter\_F1\_sallen\_key\_lp4},
+\texttt{lb\_opamp\_1\_1} and \texttt{lb\_opamp\_47\_9}, including the environment setup and
+the single-threaded simulator setting that removed grader timeouts.
 
 \noindent A per-commit record is in the repository history. Where a contribution is
 documented in a directory, that directory is named above.
