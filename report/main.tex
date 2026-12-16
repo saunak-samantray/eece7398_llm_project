@@ -137,8 +137,8 @@ for byte is not reversible and is discarded.}
 \end{figure*}
 
 \subsection{Reference circuits}
-\nCircuits{} circuits across four families: active filters, a multi-stage amplifier,
-five two-stage transistor-level op-amps, and bias and voltage references.
+\nCircuits{} circuits across five families: two active filters, one multi-stage amplifier,
+five two-stage transistor-level op-amps, one bias reference and one voltage reference.
 
 \paragraph*{Correction to the proposal} The proposal named LOADBench~\cite{loadbench}, SGAnalog, the Analog
 Design Bench repository and a Hugging Face netlist dataset as candidate sources. Only
@@ -243,7 +243,8 @@ Per run: 900\,s of wall time, 30 turns, at most five candidate submissions in ev
 and at most five simulator calls in B and C, zero in A.
 
 \paragraph*{Correction to the proposal} The proposal set ten minutes and 20{,}000
-input-plus-output tokens per task. A twelve-task pilot measured the cheapest task
+input-plus-output tokens per task. A separate twelve-task budget probe, not the 52-task pilot reported below, measured the
+cheapest task
 in the cheapest condition at 23{,}116 tokens, so that cap would have terminated every task
 mid-repair and read as agent failure. Budgets were re-derived from the pilot and frozen at
 900\,s and 120{,}000 tokens before any measured run.
@@ -341,7 +342,8 @@ sample where almost everything is solvable without one.
 
 That is a ceiling, not a finding, and it is worth stating plainly because it determined the
 rest of the project. A benchmark whose tasks are mostly solved by every arm cannot rank the
-arms however many runs are spent on it; the runs go into the 96\% that agree. The
+arms however many runs are spent on it; the runs go into the \mbox{92\%} of tasks that all
+three conditions already agree on. The
 pre-registered evaluation was therefore drawn entirely from the hard tier --- \ptTasks{} of
 the \nHard{} hard instances. Every instance in that tier breaks exactly one visible
 specification, which is what the tier selects for; the tier is divided instead by whether
@@ -451,17 +453,17 @@ specification, so what separates them is legibility, not the loudness of the sym
 Tables~\ref{tab:family} through~\ref{tab:composition} break the same runs down four ways.
 The pattern is consistent with the interaction above rather than independent of it: the
 groups where all three conditions saturate are the ones whose faults are blatant
-(structural faults, 28/28 in every condition; the bias and voltage references, 18/18 in
-every condition), and the groups that separate the conditions are the ones whose faults are
+(structural faults, 28/28 in every condition; the bias reference and the voltage
+reference, each 18/18 in every condition), and the groups that separate the conditions are the ones whose faults are
 quiet (combined faults, 20.0\% in~A against 55.0\% in~C; parameter faults, 55.8\% against
 75.0\%). The pattern is not uniform: on connectivity faults A scored slightly above C, and
 on \texttt{lb\_opamp\_33\_7} A beat C outright. With group sizes that vary widely and one
-circuit behind three of the four families, no single group result is claimed on its own.
+circuit behind three of the five families, no single group result is claimed on its own.
 
 Table~\ref{tab:hardest} lists every task that no more than one of the six
-condition-by-pass cells repaired. These are where the benchmark still has headroom, and
-three of them are faults we had labelled blatant --- which suggests the visibility label is
-itself approximate.
+condition-by-pass cells repaired. These are where the benchmark still has headroom. Seven of the fourteen are faults we had
+labelled blatant, including three of the seven that nothing repaired at all --- so the
+visibility label and the true difficulty disagree on half of the hardest tasks.
 
 \subsection{Specification overfitting}
 A repair that passes every visible specification and still fails a hidden test is the
@@ -719,11 +721,11 @@ keep this design, and we would recommend that any evaluation run against a rate-
 API decide this policy before the first run rather than after the first interruption.
 
 \subsection{Threats to validity}
-The sample is \nCircuits{} circuits, three of the four families represented by a single
+The sample is \nCircuits{} circuits, three of the five families represented by a single
 design, so by-family results rest on one circuit each. The fault-visibility label that
-carries the main finding is approximate: three tasks labelled blatant were repaired by at
-most one of six cells, which suggests the label and the true difficulty disagree at the
-margin. Test--retest $\kappa$ between \ptKappaC{} and \ptKappaA{} means a single run of a
+carries the main finding is approximate: of the fourteen tasks that at most one of six
+cells repaired, seven are labelled blatant, so the label and the true difficulty disagree
+on half of the hardest tasks rather than only at the margin. Test--retest $\kappa$ between \ptKappaC{} and \ptKappaA{} means a single run of a
 task is an imperfect measurement of that task. And the circuits are drawn from public
 sources, so we cannot exclude that a proprietary model has seen some of them; grouping
 instances by netlist ancestry prevents overlap among our own variants but says nothing
@@ -733,7 +735,7 @@ about pre-training.
 \begin{itemize}
 \item \textbf{Scale.} \nCircuits{} circuits and \nInstances{} instances. Conclusions are
 descriptive.
-\item \textbf{Family coverage.} Three of the four families are represented by a single
+\item \textbf{Family coverage.} Three of the five families are represented by a single
 circuit, so any by-family result rests on one design.
 \item \textbf{One difficulty tier.} Every task in the pre-registered evaluation is
 hard-tier. The easy and medium tiers were measured only in the 52-task pilot, where all
