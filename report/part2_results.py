@@ -342,7 +342,7 @@ def main():
         m(f'ptDrift{c}', f'{mcnemar_exact(b, cc)[0]:.4f}')
 
     # ---------------------------------------------------------- subtlety
-    m.blank('The interaction: how loudly the fault announces itself, by condition.')
+    m.blank('The interaction: whether the injected edit is legible in the netlist.')
     subt = {}
     for t in full:
         r = r1.get((t[0], t[1], 'A'))
@@ -654,7 +654,9 @@ def main():
           '\\\\\\midrule\n'
           + '\n'.join(rows) + '\n',
           'The effect is an interaction, not a main effect: feedback buys nothing on '
-          'faults that announce themselves, and a great deal on faults that do not.',
+          'faults whose injected edit is legible in the netlist, and a great deal on '
+          'faults whose edit is not. Every task in both groups fails exactly one visible '
+          'specification.',
           'tab:subtlety', 'lrrrrrrrrr', star=True)
 
     # 4. by family / category / method / composition

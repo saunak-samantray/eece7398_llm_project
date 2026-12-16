@@ -39,8 +39,8 @@ experiment run twice end to end --- repair rates rise monotonically with the qua
 feedback, from \ptPoolPctA{}\% with no simulator to \ptPoolPctC{}\% with a pass/fail table,
 but the \ptGapAC{}-point gap does not survive correction for three comparisons
 ($p=\ptSignAC{}$ raw, $\ptHolmAC{}$ Holm-adjusted). In an exploratory split that was not
-pre-registered, the A--C gap was \ptSubBlatantGapAC{}~points on faults that break several
-specifications and \ptSubSubtleGapAC{}~points on faults that break exactly one.
+pre-registered, the A--C gap was \ptSubBlatantGapAC{}~points on faults whose edit is
+plainly visible in the netlist and \ptSubSubtleGapAC{}~points on faults whose edit is not.
 We report negative findings where they occur, including a replication that reverses one
 significance verdict and a wall-clock budget that we show was never neutral between
 conditions, and state explicitly which of our proposal's claims the data overturned.
@@ -343,8 +343,9 @@ That is a ceiling, not a finding, and it is worth stating plainly because it det
 rest of the project. A benchmark whose tasks are mostly solved by every arm cannot rank the
 arms however many runs are spent on it; the runs go into the 96\% that agree. The
 pre-registered evaluation was therefore drawn entirely from the hard tier --- \ptTasks{} of
-the \nHard{} hard instances, \ptSubSubtleTasks{} of which break exactly one visible
-specification while the circuit otherwise looks healthy.
+the \nHard{} hard instances. Every instance in that tier breaks exactly one visible
+specification, which is what the tier selects for; the tier is divided instead by whether
+the faulty line can be recognised by reading the netlist.
 
 Three things changed between the pilot and the pre-registered evaluation, and nothing
 changed between its two passes. The sample moved to the hard tier alone; it widened from
@@ -419,28 +420,32 @@ this kind that reports one pass is reporting a quantity it has not shown to be s
 \label{sec:interaction}
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{figures/fig-interaction.pdf}
-\caption{Verified repair rate by how loudly the fault announces itself (exploratory, not
-pre-registered). The A--C gap is small when several visible specifications already fail and
-large when only one does.}
+\caption{Verified repair rate by whether the injected edit is legible in the netlist
+(exploratory, not pre-registered). Every task here fails exactly one visible specification;
+what differs is whether the faulty line looks wrong on the page. The A--C gap is small when
+it does and large when it does not.}
 \label{fig:interaction}
 \end{figure}
 
 Splitting the \ptTasks{} tasks by fault visibility (Table~\ref{tab:subtlety},
 Fig.~\ref{fig:interaction}) explains where the average gap comes from. On the
-\ptSubBlatantTasks{} \emph{blatant} tasks --- the fault breaks several visible
-specifications at once --- A scores \ptSubBlatantPctA{}\% and C \ptSubBlatantPctC{}\%, a gap
-of \ptSubBlatantGapAC{}~points with $p=\ptSubBlatantMcAC{}$. On the \ptSubSubtleTasks{}
-\emph{subtle} tasks --- exactly one specification fails and the circuit otherwise looks
-healthy --- A scores \ptSubSubtlePctA{}\% and C \ptSubSubtlePctC{}\%, a gap of
+\ptSubBlatantTasks{} \emph{blatant} tasks --- the injected edit is a 4--10$\times$
+scaling, a deletion, a device-type swap or a rewiring, so the faulty line is visibly out of
+place to a reader who knows the topology --- A scores \ptSubBlatantPctA{}\% and
+C \ptSubBlatantPctC{}\%, a gap of \ptSubBlatantGapAC{}~points with
+$p=\ptSubBlatantMcAC{}$. On the \ptSubSubtleTasks{} \emph{subtle} tasks --- gentle scalings
+only, and in a chain each part passes every visible specification on its own, so no single
+line reads as wrong --- A scores \ptSubSubtlePctA{}\% and C \ptSubSubtlePctC{}\%, a gap of
 \ptSubSubtleGapAC{}~points, $p=\ptSubSubtleMcAC{}$, with C winning \ptSubSubtleDisAC{} of
 the discordant tasks. A Fisher exact test on the discordant counts in the two groups puts
 the interaction itself at $p=\ptInteractP{}$. This split was not pre-registered and the
 visibility label is approximate (see below), so we treat it as exploratory.
 
-A plausible reading is mechanical rather than mysterious. When a fault breaks everything, reading
-the netlist is enough to find it, and a simulator adds nothing the agent did not already
-know. When a fault breaks one thing, the netlist looks fine, and the only way to tell a
-correct repair from a plausible one is to measure it.
+A plausible reading is mechanical rather than mysterious. When the faulty line looks
+wrong on the page, reading the netlist is enough to find it, and a simulator adds nothing
+the agent did not already know. When every line looks reasonable, the only way to tell a
+correct repair from a plausible one is to measure it. Both groups fail exactly one visible
+specification, so what separates them is legibility, not the loudness of the symptom.
 
 \subsection{By family, category, generation method and composition}
 Tables~\ref{tab:family} through~\ref{tab:composition} break the same runs down four ways.
@@ -620,8 +625,8 @@ should not be interpreted.
 
 This is the subtlety interaction of Section~\ref{sec:interaction} seen through effort rather
 than through outcome, and it is worth stating separately because it is the measurement a
-practitioner would use. A fault that announces itself is cheap to fix and gets fixed; a
-fault that does not is expensive and often is not. Neither statement depends on which
+practitioner would use. A fault whose edit is legible on the page is cheap to fix and
+gets fixed; a fault whose edit is not is expensive and often is not. Neither statement depends on which
 feedback condition the agent was in.
 
 Table~\ref{tab:effort-method} repeats the breakdown by generation method. The methods that
@@ -771,8 +776,8 @@ none survives correction for three tests.
 
 The observation we would carry forward, as a hypothesis for a pre-registered follow-up, is
 the dependence on fault visibility. In an exploratory split the A--C gap was
-\ptSubBlatantGapAC{}~points on faults that break several specifications at once and
-\ptSubSubtleGapAC{}~points on faults that break exactly one, and localization was similar
+\ptSubBlatantGapAC{}~points on faults whose edit is plainly visible in the netlist and
+\ptSubSubtleGapAC{}~points on faults whose edit is not, and localization was similar
 across all three conditions --- around \ptLocPctA{}\% --- while conversion into a verified
 repair differed. This is consistent with a simulator helping the agent check rather than
 think, which would explain why it pays mainly when the netlist alone cannot tell a correct
