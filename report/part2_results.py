@@ -465,6 +465,12 @@ def main():
         m(f'ptFixIfTimeout{c}', f'{100 * fix_to / n_to:.1f}' if n_to else '--')
         m(f'ptFixIfDone{c}', f'{100 * fix_ok / n_ok:.1f}' if n_ok else '--')
 
+    # Every cut-off run across both passes. Quoted in the effort tables' note,
+    # because these are exactly the runs with no token or cost figure recorded.
+    m('ptTimeoutRuns', sum(1 for run in (r1, r2) for t in full for c in COND
+                           if ((run.get((t[0], t[1], c)) or {}).get('agent_meta') or {})
+                           .get('timed_out') is True))
+
     # Does spending wall time mean spending tokens? Only in A.
     for c in COND:
         xs, ys = [], []
@@ -671,6 +677,67 @@ def main():
               f'Verified repairs by {cap}, pooled over both passes '
               '(denominator is tasks $\\times$ 2 passes).',
               lab, 'lrrrr')
+
+    # 4c. Effort against fault type. The tables above ask whether a fault was
+    # repaired; these ask what the attempt consumed. Medians are over runs that
+    # recorded a figure: a run cut off at the 900 s wall records no token and no
+    # cost value at all, and every one of the 60 such runs is missing from the
+    # token column. Hard groups are therefore measured on their survivors, which
+    # understates their cost. That bias is stated in the table note.
+    def effort_block(field):
+        vals = sorted({(r1.get((t[0], t[1], 'A')) or {}).get(field) or '?'
+                       for t in full}, key=str)
+        out = []
+        for v in vals:
+            gt = [t for t in full
+                  if ((r1.get((t[0], t[1], 'A')) or {}).get(field) or '?') == v]
+            runs = []
+            for run in (r1, r2):
+                for t in gt:
+                    for c in COND:
+                        r = run.get((t[0], t[1], c))
+                        if r is not None and type(r.get('verified_repair')) is bool:
+                            runs.append(r)
+            if not runs:
+                continue
+            n = len(runs)
+            rep = sum(1 for r in runs if r.get('verified_repair') is True)
+            cut = sum(1 for r in runs
+                      if (r.get('agent_meta') or {}).get('timed_out') is True)
+            tok = [x for x in (num((r.get('agent_meta') or {}).get('tokens_total'))
+                               for r in runs) if x is not None]
+            wal = [x for x in (num((r.get('agent_meta') or {}).get('wall_s'))
+                               for r in runs) if x is not None]
+            out.append(f'{tex(str(v))} & {n} & {100 * rep / n:.1f} & {100 * cut / n:.1f} '
+                       f'& {thousands(np.median(tok))} & {np.median(wal):.0f}\\\\')
+        return out
+
+    EFFHEAD = ('grouping & runs & repaired \\% & cut off \\% & median tokens & '
+               'median s\\\\\\midrule\n')
+    EFFNOTE = ('Medians cover runs with a recorded figure. A run cut off at the wall '
+               'records neither tokens nor cost, and all \\ptTimeoutRuns{} cut-off runs '
+               'are missing from the token column, so the costly groups are measured on '
+               'their survivors and the medians understate them.')
+
+    body = ['\\multicolumn{6}{l}{\\itshape by fault category}\\\\']
+    body += effort_block('fault_category')
+    body.append('\\addlinespace')
+    body.append('\\multicolumn{6}{l}{\\itshape by visibility}\\\\')
+    body += effort_block('subtlety')
+    body.append('\\addlinespace')
+    body.append('\\multicolumn{6}{l}{\\itshape by number of injected faults}\\\\')
+    body += effort_block('n_faults')
+    table(EFFHEAD + '\n'.join(body) + '\n',
+          'What an attempt costs, by the kind of fault it faces. Effort tracks '
+          'difficulty: the faults that are repaired least often are also the ones that '
+          'consume the most tokens and the most wall time.',
+          'tab:effort', 'lrrrrr', note=EFFNOTE)
+
+    table(EFFHEAD + '\n'.join(effort_block('generation_method')) + '\n',
+          'The same measurements by fault generation method. Several methods contribute '
+          'only two tasks, so the per-method rows are reported for completeness and no '
+          'claim is made about any one of them.',
+          'tab:effort-method', 'lrrrrr', note=EFFNOTE)
 
     # 4b. the tasks nothing could repair
     hard = sorted(((sum(1 for run in (r1, r2) for c in COND if got(run, t, c) is True), t)

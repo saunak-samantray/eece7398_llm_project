@@ -34,7 +34,7 @@ KNOWN = set('''
 documentclass usepackage begin end section subsection subsubsection paragraph title
 author maketitle appendix input include item itemize enumerate description textbf textit
 emph texttt caption label ref cite url footnote centering centerline toprule midrule
-bottomrule cmidrule multicolumn multirow textwidth columnwidth linewidth includegraphics
+bottomrule cmidrule addlinespace multicolumn multirow textwidth columnwidth linewidth includegraphics
 bibitem thebibliography newcommand renewcommand providecommand IEEEauthorblockN
 IEEEauthorblockA IEEEkeywords mbox hbox checkmark times rho kappa chi alpha beta sigma
 mu noindent indent itemsep parskip textbackslash textdegree quad qquad hline small

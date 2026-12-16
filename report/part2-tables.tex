@@ -89,6 +89,49 @@ single & 66 & 102/132 & 108/132 & 111/132\\
 \end{tabular}
 \end{table}
 
+\begin{table}[t]\caption{What an attempt costs, by the kind of fault it faces. Effort tracks difficulty: the faults that are repaired least often are also the ones that consume the most tokens and the most wall time.}\label{tab:effort}
+\centering\begin{tabular}{lrrrrr}\toprule
+grouping & runs & repaired \% & cut off \% & median tokens & median s\\\midrule
+\multicolumn{6}{l}{\itshape by fault category}\\
+combined & 60 & 36.7 & 20.0 & 74{,}964 & 569\\
+connectivity & 156 & 84.6 & 5.1 & 28{,}876 & 157\\
+parameter & 156 & 67.3 & 24.4 & 31{,}834 & 406\\
+structural & 84 & 100.0 & 2.4 & 14{,}784 & 295\\
+\addlinespace
+\multicolumn{6}{l}{\itshape by visibility}\\
+blatant & 336 & 83.6 & 8.6 & 24{,}103 & 207\\
+subtle & 120 & 51.7 & 25.8 & 70{,}720 & 567\\
+\addlinespace
+\multicolumn{6}{l}{\itshape by number of injected faults}\\
+1 & 396 & 81.1 & 12.1 & 24{,}703 & 230\\
+2 & 42 & 33.3 & 16.7 & 74{,}938 & 562\\
+3 & 18 & 44.4 & 27.8 & 75{,}321 & 669\\
+\bottomrule
+\end{tabular}
+\\[2pt]\footnotesize Medians cover runs with a recorded figure. A run cut off at the wall records neither tokens nor cost, and all \ptTimeoutRuns{} cut-off runs are missing from the token column, so the costly groups are measured on their survivors and the medians understate them.
+\end{table}
+
+\begin{table}[t]\caption{The same measurements by fault generation method. Several methods contribute only two tasks, so the per-method rows are reported for completeness and no claim is made about any one of them.}\label{tab:effort-method}
+\centering\begin{tabular}{lrrrrr}\toprule
+grouping & runs & repaired \% & cut off \% & median tokens & median s\\\midrule
+family & 24 & 100.0 & 0.0 & 14{,}056 & 394\\
+flavour & 12 & 100.0 & 0.0 & 14{,}970 & 415\\
+fuzzed & 48 & 91.7 & 6.2 & 25{,}194 & 141\\
+gate & 24 & 75.0 & 4.2 & 37{,}632 & 188\\
+mirror & 102 & 88.2 & 6.9 & 26{,}120 & 152\\
+mismatch & 6 & 50.0 & 0.0 & 42{,}628 & 295\\
+polarity & 24 & 100.0 & 4.2 & 16{,}686 & 271\\
+port\_order & 6 & 0.0 & 0.0 & 44{,}850 & 252\\
+rail & 12 & 100.0 & 0.0 & 30{,}068 & 133\\
+rule\_based & 18 & 100.0 & 0.0 & 18{,}753 & 84\\
+subtle\_chain & 60 & 36.7 & 20.0 & 74{,}964 & 569\\
+subtle\_single & 60 & 66.7 & 31.7 & 38{,}082 & 563\\
+value\_shape & 60 & 60.0 & 28.3 & 36{,}404 & 492\\
+\bottomrule
+\end{tabular}
+\\[2pt]\footnotesize Medians cover runs with a recorded figure. A run cut off at the wall records neither tokens nor cost, and all \ptTimeoutRuns{} cut-off runs are missing from the token column, so the costly groups are measured on their survivors and the medians understate them.
+\end{table}
+
 \begin{table*}[t]\caption{Every task that no more than one of the six condition-by-pass cells repaired. These are where the benchmark still has headroom.}\label{tab:hardest}
 \centering\begin{tabular}{llllrr}\toprule
 circuit & instance & category & visibility & faults & solved\\\midrule

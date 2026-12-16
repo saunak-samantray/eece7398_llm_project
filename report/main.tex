@@ -338,6 +338,16 @@ pre-registered evaluation was therefore drawn entirely from the hard tier --- \p
 the \nHard{} hard instances, where exactly one visible specification fails and the circuit
 otherwise looks healthy.
 
+Three things changed between the pilot and the pre-registered evaluation, and nothing
+changed between its two passes. The sample moved to the hard tier alone; it widened from
+the six circuits the pilot used to all ten; and the difficulty labels were recalibrated,
+since the pilot's own hard tier had been repaired in 30 of 30 runs and was plainly not
+hard. The two passes of the pre-registered evaluation then ran the same \ptTasks{} tasks,
+the same three conditions and the same budgets, on the same pinned model and command-line
+version. Nothing was changed between them, which is what makes the disagreement between
+them in Section~\ref{sec:replication} a measurement property of the benchmark rather than a
+consequence of an edit.
+
 \input{part2-tables}
 
 \subsection{Verified repair rate}
@@ -358,6 +368,7 @@ stable: A scored \ptRunOnePctA{}\% then \ptRunTwoPctA{}\%, B \ptRunOnePctB{}\% t
 within \mbox{2.7} points of itself across two independent passes.
 
 \subsection{Negative result: the ranking replicates, the significance does not}
+\label{sec:replication}
 Table~\ref{tab:paired} is the part that matters, and it does not support the strong claim.
 
 Within the first pass, A versus C is significant on an exact McNemar over the discordant
@@ -396,6 +407,7 @@ five or six tasks between conditions is the same size as the run-to-run noise. A
 this kind that reports one pass is reporting a quantity it has not shown to be stable.
 
 \subsection{The effect is an interaction, not a main effect}
+\label{sec:interaction}
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{figures/fig-interaction.pdf}
 \caption{Verified repair rate by how loudly the fault announces itself. Feedback is worth
@@ -571,6 +583,43 @@ Mann--Whitney, $n=\ptNFixed{}$ against $\ptNFailed{}$). Turn count does not sepa
 of cells that solved it), but the relation is not monotone at the hard end: tasks that
 nothing solved are cheaper than tasks that were hard but winnable, because an agent that
 cannot see a way in stops.
+
+\subsection{What a repair attempt costs, by the kind of fault}
+Table~\ref{tab:cost} splits effort by feedback condition. Table~\ref{tab:effort} splits the
+same two measurements by the fault instead, and the token column is strictly ordered
+against the repair rate. Structural faults --- a device deleted, a diode removed --- are
+the cheapest attempts in the benchmark and are repaired in every run of both passes.
+Connectivity faults take about twice the tokens, parameter faults a little more again, and
+combined faults, where two or three injections interact, about five times a structural
+fault's. Repair rate falls monotonically along that same order. Grouping by visibility
+gives the same picture: a subtle fault costs roughly three times a blatant one in tokens
+and is repaired about half as often.
+
+Two departures from the pattern should be read as cautions rather than findings. Wall time
+is not monotone --- structural faults sit above connectivity faults on seconds while sitting
+below them on tokens --- because wall time measures simulator waiting as much as it measures
+work. And tasks with three injected faults are repaired slightly more often than tasks with
+two, on \mbox{18} and \mbox{42} runs respectively, which is a difference of two runs and
+should not be interpreted.
+
+This is the subtlety interaction of Section~\ref{sec:interaction} seen through effort rather
+than through outcome, and it is worth stating separately because it is the measurement a
+practitioner would use. A fault that announces itself is cheap to fix and gets fixed; a
+fault that does not is expensive and often is not. Neither statement depends on which
+feedback condition the agent was in.
+
+Table~\ref{tab:effort-method} repeats the breakdown by generation method. The methods that
+produce subtle faults --- \texttt{subtle\_chain}, \texttt{subtle\_single},
+\texttt{value\_shape} --- are the expensive ones, which is a consistency check on the
+generator rather than a finding. Several methods contribute only two tasks, so no claim is
+made about an individual method.
+
+One caveat governs both tables, and it runs in the safe direction. A run cut off at the
+900\,s wall records no token count and no cost at all: every one of the
+\ptTimeoutRuns{} cut-off runs is absent from the token column. Timeouts concentrate on
+exactly the groups that look most expensive, so each of those medians is computed over the
+attempts that survived to finish. The true cost of the hard groups is higher than the table
+shows, which strengthens rather than weakens the pattern.
 
 \subsection{How much of this experiment could ever have been informative}
 Of the \ptTasks{} tasks, \ptAlways{} were repaired by all six condition-by-pass cells and
