@@ -51,7 +51,8 @@ EDGE = '#8C8C8C'         # block-diagram edge
 
 plt.rcParams.update({
     'font.family': 'serif',
-    'font.serif': ['Nimbus Roman', 'Times New Roman', 'DejaVu Serif'],
+    'font.serif': ['Liberation Serif', 'Times New Roman', 'DejaVu Serif'],
+    'pdf.fonttype': 42,
     'font.size': 8,
     'axes.labelsize': 8,
     'axes.titlesize': 8.5,
@@ -107,7 +108,7 @@ def tidy(ax, grid='y'):
 
 def box(ax, x, y, w, h, text, fc=BOX, ec=EDGE, fontsize=7, weight='normal', lw=0.7):
     ax.add_patch(FancyBboxPatch((x, y), w, h,
-                                boxstyle='round,pad=0.012,rounding_size=0.02',
+                                boxstyle='round,pad=0.005,rounding_size=0.02',
                                 linewidth=lw, facecolor=fc, edgecolor=ec, zorder=2))
     ax.text(x + w / 2, y + h / 2, text, ha='center', va='center',
             fontsize=fontsize, color=INK, weight=weight, zorder=3, linespacing=1.35)
@@ -116,7 +117,7 @@ def box(ax, x, y, w, h, text, fc=BOX, ec=EDGE, fontsize=7, weight='normal', lw=0
 def arrow(ax, x1, y1, x2, y2, style='-|>', color=MUTED, lw=0.8, ls='-'):
     ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle=style,
                                  mutation_scale=8, linewidth=lw, color=color,
-                                 linestyle=ls, shrinkA=0, shrinkB=0, zorder=1))
+                                 linestyle=ls, shrinkA=0, shrinkB=2, zorder=1))
 
 
 def canvas(w, h):
@@ -132,7 +133,7 @@ def fig_pipeline():
     """How a fault instance is made, and what each gate throws away."""
     fig, ax = canvas(WIDE, 2.45)
 
-    ax.text(0.012, 0.955, 'Benchmark construction: every instance clears all six gates',
+    ax.text(0.012, 0.955, 'Six steps in benchmark construction',
             fontsize=8, color=INK, weight='bold')
     ax.text(0.012, 0.885,
             'A fault is kept only if the circuit it was injected into was healthy first, '
@@ -142,9 +143,9 @@ def fig_pipeline():
     y, h, w = 0.58, 0.22, 0.138
     steps = [
         ('1. Source\ncircuit', 'LOADBench,\nAnalogGym,\nauthored'),
-        ('2. Specify\n& verify', 'limits from the\nreference\nworst case'),
+        ('2. Set visible\nlimits', 'metrics, stimuli\nand tolerance\nbands'),
         ('3. Nine-point\nreference run', '3 supplies\n$\\times$ 3 temperatures,\nall must pass'),
-        ('4. Inject one\nmutation', 'rule-based or\nfuzzed, as a\nreversible patch'),
+        ('4. Inject\nfaults', 'one to three\nfaults per\npatch'),
         ('5. Re-simulate\nthe faulty pair', 'must run, and\nmust break at\nleast one spec'),
         ('6. Reverse and\ncompare', 'must restore the\nreference byte\nfor byte'),
     ]
@@ -165,7 +166,7 @@ def fig_pipeline():
     # two cannot run into each other however long they are.
     for x, lab, side in ((xs[4] + w / 2, 'did not simulate, or still passed\n'
                                          'every visible specification', 'right'),
-                         (xs[5] + w / 2, 'duplicated a retained\ninstance', 'left')):
+                         (xs[5] + w / 2, 'failed byte\ncomparison', 'left')):
         arrow(ax, x, 0.255, x, 0.145, color=red, ls=(0, (2.2, 1.8)))
         dx = -0.014 if side == 'right' else 0.014
         ax.text(x + dx, 0.195, lab, ha=side, va='center',
@@ -191,9 +192,9 @@ def fig_harness():
         (0.410, 0.170, 'Agent\n(fixed prompt)',
          '900 s, 30 turns,\n5 submissions,\nno shell, no web,\nno edit tool'),
         (0.635, 0.150, 'Isolated\ngrader',
-         'nine-point visible\nsuite + five hidden\ntests H1--H5'),
+         'nine-point visible\nsuite + applicable\nhidden checks'),
         (0.835, 0.150, 'Verified\nrepair?',
-         'yes only if every\nvisible and every\nhidden check passes'),
+         'yes only if every\napplicable check\npasses'),
     ]
     for x, w, title, sub in stages:
         box(ax, x, y, w, h, title, fc='white', fontsize=7.4, weight='bold')
@@ -259,7 +260,8 @@ def fig_rates(data):
             ax.text(x, 100 * hi + 1.8, f'{100*k/n:.1f}', ha='center', va='bottom',
                     fontsize=6.6, color=INK, zorder=5)
             ax.text(x, 3, f'run {p}', ha='center', va='bottom', fontsize=6.2,
-                    color='white' if j == 0 else INK, rotation=90, zorder=5)
+                    color=INK, rotation=90, zorder=5,
+                    bbox=dict(facecolor='white', edgecolor='none', pad=1.0))
 
     ax.set_xticks(range(3))
     ax.set_xticklabels([LABEL[c].replace('  ', '\n') for c in COND], fontsize=7)
@@ -301,7 +303,7 @@ def fig_interaction(data):
                     xytext=(0, -20), textcoords='offset points',
                     ha='center', va='top', fontsize=7.2, color=INK)
     ax.set_ylabel('verified repair rate (%)')
-    ax.set_ylim(0, 100)
+    ax.set_ylim(0, 106)
     ax.set_yticks(range(0, 101, 20))
     ax.annotate('A no simulator     B raw values     C pass/fail table',
                 xy=(0.5, 0), xycoords='axes fraction', xytext=(0, -48),
@@ -315,14 +317,15 @@ def fig_interaction(data):
         for c in COND:
             sel = [r for r in data if r['subtlety'] == g and r['condition'] == c]
             pcts.append(100 * sum(r['verified'] for r in sel) / len(sel))
-        ybr = max(pcts) + 7
+        ybr = max(pcts) + 11
         xa, xc = gi - width, gi + width
         ax.plot([xa, xa, xc, xc], [ybr - 2.5, ybr, ybr, ybr - 2.5],
                 color=MUTED, linewidth=0.7, zorder=4, clip_on=False)
-        ax.text(gi, ybr + 1.5, f'A to C  {pcts[2] - pcts[0]:+.0f} pp',
+        ax.text(gi, ybr + 1.1, f'A to C  {pcts[2] - pcts[0]:+.1f} pp',
                 ha='center', va='bottom', fontsize=6.8,
                 color=INK if gi else MUTED,
-                weight='bold' if gi else 'normal', zorder=5)
+                weight='bold' if gi else 'normal', zorder=5,
+                bbox=dict(facecolor='white', edgecolor='none', pad=0.6))
     fig.savefig(OUT / 'fig-interaction.pdf')
     plt.close(fig)
 
@@ -345,7 +348,7 @@ def fig_wall(data):
     ax.set_xticklabels(COND)
     ax.set_ylabel('runs cut off at the 900 s wall (%)')
     ax.set_ylim(0, 22)
-    ax.set_title('Who runs out of clock', fontsize=8, color=INK, pad=4)
+    ax.set_title('Timeout rate', fontsize=8, color=INK, pad=4)
 
     ax = axes[1]
     tidy(ax)
@@ -365,8 +368,9 @@ def fig_wall(data):
     ax.set_xticks(range(3))
     ax.set_xticklabels(COND)
     ax.set_ylabel('verified repair rate (%)')
-    ax.set_ylim(0, 100)
-    ax.set_title('Finished (solid) vs cut off (pale)', fontsize=8, color=INK, pad=4)
+    ax.set_ylim(0, 108)
+    ax.set_title('No timeout vs timeout (pale)', fontsize=8, color=INK, pad=4)
+    fig.subplots_adjust(wspace=0.45)
     fig.savefig(OUT / 'fig-wall.pdf')
     plt.close(fig)
 
@@ -399,7 +403,7 @@ def fig_effort(data):
     ax.legend(frameon=False, fontsize=6.6, loc='upper right', handlelength=1.3)
     # Deliberately not 'harder costs more': the curve turns over. Tasks nothing
     # solved are cheaper than tasks that were hard but winnable.
-    ax.set_title('Effort peaks where tasks are hard but winnable', fontsize=8,
+    ax.set_title('Median effort by task', fontsize=8,
                  color=INK, pad=4)
 
     # right: the same effort, split by what the run achieved
@@ -415,7 +419,9 @@ def fig_effort(data):
     for i, (c, ok, v) in enumerate(parts):
         p = (i // 2) + (0.19 if ok == 0 else -0.19)
         pos.append(p)
-        bp = ax.boxplot([v], positions=[p], widths=0.3, vert=False,
+        bp = ax.boxplot([v], positions=[p], widths=0.3,
+                        **({'orientation': 'horizontal'} if matplotlib.__version_info__ >= (3, 10)
+                           else {'vert': False}),
                         patch_artist=True, showfliers=False,
                         medianprops=dict(color=INK, linewidth=1.0),
                         whiskerprops=dict(color=MUTED, linewidth=0.6),
@@ -427,9 +433,10 @@ def fig_effort(data):
     ax.set_yticks(range(3))
     ax.set_yticklabels(COND)
     ax.set_xlabel('tokens per run (thousands)')
-    ax.set_title('Repaired (solid) vs not repaired (pale)', fontsize=8,
+    ax.set_title('Repaired vs failed (pale)', fontsize=8,
                  color=INK, pad=4)
     ax.invert_yaxis()
+    fig.subplots_adjust(wspace=0.33)
     fig.savefig(OUT / 'fig-effort.pdf')
     plt.close(fig)
 

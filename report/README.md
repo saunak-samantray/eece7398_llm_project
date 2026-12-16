@@ -1,91 +1,45 @@
-# The report
+# EECE 7398 final report
 
-`main.tex` — IEEE conference format (`\documentclass[conference]{IEEEtran}`), which is the
-template the assignment requires.
+The IEEEtran conference document builds to 14 US Letter pages including the appendices and references. It has six figures, 20 tables and eight references. See [the audit notes](AUDIT-2026-12-15.md) for the evidence and limitations.
 
-## State
+## Build from the checked-in inputs
 
-Complete. Every section is written, there are no `\PENDING{}` markers left, and every
-number comes from a generator rather than from a keyboard.
-
-Structure: introduction, related work, benchmark construction, evaluation design, results
-(twelve subsections), discussion, limitations, disclosures, conclusion, team members and
-division of work, and a code-and-data appendix. Six figures — two block diagrams of the
-method and four of the result — and sixteen tables.
-
-Estimated at roughly 14 pages of body text plus the appendix, against a target of 14–16.
-**That estimate is from a word-and-float count, not a compile.** The real number comes out
-of Overleaf.
-
-## Vocabulary, because the file names are not a guide
-
-The repository's result files grew in a different order than the experiments did, so the
-paper fixes one vocabulary and states the mapping:
-
-| the paper says | the file is | what it is |
-|---|---|---|
-| the pilot | `trial1-complete-2026-12-01.json` | 156 runs, 52 tasks across all tiers |
-| run 1 | `trial2-complete-228-balanced.json` | 228 runs, the 76 hard pre-registered tasks |
-| run 2 | `trial2-rep-final2.json` | 228 runs, the same 76 tasks, repeated |
-
-Run 1 and run 2 are two passes of **one** pre-registered experiment under identical
-settings, not two different experiments.
-
-## Numbers
-
-Never typed. Two generators, both run before every compile:
-
-```bash
-python3 report/refresh.py
-```
-
-```bash
-python3 report/part2_results.py && python3 report/make_figs.py
-```
-
-`refresh.py` regenerates `numbers.tex` (the dataset: instance counts, categories, tiers)
-from `dataset-release/dataset.json`. `part2_results.py` regenerates `part2-macros.tex`
-(220 macros), `part2-tables.tex` (12 tables) and `part2-rows.csv` from the two 228-run
-files. `make_figs.py` draws all six figures from that same CSV, so a figure cannot quietly
-disagree with a table.
-
-`results_tables.py` still generates `results-macros.tex` and `results-appendix.tex` from the
-pilot. The pilot appears in the paper only as the first negative result — it saturated and
-could not rank the conditions — so `results-tables.tex` is no longer `\input`.
-
-### One statistical point worth keeping in mind
-
-Do not pool the two passes as 152 independent McNemar pairs. The same task is measured in
-both passes and the two measurements are correlated, so pooling that way counts every task
-twice and overstates significance — it turns A vs C from p = 0.0414 into p = 0.0037.
-`part2_results.py` scores each task 0, 1 or 2 by how many of its two passes a condition
-solved and compares those score vectors over 76 tasks instead. Its output reproduces
-`dataset-build/stage5-eval/full_analysis.py` exactly, by a separate code path.
-
-## Checking it without a LaTeX toolchain
-
-There is no TeX on the build machine. Before handing the source to Overleaf:
+From the repository root, use pdfLaTeX with IEEEtran, the standard Times and Courier fonts, cite, booktabs, hyperref and the packages listed at the top of `main.tex`.
 
 ```bash
 python3 report/texcheck.py report/main.tex
+mkdir -p output/pdf
+(
+  set -e
+  cd report
+  for pass in 1 2 3
+  do
+    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=../output/pdf -jobname=EECE7398-Final-Report main.tex
+  done
+)
 ```
 
-It is not a compiler. It checks for missing `\input` files, macros used but never defined
-(an undefined results macro renders as nothing at all, which is easy to miss), unmatched
-`\begin`/`\end`, dangling `\ref` and `\cite`, missing figure files, and tabular rows whose
-cell count disagrees with the column spec. That last check found a real break in the
-paired-comparison table.
+For Overleaf, set `main.tex` as the root document. Include `numbers.tex`, `yield-table.tex`, `results-macros.tex`, `results-appendix.tex`, `part2-macros.tex`, `part2-tables.tex`, `disclosures.tex` and the six PDFs under `figures/`. No BibTeX pass is required. The legacy pilot-only `results-tables.tex` is unused.
 
-## Not done
+## Regenerate from the experiment records
 
-**This has never been compiled.** Compile on Overleaf — upload `main.tex` together with
-`numbers.tex`, `results-macros.tex`, `part2-macros.tex`, `part2-tables.tex`,
-`results-appendix.tex`, `disclosures.tex` and the whole `figures/` directory:
+Run these commands from the repository root before rebuilding after a data or generator change. They need NumPy, SciPy and Matplotlib. No simulator or agent run is required.
 
 ```bash
-pdflatex main && pdflatex main
+python3 report/refresh.py
+python3 report/results_tables.py
+python3 report/part2_results.py
+python3 report/make_figs.py
 ```
 
-Expect to adjust float placement and one or two table widths on the first real compile. The
-two widest tables (`tab:paired`, eleven columns, and `tab:headline`) are the likeliest to
-need `\footnotesize` or a trimmed column.
+The release supplies the dataset macros and yield table. The pilot generator reads the pilot and its analysis CSVs. Its warning concerns the unused pilot-only tables. The main report uses the pilot macros and appendix plus the two completed passes and their companion diagnosis files.
+
+| Report term | File under `dataset-build/stage5-eval/` | Scope |
+|---|---|---|
+| Pilot | `trial1-complete-2026-12-01.json` | 52 tasks across tiers, 156 runs |
+| Run 1 | `trial2-complete-228-balanced.json` | 76 hard tasks, 228 runs |
+| Run 2 | `trial2-rep-final2.json` | Same 76 hard tasks, 228 runs |
+
+Use the frozen `trial2-hard-sample.json` list. The final release includes additional hard instances, so reseeding the sampler changes the task list. The generator verifies coverage and diagnosis verdicts before writing its tables. It also emits `part2-rows.csv` for the four results plots. The other two figures illustrate the procedures.
+
+The two passes repeat the same tasks. Cross-pass comparisons score each task from zero to two for each condition, then compare 76 paired scores. The three Holm-adjusted values apply to the sign tests. The report's power scenario uses two-pass task wins. The separate power calculation in `full_analysis.py` uses pooled within-pass discordance and answers a different question.
