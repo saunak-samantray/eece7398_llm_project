@@ -3,10 +3,6 @@
 % audit/WHATS-LEFT.md and contributions/jingshu/experimental-validity-audit/REPORT.md.
 % Every number here is traceable to a file in the repository. Wire in with \input{disclosures}.
 
-% NOTE for whoever edits main.tex: two bullets in the existing \section{Limitations} itemize are
-% superseded in more detail below -- "Hidden suite independence" and "Freeze dates before version
-% control". Delete those two bullets when this section is kept, or this reads as repetition.
-
 \section{Disclosures}
 
 We record what is wrong with this study as part of the study. Several items below were found by
@@ -25,27 +21,27 @@ equations rather than adapted from a published deck.
 budgets are 900\,s and a monitored threshold of 120{,}000 tokens, frozen from a twelve-task pilot.
 The original token figure would have terminated every pilot task before completion.
 
-\textbf{Split.} The development and held-out split was redrawn on 30 November, before any held-out
-run, because the original split separated instances but not design ancestry: each active filter
-embeds a LOADBench amplifier as a subcircuit, so a filter and its amplifier must share a split.
-The redrawn assignment is four designs development and six held out, 32 and 52 instances.
+\textbf{Split.} The proposal called for a development and held-out split. One was drawn during
+construction and redrawn on 30 November to keep design ancestry together, but it was later
+removed: the released dataset carries no split label, and all results are reported over the
+full sample.
 
 \subsection{Information that reached the agent}
 
 \textbf{Task titles disclose the fault category.} The workspace builder writes the instance name
-into the first line of the task file. Of 153 retained instances, 129 carry a name that discloses
+into the first line of the task file. In the pilot, of 153 retained instances, 129 carried a name that discloses
 the kind of damage, for example \texttt{rb4-struct-remove-diode-load}. The subtle instances added
 in December are worse: a name such as \texttt{sb4-subtle-2} discloses both that the fault is subtle
 and that it has two parts.
 
 \textbf{Deleted components are announced in the netlist.} Structural faults are injected by
 replacing a device card with a comment of the form \texttt{* removed C0}, so the edit stays a
-single reversible line. That comment reaches the agent. 55 of 153 instances carry one; 24 of the
-52 held-out instances used in trial~1 do.
+single reversible line. That comment reaches the agent. In the pilot, 55 of 153 instances carried
+one, including 24 of the 52 pilot tasks.
 
-Both cues are available under all three conditions, so they compress differences between
-conditions rather than favouring one. They are nonetheless a plausible part of the ceiling we
-report, and the corrected harness removes them.
+Both cues were available under all three conditions, so they compress differences between
+conditions rather than favouring one. They are a plausible part of the pilot's ceiling, and the
+corrected harness used for the pre-registered evaluation removes them.
 
 \subsection{A defect in the agent-facing feedback}
 
@@ -54,7 +50,7 @@ emitted: the wrapper derived the nominal point from the specification as 1.89\,V
 evaluators' single-point path was fixed at 1.8\,V. Conditions B and C therefore returned a failure
 with no values, making them equivalent to condition~A on those circuits.
 
-This affects 22 of trial~1's 156 runs. Excluding them leaves A 50/52, B 40/41, C 40/41, so the
+This affects 22 of the pilot's 156 runs. Excluding them leaves A 50/52, B 40/41, C 40/41, so the
 reported ceiling is unchanged. The grader was never affected: it re-simulates the full nine-point
 grid. The defect was found by an independent audit after the results were produced.
 
@@ -81,13 +77,13 @@ do not already reject.
 
 \subsection{Scope of the evaluation}
 
-\textbf{One model, one trial.} All runs use a single model at a single reasoning setting. The
-proposal allows repeating each task three times if usage permits; trial~1 is a single pass.
-Variation between repeated attempts is therefore unmeasured.
+\textbf{One model, two passes.} All runs use a single model at a single reasoning setting. The
+proposal allows repeating each task three times if usage permits; the pre-registered evaluation
+was run twice, and the pilot once.
 
-\textbf{Incomplete usage data.} Token counts are missing for a small number of runs: coverage is
-51/52 in conditions A and B and 50/52 in condition C. Reported medians are over the rows that have
-data.
+\textbf{Incomplete usage data.} Timed-out runs record no token count or cost, and timeouts are
+more frequent in conditions B and C than in~A. Reported medians and costs are over the rows that
+have data.
 
 \textbf{No process corners or Monte Carlo.} Verification covers three supply voltages and three
 temperatures at the typical process corner only. Slow, fast and skewed corners and statistical
