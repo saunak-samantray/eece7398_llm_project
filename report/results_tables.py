@@ -11,7 +11,7 @@ Writes three files, because main.tex needs them in three places:
   results-macros.tex    \\newcommand numbers (\\vrA = 50/52 ...). Preamble, after \\input{numbers},
                         so the abstract can quote them.
   results-tables.tex    the results tables. Body, at the top of the Results section.
-  results-appendix.tex  verified repair by generation method: about three tasks per method,
+  results-appendix.tex  verified repair by generation method: three methods,
                         too thin for the main text. Appendix.
 If the source is not a trial 2 file, results-tables.tex opens with a red \\PENDING, because
 trial 1 numbers cannot be reported. booktabs is already loaded. Standard library only.
@@ -153,7 +153,7 @@ def main():
         r'Verified repair by family and fault category. By generation method is in '
         r'Table~\ref{tab:res-methods}.','l'+'r'*len(conds),['']+conds,t3))
     appendix=head+[table('tab:res-methods',
-        r'Verified repair by generation method. About three tasks per method, so no '
+        r'Pilot repairs by generation method. The groups vary in size, so no '
         r'per-method claim is made.','l'+'r'*len(conds),['method']+conds,by('generation_method'))]
 
     # ---- T4 diagnosis

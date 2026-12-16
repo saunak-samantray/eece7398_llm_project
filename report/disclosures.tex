@@ -13,13 +13,12 @@ an independent audit carried out by a team member, not by the authors of the cod
 Three statements in our proposal do not describe what was built.
 
 \textbf{Sources.} The proposal named four open datasets. One, LOADBench, supplies five of the ten
-circuits. A sixth comes from the Open-Source Analog Circuit Sizing Benchmark Suite (AnalogGym),
-which the proposal did not name. The remaining four circuits are our own, written from design
-equations rather than adapted from a published deck.
+circuits. A sixth comes from the Open-Source Analog Circuit Sizing Benchmark Suite, which adapts AnalogGym. The proposal did not name either source. The four project-authored designs include two filters built around
+LOADBench amplifiers and a bandgap reference derived from the sizing suite.
 
 \textbf{Budgets.} The proposal specified ten minutes and 20{,}000 tokens per task. The measured
-budgets are 900\,s and a monitored threshold of 120{,}000 tokens, frozen from a twelve-task pilot.
-The original token figure would have terminated every pilot task before completion.
+budgets are 900\,s and a monitored threshold of 120{,}000 tokens, set from 12 calibration runs on four tasks.
+All 12 calibration runs used more tokens than the proposed cap.
 
 \textbf{Split.} The proposal called for a development and held-out split. One was drawn during
 construction and redrawn on 30 November to keep design ancestry together, but it was later
@@ -28,56 +27,58 @@ full sample.
 
 \subsection{Information that reached the agent}
 
-\textbf{Task titles disclose the fault category.} The workspace builder writes the instance name
-into the first line of the task file. In the pilot, of 153 retained instances, 129 carried a name that discloses
-the kind of damage, for example \texttt{rb4-struct-remove-diode-load}. The subtle instances added
-in December are worse: a name such as \texttt{sb4-subtle-2} discloses both that the fault is subtle
-and that it has two parts.
+\textbf{Task titles.} The original workspace builder put an instance name into
+the first line of the task file. In reconstructed workspaces for the 52 pilot tasks,
+42 titles disclosed a single category and ten identified a combined fault.
+Eleven titles also gave a functional location or an affected line.
 
-\textbf{Deleted components are announced in the netlist.} Structural faults are injected by
-replacing a device card with a comment of the form \texttt{* removed C0}, so the edit stays a
-single reversible line. That comment reaches the agent. In the pilot, 55 of 153 instances carried
-one, including 24 of the 52 pilot tasks.
+\textbf{Deleted components.} The pilot netlists carried 26 explicit deletion
+comments across 24 tasks. For example, the comment \texttt{* removed C0} named
+the missing capacitor. A recorded agent response cited this comment.
 
-Both cues were available under all three conditions, so they compress differences between
-conditions rather than favouring one. They are a plausible part of the pilot's ceiling, and the
-corrected harness used for the pre-registered evaluation removes them.
+All conditions received these cues. They may have contributed to the pilot
+ceiling, but their effect on comparisons is unknown. The main evaluation used
+opaque titles and stripped removal comments before exposing the netlists.
 
 \subsection{A defect in the agent-facing feedback}
 
-On three circuits the agent-facing simulator requested a measurement key that the evaluator never
-emitted: the wrapper derived the nominal point from the specification as 1.89\,V, while those
-evaluators' single-point path was fixed at 1.8\,V. Conditions B and C therefore returned a failure
-with no values, making them equivalent to condition~A on those circuits.
+A replay of the pilot interface found a mismatch on one of its six circuits.
+For \texttt{lb\_opamp\_47\_9} the wrapper requested 1.89\,V while the single-point
+evaluator used 1.8\,V. Even a working reference then returned no usable metric
+values. The 11 tasks on this circuit account for 22 pilot runs under B and C.
+The archived counters record 18 calls in B and 15 in C. A replay cannot
+reconstruct each historical response.
 
-This affects 22 of the pilot's 156 runs. Excluding them leaves A 50/52, B 40/41, C 40/41, so the
-reported ceiling is unchanged. The grader was never affected: it re-simulates the full nine-point
-grid. The defect was found by an independent audit after the results were produced.
+Excluding this circuit from all three conditions leaves 40 verified repairs in
+41 tasks in each condition. The grader used the full grid and did not depend on
+the wrapper's lookup. For the main evaluation both simulator formats use the
+same nominal point and the same set of public metrics.
 
 \subsection{A hidden limit was corrected after results existed}
 
-One hidden check, supply current, was initially set from a family default rather than from the
-circuit's own measured behaviour. On \texttt{lb\_opamp\_47\_9} the working reference draws
-9.2\,mA against a 5\,mA default, so 11 instances were unpassable for any agent. The limit was
-recalibrated to twice the reference's own worst value across the nine conditions, and 22 verdicts
-changed from fail to pass on re-grading the same submitted netlists.
+The initial 5\,mA supply-current limit rejected the working reference on
+\texttt{lb\_opamp\_47\_9}, which draws about 9.2\,mA. Raising the limit to
+18.4\,mA restored acceptance of the reference. The original limit ruled out
+the known inverse repair on all 11 pilot tasks for this circuit. It does not
+follow that every possible redesign would have failed.
 
-Changing a limit after seeing results is a serious methodological hazard. We disclose it rather
-than present the corrected numbers alone. The rule now used --- the reference's own worst value,
-relaxed by a factor of two --- is applied uniformly and is in version control.
+Regrading the same 33 pilot submissions changed 22 verdicts from fail to pass
+(ten in A, ten in B and two in C). Subsequent infrastructure reruns replaced
+six of those 22 records. The regrade counts describe the immediate change
+between snapshots. They cannot be subtracted directly from the final results.
+Changing the limit after observing results departed from the proposal's freeze.
 
-One hidden limit does not follow the doubling rule, by design. The two active filters' output
-offset is checked against a fixed floor of 20\,mV rather than twice the reference's own worst
-value, because a multiplicative margin is meaningless for a quantity whose ideal value is zero:
-the Tow-Thomas reference measures 0.000245\,V, and doubling that would give a 0.49\,mV limit that
-an electrically sound repair could trip on simulator noise alone. The floor is stated in the code
-with that reasoning. The consequence is that this particular check is lenient --- the reference
-clears it by a factor of 80 --- so it is unlikely to catch any repair the visible specifications
-do not already reject.
+The calibration code relaxes measured reference bounds by a factor of two
+in the failing direction, with exceptions. For H2 and H3, it retains the
+family limits of 50\,mV and 5\,mA unless the derived upper bound is larger.
+For filter output offset, it imposes a 20\,mV floor. The Tow-Thomas reference
+measures 0.245\,mV, so the floor allows substantially more variation than
+doubling the reference measurement would allow. One submitted repair did exceed
+this floor, as described in Section~\ref{sec:overfit}.
 
 \subsection{Scope of the evaluation}
 
-\textbf{One model, two passes.} All runs use a single model at a single reasoning setting. The
+\textbf{One model, two passes.} Both main passes use the same model and reasoning setting. The
 proposal allows repeating each task three times if usage permits; the pre-registered evaluation
 was run twice, and the pilot once.
 
@@ -92,12 +93,13 @@ mismatch are not simulated.
 \subsection{Independence of the hidden suite}
 
 \textbf{The hidden checks share a simulation with the visible evaluator.} The quantities extracted
-and the limits applied are separate, but the underlying ngspice run is the same. A defect in that
+and the limits applied for H2--H5 differ from the visible checks. H1 reuses the visible corner results, and all checks use the same underlying ngspice run. A defect in that
 run affects both.
 
-\textbf{The freeze date cannot be evidenced retroactively.} The hidden suite was written before any
-agent run, but it predates version control for this project and the original timestamps were
-overwritten. The claim is provable from the first commit onward and not before.
+\textbf{The freeze date cannot be evidenced retroactively.} The original timestamps
+predate version control and were overwritten. We can verify the recorded
+revisions and the subsequent H3 change. Earlier authorship and timing cannot
+be established independently from the repository.
 
 \textbf{Authorship separation is a claim about people.} The proposal assigns the hidden suite and
 the visible specifications to different team members. No inspection of files can confirm or refute
@@ -107,8 +109,7 @@ that.
 
 The fuzzer departs from its description in the proposal: it has no duplicate operator, it stacks at
 most two mutations by design, it draws scale factors from four fixed values rather than a
-log-uniform distribution, and it does not perturb model card parameters. Four designs fall outside
-the stated per-design fault count, and the bandgap reference carries no combined fault.
+log-uniform distribution, and it does not perturb model card parameters. Additional generators expanded the release beyond the original target of five or six faults per design, and the bandgap reference carries no combined fault.
 
 \subsection{Reproducibility}
 

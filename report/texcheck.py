@@ -31,8 +31,8 @@ HERE = ROOT.parent
 # Commands supplied by LaTeX itself, IEEEtran, or the packages the preamble loads.
 # A name here is assumed to exist; anything else must be defined in this source tree.
 KNOWN = set('''
-documentclass usepackage begin end section subsection subsubsection paragraph title
-author maketitle appendix input include item itemize enumerate description textbf textit
+documentclass usepackage hypersetup raggedright begin end section subsection subsubsection paragraph title
+author maketitle appendix appendices setlength tabcolsep path input include item itemize enumerate description textbf textit
 emph texttt caption label ref cite url footnote centering centerline toprule midrule
 bottomrule cmidrule addlinespace multicolumn multirow textwidth columnwidth linewidth includegraphics
 bibitem thebibliography newcommand renewcommand providecommand IEEEauthorblockN

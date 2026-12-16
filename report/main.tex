@@ -12,8 +12,9 @@
 % Regenerate both after any change to a results file.
 \input{part2-macros}
 
-% Anything still waiting on the trial-2 evaluation. Nothing else here is a placeholder.
-\newcommand{\PENDING}[1]{\textcolor{red}{\textbf{[PENDING: #1]}}}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Simulation-Guided Circuit Debugging and Repair with Frontier LLM Agents},
+pdfauthor={Pratosh Karthikeyan, Saunak Samantray, Jingshu Yang}}
 
 \begin{document}
 
@@ -30,20 +31,21 @@ Topic 3: Circuit Debugging and Repair $|$ Part 1 + Part 2 Option A}}
 An electronic circuit can simulate successfully while violating its intended electrical
 specifications. We present a reproducible debugging benchmark of \nInstances{} reversible
 fault instances injected into \nCircuits{} verified analog circuits, and an evaluation of
-Claude agents under three feedback conditions. Every reference passes its specifications at
+Claude Opus 5 under three feedback conditions. Every reference passes its specifications at
 nine supply and temperature points before any fault is injected; every fault is a
 hash-checked patch that restores the reference exactly when reversed. Repairs are graded by
-an isolated grader whose hidden tests use stimuli no feedback condition exposes.
+a separate grader that checks undisclosed measurements and eight additional operating points.
 Across \ptRunsTotal{} graded runs --- \ptTasks{} tasks, three conditions, the whole
-experiment run twice end to end --- repair rates rise monotonically with the quality of
-feedback, from \ptPoolPctA{}\% with no simulator to \ptPoolPctC{}\% with a pass/fail table,
+experiment run twice end to end --- repair rates rise monotonically with the level of
+feedback. Rates were \ptPoolPctA{}\% without simulation (A),
+\ptPoolPctB{}\% with raw values (B) and \ptPoolPctC{}\% with a pass/fail table (C),
 but the \ptGapAC{}-point gap does not survive correction for three comparisons
 ($p=\ptSignAC{}$ raw, $\ptHolmAC{}$ Holm-adjusted). In an exploratory split that was not
 pre-registered, the A--C gap was \ptSubBlatantGapAC{}~points on faults whose edit is
 plainly visible in the netlist and \ptSubSubtleGapAC{}~points on faults whose edit is not.
-We report negative findings where they occur, including a replication that reverses one
-significance verdict and a wall-clock budget that we show was never neutral between
-conditions, and state explicitly which of our proposal's claims the data overturned.
+Timeouts occurred in \ptTimeoutPctA{}\% of A runs, \ptTimeoutPctB{}\% of B runs
+and \ptTimeoutPctC{}\% of C runs. The time available for reasoning under a shared
+wall-clock limit may therefore differ by condition.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -55,12 +57,12 @@ construction, fuzzing.
 Circuit repair requires more than producing a syntactically valid netlist. A changed
 connection or component value may preserve simulator execution while altering bias, gain,
 frequency response, or stability. A netlist that simulates without complaint can be wrong in
-every way that matters, and no amount of reading it will say so.
+ways that are difficult to detect by inspection.
 
 That observation motivates both halves of this work. \textbf{Why:} if an agent is to be
 trusted with an analog design, the useful question is not whether it writes plausible SPICE
 but whether the circuit it hands back meets the specification --- measured by someone other
-than the agent, on stimuli the agent never saw. \textbf{What:} we build a benchmark in which
+than the agent, at operating points the agent could not simulate. \textbf{What:} we build a benchmark in which
 that question has a definite answer, and then use it to measure one specific thing, namely
 how much the agent's success depends on being able to simulate its own work.
 
@@ -72,39 +74,33 @@ agent on the same tasks under three feedback conditions that differ in exactly o
 --- whether it can run a simulator, and how the result is written out --- and grades its
 repairs with a hidden suite it cannot reach.
 
-Three results follow, and the second and third were not what we expected. The point
-estimates favour feedback, and the ranking from no simulator to raw values to a pass/fail
-table replicated across two independent passes of the whole experiment in the primary
-analysis. The size of that help is nonetheless
-not established: the same comparison is significant in one pass and not in the other, and
-survives neither correction for multiple comparisons nor a conservative pooled test. And the
-help appears concentrated in faults that are hard to see --- an exploratory observation,
-not a pre-registered test --- which is both the interesting finding and a warning about how
-such benchmarks are sampled.
+Repair rates increased from no simulation to raw measurements to structured
+feedback in both passes. The A--C difference was significant in only the first
+pass at an unadjusted 5\% level. Across both passes the raw sign test gave
+$p=\ptSignAC{}$, which rose to $\ptHolmAC{}$ after correction for three
+comparisons. An exploratory analysis suggests that the difference is largest
+on faults that are harder to identify by inspection.
 
 \section{Related Work}
 \subsection{Benchmarks that inject recoverable faults}
-VERA~\cite{vera} is the closest in spirit: it generates tasks by mutating verified circuits
-so that each task has a known inverse, which is the property that makes a benchmark
-self-checking. We adopt that principle and tighten it in two ways. Every reference is
-verified across a three-supply by three-temperature grid before injection, not at a single
-operating point, so a task cannot be solvable at nominal and meaningless at a corner; and
-reversibility is asserted byte-for-byte on all \nInstances{} instances by two independent
-checkers rather than assumed from the generator's construction.
+VERA~\cite{vera} builds training tasks from verified circuit designs and certifies a
+feasible path back to a working design. Our benchmark uses this recovery principle to
+evaluate repairs. We first verify each reference on a three-supply by three-temperature
+grid. Two checkers then replay the recorded mutations and verify byte-for-byte restoration
+of the original files for all \nInstances{} instances.
 
 \subsection{Specification-based verification of analog circuits}
-AnalogVerifier~\cite{analogverifier} frames analog correctness as checking a circuit against
-a specification rather than against a golden netlist, which is the distinction our grader
-rests on: a submitted repair is scored on whether it meets the specification, not on whether
-it restores the reference. The worked example in
-Section~\ref{sec:worked} shows why the difference matters --- a repair can pass every check
-without touching the component that was broken.
+AnalogVerifier~\cite{analogverifier} translates analog specifications into testbench
+tasks and uses symbolic methods to schedule checks and derive numerical thresholds.
+Our study starts with fixed testbenches. We accept any legal repair that meets the
+electrical criteria. Section~\ref{sec:worked} illustrates how a repair can pass even
+when the first diagnosis names a different device from the one we changed.
 
 \subsection{Agent evaluation on circuit tasks}
 Analog Design Bench~\cite{adb} evaluates design agents with electrical tests kept outside
 the agent's reach, and we follow that isolation: our grader runs in a separate process on a
-deck the agent never sees, and five of its checks use stimuli and operating points that no
-feedback condition exposes. Where that work measures whether an agent can design a circuit,
+protected deck. It applies the relevant checks from five test families, including
+measurements outside the nominal operating point. Where that work measures whether an agent can design a circuit,
 we hold the design fixed and vary only the agent's access to measurement, which isolates the
 contribution of feedback rather than of capability.
 
@@ -116,7 +112,7 @@ experiment was \emph{run twice}, which turns out to matter --- the headline comp
 significant in one pass and not the other, and we report the replication rather than the
 better pass. Third, we report the benchmark's own measurement properties: test--retest
 $\kappa$, how many tasks are capable of distinguishing anything
-(\ptInformative{} of \ptTasks{}), and a budget artefact that biases the result against the
+(\ptInformative{} of \ptTasks{}), and a timeout imbalance that may disadvantage the
 conditions that scored highest. In our circuits, faults interact with biasing, loading and
 multi-stage behaviour, which is what makes the subtle ones hard.
 
@@ -144,41 +140,66 @@ five two-stage transistor-level op-amps, one bias reference and one voltage refe
 Design Bench repository and a Hugging Face netlist dataset as candidate sources. Only
 LOADBench delivered usable designs, contributing five circuits. SGAnalog, Analog Design Bench
 and the Hugging Face set were screened and dropped for model incompatibility or missing
-testbench context. One circuit comes from the AnalogGym sizing suite, which the proposal did
-not name, and four are project-authored from textbook topologies under the provision the
-proposal made for that case. Provenance, licence and upstream revision are recorded per
-circuit.
+testbench context. The multi-stage amplifier comes from the Open-Source Analog
+Circuit Sizing Benchmark Suite~\cite{sizing}, which adapts AnalogGym~\cite{analoggym}.
+We authored the bias reference, both filters and the bandgap circuit. Both filters
+incorporate LOADBench op-amps, and the bandgap corrects the sizing suite's
+\texttt{sky130\_bgr} topology. The release records these dependencies in its notices.
 
 \subsection{Specifications and verification}
 Each circuit has measurable specifications with tolerance bands, fixed stimuli, and DC or AC
-analyses in ngspice 45.2~\cite{ngspice}. Limits are derived by a uniform rule from each circuit's verified
-worst case, never hand-tuned per circuit. Every reference passes every specification at all
+analyses in ngspice 45.2~\cite{ngspice}. Each circuit's specification file gives its metric thresholds. Every reference passes every specification at all
 nine points of a three-supply by three-temperature grid; that is the precondition for
 injecting any fault.
 
-\subsection{Fault generation}
-\nInstances{} retained instances: \nStructural{} structural, \nParameter{} parameter,
-\nConnectivity{} connectivity, \nCombined{} combined. \nRuleBased{} rule-based and
-\nFuzzed{} fuzzed. Every mutation is a reversible JSON patch; all \nInstances{} reverse to a
-byte-identical reference.
+The operating points depend on the circuit. Five designs use 1.62, 1.80 and
+1.98\,V. The others use 1.80, 1.89 and 1.98\,V. We cross each supply grid
+with $-40$, 27 and 125\,\textdegree C at the typical process corner.
+The middle supply at 27\,\textdegree C is nominal. This distinction matters
+because a fixed 1.80\,V simulation does not represent nominal operation for
+every circuit.
 
-\paragraph*{Correction to the proposal} The fuzzer implements neither element duplication nor
-model-card perturbation, draws scale factors from four fixed values rather than a log-uniform
-distribution, and caps combined faults at two edits rather than one to three. Those are
-limits of the implementation, not of the format.
+The visible measurements follow each circuit's function. The two-stage
+amplifiers must meet gain, unity-gain frequency, phase-margin and output-swing
+requirements. The multi-stage amplifier uses the first three. For the
+Sallen--Key filter we check gain at 10\,kHz, the cutoff frequency and
+attenuation at 5\,MHz. For the Tow-Thomas filter we check peak gain, centre
+frequency, quality factor and low-pass DC gain. The bias circuit must deliver
+the specified current and mirror ratio. The bandgap must meet voltage and
+quiescent-current limits.
+
+\paragraph*{Example of a visible limit} On \texttt{lb\_opamp\_43\_9}, the
+recorded worst-case unity-gain frequency for the reference is 23.605\,MHz.
+Dividing by the design margin of 1.6 gives a lower bound of about 14.753\,MHz.
+The same file sets a gain threshold of 75.106\,dB, a phase-margin threshold
+of 50.283 degrees and a minimum output swing of 0.734\,V. These rounded
+values illustrate the checks. The evaluator uses the values in
+\texttt{spec.json} at their recorded precision.
+
+\subsection{Fault generation}
+The retained set contains \nStructural{} structural, \nParameter{} parameter,
+\nConnectivity{} connectivity and \nCombined{} combined faults. The combined category
+includes \nDouble{} two-fault instances and \nTriple{} three-fault instances.
+Categories describe what changed. Generation methods describe how the changes were
+chosen, so several methods can contribute to one category. Every mutation is a
+reversible JSON patch.
+
+\paragraph*{Correction to the proposal} The original fuzzer omits element duplication
+and model-card perturbation and uses four fixed scale factors. Its combination
+operator stacks at most two edits. Separate generators add three-fault instances
+and chains of small parameter changes.
 
 \subsection{Rejections and yield}
-\nRejSim{} candidates did not simulate, \nRejSpec{} still passed every specification, and
-\nRejDup{} duplicated a retained instance. Acceptance by method is reported in
-Table~\ref{tab:yield}.
+Of \nCandidates{} recorded candidates, \nRejSim{} failed to simulate, \nRejSpec{}
+still passed every specification and \nRejDup{} duplicated another instance.
+Table~\ref{tab:yield} accounts for all \nInstances{} retained instances.
+Some generators screen proposals internally before recording them, so the rates
+describe the recorded pool only.
 
-\begin{table}[t]\caption{Fuzzing yield by generation method}\label{tab:yield}
-\centering\begin{tabular}{lrrr}\toprule
-method & candidates & retained & rate\\\midrule
-rule-based & 37 & \nRuleBased{} & 81\%\\
-fuzzed & 64 & \nFuzzed{} & 59\%\\
-combined & 30 & \nCombined{} & 53\%\\\bottomrule
-\end{tabular}\end{table}
+\begin{table}[t]\caption{Recorded candidates and yield by generation method}\label{tab:yield}
+\centering
+\input{yield-table}
+\end{table}
 
 \subsection{Leakage control}
 While the benchmark was being built, the \nCircuits{} circuits were assigned to a development
@@ -188,8 +209,7 @@ straddle the line. An audit check asserts the second property directly: no ances
 divided, and none is.
 
 That assignment was part of construction and is not a property of the released dataset. No
-instance in the released \texttt{dataset.json} carries a split label, and every result in this
-paper is reported over the one dataset of \nInstances{} instances. The build record keeps the
+instance in the released \texttt{dataset.json} carries a split label, and we report both samples without stratifying by this split. The build record keeps the
 per-circuit assignment because it is what happened; nothing downstream reports a division of
 the release.
 
@@ -221,15 +241,15 @@ limits, the permitted operating ranges and the repair rules. A single fixed prom
 sentences asks the agent to read the task and submit a repaired pair together with its
 diagnosis.
 
-The agent has no shell, no file access and no web access. It acts only through tools the
+The agent cannot use a shell, access files directly or browse the web. It acts only through tools the
 harness provides. In particular there is no edit tool in any condition: a repair is made by
 submitting a complete pair of netlists, never by editing a file in place, and only the last
-accepted submission is graded. The reference, the injected patch, the grader and the hidden
+accepted submission is graded. If the agent submits nothing, the starting pair remains the default candidate. The reference, the injected patch, the grader and the hidden
 tests are withheld; a leak check asserts after every workspace build that no protected file
 and no pre-fault line is present.
 
 \subsection{Conditions}
-The conditions differ only in how many tools the agent is given. A has two, \texttt{read\_task}
+We ran Claude Code 2.1.326 with the model identifier \texttt{claude-opus-5}, high effort and thinking enabled. Condition A has two tools, \texttt{read\_task}
 and \texttt{submit\_candidate}, and no simulator. B adds \texttt{simulate}, which returns the
 measured value of each visible metric, unformatted. C adds the same \texttt{simulate}, which
 returns each visible metric with its target interval, its deviation, and a pass or fail mark.
@@ -238,16 +258,30 @@ B and C run the identical measurement at the identical single operating point, t
 supply at 27\,\textdegree C. They differ only in how the result is written out. Neither names a
 faulty component and neither reveals a hidden check.
 
-\subsection{Budgets}
-Per run: 900\,s of wall time, 30 turns, at most five candidate submissions in every condition,
-and at most five simulator calls in B and C, zero in A.
+\paragraph*{What the format changes} Both simulator conditions receive the
+measurement status and the public metric names in their original units. The
+task description gives both agents the limits. B lists the numeric readings
+alone. C repeats each limit alongside the value. For a one-sided constraint it
+reports the signed difference divided by the absolute limit, as a percentage.
+For an interval it uses the midpoint for an in-range value and the violated
+boundary otherwise. The comparison uses the underlying value before display
+rounding. A missing reading appears as unavailable and cannot earn a pass.
 
-\paragraph*{Correction to the proposal} The proposal set ten minutes and 20{,}000
-input-plus-output tokens per task. A separate twelve-task budget probe, not the 52-task pilot reported below, measured the
-cheapest task
-in the cheapest condition at 23{,}116 tokens, so that cap would have terminated every task
-mid-repair and read as agent failure. Budgets were re-derived from the pilot and frozen at
-900\,s and 120{,}000 tokens before any measured run.
+For example, at a measured unity-gain frequency of 12\,MHz and a lower limit of
+15\,MHz, B supplies the frequency and C also displays a deviation of $-20\%$
+and a failing verdict. Both agents can recover the same conclusion from their
+inputs. The comparison tests whether making that calculation explicit helps.
+
+\subsection{Budgets}
+Each run has a 900\,s wall-clock limit, 30 turns and at most five candidate
+submissions. B and C each allow five simulator calls. A allows none.
+We monitor a threshold of 120{,}000 input plus output tokens per run, excluding
+cache reads. Crossing that threshold does not terminate a run.
+
+\paragraph*{Correction to the proposal} The proposal specified ten minutes and
+20{,}000 tokens per task. A separate calibration probe ran four tasks under all
+three conditions. The smallest token count was 23{,}116.
+We set the budgets from those 12 runs before the 52-task pilot.
 
 \subsection{Interrupted runs and the denominator}
 A run can be cut short by something other than its own budget: the account's rolling usage
@@ -260,13 +294,9 @@ checkpoint, with the candidate's checksum verified against the submission, and t
 with its interruption recorded. Where it had submitted nothing, there is no measurement at all,
 and the task was re-run from scratch in a fresh workspace rather than counted as a failure.
 
-The asymmetry is deliberate, and it is the reason the first group is not simply re-run as well.
-Re-running a task that already produced a graded submission would give that cell a second
-attempt and keep the second result. The interruptions fell almost entirely in one condition, so
-granting second attempts there while the other conditions had one attempt each would bias the
-comparison in favour of the very condition being measured. A cell that produced nothing has had
-no attempt, so re-running it is its first; a cell that produced a graded submission has had one,
-and gets no more. The harness enforces this directly: it writes a marker before invoking the
+Rerunning an interrupted task that already has a graded candidate would give
+one condition an additional opportunity to improve its score. We distinguished a refusal before any recorded work from a paid attempt
+without a valid submission. The harness writes a marker before invoking the
 agent and refuses to start a second paid attempt on a task that carries one. Two exceptions
 were made deliberately and are disclosed: in the second pass, two cells (one in~A, one in~C)
 whose first attempt left no gradable submission were given an explicitly authorised second
@@ -274,90 +304,132 @@ paid attempt, and both failed. Separately, six condition-A cells that had never 
 attempted were run a day after their pair-mates, in a different usage window; all six
 verified, which raises A and narrows the gap to it.
 
-Recovered runs are kept in the primary analysis. This is the conservative choice in the
-direction that matters: those agents still had budget left when they were cut off, so counting
-them as finished understates the condition they fall in. Because the interruptions were not
-spread evenly across conditions, the alternative is reported alongside as a sensitivity arm in
-which every interrupted run is dropped, which shrinks that condition's denominator instead.
-Both arms are produced by the same script from the same file, and each states which arm it is.
+We keep recovered runs in the primary analysis. The last accepted candidate may have
+improved or deteriorated with more time. To measure sensitivity to this choice, we also
+exclude runs interrupted by the usage limit and recompute the denominator separately
+for each condition.
 
-Both arms are reported here. Interruptions were heavily concentrated in condition~B:
-\ptCutOneB{} runs in the first pass and \ptCutTwoB{} in the second, against
-\ptCutOneA{} and \ptCutTwoA{} in~A and \ptCutOneC{} and \ptCutTwoC{} in~C. Dropping every
-interrupted run instead of keeping it raises B from \ptRunOnePctB{}\% to \ptDropPctOneB{}\%
-in the first pass and from \ptRunTwoPctB{}\% to \ptDropPctTwoB{}\% in the second, while A is
-unchanged and C moves by at most \ptCutTwoC{} runs. The sensitivity arm therefore widens the
-B-over-A gap and leaves the A-versus-C comparison essentially where it was, so the primary arm
-is the conservative one for comparisons against~A. It is not conservative for B versus C: in
-the sensitivity arm B (\ptDropPctOneB{}\%) exceeds C (\ptRunOnePctC{}\%) in the first pass, so
-the B--C ordering is not robust to how interrupted runs are treated.
+Table~\ref{tab:interruptions} compares the two analyses. In the first pass,
+only one of the six interrupted B runs had a verified repair. Excluding those
+six runs therefore raises B above C. In the second pass, three interrupted B
+runs and both interrupted C runs had verified repairs. Excluding them leaves C
+ahead of B. The order of B and C thus depends on both the pass and the
+treatment of interruptions.
+
+\begin{table}[t]
+\caption{Sensitivity to usage-limit interruptions. Each fraction counts verified
+repairs over retained runs. Ordinary wall-clock timeouts remain in both analyses.}
+\label{tab:interruptions}
+\centering\footnotesize
+\begin{tabular}{ccrrr}\toprule
+pass & arm & interrupted & primary & excluding interrupted\\\midrule
+1 & A & \ptCutOneA{} & \ptRunOneA{} & \ptDropOneA{}\\
+1 & B & \ptCutOneB{} & \ptRunOneB{} & \ptDropOneB{}\\
+1 & C & \ptCutOneC{} & \ptRunOneC{} & \ptDropOneC{}\\
+\midrule
+2 & A & \ptCutTwoA{} & \ptRunTwoA{} & \ptDropTwoA{}\\
+2 & B & \ptCutTwoB{} & \ptRunTwoB{} & \ptDropTwoB{}\\
+2 & C & \ptCutTwoC{} & \ptRunTwoC{} & \ptDropTwoC{}\\
+\bottomrule\end{tabular}
+\end{table}
+
+The primary comparison preserves the same set of tasks in each condition.
+The exclusion analysis changes the mix of tasks, since it removes only the
+affected condition for each task. For example, the first-pass comparison
+after exclusion is \ptDropOneB{} in B against \ptDropOneC{} in C. This
+sensitivity analysis describes how much the reported rates move. It cannot
+predict what the interrupted runs would have achieved with uninterrupted
+access.
 
 \subsection{Hidden tests}
-Authored separately from the visible specifications and the feedback wrapper, run outside the
-agent workspace, frozen before any measured run. H1 applies the disclosed specifications at
-the eight non-nominal grid points, which no feedback condition simulates. H2 and H3 bound
-input offset and quiescent supply current. H4 reads quantities each deck already computes and
-the visible evaluator never reports, including the slew rate the op-amp testbenches have
-measured all along. H5 bounds the drift of a reference quantity across the grid. Limits are
-derived from each reference's own worst case relaxed by a fixed factor, not chosen.
-Table~\ref{tab:hidden} lists them with what each one can see that the agent cannot.
+An external grader evaluates a clean copy of the final submission. A verified repair
+must be legal, simulate successfully, satisfy all visible specifications at all nine
+points and pass every applicable hidden check. H1 covers the eight non-nominal
+points for every circuit. H2 and H3 read nominal offset and current on the five
+LOADBench op-amps. H4 extracts additional measurements from the grid logs for
+amplifiers and filters. H5 checks drift on the bias and voltage references.
+A circuit therefore has two to four applicable checks from the five families in
+Table~\ref{tab:hidden}. The Disclosures section explains how the limits were
+calibrated and which limit changed after the pilot began.
 
-\begin{table}[t]\caption{The hidden suite. No feedback condition simulates any of these:
+\begin{table}[t]\caption{The hidden checks. Feedback omits these results.
 B and C measure the visible metrics at the nominal point only.}\label{tab:hidden}
 \centering\footnotesize\begin{tabular}{lp{0.38\columnwidth}p{0.38\columnwidth}}\toprule
- & measures & invisible to the agent because\\\midrule
-H1 & the disclosed specifications at the eight non-nominal grid points & no condition
-simulates any point but nominal\\
-H2 & input offset voltage & not among the disclosed specifications\\
-H3 & quiescent supply current & not among the disclosed specifications\\
-H4 & quantities each deck already computes but the visible evaluator never reports,
-including slew rate & computed and discarded by the visible wrapper\\
-H5 & drift of a reference quantity across the grid & needs more than one grid point\\
+ & measurement & coverage\\\midrule
+H1 & visible limits away from nominal & all circuits, eight other points\\
+H2 & input offset voltage & LOADBench op-amps\\
+H3 & supply current & LOADBench op-amps\\
+H4 & slew rate, rejection, drift or filter offset & amplifiers and filters, depending on deck\\
+H5 & variation across the grid & bias and voltage references\\
 \bottomrule\end{tabular}\end{table}
 
 \subsection{Diagnosis scoring}
-A diagnosis is a required argument of \texttt{submit\_candidate}, so it travels with every
-submission rather than preceding an edit: the agent names its suspected elements, the fault
-category and its reasoning from symptom to cause. Localization, category and the consistency
-between the diagnosis and the submitted change are scored automatically against the recorded
-fault. A two-rater human check of explanation validity was prepared but not carried out;
-what exists and what does not is stated with the diagnosis results.
+Every submission includes a diagnosis giving suspected elements, a category
+and an explanation. We score the first recorded diagnosis to keep the unit
+of analysis consistent when the agent submits multiple candidates. The scorer counts a localization hit when a suspected identifier matches an
+affected part or a permitted alternative. Complete localization requires a
+match for each part. For names ending in digits, the scorer also accepts
+adjacent numeric suffixes to allow for matched pairs. This naming heuristic
+can admit a different device without confirming electrical equivalence. The category score checks the recorded fault type.
+We report the electrical verdict for the last accepted submission. Consequently,
+the localization and repair indicators may refer to different submissions
+within the same run.
+
+\subsection{Checks on the benchmark and the evaluation records}
+Before interpreting the agent outcomes, we checked three different properties
+of the benchmark.
+
+\paragraph*{Reference feasibility} The archive contains nine operating points
+for each of the ten circuits. The reference controls match the archived netlist
+and parameter files at all 90 points. The recorded visible checks pass at every
+point. Replaying the applicable hidden checks on the stored measurements also
+accepts all ten references. This verifies the archived evidence without a new
+simulation and does not test sensitivity to a different simulator version.
+
+\paragraph*{Patch integrity} Both the release checker and the independent audit
+recover the original bytes for \nInstances{} out of \nInstances{} patches.
+The independent checker also verifies the manifest checksums. For 711 instances
+the release contains nominal metrics from which the checker can recompute
+specification failures. The other 69 belong to the subtle and three-fault
+cohorts. They have recorded failing specifications but lack that nominal
+metric record. Reversibility alone cannot validate an electrical measurement.
+
+\paragraph*{Pairing and outcomes} We match the run files to the frozen list by
+circuit, instance and condition. Each key must occur exactly once per pass
+and have a Boolean repair verdict. The diagnosis files must cover those same
+keys and agree on the repair verdict. A missing row would otherwise remove a
+task from a comparison based on the intersection of the files.
 
 \section{Results}
-Two evaluations were run. A \emph{pilot} of 52 tasks drawn across all three difficulty
-tiers established that the harness worked and that the budgets were right; it also
-established that those tasks were too easy to measure anything, which is reported below as
-the first negative result. The \emph{pre-registered evaluation} is the one the claims rest
-on: \ptTasks{} tasks fixed before any run, three conditions, \ptRunsPerPass{} runs, and then
-the whole thing repeated a second time for \ptRunsTotal{} runs in total. Throughout, run~1
-and run~2 mean the two passes of that single pre-registered experiment under identical
-settings, not two different experiments.
+The pilot covered 52 tasks across all three difficulty tiers. The main evaluation
+used the \ptTasks{} hard tasks listed in \path{trial2-hard-sample.json}. We use
+\emph{pre-registered} to mean that the team fixed this task list in the repository
+before the main runs. This does not imply advance registration of every analysis.
+The sample used seed 7 and a cap of nine tasks per circuit. There were 168 hard
+tasks at selection time. The completed release has \nHard{}, so regenerating the
+sample from the final release with the same seed would change the list.
+Each pass ran the frozen list in three conditions for \ptRunsPerPass{} graded runs,
+giving \ptRunsTotal{} runs across both passes.
 
-\subsection{Negative result: the pilot could not measure anything}
+\subsection{The pilot reached a ceiling}
 On the 52-task pilot the three conditions scored \vrA{}, \vrB{} and \vrC{} verified repairs
 --- \vrPctA{}\%, \vrPctB{}\% and \vrPctC{}\%. Every pairwise exact McNemar returned
 $p=1.00$. Only four tasks were failed by anything at all, and A and C failed disjoint sets,
 so the measured difference between having a simulator and not having one was zero on a
 sample where almost everything is solvable without one.
 
-That is a ceiling, not a finding, and it is worth stating plainly because it determined the
-rest of the project. A benchmark whose tasks are mostly solved by every arm cannot rank the
-arms however many runs are spent on it; the runs go into the \mbox{92\%} of tasks that all
-three conditions already agree on. The
-pre-registered evaluation was therefore drawn entirely from the hard tier --- \ptTasks{} of
-the \nHard{} hard instances. Every instance in that tier breaks exactly one visible
-specification, which is what the tier selects for; the tier is divided instead by whether
-the faulty line can be recognised by reading the netlist.
+The pilot included six circuits. Its original hard tier yielded 30 repairs in
+30 runs. The main evaluation expanded to ten circuits and used only the recalibrated
+hard tier. Each hard fault violates exactly one visible specification. The label
+describes how many requirements fail, and need not predict how difficult the repair
+will be for an agent.
 
-Three things changed between the pilot and the pre-registered evaluation, and nothing
-changed between its two passes. The sample moved to the hard tier alone; it widened from
-the six circuits the pilot used to all ten; and the difficulty labels were recalibrated,
-since the pilot's own hard tier had been repaired in 30 of 30 runs and was plainly not
-hard. The two passes of the pre-registered evaluation then ran the same \ptTasks{} tasks,
-the same three conditions and the same budgets, on the same pinned model and command-line
-version. Nothing was changed between them, which is what makes the disagreement between
-them in Section~\ref{sec:replication} a measurement property of the benchmark rather than a
-consequence of an edit.
+The agent interface also changed. The pilot allowed file edits and requested a
+diagnosis before each edit. The main evaluation used the submission tools described
+above, masked fault cues and corrected the nominal feedback path. These changes
+prevent us from attributing the difference between the pilot and main rates to
+sampling alone. Both main passes shared the model settings, tasks and budgets.
+Table~\ref{tab:res-methods} gives the pilot results by method.
 
 \input{part2-tables}
 
@@ -370,7 +442,7 @@ The ranking A $<$ B $<$ C holds in both passes; the intervals overlap heavily in
 \end{figure}
 
 Table~\ref{tab:headline} and Fig.~\ref{fig:rates} give the headline. Pooled over both
-passes, condition~A repaired \ptPoolA{} tasks (\ptPoolPctA{}\%, 95\% CI
+passes, condition~A repaired \ptPoolA{} runs (\ptPoolPctA{}\%, 95\% CI
 [\ptPoolLoA{}, \ptPoolHiA{}]), B repaired \ptPoolB{} (\ptPoolPctB{}\%,
 [\ptPoolLoB{}, \ptPoolHiB{}]) and C repaired \ptPoolC{} (\ptPoolPctC{}\%,
 [\ptPoolLoC{}, \ptPoolHiC{}]). The ordering is the one the proposal predicted, and it is
@@ -380,10 +452,12 @@ within \mbox{2.7} points of itself across two independent passes.
 
 \subsection{Negative result: the ranking replicates, the significance does not}
 \label{sec:replication}
-Table~\ref{tab:paired} is the part that matters, and it does not support the strong claim.
+Table~\ref{tab:paired} reports within-pass and across-pass comparisons.
 
-Within the first pass, A versus C is significant on an exact McNemar over the discordant
-tasks: \ptDisOneAC{} in C's favour, $p=\ptMcOneAC{}$. Within the second pass the same
+The A--C gap was \ptGapOneAC{} percentage points in the first pass
+(95\% paired bootstrap interval [\ptLoOneAC{}, \ptHiOneAC{}]) and
+\ptGapTwoAC{} in the second ([\ptLoTwoAC{}, \ptHiTwoAC{}]).
+The first exact McNemar test compares discordant tasks, with \ptDisOneAC{} in C's favour, $p=\ptMcOneAC{}$. Within the second pass the same
 comparison, on the same tasks under the same settings, gives \ptDisTwoAC{} and
 $p=\ptMcTwoAC{}$ --- the same direction and nearly the same gap, but no longer significant.
 The three-way test moves the same way: Cochran's $Q=\ptCochranQOne{}$, $p=\ptCochranPOne{}$
@@ -392,12 +466,14 @@ in the first pass and $Q=\ptCochranQTwo{}$, $p=\ptCochranPTwo{}$ in the second.
 Pooling the two passes has to be done carefully. Treating them as 152 independent McNemar
 pairs counts every task twice --- the two measurements of a task are correlated, not
 independent --- and inflates significance; we scored each task 0, 1 or 2 by how many of its
-two passes a condition solved and compared those scores instead. On that test C beats A on
-\ptBetterAC{} tasks for a gap of \ptDiffAC{}~points
-(95\% CI [\ptDiffLoAC{}, \ptDiffHiAC{}]), sign test $p=\ptSignAC{}$, Wilcoxon
-$p=\ptWilcoxAC{}$. Correcting for the three pairwise comparisons by Holm leaves
-$p=\ptHolmAC{}$, and A versus B at $p=\ptHolmAB{}$. \textbf{No comparison in this experiment
-survives correction for multiple comparisons.}
+two passes a condition solved and compared those scores instead. We formed percentile intervals from 20{,}000 bootstrap resamples of whole
+tasks, retaining both passes and all conditions together. The pooled Wilson
+intervals in Table~\ref{tab:headline} ignore within-task correlation and serve
+only as a descriptive summary. The C-to-A task win count was
+\ptBetterAC{}, with \ptTiedAC{} ties, for a gap of \ptDiffAC{}~points
+(95\% CI [\ptDiffLoAC{}, \ptDiffHiAC{}]), sign test $p=\ptSignAC{}$, supplementary normal-approximation Wilcoxon signed-rank test
+$p=\ptWilcoxAC{}$. Applying Holm adjustment to the three task-level sign tests gives
+$p=\ptHolmAC{}$, and A versus B at $p=\ptHolmAB{}$. \textbf{None of the three adjusted sign tests rejects at the 5\% level.}
 
 We state the conclusion at the strength the data supports: the ranking A $<$ B $<$ C
 reproduced in the primary analysis, the B--C step is not robust to the treatment of
@@ -408,15 +484,14 @@ pass would overstate it.
 Because the same tasks were run twice, the experiment measures its own repeatability
 (Table~\ref{tab:retest}). Agreement between passes is \ptAgreeA{}\% in~A, \ptAgreeB{}\% in~B
 and \ptAgreeC{}\% in~C, for Cohen's $\kappa$ of \ptKappaA{}, \ptKappaB{} and \ptKappaC{}.
-\ptFlipsA{}, \ptFlipsB{} and \ptFlipsC{} task verdicts changed. None of the flipping is
-directional --- the exact McNemar for drift between passes is $p=\ptDriftA{}$, $\ptDriftB{}$
-and $\ptDriftC{}$ --- so the agent is not improving or degrading between passes; it is
-simply not deterministic.
+\ptFlipsA{}, \ptFlipsB{} and \ptFlipsC{} task verdicts changed. The exact McNemar tests for drift give $p=\ptDriftA{}$, $\ptDriftB{}$
+and $\ptDriftC{}$ respectively. We detected no systematic direction of change.
 
-This is a measurement property, not a nuisance. A single run of a task is roughly a
-\mbox{87--92\%} reliable indicator of what that task would do again, and a difference of
-five or six tasks between conditions is the same size as the run-to-run noise. Any study of
-this kind that reports one pass is reporting a quantity it has not shown to be stable.
+The agreement rates describe the observed repeats on this sample.
+The approximate intervals for $\kappa$ use a normal approximation for observed
+agreement with expected chance agreement held fixed. The intervals therefore
+omit uncertainty in that expectation. Neither raw agreement nor $\kappa$
+determines the precision of a paired comparison between conditions.
 
 \subsection{Exploratory: the gap depends on fault visibility}
 \label{sec:interaction}
@@ -431,71 +506,86 @@ it does and large when it does not.}
 
 Splitting the \ptTasks{} tasks by fault visibility (Table~\ref{tab:subtlety},
 Fig.~\ref{fig:interaction}) explains where the average gap comes from. On the
-\ptSubBlatantTasks{} \emph{blatant} tasks --- the injected edit is a 4--10$\times$
-scaling, a deletion, a device-type swap or a rewiring, so the faulty line is visibly out of
-place to a reader who knows the topology --- A scores \ptSubBlatantPctA{}\% and
+\ptSubBlatantTasks{} tasks labelled \emph{blatant}, which include
+deletions, rewiring and changes to device types or values, A scores \ptSubBlatantPctA{}\% and
 C \ptSubBlatantPctC{}\%, a gap of \ptSubBlatantGapAC{}~points with
 $p=\ptSubBlatantMcAC{}$. On the \ptSubSubtleTasks{} \emph{subtle} tasks --- gentle scalings
-only, and in a chain each part passes every visible specification on its own, so no single
-line reads as wrong --- A scores \ptSubSubtlePctA{}\% and C \ptSubSubtlePctC{}\%, a gap of
-\ptSubSubtleGapAC{}~points, $p=\ptSubSubtleMcAC{}$, with C winning \ptSubSubtleDisAC{} of
-the discordant tasks. A Fisher exact test on the discordant counts in the two groups puts
+only, with each member of a chain passing the visible checks on its own --- A scores \ptSubSubtlePctA{}\% and C \ptSubSubtlePctC{}\%, a gap of
+\ptSubSubtleGapAC{}~points, $p=\ptSubSubtleMcAC{}$, with task wins of \ptSubSubtleDisAC{} in favour of C. A Fisher exact test on the discordant counts in the two groups puts
 the interaction itself at $p=\ptInteractP{}$. This split was not pre-registered and the
 visibility label is approximate (see below), so we treat it as exploratory.
 
-A plausible reading is mechanical rather than mysterious. When the faulty line looks
-wrong on the page, reading the netlist is enough to find it, and a simulator adds nothing
-the agent did not already know. When every line looks reasonable, the only way to tell a
-correct repair from a plausible one is to measure it. Both groups fail exactly one visible
-specification, so what separates them is legibility, not the loudness of the symptom.
+The labels come from generation method. The subtle group consists of
+\texttt{subtle\_single} and \texttt{subtle\_chain}. All other methods are
+labelled blatant. No human visibility ratings were collected. The Fisher test
+compares the direction of wins among discordant tasks and omits ties. Its result
+therefore concerns a subset of tasks and cannot isolate visibility from the
+effects of the generator or circuit mix.
 
 \subsection{By family, category, generation method and composition}
 Tables~\ref{tab:family} through~\ref{tab:composition} break the same runs down four ways.
-The pattern is consistent with the interaction above rather than independent of it: the
-groups where all three conditions saturate are the ones whose faults are blatant
+Table~\ref{tab:coverage} connects the sampled tasks to the complete release.
+For example, the multi-stage amplifier now has 15 hard instances, but only
+one entered the frozen sample. Its two repairs in each condition therefore
+represent repeated success on a single task.
+
+The two filters also show why family totals can obscure the source of a gap.
+All three conditions achieved 12/12 on the Sallen--Key filter. On the
+Tow-Thomas filter, A achieved 6/12, B achieved 9/12 and C achieved 12/12.
+The entire A--C difference for active filters thus comes from one design.
+The two filters also share amplifier blocks with the standalone
+\texttt{lb\_opamp\_1\_1} and \texttt{lb\_opamp\_43\_9} tasks, respectively.
+Resampling tasks preserves the pairing across conditions, but it does not
+account for correlations among designs sharing circuitry.
+
+Across families and fault categories, all three conditions saturate in several groups
 (structural faults, 28/28 in every condition; the bias reference and the voltage
-reference, each 18/18 in every condition), and the groups that separate the conditions are the ones whose faults are
-quiet (combined faults, 20.0\% in~A against 55.0\% in~C; parameter faults, 55.8\% against
+reference, each 18/18 in every condition), and rates differ more for combined and parameter faults (combined faults, 20.0\% in~A against 55.0\% in~C; parameter faults, 55.8\% against
 75.0\%). The pattern is not uniform: on connectivity faults A scored slightly above C, and
 on \texttt{lb\_opamp\_33\_7} A beat C outright. With group sizes that vary widely and one
 circuit behind three of the five families, no single group result is claimed on its own.
 
 Table~\ref{tab:hardest} lists every task that no more than one of the six
 condition-by-pass cells repaired. These are where the benchmark still has headroom. Seven of the fourteen are faults we had
-labelled blatant, including three of the seven that nothing repaired at all --- so the
-visibility label and the true difficulty disagree on half of the hardest tasks.
+labelled blatant, including three of the seven that nothing repaired at all --- so an edit classified as blatant can still be difficult to repair.
 
-\subsection{Specification overfitting}
-A repair that passes every visible specification and still fails a hidden test is the
-failure mode the hidden suite exists to catch. It is rare: of repairs that passed everything
-visible, \ptHidFailA{} of \ptVisPassA{} failed
+\subsection{Hidden failures after visible success}
+\label{sec:overfit}
+Among submissions that passed every visible check, \ptHidFailA{} of \ptVisPassA{} failed
 a hidden test in~A (\ptOverfitA{}\%), \ptHidFailB{} of \ptVisPassB{} in~B (\ptOverfitB{}\%)
-and \ptHidFailC{} of \ptVisPassC{} in~C (\ptOverfitC{}\%). Every case occurred with a
-simulator and none without, which is the direction of the obvious worry; with at most three
-events per condition, this is not evidence either way.
+and \ptHidFailC{} of \ptVisPassC{} in~C (\ptOverfitC{}\%). All four rejections came from H4. They involved three distinct
+tasks, so these are not four independent examples of a feedback effect.
+
+Two submissions for the same \texttt{lb\_opamp\_1\_1} fault, one in B and
+one in C, had minimum slew rates of 5.33 and 6.19\,V/$\mu$s against a
+236\,V/$\mu$s lower bound. A B submission for the Tow-Thomas filter had
+a DC output offset of 59.05\,mV against the 20\,mV limit. The fourth
+submission, for \texttt{lb\_opamp\_8\_7} in B, lacked a required slew-rate
+measurement. The grader rejected it because compliance could not be verified.
+The record does not establish that its physical slew rate fell below the limit.
 
 \subsection{Diagnosis: localization is similar in every condition}
-Table~\ref{tab:diagnosis} separates finding the fault from fixing it, and this is the
-sharpest single result in the paper. Localization --- did the first diagnosis name a part
-that was actually faulty --- is \ptLocPctA{}\% in~A, \ptLocPctB{}\% in~B and
-\ptLocPctC{}\% in~C. Naming the fault category is \ptCatPctA{}\%, \ptCatPctB{}\% and
-\ptCatPctC{}\%. Those are close; we found no evidence that feedback helps the agent work out
-what is wrong.
+Table~\ref{tab:diagnosis} compares first-diagnosis localization with final repair. The first-diagnosis localization rate is \ptLocPctA{}\% in~A, \ptLocPctB{}\% in~B and
+\ptLocPctC{}\% in~C. Category accuracy is \ptCatPctA{}\%, \ptCatPctB{}\% and
+\ptCatPctC{}\%. The localization totals include two matches in A, six in B
+and three in C credited only under the alternative-name rule. Requiring exact
+matches gives 121/152, 116/152 and 119/152, respectively. This distinction
+matters because matching a component name does not validate the explanation.
 
-What it changes is the fate of a correct diagnosis. Counting runs where the agent named the
-right part but did not deliver a verified repair: \ptXtNoFixWhyA{} in~A, \ptXtNoFixWhyB{}
-in~B, \ptXtNoFixWhyC{} in~C: fewer such runs with a simulator than without. Conversely, right fix with a wrong stated
-reason rises from \ptXtFixNoWhyA{} in~A to \ptXtFixNoWhyC{} in~C: with a simulator the agent
-can sometimes find a repair by search without ever articulating the cause.
+Runs with a localization hit but no verified repair numbered
+\ptXtNoFixWhyA{} in~A, \ptXtNoFixWhyB{} in~B and \ptXtNoFixWhyC{} in~C.
+Verified repairs without a localization hit rose from \ptXtFixNoWhyA{} in~A
+to \ptXtFixNoWhyC{} in~C. The latter group can include missing diagnoses or
+an initial hypothesis that changed later.
 
 Edit consistency --- whether the submitted netlist changed what the diagnosis named --- is
 not reported for these runs. It requires each run's final workspace, and the workspaces for
 the pre-registered evaluation were written under per-circuit run roots outside the results
-directory. We report it as unavailable rather than estimate it.
+directory. The result files alone do not establish what changed in each submission.
 
 The proposal also planned a two-rater human check of explanation validity with Cohen's
 $\kappa$. The protocol, rubric and two blinded 30-item packets were prepared
-(\texttt{contributions/jingshu/diagnosis-evaluation/}), but the rating columns were never
+(\path{contributions/jingshu/diagnosis-evaluation/}), but the rating columns were never
 filled in, so no $\kappa$ exists and none is reported. This is an unfinished piece of the
 plan, not a result.
 
@@ -504,7 +594,7 @@ plan, not a result.
 One task shows the mechanism better than the aggregates do.
 \texttt{lb\_opamp\_43\_9/sb1-subtle-1} is a single parameter fault in a two-stage op-amp:
 the width parameter of one PMOS device, \texttt{param\_wNormalTransistorPmos13}, is scaled
-by $2/3$. Nothing else is touched. Of the circuit's visible specifications exactly one
+by $2/3$, changing its recorded value from 133.15 to 88.77 after rounding. Nothing else is touched. Of the circuit's visible specifications exactly one
 fails --- the unity-gain frequency --- and the netlist is otherwise entirely plausible: a
 width of a believable magnitude on a device that is supposed to have one.
 
@@ -512,7 +602,7 @@ width of a believable magnitude on a device that is supposed to have one.
 (\texttt{lb\_opamp\_43\_9/sb1-subtle-1}), in both passes. The injected fault is a $2/3$
 scaling of \texttt{param\_wNormalTransistorPmos13}; only \texttt{ugf\_Hz}
 fails.}\label{tab:worked}
-\centering\footnotesize\begin{tabular}{llcccl}\toprule
+\centering\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{llcccl}\toprule
 pass & cond. & sims & subm. & repaired & first diagnosis named\\\midrule
 1 & A & 0 & 0 & no & nothing; cut off at the wall\\
 1 & B & 2 & 1 & no & \texttt{wDiodeTransistorPmos5}\\
@@ -528,51 +618,40 @@ first it spent the entire 900\,s budget and submitted nothing at all. Condition~
 both passes despite having a simulator, naming a different wrong device each time.
 Condition~C repaired it in both passes.
 
-Two details are worth drawing out. In the second pass C named the injected parameter
-exactly, which is the case the benchmark is designed to reward. In the first pass it did
-not: it named a different device and still produced a submission that passed every visible
-specification at all nine grid points and all five hidden tests. That is not a scoring
-accident. The task is to meet the specification, not to restore the reference, and a
-differently-sized circuit that meets every check is a correct answer to the question asked.
-It is also precisely the ``right fix, wrong reason'' cell that grows from \ptXtFixNoWhyA{}
-in~A to \ptXtFixNoWhyC{} in~C: an agent that can measure can converge on a working circuit
-without ever being able to say what was broken.
+In the second pass C identified the injected parameter. In the first it named
+a different device in both submissions and passed all visible specifications
+and all four applicable hidden checks, H1 through H4. The grid-spread test H5
+does not apply to this amplifier. A passing grade therefore does not establish
+that the agent correctly identified the injected fault. We cannot reconstruct
+the exact final edit from the diagnosis alone.
 
-The third detail is about the budget. C's successful first-pass run finished in 816\,s of
-the 900 available, and its successful second-pass run was still marked as hitting the wall.
-This single task was, in both passes, close to being scored as a condition-C failure for
-reasons that have nothing to do with condition~C.
+C's first successful run finished in 816\,s. Its second reached the time limit
+after submitting an acceptable candidate. Both B runs also reached the limit.
+This example illustrates why a timeout and a failed repair are distinct outcomes.
 
-\subsection{Negative result: the wall-clock budget was never neutral}
+\subsection{Timeouts differed by condition}
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{figures/fig-wall.pdf}
-\caption{Left: share of runs cut off at the 900\,s wall. Right: verified repair rate for
-runs that finished (solid) against runs that were cut off (pale). The budget removes the
-conditions that wait on a simulator, and a cut-off run almost never recovers.}
+\caption{The left panel shows the share of runs reaching 900\,s. The right compares
+verified repairs without a timeout (darker bars) and with a timeout (paler bars).
+The former group includes recovered usage-limit interruptions.}
 \label{fig:wall}
 \end{figure}
 
-The 900\,s budget was derived from a pilot in which no condition spent meaningful time
-waiting on ngspice. On the hard sample it does not fall evenly (Fig.~\ref{fig:wall},
-Table~\ref{tab:timeout}). Condition~A hit the wall in \ptTimeoutPctA{}\% of runs, B in
-\ptTimeoutPctB{}\% and C in \ptTimeoutPctC{}\%. Hitting it is close to fatal: a run that
-finished within budget was a verified repair \ptFixIfDoneC{}\% of the time in~C against
-\ptFixIfTimeoutC{}\% for a run that was cut off, and \ptFixIfDoneA{}\% against
-\ptFixIfTimeoutA{}\% in~A.
+Timeouts were more frequent in the simulator conditions (Fig.~\ref{fig:wall},
+Table~\ref{tab:timeout}). Condition~A reached the limit in \ptTimeoutPctA{}\% of
+runs, B in \ptTimeoutPctB{}\% and C in \ptTimeoutPctC{}\%. In~C the repair rate
+was \ptFixIfDoneC{}\% for runs without a timeout and \ptFixIfTimeoutC{}\% for
+those with one. The corresponding rates in~A were \ptFixIfDoneA{}\% and
+\ptFixIfTimeoutA{}\%. A timeout leaves the last accepted submission available
+for grading.
 
-The mechanism is visible in what the clock is spent on. Spearman correlation between tokens
-consumed and wall time is $\rho=\ptRhoTokWallA{}$ in~A, where the only thing the agent can
-do is think, but only $\ptRhoTokWallB{}$ in~B and $\ptRhoTokWallC{}$ in~C, where much of the
-elapsed time is a simulator running rather than an agent working. A wall-clock budget
-therefore charges B and C for latency they do not control and A for nothing but its own
-reasoning.
-
-This plausibly biases the experiment \emph{against} the conditions that scored higher, so the
-measured \ptGapAC{}-point advantage of C over A may understate what a compute-fair budget
-would show. We cannot say by how much: timeouts also cluster on the hardest faults, and a
-longer budget would help~A too. The honest statement is that we do not know the true size of
-the effect from this design. A redesign should budget simulator wait separately from agent thinking time;
-we expect that single change to matter more than adding tasks.
+Among runs with both measures, the Spearman correlation between tokens and elapsed
+time was $\rho=\ptRhoTokWallA{}$ in~A, $\ptRhoTokWallB{}$ in~B and
+$\ptRhoTokWallC{}$ in~C. B and C spend some of the same time budget waiting for
+simulation. These correlations do not measure how much. Difficult tasks can also
+take longer and fail more often. Separately recording model and simulator time
+would let a follow-up experiment vary the two budgets independently.
 
 \subsection{Cost and effort}
 \begin{figure}[t]
@@ -584,27 +663,34 @@ repair.}
 \label{fig:effort}
 \end{figure}
 
-Cost and token figures cover only runs that finished within budget: timed-out runs record no
-cost or token count, and they fall unevenly (\ptTimeoutA{} in~A, \ptTimeoutB{} in~B,
-\ptTimeoutC{} in~C), so the comparisons below favour B and~C by leaving out their longest
-runs (Table~\ref{tab:cost}). Among the runs that finished, median wall time rises from \ptMedWallA{}\,s in~A to \ptMedWallB{}\,s in~B and \ptMedWallC{}\,s in~C,
-and median turns from \ptMedTurnsA{} to \ptMedTurnsB{} and \ptMedTurnsC{}. Median tokens
-move the other way, \ptMedTokA{} in~A against \ptMedTokC{} in~C. The recorded cost of the
-evaluation is \$\ptTotalUsd{}, excluding timed-out runs and superseded first attempts; per
-verified repair that is \$\ptUsdPerFixA{} in~A, \$\ptUsdPerFixB{} in~B and \$\ptUsdPerFixC{}
-in~C. Because the missing runs are concentrated in B and~C, these figures do not support a
-cost ranking between conditions.
+Table~\ref{tab:cost} uses the available records for each measure.
+All \ptTimeoutRuns{} timeouts lack token, turn and dollar counts
+(\ptTimeoutA{} in~A, \ptTimeoutB{} in~B and \ptTimeoutC{} in~C).
+Wall-time medians include these runs and exclude the 14 recovered usage-limit
+interruptions without elapsed times. The median wall time rises from
+\ptMedWallA{}\,s in~A to \ptMedWallB{}\,s in~B and \ptMedWallC{}\,s in~C.
+Median turns rise from \ptMedTurnsA{} to \ptMedTurnsB{} and \ptMedTurnsC{}.
+Median tokens move the other way, from \ptMedTokA{} in~A to \ptMedTokC{} in~C.
 
-Effort is associated with failure, among runs that finished within budget
-(Fig.~\ref{fig:effort}). Runs that ended in a verified
-repair used a median \ptTokFixed{} tokens and \ptWallFixed{}\,s; runs that did not used
-\ptTokFailed{} tokens and \ptWallFailed{}\,s ($p=\ptTokOutcomeP{}$ and $\ptWallOutcomeP{}$,
-Mann--Whitney, $n=\ptNFixed{}$ against $\ptNFailed{}$). Turn count does not separate them
-($p=\ptTurnsOutcomeP{}$). Across tasks, median effort falls as the task gets easier
-($\rho=\ptRhoDiffTok{}$ for tokens and $\ptRhoDiffWall{}$ for wall time against the number
-of cells that solved it), but the relation is not monotone at the hard end: tasks that
-nothing solved are cheaper than tasks that were hard but winnable, because an agent that
-cannot see a way in stops.
+The recorded total is \$\ptTotalUsd{}, excluding timeouts and superseded attempts.
+Dividing each condition's recorded cost by all its verified repairs, including
+repairs submitted before timeout, gives \$\ptUsdPerFixA{} in~A,
+\$\ptUsdPerFixB{} in~B and \$\ptUsdPerFixC{} in~C. Missing costs are unevenly
+distributed, so these figures cannot establish which condition costs least.
+
+Successful runs with token records used a median of \ptTokFixed{} tokens,
+compared with \ptTokFailed{} for unsuccessful runs
+($n=\ptNFixed{}$ and $\ptNFailed{}$, respectively). For wall time the
+corresponding medians were \ptWallFixed{}\,s and \ptWallFailed{}\,s
+($n=\ptWallNFixed{}$ and $\ptWallNFailed{}$). The run-level Mann--Whitney
+tests gave $p=\ptTokOutcomeP{}$ for tokens, $p=\ptWallOutcomeP{}$ for time
+and $p=\ptTurnsOutcomeP{}$ for turns. These are exploratory comparisons
+because runs on the same task are correlated.
+
+Across tasks, median effort generally fell as more of the six cells achieved a
+repair ($\rho=\ptRhoDiffTok{}$ for tokens and $\rho=\ptRhoDiffWall{}$ for wall
+time). Figure~\ref{fig:effort} shows a departure from this pattern at the hard
+end. Tasks with no repairs had lower median token use than those with three.
 
 \subsection{What a repair attempt costs, by the kind of fault}
 Table~\ref{tab:cost} splits effort by feedback condition. Table~\ref{tab:effort} splits the
@@ -614,82 +700,60 @@ the cheapest attempts in the benchmark and are repaired in every run of both pas
 Connectivity faults take about twice the tokens, parameter faults a little more again, and
 combined faults, where two or three injections interact, about five times a structural
 fault's. Repair rate falls monotonically along that same order. Grouping by visibility
-gives the same picture: a subtle fault costs roughly three times a blatant one in tokens,
-and is repaired in about six attempts in ten against more than eight in ten for a blatant
-one.
+gives the same picture: the median recorded token count for subtle faults is roughly
+three times that for blatant faults. The corresponding repair rates are
+51.7\% and 83.6\%, respectively.
 
-Two departures from the pattern should be read as cautions rather than findings. Wall time
-is not monotone --- structural faults sit above connectivity faults on seconds while sitting
-below them on tokens --- because wall time measures simulator waiting as much as it measures
-work. And tasks with three injected faults are repaired slightly more often than tasks with
-two, on \mbox{18} and \mbox{42} runs respectively, which is a difference of two runs and
-should not be interpreted.
+Wall time follows a different pattern. Structural faults have a higher median
+wall time than connectivity faults even though they use fewer tokens.
+Three-fault instances yielded 8 repairs in 18 runs, compared with 14 in 42 for
+two-fault instances. Those groups contain only three and seven distinct tasks.
 
-This is the subtlety interaction of Section~\ref{sec:interaction} seen through effort rather
-than through outcome, and it is worth stating separately because it is the measurement a
-practitioner would use. A fault whose edit is legible on the page is cheap to fix and
-gets fixed; a fault whose edit is not is expensive and often is not. Neither statement depends on which
-feedback condition the agent was in.
+Table~\ref{tab:effort-method} gives the breakdown by method.
+The \texttt{subtle\_chain} and \texttt{subtle\_single} methods form the subtle
+group. The \texttt{value\_shape} method also has a high timeout rate, but belongs
+to the blatant group. Since timeouts lack token counts, the direction and size
+of any bias in the reported medians are unknown.
 
-Table~\ref{tab:effort-method} repeats the breakdown by generation method. The methods that
-produce subtle faults --- \texttt{subtle\_chain}, \texttt{subtle\_single},
-\texttt{value\_shape} --- are the expensive ones, which is a consistency check on the
-generator rather than a finding. Several methods contribute only two tasks, so no claim is
-made about an individual method.
-
-One caveat governs both tables, and it runs in the safe direction. A run cut off at the
-900\,s wall records no token count and no cost at all: every one of the
-\ptTimeoutRuns{} cut-off runs is absent from the token column. Timeouts concentrate on
-exactly the groups that look most expensive, so each of those medians is computed over the
-attempts that survived to finish. The true cost of the hard groups is higher than the table
-shows, which strengthens rather than weakens the pattern.
-
-\subsection{How much of this experiment could ever have been informative}
+\subsection{Task variation and a power scenario}
 Of the \ptTasks{} tasks, \ptAlways{} were repaired by all six condition-by-pass cells and
-\ptNever{} by none. Only \ptInformative{} tasks --- \mbox{29\%} --- ever distinguished one
-condition from another; the \ptAlways{} tasks every cell solved and the \ptNever{} that none
-solved contributed denominator and nothing else.
+\ptNever{} by none. The remaining \ptInformative{} tasks
+(\mbox{29\%}) had a mix of passes and failures. For the paired A--C sign
+test, \ptTiedAC{} tasks tied on total repairs across both passes.
 
-That bounds what the design could detect. Simulating the exact McNemar at the discordance we
-actually observed, a \ptTasks{}-task sample has power \ptPowerNow{} to find an A-versus-C
-difference of the size present here, so the non-significant second pass is close to a coin
-flip given a real effect. Reaching 0.80 would take about \ptPowerNeed{} tasks of the same
-difficulty mix --- or, better, a sample weighted towards subtle faults, where
-Table~\ref{tab:subtlety} shows nearly all of the signal lives.
+We simulated a planning scenario in which future tasks have the same probabilities
+of a C win, an A win or a tie as these observed two-pass scores. In 4{,}000 draws
+per sample size, the two-sided sign test at an unadjusted 5\% level rejected in
+a fraction \ptPowerNow{} of samples of \ptTasks{} tasks. Testing sizes in steps
+of ten gave about \ptPowerNeed{} tasks for 80\% power. This estimate depends on
+the observed discordance rates and simulation noise. It describes a two-pass
+design and cannot explain the significance of either pass in isolation.
 
 \section{Discussion}
 \subsection{What the numbers say, at the strength they say it}
 The data are consistent with, but do not establish, a benefit from simulator access. The
-point estimates order A $<$ B $<$ C in both passes of the primary analysis, but no pairwise
-comparison survives Holm correction ($p=\ptHolmAC{}$ at best), B and C are indistinguishable
-($p=\ptSignBC{}$), and the B--C order flips when interrupted runs are dropped. In an
-exploratory split, the A--C gap is concentrated in faults that break one specification rather
-than several. The proposal's hypothesis that structured feedback helps most on parameter
+point estimates order A $<$ B $<$ C in both passes. None of the three sign
+tests survives Holm correction ($p=\ptHolmAC{}$ at best). For B versus C the raw
+sign test gives $p=\ptSignBC{}$, and the order flips in the first pass when
+usage-limit interruptions are dropped. The exploratory A--C gap is larger for
+subtle edits. Both visibility groups violate exactly one visible specification.
+The proposal's hypothesis that structured feedback helps most on parameter
 faults was not supported: B and C differ by two runs of 52 on parameter faults
 (Table~\ref{tab:category}).
 
-One statement is not supported, and we want to be explicit because the first pass on its
-own would have supported it: the \emph{size} of the advantage. $p=\ptMcOneAC{}$ in the
-first pass became $p=\ptMcTwoAC{}$ in the second, and the pooled, properly paired test
-leaves $p=\ptSignAC{}$ raw and $\ptHolmAC{}$ after Holm. Had we run the experiment once and
-stopped, we would have published a significant result that the replication does not
-support. That is an argument for replication as a routine part of agent evaluation, not an
-argument about this particular circuit benchmark.
+The A--C point estimates are similar across passes. A change from
+$p=\ptMcOneAC{}$ to $p=\ptMcTwoAC{}$ does not demonstrate a change in effect
+size. Both estimates are uncertain. The task-level comparison across the two
+passes gives $p=\ptSignAC{}$ before adjustment and $\ptHolmAC{}$ afterwards.
 
-\subsection{Why feedback helps where it helps}
-The diagnosis results and the interaction point at the same mechanism. Localization is flat
-across conditions --- about \ptLocPctA{}\% in all three --- so the agent is equally good at
-reading a netlist and saying what is wrong whether or not it can simulate. What differs is
-what happens next. Runs that named the right part and still failed fall from
-\ptXtNoFixWhyA{} in~A to \ptXtNoFixWhyC{} in~C. This is consistent with the simulator acting
-as a verification aid rather than a diagnostic one: it tells the agent whether the repair it already believed in actually
-worked, and it does that only when the answer is not obvious from the netlist, which is
-exactly the subtle-fault case.
-
-This has a tentative practical reading. For this model and benchmark, a cheap check appears
-to matter more than we expected. Condition~C differs from condition~B only in writing the
-measurement next to its target with a pass or fail mark; the further \ptGapBC{}-point
-difference is within noise ($p=\ptSignBC{}$), so we do not claim that formatting helps.
+\subsection{What feedback might change}
+First-diagnosis localization rates were similar across conditions. Runs that
+named a faulty part and still failed fell from \ptXtNoFixWhyA{} in~A to
+\ptXtNoFixWhyC{} in~C. One explanation is that feedback helps the agent test a
+proposed repair. A first diagnosis can itself follow a simulation, however, so
+these data cannot separate diagnosis from verification. The additional
+\ptGapBC{}-point difference between raw and structured feedback also leaves
+the contribution of formatting uncertain.
 
 \subsection{What went wrong, and what we would change}
 Three things went wrong in ways worth recording.
@@ -702,13 +766,10 @@ goes further: weight towards subtle faults specifically, since Table~\ref{tab:su
 shows almost all the signal lives there and only \ptInformative{} of \ptTasks{} tasks
 distinguished anything.
 
-\textbf{The budget was not neutral between conditions.} A wall-clock budget made sense when
-it was set, on a pilot where nothing waited on the simulator. On hard faults, the conditions
-that simulate spend much of the clock waiting --- tokens and wall time correlate at
-$\rho=\ptRhoTokWallA{}$ in~A but only $\ptRhoTokWallC{}$ in~C --- so the same 900\,s is a
-much tighter budget for B and C than for~A, and it cut off \ptTimeoutPctC{}\% of C's runs
-against \ptTimeoutPctA{}\% of A's. Because the penalised conditions are the ones that scored
-higher, the reported gaps may understate the effect, by an amount we cannot estimate. The fix is to meter agent thinking and
+\textbf{The budget was not neutral between conditions.} B and C must fit simulator calls within
+the same 900\,s limit as A. The timeout rate was \ptTimeoutPctC{}\% in~C
+and \ptTimeoutPctA{}\% in~A. The effect of giving each condition the same
+amount of model time remains unknown. The fix is to meter agent thinking and
 simulator wait separately, and we would prioritise that over enlarging the sample.
 
 \textbf{Infrastructure interruptions were not symmetric.} The account's rolling usage limit
@@ -721,11 +782,10 @@ keep this design, and we would recommend that any evaluation run against a rate-
 API decide this policy before the first run rather than after the first interruption.
 
 \subsection{Threats to validity}
-The sample is \nCircuits{} circuits, three of the five families represented by a single
-design, so by-family results rest on one circuit each. The fault-visibility label that
+The sample contains \nCircuits{} circuits, three of the five families represented by a single
+design, so results for these three families rest on one circuit each. The fault-visibility label that
 carries the main finding is approximate: of the fourteen tasks that at most one of six
-cells repaired, seven are labelled blatant, so the label and the true difficulty disagree
-on half of the hardest tasks rather than only at the margin. Test--retest $\kappa$ between \ptKappaC{} and \ptKappaA{} means a single run of a
+cells repaired, seven are labelled blatant, so visibility alone cannot predict difficulty. Test--retest $\kappa$ between \ptKappaC{} and \ptKappaA{} means a single run of a
 task is an imperfect measurement of that task. And the circuits are drawn from public
 sources, so we cannot exclude that a proprietary model has seen some of them; grouping
 instances by netlist ancestry prevents overlap among our own variants but says nothing
@@ -736,7 +796,7 @@ about pre-training.
 \item \textbf{Scale.} \nCircuits{} circuits and \nInstances{} instances. Conclusions are
 descriptive.
 \item \textbf{Family coverage.} Three of the five families are represented by a single
-circuit, so any by-family result rests on one design.
+circuit, so results for these families rest on one design.
 \item \textbf{One difficulty tier.} Every task in the pre-registered evaluation is
 hard-tier. The easy and medium tiers were measured only in the 52-task pilot, where all
 three conditions saturated; nothing here measures how the conditions separate across tiers.
@@ -744,13 +804,11 @@ three conditions saturated; nothing here measures how the conditions separate ac
 pairwise comparison survives correction for three tests ($p=\ptHolmAC{}$ at best). We report
 the ranking as reproducible and the magnitude as unestablished, and we do not report any
 non-significant comparison as evidence of equivalence.
-\item \textbf{A budget that favours one arm.} The 900\,s wall cut off \ptTimeoutPctC{}\% of
-condition~C's runs against \ptTimeoutPctA{}\% of condition~A's, because C spends much of the
-clock waiting on a simulator rather than thinking. The reported gaps may therefore
+\item \textbf{Unequal timeout rates.} The 900\,s wall cut off \ptTimeoutPctC{}\% of
+condition~C's runs against \ptTimeoutPctA{}\% of condition~A's, and only B and C wait for a simulator. The reported gaps may therefore
 understate the effect, and the true effect size is not recoverable from this design.
 \item \textbf{Repeatability.} Test--retest $\kappa$ is \ptKappaA{}, \ptKappaB{} and
-\ptKappaC{}. A single run of a task is not a deterministic measurement of that task, and
-differences of five or six tasks are within run-to-run noise.
+\ptKappaC{}. Between six and ten verdicts changed per condition across repeated runs.
 \item \textbf{Hidden suite independence and freeze date.} See the Disclosures section.
 \item \textbf{One model, one version.} Every run uses a single agent at one pinned CLI
 version. Nothing here generalises to other models or to later versions of this one.
@@ -762,50 +820,53 @@ circuit.
 \input{disclosures}
 
 \section{Conclusion}
-We built a circuit-debugging benchmark of \nInstances{} reversible faults in \nCircuits{}
-analog circuits, each verified to pass every specification at nine supply-and-temperature
-points before anything was injected, and each fault a patch that restores the reference byte
-for byte when reversed. We then used it to ask one question: how much of an LLM agent's
-ability to repair an analog fault depends on being able to simulate its own work.
+We verified \nCircuits{} analog circuits at nine supply-and-temperature
+points and built a benchmark of \nInstances{} reversible faults. We used it
+to measure how often one model could repair a faulty circuit under three
+levels of simulator feedback.
 
 Over \ptRunsTotal{} graded runs --- \ptTasks{} pre-registered hard tasks, three feedback
 conditions, the entire experiment run twice --- repair rates ordered themselves
 \ptPoolPctA{}\%, \ptPoolPctB{}\% and \ptPoolPctC{}\% from no simulator to raw values to a
 pass/fail table. That ordering reproduced to within \mbox{2.7} points per condition in the
-primary analysis, though the B--C step reverses when interrupted runs are dropped. Its
-magnitude did not reproduce: a comparison significant in the first pass was not in the second, and
-none survives correction for three tests.
+primary analysis, though the B--C step reverses in the first pass when interrupted
+runs are dropped. The A--C gap was \ptGapOneAC{} points in the first pass
+and \ptGapTwoAC{} in the second. Only the first A--C McNemar test
+rejected at 5\%. None of the three Holm-adjusted sign tests rejected.
 
-The observation we would carry forward, as a hypothesis for a pre-registered follow-up, is
-the dependence on fault visibility. In an exploratory split the A--C gap was
+The visibility split suggests a hypothesis for a pre-registered follow-up. In an exploratory split the A--C gap was
 \ptSubBlatantGapAC{}~points on faults whose edit is plainly visible in the netlist and
 \ptSubSubtleGapAC{}~points on faults whose edit is not, and localization was similar
 across all three conditions --- around \ptLocPctA{}\% --- while conversion into a verified
-repair differed. This is consistent with a simulator helping the agent check rather than
-think, which would explain why it pays mainly when the netlist alone cannot tell a correct
-repair from a plausible one.
+repair differed. The results are consistent with feedback helping the agent
+verify a proposed repair. They leave open how the agent arrived at that repair.
 
-Two design faults in our own experiment limit what else can be said, and both are worth
-avoiding next time. Only \ptInformative{} of \ptTasks{} tasks ever distinguished a
-condition, which caps the power of the design at \ptPowerNow{} for the effect actually
-present; and the wall-clock budget charged the simulating conditions for latency they do not
-control, which may make the reported gaps understate the effect. A sample weighted towards subtle
-faults, and a budget that meters thinking separately from waiting, would between them do
-more for a future trial than more runs of this one.
+Only \ptInformative{} of \ptTasks{} tasks showed any variation across the six
+outcomes. A follow-up could sample more subtle faults, pre-register the
+visibility comparison, and track simulator wait separately from model time.
+These changes would help distinguish a feedback benefit from differences in
+task mix and time available for repair.
 
 \section*{Team Members and Division of Work}
+\raggedright
 \noindent\textbf{Saunak Samantray} --- benchmark construction and the evaluation harness:
 reference-circuit selection and specification, the fault generator and its reversibility
 checks, the task builder and leak control, the grader and hidden suite, the evaluation
 runner, both passes of the pre-registered evaluation and their recovery, the statistical
 analysis, the figures, and this report.
 
-\noindent\textbf{Jingshu Yang} --- independent validation
-(\texttt{contributions/jingshu/}): a reconstruction of the pilot results from the raw
-journals, an experimental-validity audit tracing exposed fault information, feedback
-content and task isolation against the proposal, a grader regression suite over the
-evaluator-to-runner interface and budgets, and the protocol, rubric and blinded packets for
-the human diagnosis evaluation.
+\noindent\textbf{Jingshu Yang} --- independent validation, Stage~5 harness
+improvements and Trial~2 experiments. Yang reconstructed the pilot results
+from raw journals, audited fault leakage, feedback and task isolation, and
+wrote grader regression tests. The harness fixes masked fault cues, corrected
+nominal-point feedback, enforced submission, simulation-call and wall-time
+limits, and corrected token-budget reporting. Yang also separated infrastructure
+failures, agent timeouts and electrical verdicts in the run records. Work on
+human evaluation (\path{contributions/jingshu/}) included the diagnosis
+protocol, rubric, blinded pilot packets and \texttt{kappa.py} for computing
+Cohen's $\kappa$ between two raters. In the first pass of Trial~2, Yang ran
+and archived 18 attempts on the Tow-Thomas filter and 27 on
+\texttt{lb\_opamp\_33\_7}.
 
 \noindent\textbf{Pratosh Karthikeyan} --- diagnosis scoring, analysis tooling and evaluation
 runs: screening of candidate upstream datasets, and testbench and schematic work; fixes to the
@@ -818,10 +879,9 @@ first pre-registered pass over \texttt{filter\_F1\_sallen\_key\_lp4},
 \texttt{lb\_opamp\_1\_1} and \texttt{lb\_opamp\_47\_9}, including the environment setup and
 the single-threaded simulator setting that removed grader timeouts.
 
-\noindent A per-commit record is in the repository history. Where a contribution is
-documented in a directory, that directory is named above.
+\noindent The repository history records the individual contributions.
 
-\appendix
+\appendices
 \section{Code and Data}
 Everything in this paper --- the dataset, the harness, the analysis and the source of this
 document --- is in one repository:
@@ -830,7 +890,7 @@ document --- is in one repository:
 \url{https://github.com/saunak-samantray/eece7398_llm_project}
 \end{center}
 
-\noindent Not counted in the page limit. The entry points are:
+\noindent The following entry points reproduce the checks and tables.
 
 \begin{itemize}\itemsep1pt
 \item \texttt{dataset-release/} --- the released benchmark. \texttt{python3 -I verify.py}
@@ -843,33 +903,48 @@ fuzzed operators, and the rejection records behind Table~\ref{tab:yield}.
 \item \texttt{dataset-build/stage5-eval/} --- the evaluation harness: \texttt{runner.py},
 \texttt{agents.py}, \texttt{grader.py}, the task builder and leak check, and the per-circuit
 result files and run journals for both passes.
-\item \texttt{dataset-build/stage5-eval/full\_analysis.py} and \texttt{fault\_analysis.py}
+\item \path{dataset-build/stage5-eval/full_analysis.py} and \texttt{fault\_analysis.py}
 --- the standalone statistical analyses, with their committed output under
 \texttt{analysis-2026-12-13/}.
-\item \texttt{report/part2\_results.py} --- regenerates every results number in this paper
-as LaTeX macros and tables from the two result files; \texttt{report/make\_figs.py} draws
-every figure from the same rows.
+\item \texttt{report/part2\_results.py} --- generates the main results tables and numerical macros from the paired runs and diagnosis scores. \texttt{report/make\_figs.py} draws the method diagrams and plots the results from the generated rows.
 \end{itemize}
 
-\noindent No number in this paper is typed by hand. \texttt{report/refresh.py} regenerates
-the dataset numbers from \texttt{dataset-release/dataset.json} and
-\texttt{report/part2\_results.py} regenerates the results numbers from the run files; both
-are run before every compile.
+\noindent The report generators read the release, pilot analyses and both
+completed passes. The final inputs are \path{trial2-complete-228-balanced.json}
+and \path{trial2-rep-final2.json}. Earlier summaries of the second pass
+include ungraded rows. The companion diagnosis files provide the localization
+scores. The report README gives the build commands.
 
 \section{Verified repair by generation method, pilot sample}
+Table~\ref{tab:res-methods} counts the 52 pilot tasks once per condition.
+The method names refer to the original pilot sample. Only the main
+evaluation contains the additional generation methods in Table~\ref{tab:method}.
 \input{results-appendix}
 
 \begin{thebibliography}{8}
-\bibitem{vera} VERA, ``Training Beyond Reach: Recursive Self-Improvement with Verifiable
-Circuit Tasks,'' ICLR 2027 submission.
-\bibitem{analogverifier} ``AnalogVerifier: A Neuro-Symbolic Framework for Analog Circuit
-Verification,'' ICML 2026.
-\bibitem{adb} Analog Design Bench Team, ``Long-Horizon Analog Design Bench,''
-arXiv:2609.33356, 2026.
-\bibitem{ngspice} ngspice project. \url{https://ngspice.sourceforge.io/}
-\bibitem{loadbench} ``LOADBench: A Large Open Analog Dataset and Benchmark for Machine
-Learning in IC Design,'' arXiv:2610.21591, 2026.
-\bibitem{sky130} SkyWater Technology and Google, ``SKY130 Open Source PDK.''
+\bibitem{vera} Anonymous, ``Training Beyond Reach: Recursive Self-Improvement
+with Verifiable Circuit Tasks,'' ICLR 2027 submission, OpenReview.
+\url{https://openreview.net/forum?id=m9BaD4FirT}
+\bibitem{analogverifier} Y. Liu, M. Wang, P. Xu, R. Fu, B. Yu, and T.-Y. Ho,
+``AnalogVerifier: A Neuro-Symbolic Framework for Analog Circuit Verification,''
+in \emph{Proc. 43rd Int. Conf. Machine Learning}, PMLR, vol. 306, 2026,
+pp. 78868--78924. \url{https://proceedings.mlr.press/v306/liu26en.html}
+\bibitem{adb} Analog Design Bench Team, ``Long-Horizon Analog Design Bench:
+Benchmarking Agents on Hours-Long Analog and Mixed-Signal Circuit Design Tasks,''
+2026, arXiv:2609.33356. \url{https://arxiv.org/abs/2609.33356}
+\bibitem{loadbench} M. Leibl \emph{et al.}, ``LOADBench: A Large Open Analog
+Dataset and Benchmark for Machine Learning in IC Design,'' 2026, arXiv:2610.21591.
+\url{https://arxiv.org/abs/2610.21591}. Dataset DOI 10.5281/zenodo.21759759.
+\url{https://zenodo.org/records/21759759}
+\bibitem{sizing} jialinlu, ``Open-Source Analog Circuit Sizing Benchmark Suite,''
+software repository. \url{https://github.com/jialinlu/opensource-analog-circuits}
+\bibitem{analoggym} J. Li \emph{et al.}, ``AnalogGym: An Open and Practical
+Testing Suite for Analog Circuit Synthesis,'' 2024, arXiv:2409.08534.
+\url{https://arxiv.org/abs/2409.08534}
+\bibitem{ngspice} ngspice project, ``ngspice release 45.2,'' Sep. 6, 2025.
+\url{https://ngspice.sourceforge.io/news.html}
+\bibitem{sky130} SkyWater Technology and Google, \emph{SkyWater SKY130 PDK
+Documentation}. \url{https://skywater-pdk.readthedocs.io/en/main/}
 \end{thebibliography}
 
 \end{document}
